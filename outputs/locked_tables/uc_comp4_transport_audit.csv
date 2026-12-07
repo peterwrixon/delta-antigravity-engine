@@ -1,0 +1,7 @@
+sub_component,households_or_children,unit_rate_gbp_yr,outlay_bn,share_of_comp4_pct
+"Urban Households — Primary Adult Multi-Modal Pass (£1,080/yr; 88% RUC21)",5896000,1080,6.36768,67.16543956
+Urban Households — Second Adult Mobility Weighting (0.65x; 16.4% couples),966944,702,0.678794688,7.159835857
+"Rural Households — Primary Adult Geographically Responsive Package (£1,680/yr; 12% RUC21)",804000,1680,1.35072,14.24721445
+Rural Households — Second Adult Mobility Weighting (0.65x; 16.4% couples),131856,1092,0.143986752,1.518753061
+Filtered Child School Bus Passes Ages 5-18 (76% age x 72.2% net of Zip/U22/OurPass),2935652,320,0.93940864,9.908757072
+TOTAL Comp 4 Transport (5-18 lead = £9.48bn; 5-15 sensitivity = £9.36bn),6700000,1415.013445,9.48059008,100

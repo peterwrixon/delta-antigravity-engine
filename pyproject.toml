@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delta-antigravity-engine"
+version = "0.3.1"
+description = "Project DELTA — Unified UK Public Policy Reproducible Analytical Pipeline (RAP)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Project DELTA Research Programme" }
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "pandas>=2.1.0",
+  "pydantic>=2.6.0",
+  "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+delta-engine = "delta_engine.exporter:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"

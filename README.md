@@ -1,0 +1,40 @@
+# Project DELTA — Unified Python RAP Codebase (`delta-antigravity-engine` v0.3.1 — Writing Freeze)
+
+**Single Source of Truth** Reproducible Analytical Pipeline (RAP) for **Project DELTA** — covering UK Universal Credit & Essential Living Standards (**RP-1**), Student Finance & Public Trust PBSA (**RP-2**), Mortgage Arrears Income-Contingent Lending (**RP-3**), and a unified Labour/Lib Dem-viable Taxation & Funding Strategy (**RP-4**).
+
+Built to **UK Government Analysis Function "Duck Book" (RAP)**, **HM Treasury AQuA Book (2025)**, **HM Treasury `PES (2025) 09` FReM (effective 31 March 2026)**, **HM Treasury Green Book (Oct 2026)**, and **ONS ESA 2010 / MGDD 2022** standards.
+
+---
+
+## Key Anti-Defect Guarantees
+
+1. **Zero hard-coded scorecards or plugs:** Every cell across Years 1, 5, 10, 15, 20, 25, and 50 is computed dynamically from upstream config and engine functions (`PSCBD + PSNI == PSNB` asserted across all 50 years).
+2. **Mandatory parameter transmission:** Perturbation tests (`tests/test_parameter_transmission.py`) verify every policy lever shifts downstream tables monotonically.
+3. **Zero circular Monte Carlo recovery:** All ICR lending recoveries (Student Loans, Mortgage Arrears, Appliances) emerge strictly from dated cohort cash-flow schedules (`icr_core.py`) — earnings → PAYE → interest → voluntary sale equity waterfall OR ONS mortality/estate probate waterfall → discounting.
+4. **Strict valuation-rate separation (`PES (2025) 09` FReM vs. Green Book STPR):**
+   - **Financial Instruments Valuation (`PES (2025) 09` FReM):** Primary basis across Student Loans (`REF-FREM-35`/`40`/`SPA`, `REF-LIFELONG-PROBATE`), Mortgage Arrears ICR, and Appliance ICR (`-0.55%` real until Feb 2030, `+0.35%` real from Feb 2030 for RPI-linked instruments; `2.45%` nominal for non-indexed 0%-nominal instruments), enforcing `effective_rate = max(intrinsic_contractual_rate, pes_frem_rate)` so contractual interest never generates artificial negative RAB charges. All 6 Student Finance arms share a single pre-drawn CRN ONS mortality vector (statutory £0 cancellation on death vs. 20%-above-£15k estate recovery on `REF-LIFELONG-PROBATE`). Production runs simulate `75,000` graduates (`25,000`/tier; `7,500`/decile).
+   - **Economic / Social Cost-Benefit Appraisal ONLY:** HMT Green Book (Oct 2026) real STPR (`3.0%` Yrs 1–30, `2.5%` Yrs 31–75, `2.25%` Yrs 76+) — strictly restricted to economic CBA memo lines, never financial RAB or financial break-even calculations.
+   - **ONS National Accounts:** Explicit 3-way `full_loan` / `partitioned` (`F.4` vs `D.99`) / `full_expenditure` sensitivity switch.
+5. **Dual-Ledger Fiscal Discipline:**
+   - **Ledger 1 (Primary Funding Ledger):** 100% gross resource, capital, and administration outlays minus matched mechanically replaced statutory spending; **£0.00 unverified offsets credited**; mechanical first-round VAT (net of financing drag) reported strictly as a separate memo line.
+   - **Ledger 2 (Conditional Prevention & Multi-Horizon Ledger):** Formula-driven Low / Central / High pathways, explicit break-even hurdles, and separate unaggregated **D041** non-monetised time-poverty streams.
+6. **Zero tax-base double-counting:** Every tax measure carries a unique `tax_base_id` validated before scoring; Track B transition gilts enforce a mandatory **Year 4 hard sunset (£0.00)**.
+
+---
+
+## Quick Start & Reproduction
+
+```bash
+# Run full deterministic RAP pipeline and generate locked outputs + SHA-256 manifest
+venv/bin/python -m delta_engine.exporter --output-dir outputs/locked_tables
+
+# Switch political tax portfolio (Labour Fiscal-Rules vs Lib Dem Fairness/Wealth)
+venv/bin/python -m delta_engine.exporter --portfolio lib_dem_fairness_wealth --output-dir outputs/libdem_run
+
+# Execute full pytest assurance suite
+venv/bin/pytest
+```
+
+## Phase 1 Provisional Flags
+
+Provisional Phase 1 joint strata splits (e.g., 36-cell Stat-Xplore UC joint archetype × tenure × RUC weights, EPC weights by tenure, Month-6 FCA bank-restructuring cure rate, and non-graduate borrower re-employment cohorts) are explicitly tagged with Evidence Badge `D` and `phase2_refinement_flag=true` in [`data/assumptions_register.csv`](data/assumptions_register.csv) for Phase 2 Stat-Xplore / FRS / LEO / WAS microdata replacement.

@@ -1,0 +1,21 @@
+# Strictly read-only reference archive — NEVER stage or commit
+legacy_reference/
+
+# Virtual environments
+venv/
+.venv/
+
+# Python caches & compiled bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS & local secrets
+.DS_Store
+.env
+.env.*

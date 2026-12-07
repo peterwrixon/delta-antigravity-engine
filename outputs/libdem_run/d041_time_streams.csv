@@ -1,0 +1,4 @@
+stream_id,stream_name,unit,low_scenario,central_scenario,high_scenario,monetised_ledger1_credit_gbp_bn,evidence_badge,caveat
+D041-1_household_coping_hours,"Household Coping, Budgeting & Welfare Administration Time",million_hours_per_year,420,980,1650,0,E,Separate unaggregated series; subjective cognitive load tracked separately; no IQ claim.
+D041-2_charity_foodbank_hours,Food Bank & Voluntary Sector Volunteer / Paid Staff Effort,million_hours_per_year,1.2,3.5,6.8,0,E,"Anchored to Trussell >7m volunteer-hour network benchmark; released hours redeploy to befriending/advice, not cash."
+D041-3_mp_constituency_casework_hours,MPs & Constituency Office Welfare/Housing Casework Hours,million_hours_per_year,0.45,1.15,2.1,0,E,Disaggregated MPs vs constituency staff hours; parliamentary capacity release is non-cashable.

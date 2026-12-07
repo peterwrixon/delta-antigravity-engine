@@ -1,0 +1,12 @@
+{
+  "assurance.csv": "8e2b00968be7e03528cd524dd25395d1047f374b0a714b5e6699c4e9540abf6c",
+  "claim_mapping.csv": "3dd9c2ff2d6554d4ed3e18b9c9aab0dffe0cb575d91f7ec60f2877aed2da40eb",
+  "comparison.md": "0c09e02d7c752f502a7c38e2f6c93a220106cbb7538d56e9cbafd3f26d800d5f",
+  "figures.csv": "beb3d4a2d0cea687c79693fb203c654058442b0128a0359c7f3b3c8efd0b2b25",
+  "historical_lineage.csv": "c3ca8faf0198d80d58953b61720a352c23b991364e81749f8c03ec97245cca7c",
+  "historical_reconciliation.csv": "dafc2408da647c872dfe1621190c84c9ef2cddbb4b876cc68a522a764243336e",
+  "provenance.json": "e1ddf7525b5400b1d769b5c7b2f022de93f4648a58d1ff7f6e69c53ae7ee3bb5",
+  "status.json": "aad3356bab5c2e1ea38def29f3b07729134d7f4e969267d7d1939246dfe7d97a",
+  "table_register.csv": "7c3797e46f47c6d78b7e5152694c68d118c3e194a3a53f78991fbfea0888d981",
+  "withheld_claims.csv": "f80172dd27be7808e4e2b622795748581b2d2a44173775caad4bbf5575c992cf"
+}

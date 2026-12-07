@@ -1,0 +1,47 @@
+{
+  "engine_version": "0.3.1",
+  "input_sha256": {
+    "config/baselines_2026.yaml": "e6f95b7a37c66b14f965f5c0a536b76a8d4963a52a89f9bc9cd9c58761693159",
+    "config/policy_scenarios.yaml": "7080c5fe1670bc10803cd744732d6c137d01712238d7b8942109ac9fc4a227a5",
+    "config/tax_packages_2026.yaml": "4d6faa52ee576abee60ef89791b6395dd6a1db3727a57e80226d22cd4528efdb",
+    "data/assumptions_register.csv": "caba5051b269b66d641d6a9474a24b85ac98960dfabd7f7ae79608d0d6db5bcc"
+  },
+  "output_sha256": {
+    "DELTA_v0.3.1_Locked_Tables.md": "27b9d9fc6dae075535a06501aee66fbd15140ed3205c79db0736c39fc27ea44d",
+    "cross_pillar_interactions.csv": "2831afc57cb4c25c5b1117f93b277009cca78a27526f0e35f25434d80c2e3376",
+    "d041_time_streams.csv": "dc457be11274feac289d15cc412eb75a981cdf5c84872f5053fa4acb5e9d5fec",
+    "ledger1_50yr_full.csv": "e8ce12c3e165882bb5b1efe3665ab833cfec504c6170e43d1f7e55462cb82373",
+    "ledger1_multi_horizon.csv": "24beae28cdd4a721009708752a76d6d1a94437814c96c3a4fb536b509bace024",
+    "ledger2_conditional_pathways.csv": "dee6d0f608cf1809d38bddfb83798b5fa267a827bc865003754f5eb7445e57d2",
+    "mortgage_arrears_10yr_stacked.csv": "eda7dd67add5e0253bd07da772b8c0dbd26cb3af8b55df2fd4a3b407f8de60c6",
+    "pbsa_50yr_schedule.csv": "d5d16c6a08120db4718cd69ba7e27c63441f940645158523a3dad34b5b09b493",
+    "student_finance_arms.csv": "f0c41048625ab2fea47c1011174f09a795150603e25da392316eca652395348b",
+    "student_finance_cah2.csv": "e4c287db8a856f4a9f5dfb8e175ee69dc49b21aa92777be43444109a1ba3205a",
+    "student_finance_deciles.csv": "0789347a6ae5210307c8c9ac185819d8862fc72ef16b0dc3b68825b8af561515",
+    "student_finance_rpi_vs_awe_memo.csv": "6a9c89dc3021338f611a31b4a384225f4523c15e9338cb65998714356b43d8ef",
+    "t19_parity_report.csv": "bf8e2ac53d94ffe628d7122d9e3cba3928d94331cd7e64c1455b45935de68181",
+    "tax_10yr_rollout.csv": "82940d9df1822eccbac07f445ace88539d5da1ca85802fd7c7f72891fc66b948",
+    "tax_portfolio_measures.csv": "c368b08146e97c451e8a07e946cad52d40e6364435fdfb1c1efcd4a388a6edf8",
+    "uc_comp4_transport_audit.csv": "e0c926260fd681011e26fd9050421449584ca2414d550866e13fd66433243174",
+    "uc_components_1_to_7.csv": "c0ddfa2b21444c1fb083e20f06d4cb5fe2711185f2840840a1b300216c134b47",
+    "uc_dwp_perimeter_bridge.csv": "0d97603d88d203d849d708dbba921ff7079d9d12be63a62ea836205143276850",
+    "uc_epc_physics_matrix.csv": "93fe3ab414ae7106a1c20fafd5136f7975861dcf1607d3fc8cb5801083f4cd4f",
+    "uc_strata_36cell.csv": "e67ce74cb4babd2825ee35c2b1e9394ecd04d4aa7c6d3ed4c0ead94f9ac6f87f",
+    "website_horizons.json": "17b70d90f55a7a25e517e3290c950e264b2d8cb4025284d3852baf3ec434c91f",
+    "website_summary.json": "ecee50fc7ddfdb8a5f517d677cf6e287a3fa5dba66bd22e3369d40ac492b9782"
+  },
+  "rng_seed": 202601,
+  "source_sha256": {
+    "src/delta_engine/__init__.py": "ac011c22ffecbcef61d59d1506f831459a86fb15c66799e9005dc76a1bac5fab",
+    "src/delta_engine/accounting.py": "b1aab77ab65a76fd491597a56cf754c74da3e62856bd52222d81e6c1acb4c68f",
+    "src/delta_engine/exporter.py": "dff4d91aa932bf0bc40bc8aa79d54c20e9b974cc37001ffc03edde0466216d13",
+    "src/delta_engine/fiscal_reconciler.py": "9023cd2db81413fa771f02f11a1be32ad88430223d5a346676458b709d9fbb83",
+    "src/delta_engine/icr_core.py": "5996fb25c84085d479ca527440f23ff25468554e40225c1062e8e6c42eadac4a",
+    "src/delta_engine/mortgage_arrears.py": "dbda47a057a29870473aad1b931426fd4c8358e21ef05e1fede2806ea8a58258",
+    "src/delta_engine/pbsa_capital.py": "3cdf51b684b994c2951bb9b246c2dfef8c74ce5005c4420d5f882a1810b6f138",
+    "src/delta_engine/schemas.py": "59fbb7f333d073c6fc23ebcfea14965e0086b5e2c95bc996cbbeea92eb8edbbc",
+    "src/delta_engine/student_finance.py": "99449e0a5b8ef15ab676330fb8902f9589a68d07ee17f43c733865a4ec6109e1",
+    "src/delta_engine/tax_funding.py": "df96367ebfe61d7c97a51f8cd39881a3d04708b4fda2f9e6ef691fce430d6d10",
+    "src/delta_engine/uc_living_standards.py": "037d5ddd49bb6519650fcf5e0810860d825b452dab3f4b23dd02a45f9bdeb4e7"
+  }
+}

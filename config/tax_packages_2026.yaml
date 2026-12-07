@@ -1,0 +1,198 @@
+# Project DELTA — Post-October 2026 Unified Non-Double-Counted Tax Menu (RP-4, v0.3.0)
+# Anti-Defect Rule #6: Every measure carries a unique `tax_base_id`.
+# No tax base may appear twice in any portfolio. Basic Rate Income Tax is NEVER raised.
+# TAX-PASSIVE-RENTAL-NICS DROPPED (AB25+AB26 already took property/savings IT to 24/44/49%).
+
+financing_rules:
+  track_b_hard_sunset_year: 4                   # Track B transition gilt bridge MUST be £0.00 from Year 4 onwards
+  track_b_max_annual_cap_bn: 18.0               # Ceiling on transition gilt bridge during Years 1-3
+  stability_rule_target_year: 5                 # Current budget (PSCBD) must be <= 0 by Year 5
+  psnfl_gdp_falling_check_year: 5
+
+# Master menu of post-AB26 incremental non-overlapping tax measures
+# Yields are 2026 constant-price GBP bn/yr at maturity AFTER behavioural response haircuts.
+tax_measures:
+  - measure_id: "TAX-CGT-EQ-RRA"
+    tax_base_id: "capital_gains_rates_and_death_uplift"
+    name: "CGT Rate Equalisation with Rate-of-Return Allowance & ROA-DDD Exit Tax"
+    static_yield_bn: 14.00
+    behavioural_haircut: 0.25                   # Net mature yield = £10.50bn/yr
+    ramp_profile_10yr: [0.15, 0.50, 0.80, 0.95, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://centax.org.uk/wp-content/uploads/2024/10/AdvaniLonsdaleSummers2024_CGTReform.pdf"
+    badge: "C"
+    notes: "Post-AB26 incremental CenTax CGT alignment with RRA; requires ROA-DDD exit tax."
+
+  - measure_id: "TAX-CGT-LD-BANDS-PLUS"
+    tax_base_id: "capital_gains_rates_and_death_uplift"
+    name: "Lib Dem Higher CGT Bands + Death-Uplift Removal & Exit Tax"
+    static_yield_bn: 8.50
+    behavioural_haircut: 0.20                   # Net mature yield = £6.80bn/yr
+    ramp_profile_10yr: [0.15, 0.55, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.libdems.org.uk/"
+    badge: "C"
+    notes: "Mutually exclusive with TAX-CGT-EQ-RRA (shares capital_gains_rates_and_death_uplift base)."
+
+  - measure_id: "TAX-PENSION-CAP-30"
+    tax_base_id: "higher_rate_pension_tax_relief"
+    name: "30% Pension Tax Relief Cap on 40%/45% Earners ONLY (Basic Rate Stays 20%)"
+    static_yield_bn: 7.75
+    behavioural_haircut: 0.20                   # Net mature yield = £6.20bn/yr
+    ramp_profile_10yr: [0.45, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://ifs.org.uk/"
+    badge: "C"
+    notes: "Caps higher/additional-rate pension tax relief at 30%; Basic Rate remains 20%."
+
+  - measure_id: "TAX-IHT-REFORM"
+    tax_base_id: "inheritance_tax_reliefs_and_pensions"
+    name: "IHT Reserve: RNRB Abolition + APR/BPR £500k Cap + PET Cap (Optional Reserve)"
+    static_yield_bn: 6.25
+    behavioural_haircut: 0.20                   # Net mature yield = £5.00bn/yr
+    ramp_profile_10yr: [0.10, 0.40, 0.70, 0.90, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://ifs.org.uk/"
+    badge: "C"
+    notes: "Held in optional_reserve — excluded from both lean default portfolios so neither party needs family-home RNRB abolition."
+
+  - measure_id: "TAX-HV-PROPERTY-LAB"
+    tax_base_id: "high_value_residential_property"
+    name: "High-Value Residential Property Proportional Surcharge (Labour, Net of English HVCTS)"
+    static_yield_bn: 4.00
+    behavioural_haircut: 0.20                   # Net mature yield = £3.20bn/yr
+    ramp_profile_10yr: [0.00, 0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://ifs.org.uk/"
+    badge: "C"
+    notes: "Zero Year 1 cash due to autumn 2027 VOA valuation roll; net of English HVCTS."
+
+  - measure_id: "TAX-HV-PROPERTY-LD"
+    tax_base_id: "high_value_residential_property"
+    name: "High-Value Residential Property Proportional Surcharge (Lib Dem, Net of English HVCTS)"
+    static_yield_bn: 5.00
+    behavioural_haircut: 0.20                   # Net mature yield = £4.00bn/yr
+    ramp_profile_10yr: [0.00, 0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.libdems.org.uk/"
+    badge: "C"
+    notes: "Mutually exclusive with TAX-HV-PROPERTY-LAB; zero Year 1 cash due to autumn 2027 VOA roll."
+
+  - measure_id: "TAX-DST-AVIATION-LAB"
+    tax_base_id: "digital_and_aviation_excise"
+    name: "Digital Services Tax & Frequent Flyer Aviation Levy (Labour Reserve, Gambling Stripped)"
+    static_yield_bn: 4.00
+    behavioural_haircut: 0.20                   # Net mature yield = £3.20bn/yr
+    ramp_profile_10yr: [0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.gov.uk/government/collections/hmrc-tax-receipts-and-national-insurance-contributions-for-the-uk"
+    badge: "C"
+    notes: "Gambling duty stripped (already uprated post-AB26); held in labour_high_basket_reserve."
+
+  - measure_id: "TAX-DST-AVIATION-LD"
+    tax_base_id: "digital_and_aviation_excise"
+    name: "Expanded Digital Services Tax & Frequent Flyer Aviation Levy (Lib Dem, Gambling Stripped)"
+    static_yield_bn: 5.00
+    behavioural_haircut: 0.20                   # Net mature yield = £4.00bn/yr
+    ramp_profile_10yr: [0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.libdems.org.uk/"
+    badge: "C"
+    notes: "Mutually exclusive with TAX-DST-AVIATION-LAB; gambling stripped."
+
+  - measure_id: "TAX-BANK-SURCHARGE-LAB"
+    tax_base_id: "banking_sector_profit_and_levy"
+    name: "Permanent 8% Bank Profit Surcharge & Bank Levy Restoration (Labour, Zero BoE Reserve Tax)"
+    static_yield_bn: 3.50
+    behavioural_haircut: 0.20                   # Net mature yield = £2.80bn/yr
+    ramp_profile_10yr: [0.35, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://ifs.org.uk/"
+    badge: "C"
+    notes: "Permanent 8% bank surcharge + restored Bank Levy; zero decaying BoE reserve interest."
+
+  - measure_id: "TAX-BANK-SURCHARGE-LD"
+    tax_base_id: "banking_sector_profit_and_levy"
+    name: "Permanent 8% Bank Surcharge & Full Bank Levy Restoration (Lib Dem, Zero BoE Reserve Tax)"
+    static_yield_bn: 4.75
+    behavioural_haircut: 0.20                   # Net mature yield = £3.80bn/yr
+    ramp_profile_10yr: [0.35, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.libdems.org.uk/"
+    badge: "C"
+    notes: "Mutually exclusive with TAX-BANK-SURCHARGE-LAB; zero decaying BoE reserve interest."
+
+  - measure_id: "TAX-LLP-NICS"
+    tax_base_id: "partnership_employer_nics"
+    name: "Employer NICs Extension to Limited Liability Partnerships (LLPs)"
+    static_yield_bn: 2.375
+    behavioural_haircut: 0.20                   # Net mature yield = £1.90bn/yr
+    ramp_profile_10yr: [0.35, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://centax.org.uk/"
+    badge: "C"
+    notes: "Closes employer NICs differential between incorporated professional partnerships and employees."
+
+  - measure_id: "TAX-SHARE-BUYBACK"
+    tax_base_id: "corporate_share_buybacks"
+    name: "UK Listed Share Buyback Levy (4%)"
+    static_yield_bn: 1.75
+    behavioural_haircut: 0.20                   # Net mature yield = £1.40bn/yr
+    ramp_profile_10yr: [0.50, 0.90, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.ippr.org/"
+    badge: "C"
+    notes: "Post-AB26 rebased 4% excise levy on corporate share repurchases."
+
+  - measure_id: "TAX-HMRC-COMPLIANCE"
+    tax_base_id: "hmrc_tax_gap_enforcement"
+    name: "Incremental HMRC Compliance Closure (Net of £12.2-£13.4bn Already Booked; £59.2bn Gap)"
+    static_yield_bn: 2.00
+    behavioural_haircut: 0.25                   # Net mature yield = £1.50bn/yr
+    ramp_profile_10yr: [0.15, 0.40, 0.70, 0.90, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.gov.uk/government/statistics/measuring-tax-gaps"
+    badge: "C"
+    notes: "Strictly incremental yield net of £12.2-£13.4bn already booked against HMRC's £59.2bn (6.4%) tax gap."
+
+optional_reserve:
+  - "TAX-IHT-REFORM"
+
+portfolios:
+  labour_fiscal_rules:
+    display_name: "Labour Fiscal-Rules Default (£27.5bn Mature; Zero IT/NICs/VAT, Drops RNRB & DST)"
+    description: "Lean manifesto-compatible post-AB26 package (£27.5bn mature) balancing Ledger 1 without family-home RNRB abolition or US-trade-sensitive DST/Aviation."
+    measures:
+      - "TAX-CGT-EQ-RRA"
+      - "TAX-PENSION-CAP-30"
+      - "TAX-HV-PROPERTY-LAB"
+      - "TAX-BANK-SURCHARGE-LAB"
+      - "TAX-LLP-NICS"
+      - "TAX-SHARE-BUYBACK"
+      - "TAX-HMRC-COMPLIANCE"
+
+  labour_high_basket_reserve:
+    display_name: "Labour High-Basket / Headroom Reserve (£30.7bn Mature; Adds DST/Aviation)"
+    description: "Extends labour_fiscal_rules with TAX-DST-AVIATION-LAB (+£3.2bn) to finance £66/wk UC basket or wider fiscal headroom."
+    measures:
+      - "TAX-CGT-EQ-RRA"
+      - "TAX-PENSION-CAP-30"
+      - "TAX-HV-PROPERTY-LAB"
+      - "TAX-DST-AVIATION-LAB"
+      - "TAX-BANK-SURCHARGE-LAB"
+      - "TAX-LLP-NICS"
+      - "TAX-SHARE-BUYBACK"
+      - "TAX-HMRC-COMPLIANCE"
+
+  lib_dem_fairness_wealth:
+    display_name: "Liberal Democrat Fairness & Wealth Default (£29.6bn Mature; Drops RNRB Abolition)"
+    description: "Rebalances CGT bands+exit tax, 30% pension cap, property, banking, aviation/DST, LLP NICs, buybacks and HMRC compliance without Basic Rate IT or RNRB abolition."
+    measures:
+      - "TAX-CGT-LD-BANDS-PLUS"
+      - "TAX-PENSION-CAP-30"
+      - "TAX-HV-PROPERTY-LD"
+      - "TAX-DST-AVIATION-LD"
+      - "TAX-BANK-SURCHARGE-LD"
+      - "TAX-LLP-NICS"
+      - "TAX-SHARE-BUYBACK"
+      - "TAX-HMRC-COMPLIANCE"

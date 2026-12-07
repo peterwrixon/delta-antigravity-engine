@@ -1,0 +1,9 @@
+stage,subject,status,evidence,source_commit
+T16 producer status,fixtures,pending,fixtures/status.json#independent_assurance,ca4dd72c82326f6e922dd76132d3bfccf417a664
+T16 producer status,historical,pending,historical/status.json#independent_assurance,ca4dd72c82326f6e922dd76132d3bfccf417a664
+Source evidence,T16 inputs to T19,hashes verified,Pinned fixture and historical manifests and every payload,ca4dd72c82326f6e922dd76132d3bfccf417a664
+Software verification,T16 correction,locked rebuilds matched,T16 independent/recheck.py and results.txt in the detached review checkout,ca4dd72c82326f6e922dd76132d3bfccf417a664
+Independent review,T16 source scope,cleared for bounded reuse,"Commit-specific independent/results.txt, SHA-256 f9f7459f0394b775997abd3eeacf1981170b81d11f749205f77ad61874a86a26. Dated household rows, qualified historical bridge and hypothetical accounting controls.",ca4dd72c82326f6e922dd76132d3bfccf417a664
+Independent review,T19 candidate selection and presentation,pending,Review the generated candidates and line-level evidence separately.,ca4dd72c82326f6e922dd76132d3bfccf417a664
+Official classification,Accounting controls,open,"Conditional illustrations and missing holder, instrument and classification evidence.",ca4dd72c82326f6e922dd76132d3bfccf417a664
+Publication approval,T19 tables,private candidates,"Separate approval under D024, D029, D038 and P007 (https://docs.google.com/document/d/1OAw7zLFhNsHf_iqzcConSJcavfDJjqeN-NBO4GikQNk/edit).",ca4dd72c82326f6e922dd76132d3bfccf417a664

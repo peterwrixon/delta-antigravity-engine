@@ -1,0 +1,9 @@
+bridge_line,amount_bn,treatment_in_delta,badge
+"1. Official DWP 2026/27 GB UC Total Forecast (Aug 2026 run-rate 6.7m x £1,090 x 12 = £87.636bn)",87.65,Official Statutory Perimeter Anchor (OBR Oct 2026 memo: £87.95bn),A
+2a. Replaceable Ordinary Allowances (SA £29.80bn + Child £13.00bn incl. £2.4bn 2CL abolition),42.8,Mechanically replaced by RP-1 Components 1-4,A
+2b. Status Quo Housing Element (UCHE),26.2,Carried symmetrically in Comp 5 (£26.20bn base + LHA/CTR uplift),A
+2c. Pure LCWRA (£12.60bn) + Carer Element (£1.90bn),14.5,Retained symmetrically outside ordinary base,A
+2d. Disabled Child Additions,2,Retained symmetrically outside ordinary base,A
+2e. UC Childcare Element (appraised separately in T04/T08),0.8,Retained symmetrically outside ordinary base,A
+2f. Eroding Managed Migration Transitional Protection,1.35,Retained symmetrically outside ordinary base,A
+3. Unallocated Perimeter Residual (1 minus sum of 2a-2f),1.421085472e-14,ZERO RESIDUAL — 100% reconciled to DWP GB UC perimeter,A

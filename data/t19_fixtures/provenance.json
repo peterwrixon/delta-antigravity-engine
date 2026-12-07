@@ -1,0 +1,79 @@
+{
+  "candidate_independent_review": "pending",
+  "code_file_sha256": {
+    ".python-version": "a05e0074505ce29f25abf3aebe4f7218d28e98411822f199e3272740be4e363c",
+    "pyproject.toml": "c32882828f3d566eece010a69463e6b4447588703d0ad75413e66126be770508",
+    "src/delta_engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/delta_engine/assets.py": "3f5b29ee99434dc60eb4abf37e1f44da5bd18de8a4780b7dc39a25d1bc56835c",
+    "src/delta_engine/basket_report.py": "aa10a59f25fb3a622c714d9d183883386f658f541dd8bb0b0d17ccb6ba973204",
+    "src/delta_engine/baskets.py": "3527b00907ce54a16339ef763cecba15835a700cff4df0151ad651d5cc23ee9a",
+    "src/delta_engine/bundle.py": "72ed0ce210daf6011574590ced615a17e36d89246877f9ea78044120197bf8c8",
+    "src/delta_engine/cli.py": "8ff8ded7c28f5d6ddb22955108fd5a4c5a3436dd96d571c11cff4f543567a379",
+    "src/delta_engine/council_report.py": "77a725ef7aa865dbcd5ca2ee8a590776dcc7a1825162d2fcf3fe095e4c1a6588",
+    "src/delta_engine/council_tax.py": "7129c199e4d1bb3fdb582e90f0a2644e7500e22c3d5ac2494b23676b917482d9",
+    "src/delta_engine/fiscal.py": "1320c1aad0619c0b1dc768f59a85d3e7e7daa17e2627f74fbeeaea8cfb0af226",
+    "src/delta_engine/fiscal_history.py": "44c6e548fb0f755990caf8e489c0ca8b668604cf02d95c31b72e4dd0875e487b",
+    "src/delta_engine/housing.py": "4aa33e94620daaf7339c32fc664c243514bc9c0af7ea0e45b2ccddb0de8e6abe",
+    "src/delta_engine/housing_events.py": "019c6178ff9080f3ab77c60196eb8e9282a1a449f578df27c27a0fd82caf1a69",
+    "src/delta_engine/hub.py": "9e34141322cf3d6bb4f210729ff765b47a31775c600371ea7ec548313443d0d3",
+    "src/delta_engine/hub_service.py": "a28e000f1449eca5461a6800b247e22ab5f1a4ab4e89b73acd5e173824d41841",
+    "src/delta_engine/hub_service_report.py": "5faef21e0f2317480cb6ab62f13384f87e1dc4735b82ab2579889ea562f36bfb",
+    "src/delta_engine/hub_travel.py": "cdbcdd2895ac615126a264d491285047a2fef77e13633d70b73eb40d26b0cead",
+    "src/delta_engine/inputs.py": "ad2c5ef98b7629e64e68335c1ddd1b5e22edbe6dfefa3c899bc36bcc85bf3e91",
+    "src/delta_engine/lending.py": "b9f312097b3be794d7ff2ec49b2f1da020913f66eeaaf5301ad662c7aea9f6e7",
+    "src/delta_engine/lending_applications.py": "15a07d88cd1fea1bfbbf809f3908018fe8546e81a4ccb9877a4bacea71bbf968",
+    "src/delta_engine/lending_report.py": "6a79a4da046e9709d79f76c8710bee7e21c56556693aa9114b8da5142f4134ef",
+    "src/delta_engine/local_comparison.py": "580e5e2248165100fbd12a80ac1faf49b468ce73625a8083e71186fcac414782",
+    "src/delta_engine/model.py": "f4f7e6d5cff6c7072a54cb9c8fe0921125040b86b32d7cfbce1657ac71aec78d",
+    "src/delta_engine/payment_report.py": "a03724276cd60f3d41fe5e2829df48e4d6b62e2d812bb745bbc063256d119242",
+    "src/delta_engine/payment_schedule.py": "0f1d3058cfa1eab41415aa82a2e693bf57f3b278f3a15cbd38daa6605935bc56",
+    "src/delta_engine/payments.py": "c1d39d5055e49b4f601fc897f1888c80f86f48f58b43f7c7642c169ed96a58d9",
+    "src/delta_engine/publication.py": "955e151ca49acf7fa928fbf90a99443e424fd7da8c9fe941a86dc503451a11ca",
+    "src/delta_engine/report.py": "c172379f760c82a7ce2b0ebba8d496654f49f01f3be7ef73658dde40a36109a3",
+    "src/delta_engine/retained.py": "5375f69d03722ae439cdc101aa765869d198d570192ffd9be940440923be965f"
+  },
+  "decisions": [
+    "D024",
+    "D029",
+    "D038",
+    "P007"
+  ],
+  "independent_source_review": {
+    "commit": "ca4dd72c82326f6e922dd76132d3bfccf417a664",
+    "evidence": "independent/results.txt",
+    "scope": "bounded T16 source selection",
+    "sha256": "f9f7459f0394b775997abd3eeacf1981170b81d11f749205f77ad61874a86a26"
+  },
+  "official_classification": "open",
+  "publication_approval": "separate",
+  "source_commit": "ca4dd72c82326f6e922dd76132d3bfccf417a664",
+  "source_manifest_sha256": {
+    "fixtures": "feb23cf4db4c20d702d01c8725e7dcef94da882e980bf4d15444f4231a99b574",
+    "historical": "cdeeb15fc8d8e89847cc5e89d2ce93a63bb9b8390821962f55ddc1d8da1ee135"
+  },
+  "source_producer_status": {
+    "fixtures": {
+      "independent_assurance": "pending",
+      "national": {
+        "amount_gbp": null,
+        "reason": "representative GB population inputs unavailable"
+      }
+    },
+    "historical": {
+      "independent_assurance": "pending",
+      "national": {
+        "amount_gbp": null,
+        "reason": "representative GB population inputs unavailable"
+      }
+    }
+  },
+  "source_version": "T16 independently reviewed correction",
+  "sources": {
+    "expected_publication_outputs": "https://docs.google.com/spreadsheets/d/1Yt8YwTE5Td-PBHE2MzoL4EDMP5vE-J8Y76z_zTmGnHk/edit#gid=200113",
+    "original_reconciliation": "https://docs.google.com/spreadsheets/d/1Yt8YwTE5Td-PBHE2MzoL4EDMP5vE-J8Y76z_zTmGnHk/edit#gid=200111",
+    "protocol": "https://docs.google.com/document/d/1OAw7zLFhNsHf_iqzcConSJcavfDJjqeN-NBO4GikQNk/edit",
+    "pub003_assurance": "https://docs.google.com/document/d/1xaTIosGbqSU1Vlo9DtvCEQtfTihwiCybryrnVDM6FQo/edit",
+    "pub005_claim_register": "https://docs.google.com/document/d/1tsxqAdlS0ihbJobcoIjXI-E0scGw1QpkmW4P8FNbBcg/edit",
+    "pub005_dependencies": "https://docs.google.com/document/d/1vTVg0BG6Ia-iFKcsNW-h9Be_LH4Zxdtjqis4kiz5DAg/edit"
+  }
+}

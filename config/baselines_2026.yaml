@@ -1,0 +1,609 @@
+# Project DELTA — Locked 2026 Official Baselines (Writing Freeze v0.3.1)
+# Standards: UK Government Analysis Function "Duck Book" (RAP), HMT AQuA Book (2025),
+#            HMT PES (2025) 09 FReM (effective 31 March 2026), HMT Green Book (Oct 2026),
+#            HMT CBG 2026-27, ONS ESA 2010 / MGDD 2022.
+
+metadata:
+  vintage: "2026-12-07"
+  release: "v0.3.1-writing-freeze"
+  price_year: 2026
+  currency: "GBP"
+  geography_primary: "GB"
+  devolved_boundary_note: "Great Britain statutory welfare/SMI perimeter; England HE/DfE student finance perimeter with explicit Barnett consequential memo line."
+
+macro_and_rates:
+  uk_nominal_gdp_2026_bn:
+    value: 2980.0
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://obr.uk/economic-and-fiscal-outlooks/"
+    badge: "B"
+    notes: "OBR 2026-27 nominal UK GDP baseline for PSNFL/GDP fiscal rule checks."
+  hmrc_uk_tax_gap_bn:
+    value: 59.2
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/statistics/measuring-tax-gaps"
+    badge: "A"
+    notes: "HMRC June 2026 edition (2024-25 UK tax gap = £59.2bn, 6.4% of theoretical tax liabilities)."
+  mhclg_ro4_english_ta_spend_cap_bn:
+    value: 2.93
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing"
+    badge: "A"
+    notes: "MHCLG 2025/26 RO4 total English LA Temporary Accommodation net expenditure ceiling (£2.93bn) preventing Ledger 2 cross-pillar TA double-crediting."
+  cpi_inflation_steady:
+    value: 0.020
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://obr.uk/economic-and-fiscal-outlooks/"
+    badge: "B"
+    notes: "BoE/OBR steady-state CPI target (2.0%)."
+  rpi_inflation_steady:
+    value: 0.028
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://obr.uk/economic-and-fiscal-outlooks/"
+    badge: "B"
+    notes: "OBR long-run RPI wedge assumption (~0.8pp above CPI prior to 2030 CPIH alignment)."
+  real_awe_growth:
+    value: 0.012
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://obr.uk/economic-and-fiscal-outlooks/"
+    badge: "B"
+    notes: "Long-run real Average Weekly Earnings growth (1.2%/yr)."
+  gilt_real_yield_10yr:
+    value: 0.022
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.dmo.gov.uk/"
+    badge: "B"
+    notes: "Real sovereign gilt financing yield for Track A/B debt service."
+  pwlb_certainty_real_rate:
+    value: 0.0245
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.dmo.gov.uk/responsibilities/local-authority-lending-pwlb/"
+    badge: "B"
+    notes: "PWLB HRA/public trust real long-term borrowing rate (2.45% real)."
+  green_book_stpr_real_yrs_1_30:
+    value: 0.030
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+    badge: "A"
+    notes: "HMT Green Book (Oct 2026) real STPR Years 1-30 (3.0% real; economic/social CBA ONLY)."
+  green_book_stpr_real_yrs_31_75:
+    value: 0.025
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+    badge: "A"
+    notes: "HMT Green Book (Oct 2026) real STPR Years 31-75 (2.5% real; economic/social CBA ONLY)."
+  green_book_stpr_real_yrs_76_plus:
+    value: 0.0225
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+    badge: "A"
+    notes: "HMT Green Book (Oct 2026) real STPR Years 76+ (2.25% real; economic/social CBA ONLY)."
+  hmt_ifrs9_real_discount_to_2029_30:
+    value: -0.0055
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://assets.publishing.service.gov.uk/media/69b287a5c8010d37b34e0038/Consolidated_Budgeting_Guidance_2026-27.pdf"
+    badge: "A"
+    notes: "HMT PES (2025) 09 FReM RPI-linked real financial-instruments discount rate until Feb 2030 (-0.55% real)."
+  hmt_ifrs9_real_discount_from_2030_31:
+    value: 0.0035
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://assets.publishing.service.gov.uk/media/69b287a5c8010d37b34e0038/Consolidated_Budgeting_Guidance_2026-27.pdf"
+    badge: "A"
+    notes: "HMT PES (2025) 09 FReM RPI-linked real financial-instruments discount rate from Feb 2030 (+0.35% real)."
+  hmt_pes_frem_nominal_discount_rate:
+    value: 0.0245
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/publications/government-financial-reporting-manual-2026-27"
+    badge: "A"
+    notes: "HMT PES (2025) 09 FReM non-indexed nominal financial-instruments discount rate (2.45% nominal, effective 31 March 2026)."
+  devolved_barnett_multiplier:
+    value: 0.1986
+    unit: "ratio"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/publications/statement-of-funding-policy"
+    badge: "A"
+    notes: "Devolved Administration Barnett formula comparability share (19.86%) for England-only HE/PBSA outlays."
+
+universal_credit_baseline:
+  paid_uc_households:
+    value: 6700000
+    unit: "households"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/statistics/universal-credit-statistics-29-april-2013-to-13-august-2026/universal-credit-quarterly-statistics-29-april-2013-to-13-august-2026"
+    badge: "A"
+    notes: "DWP August 2026 GB Universal Credit households receiving a positive payment (6.70m)."
+  nil_award_uc_households:
+    value: 500000
+    unit: "households"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/statistics/universal-credit-statistics-29-april-2013-to-13-august-2026/universal-credit-quarterly-statistics-29-april-2013-to-13-august-2026"
+    badge: "B"
+    notes: "Difference between 7.20m total UC households on caseload and 6.70m paid households."
+  paid_households_with_children_share:
+    value: 0.441
+    unit: "share"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/statistics/universal-credit-statistics-29-april-2013-to-13-august-2026/universal-credit-quarterly-statistics-29-april-2013-to-13-august-2026"
+    badge: "A"
+    notes: "DWP August 2026 share of paid UC households with dependent children (31.6% lone parent + 12.5% couple = 44.1%)."
+  paid_couples_share:
+    value: 0.164
+    unit: "share"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/statistics/universal-credit-statistics-29-april-2013-to-13-august-2026/universal-credit-quarterly-statistics-29-april-2013-to-13-august-2026"
+    badge: "A"
+    notes: "DWP August 2026 couple share of paid UC households (3.9% no children + 12.5% with children = 16.4%; reconciles 8.36m adult claimants across 7.2m HHs)."
+  paid_dependent_children_count:
+    value: 5350000
+    unit: "children"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/statistics/universal-credit-statistics-29-april-2013-to-13-august-2026/universal-credit-quarterly-statistics-29-april-2013-to-13-august-2026"
+    badge: "A"
+    notes: "DWP August 2026 dependent children in paid UC households (5,350,000 = 1.81 per paid family with children)."
+  uc_tenure_shares_paid_aug_2026:
+    srs: 0.379
+    prs: 0.244
+    other_housing: 0.019
+    no_he_owner: 0.358
+  uc_ruc21_shares:
+    urban: 0.880
+    rural: 0.120
+  single_25plus_standard_allowance_monthly:
+    value: 424.90
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
+    badge: "A"
+    notes: "2026/27 GB statutory UC single adult aged 25+ standard allowance (verified in Codex T01-T09)."
+  couple_25plus_standard_allowance_monthly:
+    value: 666.97
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
+    badge: "A"
+    notes: "2026/27 GB statutory UC couple aged 25+ standard allowance (verified in Codex T09)."
+  child_element_monthly:
+    value: 303.94
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
+    badge: "A"
+    notes: "2026/27 GB statutory UC ordinary child element (verified in Codex T04/T09)."
+  work_allowance_no_housing_monthly:
+    value: 710.00
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/22"
+    badge: "A"
+    notes: "2026/27 GB statutory UC higher work allowance (no housing costs)."
+  taper_rate:
+    value: 0.55
+    unit: "rate"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/22"
+    badge: "A"
+    notes: "Statutory UC earnings taper rate (55p per £1 above work allowance)."
+  fair_repayment_deduction_cap:
+    value: 0.15
+    unit: "rate"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://questions-statements.parliament.uk/written-questions/detail/2025-05-30/54985"
+    badge: "A"
+    notes: "Post-30 April 2025 Fair Repayment Rate ordinary deduction cap (15% of standard allowance)."
+  # Zero-Residual DWP £87.65bn Spending Perimeter (Aug 2026 run-rate 6.7m x £1,090 x 12 = £87.636bn)
+  dwp_gb_uc_total_forecast_2026_27_bn:
+    value: 87.65
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://assets.publishing.service.gov.uk/media/69dcdc8c6b695d635c34dcc4/outturn-and-forecast-tables-spring-forecast-2026.xlsx"
+    badge: "A"
+    notes: "DWP Spring Forecast 2026 official GB UC total (£87.65bn; Aug 2026 run-rate £87.636bn). Zero unallocated residual."
+  dwp_gb_uc_autumn_2026_implied_bn:
+    value: 87.95
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://obr.uk/economic-and-fiscal-outlooks/"
+    badge: "A"
+    notes: "Documented memo: OBR October 2026 Table 5.6 +£0.30bn UC revisions implying £87.95bn."
+  status_quo_replaceable_ordinary_allowances_bn:
+    value: 42.80
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "Verified replaceable ordinary UC allowances: Standard Allowance (£29.80bn) + Child Element (£13.00bn incl. £2.4bn 2CL abolition)."
+  status_quo_housing_element_bn:
+    value: 26.20
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "Verified 2026/27 GB UC Housing Element (UCHE = £26.20bn), carried symmetrically on both sides before Comp 5 marginal uplifts."
+  status_quo_pure_lcwra_bn:
+    value: 12.60
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "Pure LCWRA element (£12.60bn), carried symmetrically outside ordinary base."
+  status_quo_carer_element_bn:
+    value: 1.90
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "UC Carer element (£1.90bn), carried symmetrically alongside Pure LCWRA (£14.50bn combined)."
+  status_quo_specialist_lcwra_carer_bn:
+    value: 14.50
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "Combined Pure LCWRA (£12.60bn) + Carer (£1.90bn) = £14.50bn carried symmetrically on both sides."
+  status_quo_disabled_child_bn:
+    value: 2.00
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "Disabled Child Additions (£2.00bn), retained symmetrically outside Comps 1-7."
+  status_quo_childcare_element_bn:
+    value: 0.80
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "UC Childcare Element (£0.80bn), retained symmetrically outside Comps 1-7 (separately appraised in T04/T08)."
+  status_quo_transitional_protection_bn:
+    value: 1.35
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026"
+    badge: "A"
+    notes: "Eroding Managed Migration Transitional Protection (£1.35bn), retained symmetrically outside Comps 1-7."
+  ofgem_elec_unit_rate_gbp_kwh:
+    value: 0.2450
+    unit: "GBP_per_kWh"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.ofgem.gov.uk/energy-price-cap"
+    badge: "B"
+    notes: "2026 Ofgem domestic electricity unit rate."
+  ofgem_elec_standing_charge_gbp_yr:
+    value: 202.30
+    unit: "GBP_per_year"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.ofgem.gov.uk/energy-price-cap"
+    badge: "B"
+    notes: "2026 Ofgem domestic electricity annual standing charge."
+  ofgem_gas_unit_rate_gbp_kwh:
+    value: 0.0620
+    unit: "GBP_per_kWh"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.ofgem.gov.uk/energy-price-cap"
+    badge: "B"
+    notes: "2026 Ofgem domestic mains gas unit rate."
+  ofgem_gas_standing_charge_gbp_yr:
+    value: 108.33
+    unit: "GBP_per_year"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.ofgem.gov.uk/energy-price-cap"
+    badge: "B"
+    notes: "2026 Ofgem domestic mains gas annual standing charge."
+  water_annual_mean_gbp:
+    value: 490.00
+    unit: "GBP_per_year"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.ofwat.gov.uk/"
+    badge: "B"
+    notes: "Mean annual household water & sewerage charge."
+  digital_social_tariff_annual_gbp:
+    value: 312.00
+    unit: "GBP_per_year"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.ofcom.org.uk/"
+    badge: "B"
+    notes: "Social fibre broadband + 50GB 5G mobile SIM annual package."
+  epc_thermal_kwh_per_m2:
+    A+: 15.0
+    A: 42.0
+    B: 68.0
+    C: 102.0
+    D: 148.0
+    E: 205.0
+    F: 275.0
+    G: 355.0
+  # Verified MHCLG English Housing Survey (EHS) 2024-25 Ch. 2 Tenure-Specific EPC Vectors
+  # (A-B split 10%/90% into A/B and F-G split 70%/30% into F/G per SAP register proportions)
+  ehs_2024_25_tenure_epc_weights:
+    Social_Rent:
+      A: 0.005
+      B: 0.045
+      C: 0.690
+      D: 0.240
+      E: 0.020
+      F: 0.000
+      G: 0.000
+    Private_Rent_PRS:
+      A: 0.003
+      B: 0.027
+      C: 0.480
+      D: 0.370
+      E: 0.090
+      F: 0.021
+      G: 0.009
+    Owner_NoHE_And_Other:
+      A: 0.004
+      B: 0.036
+      C: 0.490
+      D: 0.370
+      E: 0.070
+      F: 0.021
+      G: 0.009
+
+mortgage_arrears_baseline:
+  uk_homeowner_arrears_stock_2_5pct:
+    value: 76080
+    unit: "mortgages"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.ukfinance.org.uk/system/files/2026-11/UKF%20Mortgage%20Arrears%20%26%20Possessions%20Update%20%2012%20November%202026_0.pdf"
+    badge: "A"
+    notes: "UK Finance Q3 2026 homeowner mortgages in arrears >= 2.5% of balance."
+  uk_homeowner_severe_arrears_10pct_plus:
+    value: 28240
+    unit: "mortgages"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.ukfinance.org.uk/system/files/2026-11/UKF%20Mortgage%20Arrears%20%26%20Possessions%20Update%20%2012%20November%202026_0.pdf"
+    badge: "A"
+    notes: "UK Finance severe arrears (>10% of balance = 28,240) informing 20,000 court-claim target cohort."
+  moj_annual_mortgage_claims_ew:
+    value: 20489
+    unit: "claims_per_year"
+    price_year: 2026
+    geography: "England & Wales"
+    source_url: "https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026/mortgage-and-landlord-possession-statistics-july-to-september-2026"
+    badge: "A"
+    notes: "MoJ annualised mortgage possession claims (20,489), anchoring RP-3 lead cohort of 20,000 eligible borrowers/yr."
+  uk_quarterly_possessions:
+    value: 1150
+    unit: "properties_per_quarter"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.ukfinance.org.uk/system/files/2026-11/UKF%20Mortgage%20Arrears%20%26%20Possessions%20Update%20%2012%20November%202026_0.pdf"
+    badge: "A"
+    notes: "UK Finance Q3 2026 homeowner properties taken into possession."
+  smi_uc_waiting_months:
+    value: 3
+    unit: "months"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2023/226/pdfs/uksi_20230226_en.pdf"
+    badge: "A"
+    notes: "Post-April 2023 SMI UC waiting period (3 consecutive assessment periods; zero-earnings rule abolished)."
+  smi_zero_earnings_rule_active:
+    value: false
+    unit: "boolean"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2023/226/pdfs/uksi_20230226_en.pdf"
+    badge: "A"
+    notes: "Zero-earnings cliff abolished on 3 April 2023 under SI 2023/226."
+  smi_standard_interest_calc_rate:
+    value: 0.0366
+    unit: "rate"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/support-for-mortgage-interest/what-youll-get"
+    badge: "A"
+    notes: "Published SMI calculation rate (3.66%), yielding £457.50/mo on £150,000 eligible mortgage (T19-04 HH-01)."
+  smi_loan_interest_rate:
+    value: 0.0450
+    unit: "rate"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/support-for-mortgage-interest/repaying-your-loan"
+    badge: "A"
+    notes: "Published SMI loan interest accrual rate (4.50%) at review date."
+  smi_eligible_capital_limit_gbp:
+    value: 200000.0
+    unit: "GBP"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/support-for-mortgage-interest/what-youll-get"
+    badge: "A"
+    notes: "Ordinary SMI eligible mortgage balance limit (£200,000; £100,000 in specified Pension Credit cases)."
+  smi_quarterly_recipients_gb:
+    value: 14000
+    unit: "households"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/publications/support-for-mortgage-interest-statistics-background-and-methodology/support-for-mortgage-interest-statistics-background-and-methodology"
+    badge: "A"
+    notes: "DWP GB households receiving an SMI payment in quarter to May 2026."
+
+student_finance_baseline:
+  active_ft_students:
+    value: 1500000
+    unit: "students"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.hesa.ac.uk/"
+    badge: "B"
+    notes: "Active full-time undergraduate/eligible student population."
+  annual_entering_ug_cohort:
+    value: 450000
+    unit: "students_per_year"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england/2025-26"
+    badge: "B"
+    notes: "Annual entering English-domiciled full-time undergraduate cohort."
+  dfe_plan5_target_rab_rate:
+    value: 0.33
+    unit: "ratio"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england/2025-26"
+    badge: "A"
+    notes: "DfE July 2026 Plan 5 forecast RAB charge benchmark (~33%)."
+  dfe_plan2_target_rab_rate:
+    value: 0.39
+    unit: "ratio"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england/2025-26"
+    badge: "A"
+    notes: "DfE July 2026 Plan 2 forecast RAB charge benchmark (~39%)."
+  plan5_threshold_2026_gbp:
+    value: 25000.0
+    unit: "GBP"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay"
+    badge: "A"
+    notes: "Plan 5 statutory 2026-27 repayment threshold (£25,000, RPI-indexed thereafter)."
+  plan5_threshold_april_2027_confirmed_gbp:
+    value: 26025.0
+    unit: "GBP"
+    price_year: 2027
+    geography: "England"
+    source_url: "https://www.gov.uk/government/news/student-loan-repayment-thresholds-confirmed-for-2027-28"
+    badge: "A"
+    notes: "DfE/SLC 12 November 2026 confirmed Plan 5 threshold effective 6 April 2027 (£26,025, RPI-linked)."
+  plan5_writeoff_years:
+    value: 40
+    unit: "years"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled"
+    badge: "A"
+    notes: "Plan 5 statutory write-off term (40 years)."
+  plan5_real_interest_rate:
+    value: 0.00
+    unit: "rate"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/guidance/how-interest-is-calculated-plan-5"
+    badge: "A"
+    notes: "Plan 5 statutory real interest rate (RPI + 0%)."
+  plan2_threshold_2026_gbp:
+    value: 29385.0
+    unit: "GBP"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay"
+    badge: "A"
+    notes: "Live 2026-27 Plan 2 lower repayment threshold (£29,385), frozen nominally through April 2030 (real erosion Years 1-4)."
+  plan2_upper_interest_threshold_gbp:
+    value: 52885.0
+    unit: "GBP"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/guidance/how-interest-is-calculated-plan-2"
+    badge: "A"
+    notes: "Live 2026-27 Plan 2 upper interest threshold (£52,885) for RPI+3% taper, frozen nominally through April 2030."
+  plan2_nominal_freeze_years:
+    value: 4
+    unit: "years"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay"
+    badge: "A"
+    notes: "Plan 2 thresholds frozen in nominal terms through April 2030 (Years 1-4 from 2026-27), RPI-indexed from 2030-31."
+  plan2_writeoff_years:
+    value: 30
+    unit: "years"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled"
+    badge: "A"
+    notes: "Plan 2 statutory write-off term (30 years)."
+  plan2_real_interest_min:
+    value: 0.00
+    unit: "rate"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/guidance/how-interest-is-calculated-plan-2"
+    badge: "A"
+    notes: "Plan 2 lower real interest bound (RPI + 0% at/below lower threshold)."
+  plan2_real_interest_max:
+    value: 0.03
+    unit: "rate"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/guidance/how-interest-is-calculated-plan-2"
+    badge: "A"
+    notes: "Plan 2 upper real interest bound (RPI + 3% at/above upper threshold £52,885)."
+  icr_marginal_rate:
+    value: 0.09
+    unit: "rate"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay"
+    badge: "A"
+    notes: "Standard undergraduate ICR repayment rate (9% above threshold)."
+  cohort_simulation_years:
+    value: 43
+    unit: "years"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england/2025-26"
+    badge: "B"
+    notes: "43-year graduate working-age career cohort (ages 22 to 65); extended to age 95 for mortality/probate arm."

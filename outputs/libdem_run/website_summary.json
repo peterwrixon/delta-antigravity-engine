@@ -1,0 +1,58 @@
+{
+  "active_pbsa_spec": "split_band_ab",
+  "active_student_arm": "REF-FREM-40",
+  "active_tax_portfolio": "lib_dem_fairness_wealth",
+  "active_uc_basket_weekly_gbp": 60.0,
+  "dfe_calibration": {
+    "active_arm_rab_pes_frem_pct": 29.56,
+    "active_arm_social_cba_stpr_memo_pct": 53.25,
+    "n_total_simulated_graduates": 75000,
+    "plan2_mean_principal_gbp": 52000.0,
+    "plan2_rab_pes_frem_pct": 38.12,
+    "plan5_decile1_mean_repayment_gbp": 3625.51,
+    "plan5_decile1_repayment_pct": 7.44,
+    "plan5_full_repayment_pct": 53.82,
+    "plan5_mean_principal_gbp": 45190.0,
+    "plan5_rab_pes_frem_pct": 33.48,
+    "ref_frem_spa_rab_pes_frem_pct": 27.32,
+    "ref_frem_spa_saving_vs_40_bn": 0.3591
+  },
+  "engine_version": "0.3.1",
+  "fiscal_rules": {
+    "psnfl_investment_rule_met": true,
+    "stability_rule_met": true,
+    "track_b_hard_sunset_year": 4,
+    "track_b_year4_plus_max_bn": 0.0
+  },
+  "ledger1_unverified_offsets_credited_bn": 0.0,
+  "mortgage_summary": {
+    "breakeven_prevention_10987_la_only_pct": 18.33,
+    "breakeven_prevention_19500_pes_frem_pct": 10.33,
+    "breakeven_prevention_39000_2yr_modal_pct": 5.16,
+    "eligible_borrowers": 20000,
+    "gross_annual_lending_bn": 0.125749,
+    "month6_gate_name": "FCA MCOB 13 / PS24/2 Tailored Forbearance Gate",
+    "pv_fiscal_gap_pes_frem_m": 40.28,
+    "pv_recovery_pes_frem_pct": 77.01,
+    "stpr_social_cba_memo_breakeven_pct": 14.16,
+    "stpr_social_cba_memo_recovery_pct": 64.04,
+    "valuation_basis": "PES (2025) 09 Nominal 2.45%"
+  },
+  "ons_loan_classification_mode": "partitioned",
+  "pbsa_summary": {
+    "blended_capex_per_bed_gbp": 70990.2,
+    "london_40wk_rent_gbp_yr": 6900.0,
+    "national_40wk_rent_gbp_yr": 5100.0,
+    "total_beds": 1020000
+  },
+  "price_year": 2026,
+  "student_threshold_indexation": "rpi",
+  "uc_empirical_lock": {
+    "comp4_5_15_sensitivity_bn": 9.3607,
+    "comp4_eligible_5_18_passes": 2935652,
+    "comp4_total_outlay_bn": 9.4806,
+    "dwp_autumn_2026_implied_memo_bn": 87.95,
+    "dwp_perimeter_unallocated_residual_bn": 1.4210854715202004e-14,
+    "paid_dependent_children": 5350000
+  }
+}

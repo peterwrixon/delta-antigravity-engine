@@ -1,0 +1,157 @@
+# Project DELTA — Policy Scenarios Configuration (Writing Freeze v0.3.0)
+# Explicitly separates APPROVED FOUNDER DIRECTIONS (D017-D041) from
+# SWITCHABLE ILLUSTRATIVE POLICY LEVERS (none ratified by appearing in config).
+
+approved_founder_directions:
+  D017_preserve_original_scope: true
+  D018_shared_icr_distinct_populations: true
+  D020_outcome_based_adequacy_delivery_neutrality: true
+  D021_protected_minimum_no_employment_sanctions: true
+  D022_four_domain_elsf_architecture: true
+  D037_protect_hub_rewards_from_residual_travel: true
+  D041_unaggregated_non_monetised_time_streams: true
+  ledger1_zero_unverified_offsets: true
+
+simulation_controls:
+  rng_seed: 202601
+  n_graduates_per_tier: 25000                   # 75,000 total production graduates (7,500/decile; CI ±0.29pp cohort)
+  n_mortgage_borrowers_sim: 10000
+  n_appliance_borrowers_sim: 10000
+  ons_loan_classification_mode: "partitioned"   # full_loan | partitioned | full_expenditure
+  ifrs9_measurement_mode: "amortised_cost"      # amortised_cost | FVTPL
+  active_tax_portfolio: "labour_fiscal_rules"   # labour_fiscal_rules | labour_high_basket_reserve | lib_dem_fairness_wealth
+  active_student_arm: "REF-FREM-40"             # REF-FREM-35 | REF-FREM-40 | REF-FREM-SPA | REF-LIFELONG-PROBATE
+  active_pbsa_spec: "split_band_ab"             # split_band_ab | passivhaus_a_plus
+
+# RP-1: Universal Credit & Essential Living Standards Levers
+uc_levers:
+  include_nil_award_households: false           # False = 6.7m paid UC baseline; True = 7.2m total caseload sensitivity
+  comp1_weekly_single_basket_gbp: 60.00         # Switchable: £60.00 (lead base) vs £66.00 (high-basket sensitivity)
+  comp1_delivery_procurement_discount: 0.00     # 0.00 = cash neutral baseline; e.g. 0.05 net of admin
+  comp2_target_temp_c: 19.0                     # 19°C reference buffer (WHO 18°C baseline + 1°C)
+  comp2_ccs_energy_multiplier: 0.895            # 10.5% CCS bulk discount
+  comp2_tariff_multiplier: 1.00                 # Macro energy tariff sensitivity lever
+  comp2_comfort_rebound_epc_dg: 0.00            # Comfort-taking rebound in EPC D-G
+  comp2_prs_landlord_penalty_active: true       # Claws back excess thermal cost above Band C from PRS landlords
+  comp2_prs_landlord_clawback_realisation: 0.50 # Conservative realisation share of PRS landlord clawback
+  comp3_clothing_adult_annual_gbp: 450.00       # Hybrid circular clothing adult annual allowance
+  comp3_clothing_child_annual_gbp: 480.00       # Hybrid circular clothing child annual allowance (growth/uniforms)
+  comp4_transport_urban_annual_gbp: 1080.00     # Urban usable multi-modal pass
+  comp4_transport_rural_annual_gbp: 1680.00     # Geographically responsive rural mobility / fuel / DRT package
+  comp4_school_bus_pass_child_annual_gbp: 320.00
+  comp4_child_school_age_5_18_share: 0.76       # Excludes 24% ages 0-4 from school bus pass eligibility
+  comp4_child_school_age_5_15_share: 0.663      # Sensitivity share for ages 5-15 (£9.36bn audit memo)
+  comp4_child_existing_free_bus_exclusion_share: 0.278  # London Zip Oyster 17.5% + Scotland U22 8.2% + GM Our Pass 2.1%
+  comp5_lha_percentile_uplift_bn: 2.35          # Uplift from 30th to 34th percentile LHA (scaled dynamically by caseload)
+  comp5_remove_spare_room_subsidy: true         # Remove 14%/25% social-sector size reduction
+  comp5_spare_room_net_cost_per_affected_gbp: 680.0
+  comp5_ctr_harmonisation_central_grant_bn: 0.85
+  comp5_ctr_net_household_relief_bn: 0.72       # Genuine reduction in household council tax bills
+  comp5_deposit_guarantee_commitments_bn: 0.45  # Contingent deposit guarantees (uncalled = £0 cash)
+  comp5_deposit_guarantee_call_rate: 0.08       # Realised default/call rate creating cash outflow
+  comp6_annual_appliance_incidents: 754560      # Essential appliance failure/furnishing incidents/yr
+  comp6_grant_share: 0.50                       # 50% outright grant / 50% mixed ICR micro-loan
+  comp6_repair_callout_gbp: 109.00              # P3-PRICEX §15 outside-M25 call-out & labour (T19-03)
+  comp6_repair_parts_gbp: 50.00                 # Parts on repair success (T19-03)
+  comp6_direct_replacement_gbp: 250.00          # Direct installed replacement (T19-03)
+  comp6_repair_success_prob: 0.40               # 40% illustrative repair success (T19-03; break-even = 54.5%)
+  comp6_appliance_loan_mean_principal_gbp: 310.00
+  comp6_appliance_icr_paye_rate: 0.030
+  comp6_appliance_icr_threshold_gbp: 24500.00
+  comp6_appliance_icr_term_years: 20
+  comp6_appliance_indexation_basis: "nominal_0pct"  # nominal_0pct (PES 2.45% nom) | rpi_real (PES -0.55%/+0.35% real)
+  comp7_hub_session_reward_gbp: 15.00           # Flexible modular participation reward
+  comp7_hub_monthly_reward_cap_gbp: 150.00      # Cap per participant per month (10 sessions @ £15)
+  comp7_hub_uc_disregard_mode: "full_disregard" # full_disregard | earnings_taper | pound_for_pound
+  comp7_hub_annual_participants: 1350000        # Voluntary participating adults/yr
+  comp7_hub_avg_sessions_per_year: 96.0         # Average 8 completed modules/month (below 10-session cap)
+  comp7_hub_gross_fare_per_session_gbp: 4.50    # Average gross travel cost for in-person sessions
+  comp7_hub_existing_pass_coverage_share: 0.65  # Share already covered by Comp 4 usable transport pass (D037)
+  comp7_hub_in_person_share: 0.60               # 60% in-person / 40% remote sessions
+  comp7_hub_estate_opex_bn: 0.2121              # Annual net estate operating cost
+  comp7_hub_retrofit_capex_yr1_4_bn: 0.274      # Annual estate retrofit capex during Years 1-4
+  dhsc_pharmacy_maternity_transfer_bn: 0.50     # Year 1+ DHSC passporting transfer
+  uc_admin_delivery_overhead_rate: 0.012        # 1.2% explicit administration cost on marginal programmes
+  vat_first_round_effective_rate: 0.115         # Memo-only mechanical first-round VAT rate on additional consumption
+  vat_financing_drag_haircut: 0.35              # Financing drag haircut on mechanical VAT memo line
+
+# RP-3: Mortgage Arrears ICR Levers (Empirical Lock)
+mortgage_levers:
+  annual_eligible_borrowers: 20000              # Court-claim / >10% severe-arrears cohort (MoJ 20,489; upper sensitivity 35,000)
+  tranche1_months: 6                            # Initial 6-month verified arrears / shortfall bridge
+  tranche1_monthly_advance_gbp: 750.0
+  month6_fca_restructuring_cure_rate: 0.55      # FCA MCOB 13 / PS24/2 Tailored Forbearance Gate (Badge D, range 0.45-0.65)
+  tranche2_months: 6                            # Second 6-month tranche (12m spell cap)
+  tranche2_monthly_advance_gbp: 650.0
+  lifetime_cap_months: 24                       # 18-24 month lifetime cap
+  icr_paye_rate: 0.025                          # 2.5% PAYE above threshold
+  icr_threshold_gbp: 24500.0                    # NLW repayment threshold
+  indexation_basis: "nominal_0pct"              # nominal_0pct (PES 2.45% nominal) | rpi_real (PES -0.55%/+0.35% real)
+  contractual_real_interest_rate: 0.00          # 0% nominal if nominal_0pct; 0% real if rpi_real
+  equity_protection_floor_gbp: 10000.0          # Borrower protected equity floor on voluntary sale
+  permitted_sale_cost_pct: 0.03                 # 3% estate agent / legal sale costs
+  admin_cost_per_loan_gbp: 250.0                # Upfront origination & verification administration cost
+  annual_servicing_cost_per_active_loan_gbp: 35.0
+  max_repayment_horizon_years: 30
+  annual_voluntary_sale_hazard: 0.065           # 6.5%/yr voluntary move/sale probability
+  initial_mean_ltv: 0.72                        # Starting senior mortgage LTV
+  recession_stress_earnings_shock: 0.00         # Stress lever (e.g., -0.15 for recession)
+  recession_stress_house_price_shock: 0.00      # Stress lever (e.g., -0.15 for house price fall)
+  avoidable_ta_cost_per_prevented_loss_gbp: 19500.0   # Verified MHCLG 2025/26 RO4 1-yr whole-of-gov net marginal TA cost
+  avoidable_ta_la_only_gbp: 10987.0             # Secondary hurdle: LA-only net TA cost
+  avoidable_ta_2yr_family_modal_gbp: 39000.0    # Secondary hurdle: 2-yr modal family stay
+
+# RP-2: Student Finance Levers
+student_finance_levers:
+  reformed_icr_threshold_2026_gbp: 25000.0
+  reformed_threshold_indexation: "rpi"          # rpi (lead default: flat real £25k) | awe (+1.2% real/yr End Fiscal Drag sensitivity)
+  reformed_icr_marginal_rate: 0.09
+  reformed_interest_mode: "rpi_plus_0"          # rpi_plus_0 (0% real, matching Plan 5) | pes_frem_matched (-0.55%/+0.35% real)
+  reformed_real_interest_rate: 0.00             # Default RPI + 0%
+  ref_frem_35_writeoff_years: 35
+  ref_frem_40_writeoff_years: 40
+  spa_at_entry_cap_age: 68                      # Legislated SPA 68 locked at course entry (no retrospective extension)
+  spa_min_repayment_term_years: 10              # Floor max(10, 68 - srdd_age) for mature entrants
+  probate_exempt_ringfence_gbp: 15000.0
+  probate_marginal_recovery_cap: 0.20
+  living_grant_food_care_gbp_yr: 2948.40        # £75.60/wk over 39 weeks
+  living_grant_clothing_gbp_yr: 520.00          # Exchequer net cost of hybrid clothing grant
+  living_grant_targeted_clinical_gbp_yr: 522.22 # Cohort average targeted clinical/childcare grant
+  student_utility_grant_ccs_multiplier: 0.90    # 10% CCS statutory discount
+  student_earnings_shift_pct: 0.00              # Sensitivity perturbation lever
+  student_principal_shift_gbp: 0.00             # Sensitivity perturbation lever
+
+# RP-2: Public Trust PBSA Capital Levers
+pbsa_levers:
+  band_a_newbuild_beds: 800000
+  band_a_capex_per_bed_gbp: 78000.0
+  band_b_retrofit_beds: 220000
+  band_b_capex_per_bed_gbp: 45500.0             # Blended 1.02m beds = £70,990/bed (~£71k/bed)
+  passivhaus_a_plus_capex_per_bed_gbp: 84000.0  # Passivhaus A+ sensitivity capex (newbuild)
+  passivhaus_retrofit_capex_per_bed_gbp: 58500.0
+  rollout_years: 9
+  lease_40wk_share: 0.65
+  lease_52wk_share: 0.35
+  london_bed_share: 0.162
+  national_40wk_weekly_rent_gbp: 127.50         # Exact £127.50/wk * 40 wks = £5,100.00/yr
+  london_40wk_weekly_rent_gbp: 172.50           # Exact £172.50/wk * 40 wks = £6,900.00/yr
+  national_52wk_annual_rent_gbp: 6000.00
+  london_52wk_annual_rent_gbp: 8164.93
+  summer_esl_weeks: 8.0
+  summer_esl_occupancy_rate: 0.78
+  summer_esl_weekly_net_rate_national_gbp: 135.0
+  summer_esl_weekly_net_rate_london_gbp: 185.0
+  annual_opex_per_bed_gbp: 1980.0
+  annual_sinking_fund_per_bed_gbp: 420.0
+  pwlb_amortisation_years: 40
+
+# Ledger 2: Conditional Prevention Pathway Parameters (NEVER credited in Ledger 1)
+ledger2_conditional_pathways:
+  nhs_avoidable_spend_central_mature_bn: 4.50
+  justice_hmcts_central_mature_bn: 0.75
+  la_ta_homelessness_central_mature_bn: 1.85    # Strictly capped below MHCLG RO4 £2.93bn English TA spend ceiling across all pillars
+  labour_reemp_tax_dwp_central_mature_bn: 3.80
+  child_poverty_lifecycle_central_yr25_bn: 6.20
+  low_pathway_multiplier: 0.35
+  central_pathway_multiplier: 1.00
+  high_pathway_multiplier: 1.55

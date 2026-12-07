@@ -1,0 +1,6 @@
+table_id,title,publication_ids,status,figure_assignment,model_commit,source_bundle,bundle_manifest_sha256
+T19-01,Historical welfare reconciliation,"PUB-003, PUB-007",private candidate,local candidate ID; see claim_mapping.csv,ca4dd72c82326f6e922dd76132d3bfccf417a664,historical,cdeeb15fc8d8e89847cc5e89d2ce93a63bb9b8390821962f55ddc1d8da1ee135
+T19-02,HH-04 household asset finance,PUB-004,private candidate,local candidate ID; see claim_mapping.csv,ca4dd72c82326f6e922dd76132d3bfccf417a664,fixtures,feb23cf4db4c20d702d01c8725e7dcef94da882e980bf4d15444f4231a99b574
+T19-03,HH-03 repair sensitivity,PUB-004,private candidate,local candidate ID; see claim_mapping.csv,ca4dd72c82326f6e922dd76132d3bfccf417a664,fixtures,feb23cf4db4c20d702d01c8725e7dcef94da882e980bf4d15444f4231a99b574
+T19-04,Mortgage arrears finance,PUB-005,private candidate,local candidate ID; see claim_mapping.csv,ca4dd72c82326f6e922dd76132d3bfccf417a664,fixtures,feb23cf4db4c20d702d01c8725e7dcef94da882e980bf4d15444f4231a99b574
+T19-05,Accounting controls and offset convention,"PUB-007, PUB-015",private candidate,local candidate ID; see claim_mapping.csv,ca4dd72c82326f6e922dd76132d3bfccf417a664,fixtures,feb23cf4db4c20d702d01c8725e7dcef94da882e980bf4d15444f4231a99b574
