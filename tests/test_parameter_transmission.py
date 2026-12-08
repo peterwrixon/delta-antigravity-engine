@@ -84,26 +84,27 @@ def test_mortgage_levers_transmit_monotonically() -> None:
 
 def test_student_finance_and_pbsa_levers_transmit_monotonically() -> None:
     base_cfg = load_config_bundle()
-    base_sf = run_student_finance_engine(base_cfg, n_per_tier=1200)
+    base_sf = run_student_finance_engine(base_cfg, n_total=10_000)
 
     # 1. +5% graduate earnings shift lowers active arm RAB
     cfg_earn = _clone_cfg(base_cfg, ("student_finance_levers", "student_earnings_shift_pct"), 0.05)
-    sf_earn = run_student_finance_engine(cfg_earn, n_per_tier=1200)
+    sf_earn = run_student_finance_engine(cfg_earn, n_total=10_000)
     assert sf_earn.active_arm_rab_ifrs9 < base_sf.active_arm_rab_ifrs9
 
     # 2. Higher repayment threshold (£25k -> £30k) increases RAB
     cfg_thr = _clone_cfg(base_cfg, ("student_finance_levers", "reformed_icr_threshold_2026_gbp"), 30_000.0)
-    sf_thr = run_student_finance_engine(cfg_thr, n_per_tier=1200)
+    sf_thr = run_student_finance_engine(cfg_thr, n_total=10_000)
     assert sf_thr.active_arm_rab_ifrs9 > base_sf.active_arm_rab_ifrs9
 
-    # 3. PBSA Passivhaus A+ sensitivity raises total capex vs Band A/B split-spec lead
-    pbsa_ab = run_pbsa_capital_engine(base_cfg, spec_override="split_band_ab")
-    pbsa_ph = run_pbsa_capital_engine(base_cfg, spec_override="passivhaus_a_plus")
-    assert pbsa_ph.blended_capex_per_bed_gbp > pbsa_ab.blended_capex_per_bed_gbp
-    assert pbsa_ph.total_capex_program_bn > pbsa_ab.total_capex_program_bn
-    assert abs(pbsa_ab.blended_capex_per_bed_gbp - 71_000.0) < 1_000.0
-    assert pbsa_ab.national_40wk_annual_rent_gbp == 5_100.0
-    assert pbsa_ab.london_40wk_annual_rent_gbp == 6_900.0
+    # 3. No-LURA PBSA pathways transmit monotonically (£70,990 floor < £81,800 lead < £103,000 open-market)
+    pbsa_1a = run_pbsa_capital_engine(base_cfg, spec_override="low_rise_campus_floor")
+    pbsa_1b = run_pbsa_capital_engine(base_cfg, spec_override="surplus_public_land_central")
+    pbsa_4 = run_pbsa_capital_engine(base_cfg, spec_override="voluntary_open_market_brownfield")
+    assert pbsa_1a.blended_capex_per_bed_gbp < pbsa_1b.blended_capex_per_bed_gbp < pbsa_4.blended_capex_per_bed_gbp
+    assert pbsa_1a.total_capex_program_bn < pbsa_1b.total_capex_program_bn < pbsa_4.total_capex_program_bn
+    assert abs(pbsa_1b.blended_capex_per_bed_gbp - 81_800.0) < 1e-6
+    assert pbsa_1b.national_40wk_annual_rent_gbp == 5_100.0
+    assert pbsa_1b.london_40wk_annual_rent_gbp == 6_900.0
 
 
 def test_downstream_multi_horizon_scorecard_responds_to_upstream_changes() -> None:
@@ -132,17 +133,17 @@ def test_end_to_end_rp2_and_rp3_transmission_to_table1() -> None:
     base_yr5_psni = float(base.ledger1_horizons_df.loc[base.ledger1_horizons_df["year"] == 5, "psni_bn"].iloc[0])
     base_yr5_psnb = float(base.ledger1_horizons_df.loc[base.ledger1_horizons_df["year"] == 5, "post_tax_psnb_bn"].iloc[0])
 
-    # 1. Switching active_student_arm (REF-FREM-40 -> REF-LIFELONG-PROBATE) lowers Table 1 PSNI/PSNB
-    cfg_prob = _clone_cfg(base_cfg, ("simulation_controls", "active_student_arm"), "REF-LIFELONG-PROBATE")
-    res_prob = run_full_delta_pipeline(cfg_prob, fast_mode=True)
-    prob_yr5_psni = float(res_prob.ledger1_horizons_df.loc[res_prob.ledger1_horizons_df["year"] == 5, "psni_bn"].iloc[0])
-    assert prob_yr5_psni < base_yr5_psni
+    # 1. Switching active_student_arm (REF-FREM-40 -> REF-FREM-SPA) lowers Table 1 PSNI/PSNB
+    cfg_spa = _clone_cfg(base_cfg, ("simulation_controls", "active_student_arm"), "REF-FREM-SPA")
+    res_spa = run_full_delta_pipeline(cfg_spa, fast_mode=True)
+    spa_yr5_psni = float(res_spa.ledger1_horizons_df.loc[res_spa.ledger1_horizons_df["year"] == 5, "psni_bn"].iloc[0])
+    assert spa_yr5_psni < base_yr5_psni
 
-    # 2. Switching active_pbsa_spec (split_band_ab -> passivhaus_a_plus) raises Table 1 PSNI/PSNB
-    cfg_ph = _clone_cfg(base_cfg, ("simulation_controls", "active_pbsa_spec"), "passivhaus_a_plus")
-    res_ph = run_full_delta_pipeline(cfg_ph, fast_mode=True)
-    ph_yr5_psnb = float(res_ph.ledger1_horizons_df.loc[res_ph.ledger1_horizons_df["year"] == 5, "post_tax_psnb_bn"].iloc[0])
-    assert ph_yr5_psnb > base_yr5_psnb
+    # 2. Switching active_pbsa_spec (surplus_public_land_central -> voluntary_open_market_brownfield) raises Table 1 PSNI/PSNB
+    cfg_om = _clone_cfg(base_cfg, ("simulation_controls", "active_pbsa_spec"), "voluntary_open_market_brownfield")
+    res_om = run_full_delta_pipeline(cfg_om, fast_mode=True)
+    om_yr5_psnb = float(res_om.ledger1_horizons_df.loc[res_om.ledger1_horizons_df["year"] == 5, "post_tax_psnb_bn"].iloc[0])
+    assert om_yr5_psnb > base_yr5_psnb
 
     # 3. Increasing mortgage annual_eligible_borrowers (20,000 -> 35,000) raises Table 1 PSNI/PSNB
     cfg_m35 = _clone_cfg(base_cfg, ("mortgage_levers", "annual_eligible_borrowers"), 35_000)

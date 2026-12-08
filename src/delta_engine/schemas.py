@@ -19,8 +19,13 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 EvidenceBadge = Literal["A", "B", "C", "D", "E"]
 ONSClassificationMode = Literal["full_loan", "partitioned", "full_expenditure"]
 IFRS9MeasurementMode = Literal["amortised_cost", "FVTPL"]
-StudentReformArm = Literal["REF-FREM-35", "REF-FREM-40", "REF-FREM-SPA", "REF-LIFELONG-PROBATE"]
-PBSASpecMode = Literal["split_band_ab", "passivhaus_a_plus"]
+StudentReformArm = Literal["REF-FREM-35", "REF-FREM-40", "REF-FREM-SPA"]
+PBSASpecMode = Literal[
+    "surplus_public_land_central",
+    "low_rise_campus_floor",
+    "voluntary_open_market_brownfield",
+    "london_open_market_hrb_memo",
+]
 TaxPortfolioId = Literal["labour_fiscal_rules", "labour_high_basket_reserve", "lib_dem_fairness_wealth"]
 PESIndexationBasis = Literal["rpi_real", "nominal_0pct"]
 ThresholdIndexationMode = Literal["rpi", "awe"]

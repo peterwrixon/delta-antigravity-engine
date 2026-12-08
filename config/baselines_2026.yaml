@@ -1,11 +1,11 @@
-# Project DELTA — Locked 2026 Official Baselines (Writing Freeze v0.3.1)
+# Project DELTA — Locked 2026 Official Baselines (Writing Freeze v0.3.2)
 # Standards: UK Government Analysis Function "Duck Book" (RAP), HMT AQuA Book (2025),
 #            HMT PES (2025) 09 FReM (effective 31 March 2026), HMT Green Book (Oct 2026),
 #            HMT CBG 2026-27, ONS ESA 2010 / MGDD 2022.
 
 metadata:
-  vintage: "2026-12-07"
-  release: "v0.3.1-writing-freeze"
+  vintage: "2026-12-08"
+  release: "v0.3.2-writing-freeze"
   price_year: 2026
   currency: "GBP"
   geography_primary: "GB"
@@ -606,4 +606,103 @@ student_finance_baseline:
     geography: "England"
     source_url: "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england/2025-26"
     badge: "B"
-    notes: "43-year graduate working-age career cohort (ages 22 to 65); extended to age 95 for mortality/probate arm."
+    notes: "43-year graduate working-age career cohort (ages 22 to 65); extended to SPA 68 for REF-FREM-SPA upper-bound arm."
+  statutory_tuition_fee_2026_27_gbp:
+    value: 9790.0
+    unit: "GBP_per_year"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/government/publications/tuition-fees-and-student-support-2026-to-2027-academic-year/changes-to-tuition-fees-2026-to-2027-academic-year-and-2027-to-2028-academic-year"
+    badge: "A"
+    notes: "Statutory 2026-27 maximum FT UG tuition fee cap (£9,790; rising to £10,050 in 2027-28)."
+  dfe_plan5_expected_borrowing_gbp:
+    value: 45190.0
+    unit: "GBP"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england/2025-26"
+    badge: "A"
+    notes: "DfE July 2026 Key Statistics Plan 5 expected mean borrowing over course (£45,190; £45,800 SRDD balance incl. in-study RPI)."
+  dfe_plan2_expected_borrowing_gbp:
+    value: 52000.0
+    unit: "GBP"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england/2025-26"
+    badge: "A"
+    notes: "Live Plan 2 mean cohort borrowing anchor (£52,000) calibrated against 39% DfE July 2026 Plan 2 RAB."
+  living_away_share:
+    value: 0.68
+    unit: "share"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.hepi.ac.uk/wp-content/uploads/2026/07/HEPI-Report-203.pdf"
+    badge: "B"
+    notes: "Domicile-adjusted HESA 2024/25 & UCAS 2025 (31%-32% living at home / 68% living away)."
+  living_at_home_share:
+    value: 0.32
+    unit: "share"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.officeforstudents.org.uk/media/ewln1ryh/experiences-and-risk-among-commuter-students-in-higher-education-summary-report.pdf"
+    badge: "B"
+    notes: "Verified living-at-home commuter share (32%, corroborated by UCAS 2025 31% 18yo + mature local commuters)."
+  ofs_spg_status_quo_weighted_gbp_fte:
+    value: 599.0
+    unit: "GBP_per_FTE"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.officeforstudents.org.uk/media/4srekubm/funding-for-2026-27-decisions-allocations.pdf"
+    badge: "A"
+    notes: "OfS 2026-27 SPG weighted average (HCSF + NMAH = £599/FTE; C1.1 & C1.2 cut 100% to £0)."
+  ofs_spg_status_quo_cohort_bn:
+    value: 0.85
+    unit: "GBP_bn_per_cohort"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.officeforstudents.org.uk/media/4srekubm/funding-for-2026-27-decisions-allocations.pdf"
+    badge: "A"
+    notes: "Status-quo OfS High-Cost SPG per 450,000-entrant cohort (£599/FTE x 450k x 3.15 yrs = £0.85bn; leaves -£1.67bn England/NI TRAC deficit)."
+  england_ni_trac_domestic_deficit_bn:
+    value: 1.67
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "England_NI"
+    source_url: "https://www.officeforstudents.org.uk/media/crai1s41/annual_trac_2024-25.pdf"
+    badge: "A"
+    notes: "OfS Annual TRAC 2024-25 (OfS 2026.40 Table 1) England & NI Publicly Funded Teaching deficit (-£1,670m, 89.7% cost recovery; UK-wide -£1,996m)."
+  nhs_lsf_student_grants_cohort_bn:
+    value: 0.68
+    unit: "GBP_bn_per_cohort"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.nhsbsa.nhs.uk/sites/default/files/2026-08/NHS%20LSF%20guidance%20booklet%202026-27%20%28V5%29%2008.2026.pdf"
+    badge: "A"
+    notes: "Non-overlapping Ledger 3: NHS Learning Support Fund direct student maintenance grants (~£0.68bn/cohort across 3 study yrs; excluded from Uni TRAC & Core HE subsidy)."
+  dhsc_clinical_placement_tariffs_cohort_bn:
+    value: 1.75
+    unit: "GBP_bn_per_cohort"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://www.gov.uk/government/publications/healthcare-education-and-training-tariffs-2026-to-2027/education-and-training-tariffs-2026-to-2027"
+    badge: "A"
+    notes: "Non-overlapping Ledger 4: DHSC Clinical Placement Tariffs paid to NHS Trusts/GPs (~£1.75bn-£1.79bn/cohort incl. MFF; excluded from Uni TRAC & Core HE subsidy)."
+  grat_incidence_box:
+    uk_adults_16plus_l6_grad_share: 0.329
+    uk_non_grat_adults_count: 36500000
+    alpha_gen_grat_central: 0.535
+    alpha_gen_grat_low: 0.488
+    alpha_gen_grat_high: 0.571
+    non_grat_central: 0.465
+    non_grat_low: 0.429
+    non_grat_high: 0.512
+    grat_income_tax_share: 0.595
+    grat_emp_nics_share: 0.503
+    grat_vat_share: 0.436
+    ifs_2026_net_positive_share: 0.59
+    ifs_2026_net_negative_share: 0.41
+    ifs_2026_mean_net_return_gbp: 75000.0
+    ifs_2026_median_net_return_gbp: 24000.0
+    fe_only_upfront_subsidy_gbp: 16000.0
+    fe_plus_apprenticeship_upfront_gbp: 23700.0
+    plan5_gross_direct_upfront_gbp: 30863.0

@@ -1,17 +1,17 @@
-"""Locked Output Exporter, Formatted Markdown Generator, Website JSON Feeds & SHA-256 Manifest (v0.3.0).
+"""Locked Output Exporter, Formatted Markdown Generator, Website JSON Feeds & SHA-256 Manifest (v0.3.2).
 
 Emits all auto-generated artifacts to `outputs/locked_tables/`:
   - Locked full-precision CSVs (never hand-edited)
-  - Formatted Markdown summary tables (`DELTA_v0.3_Locked_Tables.md`) including:
+  - Formatted Markdown summary tables (`DELTA_v0.3.2_Locked_Tables.md`) including:
       * Table 1: Ledger 1 Multi-Horizon Scorecard (Years 1, 5, 10, 15, 20, 25, 50)
-      * Table 2: RP-1 UC Components 1-7
-      * Table 2A: Zero-Residual DWP £87.65bn Perimeter Bridge
-      * Table 2B: Comp 4 Transport Audit Sub-Breakdown (5-18 passes + 5-15 sensitivity)
-      * Table 3: RP-2 Student Finance PES (2025) 09 FReM RABs + 2-row RPI vs. AWE Memo
+      * Table 2 / 2A / 2B: RP-1 UC Components 1-7, DWP £87.65bn Bridge & Comp 4 Audit
+      * Table 3: Central Recommended 4-Step Cumulative Policy Ladder + Total Public Subsidy & GraT/Non-GraT Scorecard
       * Table 3A: Student Finance Distributional PES FReM RABs Across Lifetime Earnings Deciles 1-10
-      * Table 3B: Dynamic 9 CAH2 Net TRAC Subject Group RABs
-      * Table 4: RP-2 Public Trust PBSA 50-Year Vintage Declining-Debt Milestones
-      * Table 5: RP-3 Mortgage Arrears ICR Summary (FCA MCOB 13 / PS24/2 Gate & £19,500 / £10,987 / £39,000 hurdles)
+      * Table 3B: Unified 14-Subject LEO & Net TRAC Matrix (0.00pp exact reconciliation to Table 3 Layer 3)
+      * Table 3C: RP-2 Explored Alternatives & Sensitivities (SPA Upper Bound, 35-Yr, AWE, Choice A/C, GraT Tax-Mix)
+      * Table 4: RP-2 Public Trust PBSA 50-Year Vintage Declining-Debt Milestones (Pathway 1b £81,800/bed Lead)
+      * Table 4A: Strictly Non-CPO PBSA Delivery Pathway Sensitivity (4 Pathways on 1.02m-Bed 50-Yr PWLB Engine)
+      * Table 5: RP-3 Mortgage Arrears ICR Summary (FCA MCOB 13 / PS24/2 Gate)
       * Table 6: Ledger 2 Conditional Prevention Pathways (with MHCLG RO4 £2.93bn TA cap)
       * Table 7: D041 Non-Monetised Time-Poverty & Civic-Capacity Streams
   - Website JSON feeds (`website_summary.json`, `website_horizons.json`)
@@ -45,7 +45,6 @@ from delta_engine.schemas import (
     format_sig_figs,
     load_config_bundle,
 )
-from delta_engine.student_finance import run_student_finance_engine
 from delta_engine.uc_living_standards import reproduce_t19_01_historical_reconciliation
 
 
@@ -102,44 +101,20 @@ def _build_t19_parity_table(res: FullDeltaPipelineResult) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _compute_rpi_vs_awe_sensitivity_memo(cfg: DeltaConfigBundle, res: FullDeltaPipelineResult) -> pd.DataFrame:
-    """Compute 2-row RPI vs AWE threshold indexation sensitivity memo for REF-FREM-35 & REF-FREM-40."""
-    sc_awe = copy.deepcopy(cfg.scenarios)
-    sc_awe["student_finance_levers"]["reformed_threshold_indexation"] = "awe"
-    n_per_tier = max(1, res.student_finance.n_total_simulated_graduates // 3)
-    sf_awe = run_student_finance_engine(cfg.model_copy(update={"scenarios": sc_awe}), n_per_tier=n_per_tier)
-
-    rows: List[Dict[str, Any]] = []
-    for label, sf_obj, idx_desc in [
-        ("RPI Default (Flat Real £25k, Matches Plan 5)", res.student_finance, "rpi"),
-        ("AWE Sensitivity (+1.2%/yr Real — End Fiscal Drag)", sf_awe, "awe"),
-    ]:
-        r35 = sf_obj.arms_summary_df.loc[sf_obj.arms_summary_df["arm"] == "REF-FREM-35"].iloc[0]
-        r40 = sf_obj.arms_summary_df.loc[sf_obj.arms_summary_df["arm"] == "REF-FREM-40"].iloc[0]
-        rows.append(
-            {
-                "threshold_indexation": label,
-                "mode": idx_desc,
-                "ref_frem_35_rab_pct": float(r35["rab_pes_frem_budgeting"]) * 100.0,
-                "ref_frem_35_rab_outlay_bn": float(r35["annual_cohort_rab_pes_frem_bn"]),
-                "ref_frem_40_rab_pct": float(r40["rab_pes_frem_budgeting"]) * 100.0,
-                "ref_frem_40_rab_outlay_bn": float(r40["annual_cohort_rab_pes_frem_bn"]),
-            }
-        )
-    return pd.DataFrame(rows)
-
-
 def _render_markdown_report(
     cfg: DeltaConfigBundle,
     res: FullDeltaPipelineResult,
-    rpi_awe_df: pd.DataFrame,
 ) -> str:
-    """Render Duck Book / HMT AQuA Book compliant formatted Markdown tables (v0.3.0)."""
+    """Render Duck Book / HMT AQuA Book compliant formatted Markdown tables (v0.3.2)."""
     wk_basket = float(cfg.scenarios["uc_levers"]["comp1_weekly_single_basket_gbp"])
+    sf = res.student_finance
+    grat = sf.grat_incidence_summary
+    rec = sf.subject_reconciliation
+
     lines: List[str] = [
         f"# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v{__version__} Writing Freeze)",
         "",
-        f"> **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£{wk_basket:.2f}/wk** | Active Tax Portfolio: `{res.tax_funding.portfolio_id}` | Active Student Arm: `{res.student_finance.active_arm_name}` ({cfg.scenarios['student_finance_levers']['reformed_threshold_indexation'].upper()} threshold).",
+        f"> **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£{wk_basket:.2f}/wk** | Active Tax Portfolio: `{res.tax_funding.portfolio_id}` | Active Student Arm: `{sf.active_arm_name}` (Choice B, {cfg.scenarios['student_finance_levers']['reformed_threshold_indexation'].upper()} threshold) | Active PBSA Pathway: `{res.pbsa.spec_mode}` (£{res.pbsa.blended_capex_per_bed_gbp:,.0f}/bed).",
         "> All internal arithmetic runs at full float64 / `Decimal` precision. Display precision: nearest **£0.1bn** for macro aggregates (sub-£0.05bn flows shown in £m, never obscured as zero) and **2 significant figures** for uncertain micro quantities.",
         "> **Dual-Ledger Discipline:** Ledger 1 credits strictly **£0.00** unverified prevention offsets.",
         "",
@@ -165,7 +140,8 @@ def _render_markdown_report(
             f"*Active Tax Portfolio:* `{res.tax_funding.portfolio_id}` ({res.tax_funding.portfolio_display_name}; "
             f"Year 1 cash = £{res.tax_funding.year1_tax_yield_bn:.2f}bn, Mature = £{res.tax_funding.mature_annual_tax_yield_bn:.2f}bn). "
             f"*Track B Hard Sunset:* Year {res.tax_funding.track_b_hard_sunset_year} (£0.0bn from Year 4+). "
-            f"*HMT Fiscal Rules:* {res.tax_funding.fiscal_rules.notes}",
+            f"*HMT Fiscal Rules:* {res.tax_funding.fiscal_rules.notes} "
+            f"*(Note: v0.3.2 propagates +£{sf.incremental_uni_grants_bn:.2f}bn Choice B Direct Uni Teaching Grants closing 100% of universities' -£1.67bn domestic TRAC deficit plus realistic £{res.pbsa.blended_capex_per_bed_gbp:,.0f}/bed non-CPO PBSA PWLB financing.)*",
             "",
             "## 2. RP-1 Universal Credit Components 1–7 (Steady-State Annual, Matched Counterfactual)",
             "",
@@ -220,109 +196,126 @@ def _render_markdown_report(
             "",
             f"*Audit Note:* Filtered 5–18 eligible passes = **{int(round(res.uc.comp4_eligible_5_18_passes)):,}** (£0.94bn) out of 5,350,000 paid UC dependent children; 5–15 age-band sensitivity total = **£{res.uc.comp4_5_15_sensitivity_total_bn:.2f}bn**.",
             "",
-            "## 3. RP-2 Student Finance — HMT PES (2025) 09 FReM RAB Charges & Economic CBA Memo",
+            "## 3. RP-2 Student Finance — Central Recommended Policy Waterfall, Total Public Subsidy & GraT / Non-GraT Scorecard",
             "",
-            f"> Simulated across **{res.student_finance.n_total_simulated_graduates:,} borrowers** with **one shared CRN ONS mortality vector** across all six arms (statutory arms cancel debt at death with £0 estate recovery; `REF-LIFELONG-PROBATE` triggers 20%-above-£15k probate at the same borrower-year). Primary valuation: **HMT PES (2025) 09 FReM** (`-0.55%` / `+0.35%` real) with mandatory `max(intrinsic, PES)` fair-value rule. Reform threshold default = **RPI (flat real £25,000)**. `REF-FREM-SPA` locks State Pension Age 68 at course entry (`max(10, 68 - srdd_age)` using UCAS 2025 entrant ages).",
+            f"> **Unified Bottom-Up Cohort:** Exact same **{sf.n_total_simulated_graduates:,} borrowers** stratified proportionally across **14 verified subject buckets** (450,000 English FT UG entrants) with Common Random Numbers and **one shared pre-drawn ONS Gompertz–Makeham mortality vector** (statutory £0 estate recovery on death across all arms). Primary financial valuation: **HMT PES (2025) 09 FReM** (`-0.55%` / `+0.35%` real) with mandatory `max(intrinsic, PES)` fair-value rule. Choice B applies Priority/Clinical/STEM Direct University Teaching Grants (£{sf.choice_b_uni_grants_cohort_bn:.2f}bn/cohort) + 100% Full-TRAC fees on non-priority subjects (£0.00 domestic teaching deficit).",
             "",
-            "| Arm | Mean Principal (£) | PES (2025) 09 FReM RAB | Full Repayment Share | Write-Off Share | Cohort RAB Outlay | Net Saving vs `REF-FREM-40` | Probate Share | Memo: STPR CBA NPV Gap |",
+            "| Cumulative Policy Layer | Mean Debt (£) | PES FReM RAB (%) | Full Repay (%) | Cohort RAB Outlay (£bn) | Direct Uni Teaching Grants (£bn) | Total Core HE Public Subsidy (£bn) | Graduate-Funded Share (%) | Static Non-GraT Tax Bill (£bn & £/Non-GraT Adult) |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
-    for _, r in res.student_finance.arms_summary_df.iterrows():
-        sav = float(r["saving_vs_ref_frem_40_bn"])
-        sav_str = "Baseline" if r["arm"] == "REF-FREM-40" else format_gbp_bn(sav, signed=True)
+    for _, r in sf.waterfall_df.iterrows():
         lines.append(
-            f"| `{r['arm']}` | "
-            f"£{float(r['weighted_mean_principal_gbp']):,.0f} | "
-            f"{float(r['rab_pes_frem_budgeting']) * 100.0:.2f}% | "
-            f"{float(r['full_repayment_share']) * 100.0:.1f}% | "
-            f"{float(r['writeoff_share']) * 100.0:.1f}% | "
-            f"£{float(r['annual_cohort_rab_pes_frem_bn']):.2f}bn | "
-            f"{sav_str} | "
-            f"{float(r['probate_share_of_nominal_inflows']) * 100.0:.1f}% | "
-            f"{float(r['social_cba_npv_gap_stpr_memo']) * 100.0:.1f}% |"
+            f"| {r['policy_layer']} | "
+            f"£{float(r['mean_debt_gbp']):,.0f} | "
+            f"{float(r['rab_pes_frem_pct']):.2f}% | "
+            f"{float(r['full_repayment_pct']):.1f}% | "
+            f"£{float(r['cohort_rab_outlay_bn']):.2f}bn | "
+            f"£{float(r['direct_uni_teaching_grants_bn']):.2f}bn | "
+            f"£{float(r['total_core_he_subsidy_bn']):.2f}bn | "
+            f"{float(r['graduate_funded_share_pct']):.1f}% | "
+            f"£{float(r['static_non_grat_tax_bill_bn']):.2f}bn (£{float(r['static_non_grat_per_adult_gbp']):,.0f}/adult) |"
         )
     lines.extend(
         [
             "",
-            f"*DfE July 2026 Plan 5 Calibration Check (with Statutory Mortality Active):* Mean Principal = **£{res.student_finance.plan5_weighted_mean_principal_gbp:,.0f}** (target £45,190), "
-            f"PES FReM RAB = **{res.student_finance.plan5_weighted_rab_ifrs9 * 100.0:.2f}%** (target 33% ± 1.5pp), "
-            f"Full Repayment Share = **{res.student_finance.plan5_full_repayment_share * 100.0:.1f}%** (target 55% ± 3pp), "
-            f"Decile 1 Repayment Share = **{res.student_finance.plan5_decile1_repayment_share * 100.0:.1f}%** (£{res.student_finance.plan5_decile1_mean_repayment_gbp:,.0f}; target ~8% ± 3pp). "
-            f"Plan 2 Live 2026–27 (£29,385/£52,885 nominal freeze to Apr 2030): Mean Principal = **£{res.student_finance.plan2_weighted_mean_principal_gbp:,.0f}**, PES FReM RAB = **{res.student_finance.plan2_weighted_rab_ifrs9 * 100.0:.2f}%** (target 39% ± 1.5pp). "
-            f"*`REF-FREM-SPA` Health Co-Investment Memo:* Net saving vs `REF-FREM-40` = **£{res.student_finance.ref_frem_spa_saving_vs_40_bn:.2f}bn/cohort** available for ages 55–67 preventative health co-investment. "
-            f"*Statutory Note:* Plan 5 threshold confirmed by DfE/SLC (12 Nov 2026) rising to **£26,025** on 6 April 2027 (RPI-linked).",
+            f"*DfE July 2026 Calibration Check (Unified 14-Subject Cohort, Statutory Mortality Active):* "
+            f"Plan 5 Mean Borrowing = **£{sf.plan5_weighted_mean_principal_gbp:,.0f}** (target £45,190), "
+            f"PES FReM RAB = **{sf.plan5_weighted_rab_ifrs9 * 100.0:.2f}%** (target 33% ± 1.5pp), "
+            f"Full Repayment Share = **{sf.plan5_full_repayment_share * 100.0:.1f}%** (target 55% ± 3pp), "
+            f"Decile 1 Repayment Share = **{sf.plan5_decile1_repayment_share * 100.0:.1f}%** (£{sf.plan5_decile1_mean_repayment_gbp:,.0f}; target ~8% ± 3pp). "
+            f"Plan 2 Live 2026–27 (£29,385/£52,885 nominal freeze to Apr 2030): Mean Borrowing = **£{sf.plan2_weighted_mean_principal_gbp:,.0f}**, "
+            f"PES FReM RAB = **{sf.plan2_weighted_rab_ifrs9 * 100.0:.2f}%** (target 39% ± 1.5pp). "
+            f"*Note on Layer 2 vs. Layer 3:* At the locked default `RPI + 0%` real interest rate (statutory cap `≤1.5%`) and 40-yr RPI threshold, Layer 3 matches Plan 5's real interest rate while enshrining the `≤1.5%` statutory cap and responding dynamically to threshold/term/interest sensitivities (Table 3C).",
             "",
-            "#### RPI vs. AWE Threshold Indexation Sensitivity Memo",
+            f"**Zero-Double-Counting Clinical Ledgers Memo (Held Constant Across All Layers; Excluded from Uni TRAC & Core HE Subsidy):** "
+            f"NHS Learning Support Fund (LSF) Direct Student Maintenance Grants = **£{sf.nhs_lsf_student_grants_cohort_bn:.2f}bn/cohort** (3 study years); "
+            f"DHSC Clinical Placement Tariffs (paid to NHS Trusts/GPs) = **£{sf.dhsc_clinical_tariffs_cohort_bn:.2f}bn/cohort** (range £1.75bn–£1.79bn incl. MFF).",
             "",
-            "| Threshold Indexation Policy | `REF-FREM-35` PES FReM RAB | `REF-FREM-35` Cohort RAB Outlay | `REF-FREM-40` PES FReM RAB | `REF-FREM-40` Cohort RAB Outlay |",
-            "|---|---:|---:|---:|---:|",
-        ]
-    )
-    for _, r in rpi_awe_df.iterrows():
-        lines.append(
-            f"| {r['threshold_indexation']} | "
-            f"{float(r['ref_frem_35_rab_pct']):.2f}% | "
-            f"£{float(r['ref_frem_35_rab_outlay_bn']):.2f}bn | "
-            f"{float(r['ref_frem_40_rab_pct']):.2f}% | "
-            f"£{float(r['ref_frem_40_rab_outlay_bn']):.2f}bn |"
-        )
-    lines.extend(
-        [
+            f"**GraT / Non-GraT Taxpayer Incidence & Dynamic / FE Parity Box (Badge [C]):** "
+            f"UK Adults 16+ RQF Level 6+ = **{grat['uk_adults_16plus_l6_grad_share'] * 100.0:.1f}%** | "
+            f"Constructed Core Household Tax Share (`alpha_gen`: Income Tax {grat['grat_income_tax_share'] * 100.0:.1f}%, Emp NICs {grat['grat_emp_nics_share'] * 100.0:.1f}%, VAT {grat['grat_vat_share'] * 100.0:.1f}%) = "
+            f"**{grat['alpha_gen_grat_central'] * 100.0:.1f}% GraT** ({grat['alpha_gen_grat_low'] * 100.0:.1f}%–{grat['alpha_gen_grat_high'] * 100.0:.1f}%) / "
+            f"**{grat['non_grat_central'] * 100.0:.1f}% Non-GraT** ({grat['non_grat_low'] * 100.0:.1f}%–{grat['non_grat_high'] * 100.0:.1f}%) across **{grat['uk_non_grat_adults_count'] / 1e6:.1f}m UK Non-GraT Adults** | "
+            f"**Dynamic Lifetime Memo (IFS June 2026, RR1642):** **{grat['ifs_2026_net_positive_share'] * 100.0:.0f}%** of degrees generate a net Exchequer surplus (**+£{grat['ifs_2026_mean_net_return_gbp'] / 1e3:.0f}k** mean / **+£{grat['ifs_2026_median_net_return_gbp'] / 1e3:.0f}k** median) vs. **{grat['ifs_2026_net_negative_share'] * 100.0:.0f}%** net loss (excluding non-market NHS/teaching/research spillovers) | "
+            f"**Upfront Post-16 Parity Memo (IFS Jan 2026):** FE-only **£{grat['fe_only_upfront_subsidy_gbp']:,.0f}** / FE + Avg Apprenticeship **£{grat['fe_plus_apprenticeship_upfront_gbp']:,.0f}** vs. Plan 5 Gross Direct **£{grat['plan5_gross_direct_upfront_gbp']:,.0f}** (Adult classroom funding -54% vs. 2010–11; Growth & Skills Levy surplus £700m–£840m).",
             "",
             "### Table 3A: Student Finance Distributional PES (2025) 09 FReM RABs Across Lifetime Earnings Deciles 1–10",
             "",
-            "| Lifetime Earnings Decile | Mean 43-Yr Earnings (£) | `Plan5_Baseline` RAB | `REF-FREM-35` RAB | `REF-FREM-40` RAB | `REF-FREM-SPA` RAB | `REF-LIFELONG-PROBATE` RAB |",
-            "|---:|---:|---:|---:|---:|---:|---:|",
+            "| Lifetime Earnings Decile | Mean 43-Yr Earnings (£) | `Plan5_Baseline` RAB | `REF-FREM-35` RAB | `REF-FREM-40` RAB (Lead) | `REF-FREM-SPA` RAB (Upper Bound) |",
+            "|---:|---:|---:|---:|---:|---:|",
         ]
     )
-    for _, r in res.student_finance.deciles_df.iterrows():
+    for _, r in sf.deciles_df.iterrows():
         lines.append(
             f"| Decile {int(r['decile'])} | "
             f"£{float(r['mean_lifetime_earnings_43yr_gbp']):,.0f} | "
             f"{float(r['plan5_rab_pes_frem']) * 100.0:.1f}% | "
             f"{float(r['ref_frem_35_rab_pes_frem']) * 100.0:.1f}% | "
             f"{float(r['ref_frem_40_rab_pes_frem']) * 100.0:.1f}% | "
-            f"{float(r['ref_frem_spa_rab_pes_frem']) * 100.0:.1f}% | "
-            f"{float(r['ref_lifelong_probate_rab_pes_frem']) * 100.0:.1f}% |"
+            f"{float(r['ref_frem_spa_rab_pes_frem']) * 100.0:.1f}% |"
         )
-    rec = res.student_finance.cah2_reconciliation
     lines.extend(
         [
             "",
-            "### Table 3B: Dynamic 9 CAH2 Net TRAC Subject Group RABs (`REF-FREM-40`, 68/32 Away/Home Blended & Shared Mortality)",
+            "### Table 3B: Unified 14-Subject LEO & Net TRAC Matrix Under Layer 3 (`REF-FREM-40`, Choice B, 68/32 Away/Home)",
             "",
-            "| CAH2 Subject Group | Entrants | Net TRAC Fee (£/yr) | Living-Away Principal (£) | Cohort-Blended Mean Principal (£) | PES (2025) 09 FReM RAB | Write-Off Share |",
-            "|---|---:|---:|---:|---:|---:|---:|",
+            "| Subject Group | Entrants | Study Yrs | Net TRAC (£/yr) | Choice B Fee (£/yr) | Direct Uni Grant (£/yr) | Blended Mean Debt (£) | PES FReM RAB (%) | Write-Off (%) | Cohort RAB + Uni Grant Subsidy (£m) |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
-    for _, r in res.student_finance.cah2_df.iterrows():
+    for _, r in sf.subjects_14_df.iterrows():
         lines.append(
             f"| {r['subject_group']} | "
             f"{int(r['entrants']):,} | "
-            f"£{float(r['net_trac_fee_loan_gbp']):,.0f} | "
-            f"£{float(r['living_away_principal_gbp']):,.0f} | "
-            f"£{float(r['cohort_blended_mean_principal_gbp']):,.0f} | "
-            f"{float(r['simulated_rab_pes_frem']) * 100.0:.1f}% | "
-            f"{float(r['simulated_writeoff_share']) * 100.0:.1f}% |"
+            f"{float(r['study_yrs']):.1f} | "
+            f"£{float(r['trac_cost_gbp']):,.0f} | "
+            f"£{float(r['choice_b_fee_gbp']):,.0f} | "
+            f"£{float(r['choice_b_uni_grant_gbp']):,.0f} | "
+            f"£{float(r['blended_mean_debt_gbp']):,.0f} | "
+            f"{float(r['rab_pes_frem_pct']):.1f}% | "
+            f"{float(r['writeoff_share_pct']):.1f}% | "
+            f"£{float(r['total_subsidy_rab_plus_grant_m']):,.1f}m |"
+        )
+    gap_pp = 0.0 if abs(float(rec["rab_reconciliation_gap_pp"])) < 1e-6 else float(rec["rab_reconciliation_gap_pp"])
+    lines.extend(
+        [
+            "",
+            f"*Exact Cohort Reconciliation Footer (Table 3B ↔ Table 3 Layer 3):* Total Entrants = **{int(round(rec['total_entrants'])):,}** | "
+            f"Weighted Net TRAC Cost = **£{rec['weighted_trac_cost_gbp']:,.0f}/yr** = Choice B Weighted Fee (**£{rec['weighted_choice_b_fee_gbp']:,.0f}/yr**) + Weighted Direct Uni Grant (**£{rec['weighted_choice_b_uni_grant_gbp']:,.0f}/yr**) (£0.00 deficit) | "
+            f"Table 3B Lending-Weighted RAB = **{rec['table3b_lending_weighted_rab_pct']:.2f}%** vs. Table 3 Layer 3 RAB = **{rec['table3_layer3_rab_pct']:.2f}%** (**{gap_pp:.2f}pp** residual — exact same {sf.n_total_simulated_graduates:,} simulated borrowers!) | "
+            f"Total Subsidy = **£{rec['table3b_total_rab_bn']:.2f}bn** RAB + **£{rec['table3b_total_uni_grant_bn']:.2f}bn** Uni Grants = **£{rec['table3b_total_subsidy_bn']:.2f}bn**.",
+            "",
+            "### Table 3C: RP-2 Explored Alternatives & Sensitivities (Light Cross-Reference Only in PP-2)",
+            "",
+            "| Explored Alternative / Sensitivity | Mean Debt (£) | PES FReM RAB (%) | Cohort RAB Outlay (£bn) | Direct Uni Grants (£bn) | Total Core HE Subsidy (£bn) | Δ Subsidy vs. Lead (£bn) | Static Non-GraT Bill (£bn & £/Adult) | Policy / Analytical Note |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        ]
+    )
+    for _, r in sf.sensitivities_3c_df.iterrows():
+        lines.append(
+            f"| {r['sensitivity_case']} | "
+            f"£{float(r['mean_debt_gbp']):,.0f} | "
+            f"{float(r['rab_pes_frem_pct']):.2f}% | "
+            f"£{float(r['cohort_rab_outlay_bn']):.2f}bn | "
+            f"£{float(r['direct_uni_grants_bn']):.2f}bn | "
+            f"£{float(r['total_core_subsidy_bn']):.2f}bn | "
+            f"{float(r['delta_subsidy_vs_lead_bn']):+.2f}bn | "
+            f"£{float(r['static_non_grat_tax_bill_bn']):.2f}bn (£{float(r['static_non_grat_per_adult_gbp']):,.0f}) | "
+            f"{r['policy_note']} |"
         )
     lines.extend(
         [
             "",
-            f"*Principal Reconciliation Bridge (Table 3B → Table 3):* Entrant-weighted 100%-take-up Living-Away Principal = **£{rec['entrant_weighted_living_away_principal_gbp']:,.0f}** → "
-            f"68% Living-Away / 32% Living-At-Home Commuter Blended (100% take-up) = **£{rec['entrant_weighted_68_32_full_takeup_gbp']:,.0f}** → "
-            f"Empirical Take-Up & Completion Adjusted (0.785×) Cohort-Blended Mean = **£{rec['entrant_weighted_cohort_blended_gbp']:,.0f}** "
-            f"vs. Table 3 HECOS-weighted mean **£{rec['table3_hecos_mean_principal_gbp']:,.0f}** "
-            f"(residual bridge = **£{rec['reconciliation_gap_gbp']:+,.0f}** from CAH2 Net TRAC STEM/clinical weighting).",
-        ]
-    )
-    lines.extend(
-        [
+            f"*Upper-Bound Health Co-Investment Memo:* Adopting `REF-FREM-SPA` (State Pension Age 68 locked at course entry) reduces annual cohort RAB outlay by **£{sf.ref_frem_spa_saving_vs_40_bn:.2f}bn/cohort** vs. `REF-FREM-40`, earmarked for discussion as ages 60+ preventative NHS / occupational healthcare co-investment.",
             "",
-            "## 4. RP-2 Public Trust PBSA 50-Year Vintage Declining-Debt Milestones",
+            "**Explicit Exclusion Note:** Lifelong Probate and LURA 2023 Hope-Value CPOs are permanently excluded from Project DELTA by design.",
             "",
-            f"*Specification:* `{res.pbsa.spec_mode}` ({res.pbsa.total_target_beds:,} beds @ "
-            f"£{res.pbsa.blended_capex_per_bed_gbp:,.0f}/bed blended; exact 40-wk rents £127.50/wk National, £172.50/wk London).",
+            "## 4. RP-2 Public Trust PBSA 50-Year Vintage Declining-Debt Milestones (Strictly Non-CPO Lead)",
+            "",
+            f"*Active Pathway:* `{res.pbsa.pathway_label}` ({res.pbsa.total_target_beds:,} beds @ "
+            f"**£{res.pbsa.blended_capex_per_bed_gbp:,.0f}/bed** = £{res.pbsa.land_cost_per_bed_gbp:,.0f} EUV land + £{res.pbsa.build_fees_bsa_per_bed_gbp:,.0f} build/fees/BSA; "
+            f"Yield-on-Cost = **{res.pbsa.yield_on_cost_pct:.2f}%** at £{res.pbsa.stabilised_noi_per_bed_gbp:,.0f}/bed stabilised NOI; exact 40-wk rents £127.50/wk National, £172.50/wk London).",
             "",
             "| Year | Cumulative Beds | Gross Capex | NOI (after Sinking) | PWLB Interest | Closing PWLB Debt | PBSA PSNB |",
             "|---:|---:|---:|---:|---:|---:|---:|",
@@ -337,6 +330,28 @@ def _render_markdown_report(
             f"{format_gbp_bn(float(m['pwlb_interest_bn']), signed=False)} | "
             f"{format_gbp_bn(float(m['closing_pwlb_debt_bn']), signed=False)} | "
             f"{format_gbp_bn(float(m['pbsa_psnb_bn']))} |"
+        )
+    lines.extend(
+        [
+            "",
+            "### Table 4A: Strictly Non-CPO PBSA Delivery Pathway Sensitivity (1.02m Beds, 50-Year PWLB Engine, 2026 QS Benchmarks)",
+            "",
+            "| Non-CPO Delivery Pathway (2026 Prices) | Land / Bed (£) | Build + Fees + BSA / Bed (£) | Blended All-In / Bed (£) | 1.02m-Bed CapEx (£bn) | Yield-on-Cost (%) | Yr 10 Peak PWLB Debt (£bn) | Yr 10 PBSA PSCBD (£bn) | Yr 50 Closing Debt (£bn) | Viability & Policy Note |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        ]
+    )
+    for _, r in res.pbsa.pathway_sensitivity_df.iterrows():
+        lines.append(
+            f"| {r['pathway_label']} | "
+            f"£{float(r['land_per_bed_gbp']):,.0f} | "
+            f"£{float(r['build_fees_bsa_per_bed_gbp']):,.0f} | "
+            f"£{float(r['blended_all_in_per_bed_gbp']):,.0f} | "
+            f"£{float(r['total_1_02m_capex_bn']):.1f}bn | "
+            f"{float(r['yield_on_cost_pct']):.2f}% | "
+            f"£{float(r['yr10_peak_pwlb_debt_bn']):.1f}bn | "
+            f"{format_gbp_bn(float(r['yr10_pbsa_pscbd_bn']))} | "
+            f"£{float(r['yr50_closing_pwlb_debt_bn']):.1f}bn | "
+            f"{r['viability_note']} |"
         )
     lines.extend(
         [
@@ -409,8 +424,6 @@ def export_locked_outputs(
     out.mkdir(parents=True, exist_ok=True)
     root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[2]
 
-    rpi_awe_df = _compute_rpi_vs_awe_sensitivity_memo(cfg, res)
-
     csv_files: Dict[str, pd.DataFrame] = {
         "ledger1_multi_horizon.csv": res.ledger1_horizons_df,
         "ledger1_50yr_full.csv": res.ledger1_50yr_df,
@@ -421,10 +434,12 @@ def export_locked_outputs(
         "uc_comp4_transport_audit.csv": res.uc.comp4_transport_audit_df,
         "uc_epc_physics_matrix.csv": res.uc.epc_matrix_df.reset_index(),
         "student_finance_arms.csv": res.student_finance.arms_summary_df,
+        "student_finance_waterfall.csv": res.student_finance.waterfall_df,
         "student_finance_deciles.csv": res.student_finance.deciles_df,
-        "student_finance_cah2.csv": res.student_finance.cah2_df,
-        "student_finance_rpi_vs_awe_memo.csv": rpi_awe_df,
+        "student_finance_subjects_14.csv": res.student_finance.subjects_14_df,
+        "student_finance_sensitivities_3c.csv": res.student_finance.sensitivities_3c_df,
         "pbsa_50yr_schedule.csv": res.pbsa.schedule_50yr_df,
+        "pbsa_no_lura_pathways_4a.csv": res.pbsa.pathway_sensitivity_df,
         "mortgage_arrears_10yr_stacked.csv": res.mortgage.stacked_10yr_df,
         "tax_10yr_rollout.csv": res.tax_funding.rollout_10yr_df,
         "tax_portfolio_measures.csv": res.tax_funding.measures_table_df,
@@ -439,16 +454,19 @@ def export_locked_outputs(
         _write_csv_deterministic(df, p)
         written_paths.append(p)
 
-    md_path = out / "DELTA_v0.3.1_Locked_Tables.md"
-    md_path.write_text(_render_markdown_report(cfg, res, rpi_awe_df), encoding="utf-8")
+    md_path = out / "DELTA_v0.3.2_Locked_Tables.md"
+    md_path.write_text(_render_markdown_report(cfg, res), encoding="utf-8")
     written_paths.append(md_path)
+
+    sf = res.student_finance
+    l3_row = sf.waterfall_df.loc[sf.waterfall_df["layer_id"] == "Layer_3_REF_FREM_40"].iloc[0]
 
     summary_payload: Dict[str, Any] = {
         "engine_version": __version__,
         "price_year": int(cfg.baselines["metadata"]["price_year"]),
         "active_uc_basket_weekly_gbp": float(cfg.scenarios["uc_levers"]["comp1_weekly_single_basket_gbp"]),
         "active_tax_portfolio": res.tax_funding.portfolio_id,
-        "active_student_arm": res.student_finance.active_arm_name,
+        "active_student_arm": sf.active_arm_name,
         "student_threshold_indexation": cfg.scenarios["student_finance_levers"]["reformed_threshold_indexation"],
         "active_pbsa_spec": res.pbsa.spec_mode,
         "ons_loan_classification_mode": cfg.scenarios["simulation_controls"]["ons_loan_classification_mode"],
@@ -462,31 +480,42 @@ def export_locked_outputs(
             "comp4_5_15_sensitivity_bn": round(res.uc.comp4_5_15_sensitivity_total_bn, 4),
         },
         "dfe_calibration": {
-            "n_total_simulated_graduates": res.student_finance.n_total_simulated_graduates,
-            "plan5_mean_principal_gbp": round(res.student_finance.plan5_weighted_mean_principal_gbp, 2),
-            "plan5_rab_pes_frem_pct": round(res.student_finance.plan5_weighted_rab_ifrs9 * 100.0, 2),
-            "plan5_full_repayment_pct": round(res.student_finance.plan5_full_repayment_share * 100.0, 2),
-            "plan5_decile1_repayment_pct": round(res.student_finance.plan5_decile1_repayment_share * 100.0, 2),
-            "plan5_decile1_mean_repayment_gbp": round(res.student_finance.plan5_decile1_mean_repayment_gbp, 2),
-            "plan2_mean_principal_gbp": round(res.student_finance.plan2_weighted_mean_principal_gbp, 2),
-            "plan2_rab_pes_frem_pct": round(res.student_finance.plan2_weighted_rab_ifrs9 * 100.0, 2),
-            "active_arm_rab_pes_frem_pct": round(res.student_finance.active_arm_rab_ifrs9 * 100.0, 2),
+            "n_total_simulated_graduates": sf.n_total_simulated_graduates,
+            "n_subject_buckets": int(len(sf.subjects_14_df)),
+            "total_entrants": int(round(sf.subject_reconciliation["total_entrants"])),
+            "plan5_mean_principal_gbp": round(sf.plan5_weighted_mean_principal_gbp, 2),
+            "plan5_rab_pes_frem_pct": round(sf.plan5_weighted_rab_ifrs9 * 100.0, 2),
+            "plan5_full_repayment_pct": round(sf.plan5_full_repayment_share * 100.0, 2),
+            "plan5_decile1_repayment_pct": round(sf.plan5_decile1_repayment_share * 100.0, 2),
+            "plan5_decile1_mean_repayment_gbp": round(sf.plan5_decile1_mean_repayment_gbp, 2),
+            "plan2_mean_principal_gbp": round(sf.plan2_weighted_mean_principal_gbp, 2),
+            "plan2_rab_pes_frem_pct": round(sf.plan2_weighted_rab_ifrs9 * 100.0, 2),
+            "active_arm_rab_pes_frem_pct": round(sf.active_arm_rab_ifrs9 * 100.0, 2),
+            "layer3_total_core_he_subsidy_bn": round(float(l3_row["total_core_he_subsidy_bn"]), 4),
+            "choice_b_uni_grants_cohort_bn": round(sf.choice_b_uni_grants_cohort_bn, 4),
+            "nhs_lsf_student_grants_cohort_bn": round(sf.nhs_lsf_student_grants_cohort_bn, 4),
+            "dhsc_clinical_tariffs_cohort_bn": round(sf.dhsc_clinical_tariffs_cohort_bn, 4),
+            "table3b_rab_reconciliation_gap_pp": round(sf.subject_reconciliation["rab_reconciliation_gap_pp"], 6),
             "ref_frem_spa_rab_pes_frem_pct": round(
                 float(
-                    res.student_finance.arms_summary_df.loc[
-                        res.student_finance.arms_summary_df["arm"] == "REF-FREM-SPA",
+                    sf.arms_summary_df.loc[
+                        sf.arms_summary_df["arm"] == "REF-FREM-SPA",
                         "rab_pes_frem_budgeting",
                     ].iloc[0]
                 )
                 * 100.0,
                 2,
             ),
-            "ref_frem_spa_saving_vs_40_bn": round(res.student_finance.ref_frem_spa_saving_vs_40_bn, 4),
-            "active_arm_social_cba_stpr_memo_pct": round(res.student_finance.active_arm_social_cba_npv_gap_stpr * 100.0, 2),
+            "ref_frem_spa_saving_vs_40_bn": round(sf.ref_frem_spa_saving_vs_40_bn, 4),
+            "active_arm_social_cba_stpr_memo_pct": round(sf.active_arm_social_cba_npv_gap_stpr * 100.0, 2),
         },
         "pbsa_summary": {
+            "pathway_label": res.pbsa.pathway_label,
             "total_beds": res.pbsa.total_target_beds,
+            "land_cost_per_bed_gbp": round(res.pbsa.land_cost_per_bed_gbp, 2),
+            "build_fees_bsa_per_bed_gbp": round(res.pbsa.build_fees_bsa_per_bed_gbp, 2),
             "blended_capex_per_bed_gbp": round(res.pbsa.blended_capex_per_bed_gbp, 2),
+            "yield_on_cost_pct": round(res.pbsa.yield_on_cost_pct, 2),
             "national_40wk_rent_gbp_yr": res.pbsa.national_40wk_annual_rent_gbp,
             "london_40wk_rent_gbp_yr": res.pbsa.london_40wk_annual_rent_gbp,
         },
@@ -559,7 +588,7 @@ def export_locked_outputs(
 
 
 def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Project DELTA v0.3.1 Writing-Freeze RAP Engine")
+    parser = argparse.ArgumentParser(description="Project DELTA v0.3.2 Writing-Freeze RAP Engine")
     parser.add_argument("--config-dir", default=None, help="Path to config YAML directory")
     parser.add_argument("--output-dir", default="outputs/locked_tables", help="Output directory")
     parser.add_argument(

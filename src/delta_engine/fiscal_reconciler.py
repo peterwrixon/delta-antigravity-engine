@@ -61,15 +61,15 @@ def run_full_delta_pipeline(
     tax_yield_scale: float = 1.0,
     fast_mode: bool = False,
 ) -> FullDeltaPipelineResult:
-    """Execute the complete Project DELTA v0.1 RAP pipeline end-to-end."""
-    n_grad = 2000 if fast_mode else None
+    """Execute the complete Project DELTA v0.3.2 RAP pipeline end-to-end."""
+    n_grad_total = 15_000 if fast_mode else None
     n_mort = 3000 if fast_mode else None
     n_app = 3000 if fast_mode else None
 
     # 1. Run upstream pillar engines
     uc_res = run_uc_living_standards(cfg, n_appliance_sim=n_app)
     pbsa_res = run_pbsa_capital_engine(cfg)
-    sf_res = run_student_finance_engine(cfg, n_per_tier=n_grad, pbsa_beds_active=180_000.0)
+    sf_res = run_student_finance_engine(cfg, n_total=n_grad_total, pbsa_beds_active=180_000.0)
     mort_res = run_mortgage_arrears_engine(cfg, n_sim=n_mort)
 
     # 2. Cross-Pillar Interaction Engine (Joint vs Sum of Standalones)

@@ -1,4 +1,4 @@
-# Project DELTA — Policy Scenarios Configuration (Writing Freeze v0.3.0)
+# Project DELTA — Policy Scenarios Configuration (Writing Freeze v0.3.2)
 # Explicitly separates APPROVED FOUNDER DIRECTIONS (D017-D041) from
 # SWITCHABLE ILLUSTRATIVE POLICY LEVERS (none ratified by appearing in config).
 
@@ -14,14 +14,14 @@ approved_founder_directions:
 
 simulation_controls:
   rng_seed: 202601
-  n_graduates_per_tier: 25000                   # 75,000 total production graduates (7,500/decile; CI ±0.29pp cohort)
+  n_total_graduates: 75000                      # 75,000 unified bottom-up borrowers across 14 subjects (7,500/decile)
   n_mortgage_borrowers_sim: 10000
   n_appliance_borrowers_sim: 10000
   ons_loan_classification_mode: "partitioned"   # full_loan | partitioned | full_expenditure
   ifrs9_measurement_mode: "amortised_cost"      # amortised_cost | FVTPL
   active_tax_portfolio: "labour_fiscal_rules"   # labour_fiscal_rules | labour_high_basket_reserve | lib_dem_fairness_wealth
-  active_student_arm: "REF-FREM-40"             # REF-FREM-35 | REF-FREM-40 | REF-FREM-SPA | REF-LIFELONG-PROBATE
-  active_pbsa_spec: "split_band_ab"             # split_band_ab | passivhaus_a_plus
+  active_student_arm: "REF-FREM-40"             # REF-FREM-35 | REF-FREM-40 | REF-FREM-SPA
+  active_pbsa_spec: "surplus_public_land_central" # surplus_public_land_central | low_rise_campus_floor | voluntary_open_market_brownfield | london_open_market_hrb_memo
 
 # RP-1: Universal Credit & Essential Living Standards Levers
 uc_levers:
@@ -101,19 +101,18 @@ mortgage_levers:
   avoidable_ta_la_only_gbp: 10987.0             # Secondary hurdle: LA-only net TA cost
   avoidable_ta_2yr_family_modal_gbp: 39000.0    # Secondary hurdle: 2-yr modal family stay
 
-# RP-2: Student Finance Levers
+# RP-2: Student Finance Levers (v0.3.2 — Unified 14-Subject Choice B; Statutory £0 Death Cancellation)
 student_finance_levers:
   reformed_icr_threshold_2026_gbp: 25000.0
   reformed_threshold_indexation: "rpi"          # rpi (lead default: flat real £25k) | awe (+1.2% real/yr End Fiscal Drag sensitivity)
   reformed_icr_marginal_rate: 0.09
-  reformed_interest_mode: "rpi_plus_0"          # rpi_plus_0 (0% real, matching Plan 5) | pes_frem_matched (-0.55%/+0.35% real)
-  reformed_real_interest_rate: 0.00             # Default RPI + 0%
+  reformed_interest_mode: "rpi_plus_0"          # rpi_plus_0 (0% real, capped <=1.5%) | pes_frem_matched (-0.55%/+0.35% real)
+  reformed_real_interest_rate: 0.00             # Default RPI + 0% (strictly capped <= 1.5% real)
+  reformed_real_interest_cap: 0.015             # Statutory upper cap <= 1.5% real
   ref_frem_35_writeoff_years: 35
   ref_frem_40_writeoff_years: 40
   spa_at_entry_cap_age: 68                      # Legislated SPA 68 locked at course entry (no retrospective extension)
   spa_min_repayment_term_years: 10              # Floor max(10, 68 - srdd_age) for mature entrants
-  probate_exempt_ringfence_gbp: 15000.0
-  probate_marginal_recovery_cap: 0.20
   living_grant_food_care_gbp_yr: 2948.40        # £75.60/wk over 39 weeks
   living_grant_clothing_gbp_yr: 520.00          # Exchequer net cost of hybrid clothing grant
   living_grant_targeted_clinical_gbp_yr: 522.22 # Cohort average targeted clinical/childcare grant
@@ -121,14 +120,19 @@ student_finance_levers:
   student_earnings_shift_pct: 0.00              # Sensitivity perturbation lever
   student_principal_shift_gbp: 0.00             # Sensitivity perturbation lever
 
-# RP-2: Public Trust PBSA Capital Levers
+# RP-2: Public Trust PBSA Capital Levers (Strictly Non-CPO, 2026 QS Benchmarks)
 pbsa_levers:
   band_a_newbuild_beds: 800000
-  band_a_capex_per_bed_gbp: 78000.0
   band_b_retrofit_beds: 220000
-  band_b_capex_per_bed_gbp: 45500.0             # Blended 1.02m beds = £70,990/bed (~£71k/bed)
-  passivhaus_a_plus_capex_per_bed_gbp: 84000.0  # Passivhaus A+ sensitivity capex (newbuild)
-  passivhaus_retrofit_capex_per_bed_gbp: 58500.0
+  # Verified 2026 Quantity-Surveyor Non-CPO Pathways (zero commercial developer margin)
+  pathway_1a_low_rise_floor_land_gbp: 3600.0
+  pathway_1a_low_rise_floor_build_gbp: 67390.0            # £70,990/bed (5.52% YoC; <18m MMC peppercorn floor)
+  pathway_1b_surplus_public_land_gbp: 6200.0
+  pathway_1b_surplus_public_build_gbp: 75600.0            # £81,800/bed (4.79% YoC; v0.3.2 Lead: 80% Reg <18m + 20% Lon HRB)
+  pathway_4_open_market_land_gbp: 20800.0
+  pathway_4_open_market_build_gbp: 82200.0                # £103,000/bed (3.81% YoC; 80/20 voluntary brownfield sensitivity)
+  pathway_3_london_hrb_land_gbp: 42000.0
+  pathway_3_london_hrb_build_gbp: 113000.0                # £155,000/bed (2.53% YoC; standalone London HRB memo)
   rollout_years: 9
   lease_40wk_share: 0.65
   lease_52wk_share: 0.35

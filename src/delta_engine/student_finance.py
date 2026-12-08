@@ -1,21 +1,28 @@
-"""RP-2: Student Finance Cohort, DfE July 2026 Calibration, CAH2 Net TRAC & Probate Engine (v0.3.1).
+"""RP-2: Unified 14-Subject Bottom-Up LEO 2023-24 Student Finance Engine (v0.3.2).
 
-Implements:
-  - 75,000-borrower production Monte Carlo cohort (25,000/tier, 7,500/decile) with
-    UCAS 2025 UK-domiciled UG entrant SRDD age distribution (57.5% age 21-22,
-    21.4% age 23-24, 21.1% mature aged 25-52).
-  - ONE shared pre-drawn ONS Gompertz-Makeham borrower death-year vector (Common
-    Random Numbers) passed into ALL SIX arms (`Plan5_Baseline`, `Plan2_Baseline`,
-    `REF-FREM-35`, `REF-FREM-40`, `REF-FREM-SPA`, `REF-LIFELONG-PROBATE`):
-      * Statutory arms cancel debt at death with £0 estate recovery (UK SLC law).
-      * `REF-LIFELONG-PROBATE` triggers 20%-above-£15k net estate recovery at the
-        exact same borrower-year -> guarantees strict decile-by-decile dominance
-        `Probate <= REF-FREM-40 <= REF-FREM-35` across all 10 deciles.
-  - `REF-FREM-SPA` middle write-off arm: State Pension Age locked at course entry
-    (SPA 68 -> per-borrower term `max(10, 68 - srdd_age)`), plus fiscal saving vs
-    `REF-FREM-40` memo available for 55-67 preventative health co-investment.
-  - Table 3B (9 CAH2 Net TRAC groups) reconciled with Table 3 using `REF-FREM-40`
-    (40-yr, RPI, shared mortality) and the 68% living-away / 32% at-home mix.
+Architectural Upgrade (v0.3.2):
+  - Replaces the split 3-tier / 9-CAH2 structure with ONE unified bottom-up
+    75,000-borrower cohort (Common Random Numbers + one shared pre-drawn ONS
+    Gompertz-Makeham mortality vector with statutory £0 estate recovery at death).
+  - Stratified proportionally across 14 verified subject buckets summing identically
+    to 450,000 English FT UG entrants (splitting Engineering into 2A 3-yr BEng / 2B
+    4-yr MEng and Sciences into 4A 3-yr BSc / 4B 4-yr Integrated Master's via
+    mean-preserving LEO decompositions [Badge C/D]).
+  - Choice B (Lead): Priority/Clinical/STEM Direct University Teaching Grants
+    (£2.77bn/cohort) + 100% Full-TRAC Fees on Non-Priority Subjects -> £0.00
+    domestic teaching deficit across all 14 subjects (Fee + Uni Grant == TRAC).
+  - Permanently excludes Lifelong Probate (`REF-LIFELONG-PROBATE` removed).
+  - Evaluates the exact same 75,000 borrowers across:
+      * Table 3: 4-Step Cumulative Recommended Policy Ladder (Layers 0-3 + Plan 2 Memo)
+        with Total Core HE Public Subsidy (RAB + Uni Grants) & GraT / Non-GraT Incidence.
+      * Table 3A: Lifetime Earnings Deciles 1-10 (`Plan5_Baseline`, `REF-FREM-35`,
+        `REF-FREM-40` Lead, `REF-FREM-SPA` Upper Bound).
+      * Table 3B: Unified 14-Subject LEO & Net TRAC Matrix sliced directly from Layer 3
+        (`REF-FREM-40`) borrowers -> exact 0.00pp reconciliation to Table 3 Layer 3.
+      * Table 3C: Explored Alternatives & Sensitivities (`REF-FREM-SPA` Upper Bound +
+        ages 60+ preventative NHS/occupational health co-investment memo, `REF-FREM-35`,
+        `AWE` indexation, Choice A £4.06bn vs Choice C £2.77bn w/o non-priority grants,
+        and GraT/Non-GraT tax-mix sensitivity 42.9% / 46.5% / 51.2%).
 """
 
 from __future__ import annotations
@@ -34,180 +41,356 @@ from delta_engine.accounting import (
     pes_frem_discount_factors,
     pes_frem_rate_schedule,
 )
-from delta_engine.icr_core import (
-    CohortICRResult,
-    ProbateWaterfallSpec,
-    simulate_icr_cohort,
-)
+from delta_engine.icr_core import CohortICRResult, simulate_icr_cohort
 from delta_engine.schemas import DeltaConfigBundle, StudentReformArm
 
 
 # ==============================================================================
-# HECOS TIER PARAMETERS (CALIBRATED TO DfE JULY 2026 WITH STATUTORY MORTALITY ON)
+# UNIFIED 14-SUBJECT BOTTOM-UP PARAMETER MATRIX (450,000 ENGLISH FT UG ENTRANTS)
 # ==============================================================================
-# Weighted mean principals:
-#   Plan 5: 0.46*46200 + 0.22*44800 + 0.32*44006.25 = £45,190.00 (exact DfE July 2026)
-#   Plan 2: 0.46*53200 + 0.22*51600 + 0.32*50550.00 = £52,000.00 (exact DfE July 2026)
+# Verified December 2026 empirical parameters (DfE LEO 2023-24, KPMG RR1641 +6.5%
+# to 2026-27, OfS 2026.40/2026.36, HESA SB273).
+# Exact identity across ALL 14 rows: choice_b_fee + choice_b_uni_grant == trac_cost_2026_27
+# and choice_a_fee + choice_a_uni_grant == trac_cost_2026_27.
 
-HECOS_TIERS: Tuple[Dict[str, Any], ...] = (
+UNIFIED_14_SUBJECTS: Tuple[Dict[str, Any], ...] = (
     {
-        "tier_id": "Tier_1_STEM_Clinical",
-        "share": 0.46,
-        "start_salary_2026": 27_500.0 * 1.135,
-        "beta1_exp": 0.046,
-        "beta2_exp_sq": -0.00076,
-        "sigma_u": 0.52,
-        "sigma_e": 0.20,
-        "ar1_rho": 0.78,
-        "high_attach_emp": 0.91,
-        "low_attach_share": 0.26,
-        "low_attach_emp": 0.15,
-        "plan5_baseline_principal": 46_200.0,
-        "plan2_baseline_principal": 53_200.0,
-        "reform_principal": 36_800.0,
+        "code": "1",
+        "subject_group": "1. Medicine & Dentistry",
+        "funding_tier": "Priority Grant",
+        "share": 0.02600,
+        "entrants": 11_700,
+        "study_yrs": 5.0,
+        "trac_cost_gbp": 21_285.0,
+        "choice_b_fee_gbp": 13_750.0,
+        "choice_b_uni_grant_gbp": 7_535.0,
+        "choice_a_fee_gbp": 13_750.0,
+        "choice_a_uni_grant_gbp": 7_535.0,
+        "leo_yr1_gbp": 43_600.0,
+        "leo_yr5_gbp": 56_400.0,
+        "leo_yr10_gbp": 66_200.0,
+        "leo_yr5_iqr_gbp": 20_000.0,
+        "emp_rate": 0.924,
+        "late_sigma_boost": 0.00,
     },
     {
-        "tier_id": "Tier_2_SocSci_Law_Bus",
-        "share": 0.22,
-        "start_salary_2026": 24_800.0 * 1.135,
-        "beta1_exp": 0.043,
-        "beta2_exp_sq": -0.00072,
-        "sigma_u": 0.55,
-        "sigma_e": 0.20,
-        "ar1_rho": 0.78,
-        "high_attach_emp": 0.88,
-        "low_attach_share": 0.26,
-        "low_attach_emp": 0.15,
-        "plan5_baseline_principal": 44_800.0,
-        "plan2_baseline_principal": 51_600.0,
-        "reform_principal": 35_400.0,
+        "code": "2A",
+        "subject_group": "2A. Engineering & Tech — 3-Yr BEng/BSc",
+        "funding_tier": "Priority Grant",
+        "share": 0.04225,
+        "entrants": 19_012,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 15_440.0,
+        "choice_b_fee_gbp": 12_000.0,
+        "choice_b_uni_grant_gbp": 3_440.0,
+        "choice_a_fee_gbp": 12_000.0,
+        "choice_a_uni_grant_gbp": 3_440.0,
+        "leo_yr1_gbp": 31_100.0,
+        "leo_yr5_gbp": 42_300.0,
+        "leo_yr10_gbp": 50_300.0,
+        "leo_yr5_iqr_gbp": 19_500.0,
+        "emp_rate": 0.880,
+        "late_sigma_boost": 0.00,
     },
     {
-        "tier_id": "Tier_3_Arts_Hum_Edu",
-        "share": 0.32,
-        "start_salary_2026": 21_500.0 * 1.135,
-        "beta1_exp": 0.035,
-        "beta2_exp_sq": -0.00059,
-        "sigma_u": 0.51,
-        "sigma_e": 0.20,
-        "ar1_rho": 0.78,
-        "high_attach_emp": 0.84,
-        "low_attach_share": 0.26,
-        "low_attach_emp": 0.15,
-        "plan5_baseline_principal": 44_006.25,
-        "plan2_baseline_principal": 50_550.0,
-        "reform_principal": 33_800.0,
+        "code": "2B",
+        "subject_group": "2B. Engineering & Tech — 4-Yr MEng",
+        "funding_tier": "Priority Grant",
+        "share": 0.02275,
+        "entrants": 10_238,
+        "study_yrs": 4.0,
+        "trac_cost_gbp": 15_440.0,
+        "choice_b_fee_gbp": 12_000.0,
+        "choice_b_uni_grant_gbp": 3_440.0,
+        "choice_a_fee_gbp": 12_000.0,
+        "choice_a_uni_grant_gbp": 3_440.0,
+        "leo_yr1_gbp": 34_200.0,
+        "leo_yr5_gbp": 48_000.0,
+        "leo_yr10_gbp": 58_300.0,
+        "leo_yr5_iqr_gbp": 22_000.0,
+        "emp_rate": 0.920,
+        "late_sigma_boost": 0.02,
+    },
+    {
+        "code": "3",
+        "subject_group": "3. Computing",
+        "funding_tier": "Priority Grant",
+        "share": 0.06200,
+        "entrants": 27_900,
+        "study_yrs": 3.1,
+        "trac_cost_gbp": 11_980.0,
+        "choice_b_fee_gbp": 11_200.0,
+        "choice_b_uni_grant_gbp": 780.0,
+        "choice_a_fee_gbp": 11_200.0,
+        "choice_a_uni_grant_gbp": 780.0,
+        "leo_yr1_gbp": 29_300.0,
+        "leo_yr5_gbp": 39_900.0,
+        "leo_yr10_gbp": 46_800.0,
+        "leo_yr5_iqr_gbp": 27_100.0,
+        "emp_rate": 0.858,
+        "late_sigma_boost": 0.02,
+    },
+    {
+        "code": "4A",
+        "subject_group": "4A. Sciences & Biosciences — 3-Yr BSc",
+        "funding_tier": "Priority Grant",
+        "share": 0.10000,
+        "entrants": 45_000,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 14_750.0,
+        "choice_b_fee_gbp": 11_800.0,
+        "choice_b_uni_grant_gbp": 2_950.0,
+        "choice_a_fee_gbp": 11_800.0,
+        "choice_a_uni_grant_gbp": 2_950.0,
+        "leo_yr1_gbp": 25_300.0,
+        "leo_yr5_gbp": 35_000.0,
+        "leo_yr10_gbp": 42_500.0,
+        "leo_yr5_iqr_gbp": 18_000.0,
+        "emp_rate": 0.894,
+        "late_sigma_boost": 0.00,
+    },
+    {
+        "code": "4B",
+        "subject_group": "4B. Phys., Math & Nat. Sci. — 4-Yr Int. Master's",
+        "funding_tier": "Priority Grant",
+        "share": 0.02500,
+        "entrants": 11_250,
+        "study_yrs": 4.0,
+        "trac_cost_gbp": 14_750.0,
+        "choice_b_fee_gbp": 11_800.0,
+        "choice_b_uni_grant_gbp": 2_950.0,
+        "choice_a_fee_gbp": 11_800.0,
+        "choice_a_uni_grant_gbp": 2_950.0,
+        "leo_yr1_gbp": 31_300.0,
+        "leo_yr5_gbp": 46_000.0,
+        "leo_yr10_gbp": 57_500.0,
+        "leo_yr5_iqr_gbp": 26_000.0,
+        "emp_rate": 0.919,
+        "late_sigma_boost": 0.03,
+    },
+    {
+        "code": "5",
+        "subject_group": "5. Economics (Standalone)",
+        "funding_tier": "Full TRAC Fee",
+        "share": 0.02600,
+        "entrants": 11_700,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 11_555.0,
+        "choice_b_fee_gbp": 11_555.0,
+        "choice_b_uni_grant_gbp": 0.0,
+        "choice_a_fee_gbp": 10_800.0,
+        "choice_a_uni_grant_gbp": 755.0,
+        "leo_yr1_gbp": 30_700.0,
+        "leo_yr5_gbp": 51_200.0,
+        "leo_yr10_gbp": 71_400.0,
+        "leo_yr5_iqr_gbp": 32_900.0,
+        "emp_rate": 0.879,
+        "late_sigma_boost": 0.04,
+    },
+    {
+        "code": "6",
+        "subject_group": "6. Business & Management",
+        "funding_tier": "Full TRAC Fee",
+        "share": 0.15500,
+        "entrants": 69_750,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 11_770.0,
+        "choice_b_fee_gbp": 11_770.0,
+        "choice_b_uni_grant_gbp": 0.0,
+        "choice_a_fee_gbp": 10_800.0,
+        "choice_a_uni_grant_gbp": 970.0,
+        "leo_yr1_gbp": 26_000.0,
+        "leo_yr5_gbp": 35_100.0,
+        "leo_yr10_gbp": 42_100.0,
+        "leo_yr5_iqr_gbp": 21_900.0,
+        "emp_rate": 0.854,
+        "late_sigma_boost": 0.00,
+    },
+    {
+        "code": "7",
+        "subject_group": "7. Law",
+        "funding_tier": "Full TRAC Fee",
+        "share": 0.05600,
+        "entrants": 25_200,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 10_090.0,
+        "choice_b_fee_gbp": 10_090.0,
+        "choice_b_uni_grant_gbp": 0.0,
+        "choice_a_fee_gbp": 10_090.0,
+        "choice_a_uni_grant_gbp": 0.0,
+        "leo_yr1_gbp": 23_800.0,
+        "leo_yr5_gbp": 33_300.0,
+        "leo_yr10_gbp": 43_900.0,
+        "leo_yr5_iqr_gbp": 20_100.0,
+        "emp_rate": 0.875,
+        "late_sigma_boost": 0.10,  # Captures Law's sharp Yr5->Yr10 widening (P75 £66.6k vs P25 £29.6k)
+    },
+    {
+        "code": "8",
+        "subject_group": "8. Social Sciences & Psychology",
+        "funding_tier": "Full TRAC Fee",
+        "share": 0.13500,
+        "entrants": 60_750,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 11_660.0,
+        "choice_b_fee_gbp": 11_660.0,
+        "choice_b_uni_grant_gbp": 0.0,
+        "choice_a_fee_gbp": 10_500.0,
+        "choice_a_uni_grant_gbp": 1_160.0,
+        "leo_yr1_gbp": 23_600.0,
+        "leo_yr5_gbp": 31_100.0,
+        "leo_yr10_gbp": 35_000.0,
+        "leo_yr5_iqr_gbp": 13_700.0,
+        "emp_rate": 0.884,
+        "late_sigma_boost": 0.00,
+    },
+    {
+        "code": "9",
+        "subject_group": "9. Humanities, History & Languages",
+        "funding_tier": "Full TRAC Fee",
+        "share": 0.11500,
+        "entrants": 51_750,
+        "study_yrs": 3.1,
+        "trac_cost_gbp": 12_250.0,
+        "choice_b_fee_gbp": 12_250.0,
+        "choice_b_uni_grant_gbp": 0.0,
+        "choice_a_fee_gbp": 10_500.0,
+        "choice_a_uni_grant_gbp": 1_750.0,
+        "leo_yr1_gbp": 23_000.0,
+        "leo_yr5_gbp": 32_400.0,
+        "leo_yr10_gbp": 38_500.0,
+        "leo_yr5_iqr_gbp": 15_900.0,
+        "emp_rate": 0.872,
+        "late_sigma_boost": 0.00,
+    },
+    {
+        "code": "10",
+        "subject_group": "10. Creative Arts, Design & Perf. Arts",
+        "funding_tier": "Full TRAC Fee",
+        "share": 0.11500,
+        "entrants": 51_750,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 14_485.0,
+        "choice_b_fee_gbp": 14_485.0,
+        "choice_b_uni_grant_gbp": 0.0,
+        "choice_a_fee_gbp": 10_800.0,
+        "choice_a_uni_grant_gbp": 3_685.0,
+        "leo_yr1_gbp": 20_500.0,
+        "leo_yr5_gbp": 26_600.0,
+        "leo_yr10_gbp": 30_000.0,
+        "leo_yr5_iqr_gbp": 13_300.0,
+        "emp_rate": 0.858,
+        "late_sigma_boost": 0.00,
+    },
+    {
+        "code": "11",
+        "subject_group": "11. Nursing & Midwifery",
+        "funding_tier": "Protected NHS Grant",
+        "share": 0.06500,
+        "entrants": 29_250,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 13_470.0,
+        "choice_b_fee_gbp": 4_500.0,
+        "choice_b_uni_grant_gbp": 8_970.0,
+        "choice_a_fee_gbp": 4_500.0,
+        "choice_a_uni_grant_gbp": 8_970.0,
+        "leo_yr1_gbp": 34_000.0,
+        "leo_yr5_gbp": 37_300.0,
+        "leo_yr10_gbp": 38_400.0,
+        "leo_yr5_iqr_gbp": 16_200.0,
+        "emp_rate": 0.937,
+        "late_sigma_boost": -0.02,  # Compressed Agenda for Change career trajectory
+    },
+    {
+        "code": "12",
+        "subject_group": "12. Allied Health Professions (ex-Nursing)",
+        "funding_tier": "Protected NHS Grant",
+        "share": 0.05500,
+        "entrants": 24_750,
+        "study_yrs": 3.0,
+        "trac_cost_gbp": 13_685.0,
+        "choice_b_fee_gbp": 5_500.0,
+        "choice_b_uni_grant_gbp": 8_185.0,
+        "choice_a_fee_gbp": 5_500.0,
+        "choice_a_uni_grant_gbp": 8_185.0,
+        "leo_yr1_gbp": 27_500.0,
+        "leo_yr5_gbp": 37_600.0,
+        "leo_yr10_gbp": 40_500.0,
+        "leo_yr5_iqr_gbp": 18_600.0,
+        "emp_rate": 0.908,
+        "late_sigma_boost": 0.00,
     },
 )
 
-CAH2_NET_TRAC_GROUPS: Tuple[Dict[str, Any], ...] = (
-    {
-        "subject_group": "1. Dentistry (BDS)",
-        "tier_id": "Tier_1_STEM_Clinical",
-        "entrants": 1_200,
-        "duration_yrs": 5,
-        "gross_trac_gbp": 24_500.0,
-        "nhs_lsf_cofund_gbp": 4_200.0,
-        "ofs_hcca_grant_gbp": 6_500.0,
-        "net_trac_fee_loan_gbp": 13_800.0,
-        "earnings_mult": 1.48,
-    },
-    {
-        "subject_group": "2. Medicine (MBBS)",
-        "tier_id": "Tier_1_STEM_Clinical",
-        "entrants": 10_500,
-        "duration_yrs": 5,
-        "gross_trac_gbp": 24_000.0,
-        "nhs_lsf_cofund_gbp": 4_500.0,
-        "ofs_hcca_grant_gbp": 6_000.0,
-        "net_trac_fee_loan_gbp": 13_500.0,
-        "earnings_mult": 1.42,
-    },
-    {
-        "subject_group": "3. Lab STEM (4-Yr MEng/MSci)",
-        "tier_id": "Tier_1_STEM_Clinical",
-        "entrants": 35_000,
-        "duration_yrs": 4,
-        "gross_trac_gbp": 14_800.0,
-        "nhs_lsf_cofund_gbp": 0.0,
-        "ofs_hcca_grant_gbp": 2_800.0,
-        "net_trac_fee_loan_gbp": 12_000.0,
-        "earnings_mult": 1.18,
-    },
-    {
-        "subject_group": "4. Lab STEM (3-Yr BSc)",
-        "tier_id": "Tier_1_STEM_Clinical",
-        "entrants": 110_000,
-        "duration_yrs": 3,
-        "gross_trac_gbp": 14_800.0,
-        "nhs_lsf_cofund_gbp": 0.0,
-        "ofs_hcca_grant_gbp": 2_800.0,
-        "net_trac_fee_loan_gbp": 12_000.0,
-        "earnings_mult": 1.04,
-    },
-    {
-        "subject_group": "5. Creative & Studio Arts",
-        "tier_id": "Tier_3_Arts_Hum_Edu",
-        "entrants": 63_300,
-        "duration_yrs": 3,
-        "gross_trac_gbp": 12_500.0,
-        "nhs_lsf_cofund_gbp": 0.0,
-        "ofs_hcca_grant_gbp": 2_000.0,
-        "net_trac_fee_loan_gbp": 10_500.0,
-        "earnings_mult": 0.86,
-    },
-    {
-        "subject_group": "6. Social Sciences, Bus. & Law",
-        "tier_id": "Tier_2_SocSci_Law_Bus",
-        "entrants": 95_000,
-        "duration_yrs": 3,
-        "gross_trac_gbp": 10_200.0,
-        "nhs_lsf_cofund_gbp": 0.0,
-        "ofs_hcca_grant_gbp": 0.0,
-        "net_trac_fee_loan_gbp": 10_200.0,
-        "earnings_mult": 1.05,
-    },
-    {
-        "subject_group": "7. Humanities & Languages",
-        "tier_id": "Tier_3_Arts_Hum_Edu",
-        "entrants": 85_000,
-        "duration_yrs": 3,
-        "gross_trac_gbp": 9_800.0,
-        "nhs_lsf_cofund_gbp": 0.0,
-        "ofs_hcca_grant_gbp": 0.0,
-        "net_trac_fee_loan_gbp": 9_800.0,
-        "earnings_mult": 0.98,
-    },
-    {
-        "subject_group": "8. Allied Health (AHP BSc)",
-        "tier_id": "Tier_1_STEM_Clinical",
-        "entrants": 22_000,
-        "duration_yrs": 3,
-        "gross_trac_gbp": 13_000.0,
-        "nhs_lsf_cofund_gbp": 5_000.0,
-        "ofs_hcca_grant_gbp": 3_500.0,
-        "net_trac_fee_loan_gbp": 4_500.0,
-        "earnings_mult": 0.92,
-    },
-    {
-        "subject_group": "9. Nursing & Midwifery (BSc)",
-        "tier_id": "Tier_1_STEM_Clinical",
-        "entrants": 28_000,
-        "duration_yrs": 3,
-        "gross_trac_gbp": 13_500.0,
-        "nhs_lsf_cofund_gbp": 5_500.0,
-        "ofs_hcca_grant_gbp": 3_500.0,
-        "net_trac_fee_loan_gbp": 4_500.0,
-        "earnings_mult": 0.88,
-    },
-)
+# Verified accommodation & take-up parameters
+LIVING_AWAY_SHARE: float = 0.68
+LIVING_HOME_SHARE: float = 0.32
+PBSA_LIVING_AWAY_NON_TUITION_ANNUAL_GBP: float = 5_391.60  # Blended 40-wk PBSA rent (83.8% £5,100 + 16.2% £6,900)
+PBSA_LIVING_HOME_NON_TUITION_ANNUAL_GBP: float = 1_685.00  # Commuter transport + equipment (£0 PBSA rent)
+EMPIRICAL_TAKEUP_COMPLETION_FACTOR: float = 0.785          # Bridges statutory max to DfE/SFE cohort mean borrowing
 
-# CAH2 Table 3B Living-Away (68%) vs Living-At-Home (32%) & Empirical Take-Up Reconciliation
-CAH2_LIVING_AWAY_SHARE: float = 0.68
-CAH2_LIVING_HOME_SHARE: float = 0.32
-CAH2_LIVING_AWAY_NON_TUITION_ANNUAL_GBP: float = 5_200.0   # PBSA rent + away supp loan
-CAH2_LIVING_HOME_NON_TUITION_ANNUAL_GBP: float = 1_685.0   # Commuter transport + equipment (£0 PBSA rent)
-CAH2_EMPIRICAL_TAKEUP_COMPLETION_FACTOR: float = 0.785     # Bridges statutory max to DfE/SFE cohort mean (partial loans/drop-outs)
+# Uniform DfE July 2026 lifecycle calibration anchors (bridges LEO sustained-employment medians
+# to DfE's full SLC borrower pool incl. part-year/career-break/overseas borrowers)
+LEO_2023_TO_2026_SCALAR: float = 0.880
+BASE_LOW_ATTACH_SHARE: float = 0.275
+DISPERSION_LIFECYCLE_SCALE: float = 1.28
+
+
+def _allocate_stratified_counts(total_n: int) -> List[int]:
+    """Allocate `total_n` borrowers proportionally across the 14 subjects (largest-remainder)."""
+    exact = [total_n * float(s["share"]) for s in UNIFIED_14_SUBJECTS]
+    floors = [int(math.floor(x)) for x in exact]
+    remainder = total_n - sum(floors)
+    order = sorted(range(len(exact)), key=lambda i: exact[i] - floors[i], reverse=True)
+    for i in range(remainder):
+        floors[order[i]] += 1
+    return floors
+
+
+def _sigma_from_leo_iqr(median_yr5: float, iqr_yr5: float) -> float:
+    """Exact lognormal standard deviation from empirical LEO Year 5 Median & IQR.
+
+    For Y ~ LogNormal(mu, sigma^2): IQR / Median = 2 * sinh(0.67449 * sigma).
+    """
+    ratio = max(0.05, iqr_yr5 / (2.0 * max(1.0, median_yr5)))
+    return float(math.asinh(ratio) / 0.67449)
+
+
+def _subject_career_log_profile(
+    leo_yr1: float,
+    leo_yr5: float,
+    leo_yr10: float,
+    horizon_years: int,
+    real_awe_growth: float,
+    macro_scalar: float,
+) -> np.ndarray:
+    """Build smooth, concave log-earnings career trajectory anchored identically to LEO Yr1, Yr5, Yr10."""
+    t_arr = np.arange(1, horizon_years + 1, dtype=np.float64)
+    l1 = math.log(leo_yr1 * macro_scalar)
+    l5 = math.log(leo_yr5 * macro_scalar)
+    l10 = math.log(leo_yr10 * macro_scalar)
+
+    # Annualised cross-sectional progression rates
+    g5_10 = max(0.002, (l10 - l5) / 5.0)
+    # Decelerating post-Year-10 career progression (capped for flat NHS bands vs steep Econ/Law/Med)
+    post10_rate = min(0.028, 0.55 * g5_10)
+
+    prof = np.empty(horizon_years, dtype=np.float64)
+    for idx, t in enumerate(t_arr):
+        if t <= 5.0:
+            # Concave power curve from Yr1 to Yr5 (exact at t=1 and t=5)
+            frac = ((t - 1.0) / 4.0) ** 0.80
+            base_l = l1 + (l5 - l1) * frac
+        elif t <= 10.0:
+            frac = ((t - 5.0) / 5.0) ** 0.90
+            base_l = l5 + (l10 - l5) * frac
+        else:
+            # Career experience saturates gradually around 25-30 yrs post-SRDD
+            dt = min(t - 10.0, 32.0)
+            base_l = l10 + post10_rate * 14.0 * (1.0 - math.exp(-dt / 14.0))
+        # Add economy-wide real AWE growth across calendar years
+        prof[idx] = base_l + real_awe_growth * (t - 1.0)
+    return prof
 
 
 def ons_uk_mortality_hazard_for_age(ages: np.ndarray) -> np.ndarray:
@@ -217,24 +400,18 @@ def ons_uk_mortality_hazard_for_age(ages: np.ndarray) -> np.ndarray:
     return np.where(ages >= 95.0, 1.0, q)
 
 
-def ons_uk_mortality_hazard_schedule(
-    start_age: int = 22,
-    horizon_years: int = 73,
+def _draw_ucas_2025_srdd_ages(
+    n_borrowers: int,
+    study_yrs: float,
+    rng: np.random.Generator,
 ) -> np.ndarray:
-    """ONS UK National Life Tables Gompertz-Makeham age-specific mortality hazard q_x."""
-    ages = np.arange(start_age, start_age + horizon_years, dtype=np.float64)
-    q = ons_uk_mortality_hazard_for_age(ages)
-    q[-1] = 1.0
-    return q
+    """Draw borrower SRDD ages anchored to UCAS 2025 UK-domiciled FT UG acceptances.
 
-
-def _draw_ucas_2025_srdd_ages(n_borrowers: int, rng: np.random.Generator) -> np.ndarray:
-    """Draw borrower SRDD ages anchored to UCAS 2025 UK-domiciled full-time UG acceptances.
-
-    - 57.5%: age 21-22 (18 at course entry)
-    - 21.4%: age 23-24 (19-20 at course entry)
-    - 21.1%: mature entrants aged 25-52 (21+ at course entry, right-skewed)
+    - 57.5%: age 21-22 (18 at entry, + extra study yrs above 3)
+    - 21.4%: age 23-24 (19-20 at entry)
+    - 21.1%: mature entrants aged 25-52 (21+ at entry, right-skewed)
     """
+    extra_yrs = int(round(max(0.0, study_yrs - 3.0)))
     u = rng.uniform(0.0, 1.0, size=n_borrowers)
     ages = np.empty(n_borrowers, dtype=np.int32)
 
@@ -242,13 +419,12 @@ def _draw_ucas_2025_srdd_ages(n_borrowers: int, rng: np.random.Generator) -> np.
     m_mid = (u >= 0.575) & (u < 0.789)
     m_mature = u >= 0.789
 
-    ages[m_young] = rng.choice(np.array([21, 22], dtype=np.int32), size=int(np.sum(m_young)))
-    ages[m_mid] = rng.choice(np.array([23, 24], dtype=np.int32), size=int(np.sum(m_mid)))
+    ages[m_young] = rng.choice(np.array([21, 22], dtype=np.int32), size=int(np.sum(m_young))) + extra_yrs
+    ages[m_mid] = rng.choice(np.array([23, 24], dtype=np.int32), size=int(np.sum(m_mid))) + extra_yrs
 
-    # Right-skewed mature age distribution across [25..52] (median ~30, tail to 52)
     n_mat = int(np.sum(m_mature))
     mature_offset = np.floor(rng.exponential(scale=7.5, size=n_mat)).astype(np.int32)
-    ages[m_mature] = np.clip(25 + mature_offset, 25, 52)
+    ages[m_mature] = np.clip(25 + extra_yrs + mature_offset, 25, 54)
     return ages
 
 
@@ -257,10 +433,7 @@ def _draw_shared_death_years(
     horizon_years: int,
     rng: np.random.Generator,
 ) -> np.ndarray:
-    """Pre-draw ONE shared 1-indexed death year per borrower from ONS Gompertz-Makeham mortality.
-
-    Shared across ALL student-finance arms via Common Random Numbers (CRN).
-    """
+    """Pre-draw ONE shared 1-indexed death year per borrower from ONS Gompertz-Makeham mortality."""
     n_borrowers = len(srdd_ages)
     death_year = np.full(n_borrowers, horizon_years, dtype=np.int32)
     alive = np.ones(n_borrowers, dtype=bool)
@@ -277,109 +450,147 @@ def _draw_shared_death_years(
     return death_year
 
 
-def _generate_graduate_cohort_earnings(
-    n_per_tier: int,
-    working_years: int,
-    total_horizon_years: int,
+def _generate_unified_14_subject_cohort(
+    total_n: int,
+    horizon_years: int,
     real_awe_growth: float,
     earnings_shift_pct: float,
     spa_cap_age: int,
+    plan5_target_mean_principal: float,
+    plan2_target_mean_principal: float,
+    statutory_2026_fee: float,
     rng: np.random.Generator,
 ) -> Dict[str, Any]:
-    """Generate pooled graduate earnings, UCAS 2025 SRDD ages, estates & shared CRN mortality."""
-    years_full = np.arange(1, total_horizon_years + 1, dtype=np.float64)
-    t_idx_mat = np.arange(total_horizon_years, dtype=np.float64).reshape(1, total_horizon_years)
+    """Generate ONE unified bottom-up 14-subject cohort with CRN earnings, ages, mortality & principals."""
+    counts = _allocate_stratified_counts(total_n)
+    t_idx_mat = np.arange(horizon_years, dtype=np.float64).reshape(1, horizon_years)
+    mean_non_emp = 1.0 - 0.881  # Cohort mean non-sustained-employment rate (11.9%)
 
     earnings_list: List[np.ndarray] = []
-    estate_list: List[np.ndarray] = []
-    tier_idx_list: List[np.ndarray] = []
+    subj_idx_list: List[np.ndarray] = []
     weights_list: List[np.ndarray] = []
-    p5_prin_list: List[np.ndarray] = []
-    p2_prin_list: List[np.ndarray] = []
-    ref_prin_list: List[np.ndarray] = []
     srdd_age_list: List[np.ndarray] = []
     death_year_list: List[np.ndarray] = []
 
-    for idx, tspec in enumerate(HECOS_TIERS):
-        srdd_ages = _draw_ucas_2025_srdd_ages(n_per_tier, rng)
-        death_years = _draw_shared_death_years(srdd_ages, total_horizon_years, rng)
+    p_l0_raw_list: List[np.ndarray] = []
+    p_l1_pbsa_list: List[np.ndarray] = []
+    p_l2_choice_b_list: List[np.ndarray] = []
+    p_choice_a_list: List[np.ndarray] = []
 
-        u_i = rng.normal(
-            loc=-0.5 * (tspec["sigma_u"] ** 2),
-            scale=tspec["sigma_u"],
-            size=(n_per_tier, 1),
-        )
-        e_it = np.zeros((n_per_tier, total_horizon_years), dtype=np.float64)
-        rho = tspec["ar1_rho"]
-        sigma_e = tspec["sigma_e"]
-        e_it[:, 0] = rng.normal(0.0, sigma_e, size=n_per_tier)
+    for s_idx, spec in enumerate(UNIFIED_14_SUBJECTS):
+        n_s = counts[s_idx]
+        dur = float(spec["study_yrs"])
+        srdd_ages = _draw_ucas_2025_srdd_ages(n_s, dur, rng)
+        death_years = _draw_shared_death_years(srdd_ages, horizon_years, rng)
+
+        # Subject-specific log-earnings dispersion derived directly from LEO Yr5 IQR
+        sigma_leo = _sigma_from_leo_iqr(float(spec["leo_yr5_gbp"]), float(spec["leo_yr5_iqr_gbp"]))
+        sigma_total = max(0.24, sigma_leo * DISPERSION_LIFECYCLE_SCALE)
+        sigma_u = math.sqrt(0.82) * sigma_total
+        sigma_e = math.sqrt(0.18) * sigma_total
+        rho = 0.78
+
+        u_i = rng.normal(loc=0.0, scale=sigma_u, size=(n_s, 1))
+        e_it = np.zeros((n_s, horizon_years), dtype=np.float64)
+        e_it[:, 0] = rng.normal(0.0, sigma_e, size=n_s)
         innov_sd = sigma_e * math.sqrt(max(0.0, 1.0 - rho**2))
-        for t in range(1, total_horizon_years):
-            e_it[:, t] = rho * e_it[:, t - 1] + rng.normal(0.0, innov_sd, size=n_per_tier)
+        for t in range(1, horizon_years):
+            e_it[:, t] = rho * e_it[:, t - 1] + rng.normal(0.0, innov_sd, size=n_s)
 
-        # Experience profile capped around 45 yrs of career experience so ages 65-68 stay realistic
-        exp_yrs = np.minimum(years_full, 46.0)
-        alpha_0 = math.log(tspec["start_salary_2026"])
-        exp_prof = (
-            alpha_0
-            + tspec["beta1_exp"] * exp_yrs
-            + tspec["beta2_exp_sq"] * (exp_yrs**2)
-            + (real_awe_growth * (years_full - 1.0))
+        # Career-age dispersion ramp (captures Law's steep Yr5->Yr10 widening vs Nursing AfC compression)
+        late_boost = float(spec["late_sigma_boost"])
+        if abs(late_boost) > 1e-9:
+            ramp = np.clip((t_idx_mat - 4.0) / 8.0, 0.0, 1.0)
+            u_scale_t = 1.0 + (late_boost / max(0.15, sigma_u)) * ramp
+        else:
+            u_scale_t = 1.0
+
+        log_prof = _subject_career_log_profile(
+            leo_yr1=float(spec["leo_yr1_gbp"]),
+            leo_yr5=float(spec["leo_yr5_gbp"]),
+            leo_yr10=float(spec["leo_yr10_gbp"]),
+            horizon_years=horizon_years,
+            real_awe_growth=real_awe_growth,
+            macro_scalar=LEO_2023_TO_2026_SCALAR,
         )
-        raw_work_earn = np.exp(exp_prof.reshape(1, total_horizon_years) + u_i + e_it) * (1.0 + earnings_shift_pct)
+        # Note: exp(log_prof) is the exact median of lognormal when E[u_i + e_it] == 0!
+        raw_work_earn = np.exp(log_prof.reshape(1, horizon_years) + u_i * u_scale_t + e_it) * (
+            1.0 + earnings_shift_pct
+        )
 
-        is_low_att = rng.uniform(0.0, 1.0, size=(n_per_tier, 1)) < tspec["low_attach_share"]
+        # Employment attachment anchored to empirical LEO Yr5 sustained emp/study rate
+        subj_emp = float(spec["emp_rate"])
+        rel_non_emp = (1.0 - subj_emp) / mean_non_emp
+        low_att_share = float(np.clip(BASE_LOW_ATTACH_SHARE * (0.70 + 0.30 * rel_non_emp), 0.14, 0.33))
+        is_low_att = rng.uniform(0.0, 1.0, size=(n_s, 1)) < low_att_share
         emp_p = np.where(
             is_low_att,
-            np.clip(rng.normal(tspec["low_attach_emp"], 0.07, size=(n_per_tier, 1)), 0.03, 0.42),
-            np.clip(tspec["high_attach_emp"] + 0.05 * u_i, 0.68, 0.98),
+            np.clip(rng.normal(0.16, 0.07, size=(n_s, 1)), 0.03, 0.42),
+            np.clip(subj_emp + 0.04 * (u_i / max(0.20, sigma_u)), 0.70, 0.99),
         )
-        emp_mask = rng.uniform(0.0, 1.0, size=(n_per_tier, total_horizon_years)) < emp_p
+        emp_mask = rng.uniform(0.0, 1.0, size=(n_s, horizon_years)) < emp_p
         work_earn_full = raw_work_earn * emp_mask
 
-        # Borrower transitions from working earnings to retirement pension at SPA (age 68, min 10 working yrs)
-        age_mat = srdd_ages.reshape(-1, 1).astype(np.float64) + t_idx_mat
+        # Retirement transition at State Pension Age (age 68, minimum 10 working years)
         ret_start_yr = np.maximum(10, spa_cap_age - srdd_ages)
         is_retired = (t_idx_mat + 1.0) > ret_start_yr.reshape(-1, 1)
-
-        # Compute late-career average over years 30..40 of simulated career for pension replacement
-        late_career_avg = np.mean(work_earn_full[:, 28:38], axis=1, keepdims=True)
+        late_career_avg = np.mean(work_earn_full[:, 25:35], axis=1, keepdims=True)
         pension_annual = np.clip(11_900.0 + 0.35 * late_career_avg, 11_900.0, 95_000.0)
         full_earn = np.where(is_retired, pension_annual, work_earn_full)
 
-        # First-principles net real estate value trajectory correlated with lifetime earnings
-        cum_earn = np.cumsum(full_earn, axis=1)
-        wealth_factor = np.clip(
-            rng.lognormal(mean=math.log(0.11), sigma=0.65, size=(n_per_tier, 1)),
-            0.0,
-            0.60,
-        )
-        late_life_drawdown = np.where(age_mat > 80.0, np.maximum(0.55, 1.0 - 0.025 * (age_mat - 80.0)), 1.0)
-        estates = np.maximum(0.0, cum_earn * wealth_factor * late_life_drawdown)
+        # Shared borrower accommodation draw (68% living away / 32% living at home) & empirical take-up
+        is_away = rng.uniform(0.0, 1.0, size=n_s) < LIVING_AWAY_SHARE
+        takeup_noise = np.clip(rng.normal(1.0, 0.15, size=n_s), 0.55, 1.35)
+        takeup_noise = takeup_noise / float(np.mean(takeup_noise))
+        eff_takeup = EMPIRICAL_TAKEUP_COMPLETION_FACTOR * takeup_noise
 
-        p_noise = np.clip(rng.normal(1.0, 0.16, size=n_per_tier), 0.55, 1.45)
-        p_noise = p_noise / float(np.mean(p_noise))
+        # Layer 0 (Current Law Plan 5): £9,790 fee + status-quo private-rent maintenance borrowing
+        sq_non_tuition = np.where(is_away, 9_800.0, 6_700.0)
+        p_l0_raw = dur * (statutory_2026_fee + sq_non_tuition) * eff_takeup
+
+        # Layer 1 (+ Statutory Public Trust PBSA Only): £9,790 fee + capped PBSA rent / commuter loan
+        pbsa_non_tuition = np.where(
+            is_away,
+            PBSA_LIVING_AWAY_NON_TUITION_ANNUAL_GBP,
+            PBSA_LIVING_HOME_NON_TUITION_ANNUAL_GBP,
+        )
+        p_l1_pbsa = dur * (statutory_2026_fee + pbsa_non_tuition) * eff_takeup
+
+        # Layer 2 & Layer 3 (+ Choice B Net TRAC Fees & Priority/Clinical/STEM Grants)
+        p_l2_choice_b = dur * (float(spec["choice_b_fee_gbp"]) + pbsa_non_tuition) * eff_takeup
+
+        # Sensitivity: Choice A / Choice C capped non-priority fee schedule
+        p_choice_a = dur * (float(spec["choice_a_fee_gbp"]) + pbsa_non_tuition) * eff_takeup
 
         earnings_list.append(full_earn)
-        estate_list.append(estates)
-        tier_idx_list.append(np.full(n_per_tier, idx, dtype=np.int32))
-        weights_list.append(np.full(n_per_tier, tspec["share"] / n_per_tier, dtype=np.float64))
-        p5_prin_list.append(tspec["plan5_baseline_principal"] * p_noise)
-        p2_prin_list.append(tspec["plan2_baseline_principal"] * p_noise)
-        ref_prin_list.append(tspec["reform_principal"] * p_noise)
+        subj_idx_list.append(np.full(n_s, s_idx, dtype=np.int32))
+        weights_list.append(np.full(n_s, float(spec["share"]) / float(n_s), dtype=np.float64))
         srdd_age_list.append(srdd_ages)
         death_year_list.append(death_years)
 
+        p_l0_raw_list.append(p_l0_raw)
+        p_l1_pbsa_list.append(p_l1_pbsa)
+        p_l2_choice_b_list.append(p_l2_choice_b)
+        p_choice_a_list.append(p_choice_a)
+
+    weights = np.concatenate(weights_list)
+    p_l0_raw_all = np.concatenate(p_l0_raw_list)
+    # Normalise Layer 0 Plan 5 to exact DfE July 2026 £45,190 weighted mean principal (preserving exact subject/duration ratios)
+    l0_scale = plan5_target_mean_principal / float(np.sum(weights * p_l0_raw_all))
+    plan5_principals = p_l0_raw_all * l0_scale
+    plan2_principals = plan5_principals * (plan2_target_mean_principal / plan5_target_mean_principal)
+
     return {
         "earnings": np.vstack(earnings_list),
-        "estates": np.vstack(estate_list),
-        "tier_idx": np.concatenate(tier_idx_list),
-        "weights": np.concatenate(weights_list),
-        "plan5_principals": np.concatenate(p5_prin_list),
-        "plan2_principals": np.concatenate(p2_prin_list),
-        "reform_principals": np.concatenate(ref_prin_list),
+        "subject_idx": np.concatenate(subj_idx_list),
+        "weights": weights,
         "srdd_ages": np.concatenate(srdd_age_list),
         "death_years": np.concatenate(death_year_list),
+        "plan5_principals": plan5_principals,
+        "plan2_principals": plan2_principals,
+        "layer1_pbsa_principals": np.concatenate(p_l1_pbsa_list),
+        "layer2_choice_b_principals": np.concatenate(p_l2_choice_b_list),
+        "choice_a_principals": np.concatenate(p_choice_a_list),
     }
 
 
@@ -410,7 +621,7 @@ def compute_student_utilities_and_grants(
     cfg: DeltaConfigBundle,
     pbsa_beds_active: float = 180_000.0,
 ) -> Dict[str, float]:
-    """Compute student 3-way tenure 19°C EPC utilities & direct living grant outlays."""
+    """Compute student 3-way tenure 19C EPC utilities & direct living grant outlays."""
     sf_base = cfg.baselines["student_finance_baseline"]
     sf_levers = cfg.scenarios["student_finance_levers"]
     uc_base = cfg.baselines["universal_credit_baseline"]
@@ -448,13 +659,13 @@ def compute_student_utilities_and_grants(
         tel = 96.0
         t2_net_weighted += w * (energy + water + tel) * ccs_mult
 
-    pbsa_spec = cfg.scenarios["simulation_controls"]["active_pbsa_spec"]
-    pbsa_kwh_m2 = 15.0 if pbsa_spec == "passivhaus_a_plus" else 47.6
+    # Non-CPO Band A/B PBSA thermal spec (47.6 kWh/m2/yr)
+    pbsa_kwh_m2 = 47.6
     useful_t3 = 18.67 * pbsa_kwh_m2
     energy_t3 = (useful_t3 / 3.00 + 550.0) * elec_rate + (elec_sc / 6.0)
     t3_net = (energy_t3 + 95.0 + 48.0 + 96.0) * ccs_mult
 
-    parental_beds = 0.32 * n_students
+    parental_beds = LIVING_HOME_SHARE * n_students
     pbsa_beds = min(n_students - parental_beds, pbsa_beds_active)
     prs_beds = max(0.0, n_students - parental_beds - pbsa_beds)
 
@@ -483,7 +694,7 @@ def compute_student_utilities_and_grants(
 
 
 # ==============================================================================
-# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.3.1)
+# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.3.2)
 # ==============================================================================
 
 @dataclass(frozen=True)
@@ -492,9 +703,12 @@ class StudentFinanceResult:
     plan2_baseline: CohortICRResult
     arms: Dict[str, CohortICRResult]
     arms_summary_df: pd.DataFrame
-    deciles_df: pd.DataFrame
-    cah2_df: pd.DataFrame
-    cah2_reconciliation: Dict[str, float]
+    waterfall_df: pd.DataFrame          # Table 3: 4-Step Cumulative Policy Ladder + Plan 2 Memo
+    deciles_df: pd.DataFrame            # Table 3A: Lifetime Earnings Deciles 1-10 (NO Probate)
+    subjects_14_df: pd.DataFrame        # Table 3B: Unified 14-Subject LEO & Net TRAC Matrix
+    sensitivities_3c_df: pd.DataFrame   # Table 3C: Explored Alternatives & Sensitivities
+    subject_reconciliation: Dict[str, float]
+    grat_incidence_summary: Dict[str, float]
     utilities_and_grants: Dict[str, float]
     n_total_simulated_graduates: int
     # DfE July 2026 calibration checkpoints
@@ -505,9 +719,16 @@ class StudentFinanceResult:
     plan5_decile1_mean_repayment_gbp: float
     plan2_weighted_mean_principal_gbp: float
     plan2_weighted_rab_ifrs9: float
-    # REF-FREM-SPA health co-investment memo
+    # Direct University Teaching Grants & Clinical Zero-Double-Counting Ledgers
+    status_quo_ofs_spg_cohort_bn: float
+    choice_b_uni_grants_cohort_bn: float
+    choice_a_uni_grants_cohort_bn: float
+    incremental_uni_grants_bn: float
+    nhs_lsf_student_grants_cohort_bn: float
+    dhsc_clinical_tariffs_cohort_bn: float
+    # REF-FREM-SPA Upper-Bound Sensitivity Memo (ages 60+ preventative health co-investment)
     ref_frem_spa_saving_vs_40_bn: float
-    # Active reform arm metrics
+    # Active reform arm metrics feeding Table 1
     active_arm_name: StudentReformArm
     active_arm_rab_ifrs9: float
     active_arm_social_cba_npv_gap_stpr: float
@@ -522,55 +743,129 @@ class StudentFinanceResult:
     net_student_finance_psnb_bn: float
 
 
+def _score_waterfall_row(
+    layer_id: str,
+    layer_label: str,
+    res: CohortICRResult,
+    weights: np.ndarray,
+    entering_cohort: int,
+    direct_uni_grants_bn: float,
+    alpha_gen: float,
+    non_grat_adults: float,
+    trac_deficit_note: str,
+) -> Dict[str, Any]:
+    """Build one row of Table 3 (Cumulative Policy Ladder + Total Public Subsidy & GraT/Non-GraT)."""
+    mean_debt = float(np.sum(weights * res.borrower_principals_gbp))
+    rab_pes = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["pes_frem_budgeting"], weights)
+    cba_stpr = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["social_cba_stpr_memo"], weights)
+    wo_share = float(np.sum(weights * res.borrower_writeoff_flag))
+    full_repay = 1.0 - wo_share
+
+    loan_outlay_bn = mean_debt * entering_cohort / 1e9
+    rab_outlay_bn = loan_outlay_bn * rab_pes
+    direct_grad_pv_repay_bn = loan_outlay_bn - rab_outlay_bn
+    total_core_subsidy_bn = rab_outlay_bn + direct_uni_grants_bn
+    total_core_resource_bn = loan_outlay_bn + direct_uni_grants_bn
+
+    non_grat_share = 1.0 - alpha_gen
+    grad_funded_bn = direct_grad_pv_repay_bn + alpha_gen * total_core_subsidy_bn
+    grad_funded_share_pct = 100.0 * grad_funded_bn / max(1e-9, total_core_resource_bn)
+    static_non_grat_bill_bn = non_grat_share * total_core_subsidy_bn
+    static_non_grat_per_adult_gbp = (static_non_grat_bill_bn * 1e9) / non_grat_adults
+
+    return {
+        "layer_id": layer_id,
+        "policy_layer": layer_label,
+        "mean_debt_gbp": mean_debt,
+        "rab_pes_frem_pct": rab_pes * 100.0,
+        "rab_pes_frem": rab_pes,
+        "full_repayment_pct": full_repay * 100.0,
+        "writeoff_pct": wo_share * 100.0,
+        "cohort_loan_outlay_bn": loan_outlay_bn,
+        "cohort_rab_outlay_bn": rab_outlay_bn,
+        "direct_uni_teaching_grants_bn": direct_uni_grants_bn,
+        "total_core_he_subsidy_bn": total_core_subsidy_bn,
+        "graduate_funded_share_pct": grad_funded_share_pct,
+        "static_non_grat_tax_bill_bn": static_non_grat_bill_bn,
+        "static_non_grat_per_adult_gbp": static_non_grat_per_adult_gbp,
+        "social_cba_stpr_memo_pct": cba_stpr * 100.0,
+        "trac_deficit_note": trac_deficit_note,
+    }
+
+
 def run_student_finance_engine(
     cfg: DeltaConfigBundle,
-    n_per_tier: Optional[int] = None,
+    n_total: Optional[int] = None,
     pbsa_beds_active: float = 180_000.0,
 ) -> StudentFinanceResult:
-    """Execute full RP-2 Student Finance simulation with shared CRN mortality across all 6 arms."""
+    """Execute unified 14-subject bottom-up RP-2 Student Finance simulation (v0.3.2)."""
     sf_base = cfg.baselines["student_finance_baseline"]
     sf_levers = cfg.scenarios["student_finance_levers"]
     sim_ctrl = cfg.scenarios["simulation_controls"]
+    grat_box = sf_base["grat_incidence_box"]
 
-    n_sim = n_per_tier if n_per_tier is not None else int(sim_ctrl["n_graduates_per_tier"])
-    working_years = int(sf_base["cohort_simulation_years"]["value"])  # 43 years
-    lifelong_years = 73  # Up to age 95
+    total_n = n_total if n_total is not None else int(sim_ctrl.get("n_total_graduates", 75_000))
+    working_years = int(sf_base["cohort_simulation_years"]["value"])  # 43 yrs
+    spa_horizon_years = 58  # Sufficient for SPA 68 across ages 21-54 (max term = 47 yrs)
     real_awe = float(cfg.baselines["macro_and_rates"]["real_awe_growth"]["value"])
-    entering_cohort = int(sf_base["annual_entering_ug_cohort"]["value"])
+    entering_cohort = int(sf_base["annual_entering_ug_cohort"]["value"])  # 450,000
     ons_mode = sim_ctrl["ons_loan_classification_mode"]
     active_arm: StudentReformArm = sim_ctrl["active_student_arm"]
     spa_cap_age = int(sf_levers.get("spa_at_entry_cap_age", 68))
     spa_min_term = int(sf_levers.get("spa_min_repayment_term_years", 10))
 
-    rng = np.random.default_rng(int(sim_ctrl["rng_seed"]) + 202)
-    cohort_data = _generate_graduate_cohort_earnings(
-        n_per_tier=n_sim,
-        working_years=working_years,
-        total_horizon_years=lifelong_years,
+    # Exact cohort-level Direct University Teaching Grants across all 14 subjects
+    choice_b_uni_grants_bn = sum(
+        float(s["share"]) * float(entering_cohort) * float(s["study_yrs"]) * float(s["choice_b_uni_grant_gbp"])
+        for s in UNIFIED_14_SUBJECTS
+    ) / 1e9
+    choice_a_uni_grants_bn = sum(
+        float(s["share"]) * float(entering_cohort) * float(s["study_yrs"]) * float(s["choice_a_uni_grant_gbp"])
+        for s in UNIFIED_14_SUBJECTS
+    ) / 1e9
+    status_quo_spg_bn = float(sf_base["ofs_spg_status_quo_cohort_bn"]["value"])
+    nhs_lsf_bn = float(sf_base["nhs_lsf_student_grants_cohort_bn"]["value"])
+    dhsc_tariffs_bn = float(sf_base["dhsc_clinical_placement_tariffs_cohort_bn"]["value"])
+
+    # GraT / Non-GraT Incidence parameters
+    alpha_gen = float(grat_box["alpha_gen_grat_central"])
+    non_grat_adults = float(grat_box["uk_non_grat_adults_count"])
+
+    # --- 1. Generate ONE unified 14-subject bottom-up cohort (shared CRN earnings & mortality) ---
+    rng = np.random.default_rng(int(sim_ctrl["rng_seed"]) + 302)
+    cohort = _generate_unified_14_subject_cohort(
+        total_n=total_n,
+        horizon_years=spa_horizon_years,
         real_awe_growth=real_awe,
         earnings_shift_pct=float(sf_levers["student_earnings_shift_pct"]),
         spa_cap_age=spa_cap_age,
+        plan5_target_mean_principal=float(sf_base["dfe_plan5_expected_borrowing_gbp"]["value"]),
+        plan2_target_mean_principal=float(sf_base["dfe_plan2_expected_borrowing_gbp"]["value"]),
+        statutory_2026_fee=float(sf_base["statutory_tuition_fee_2026_27_gbp"]["value"]),
         rng=rng,
     )
 
-    earnings_43 = cohort_data["earnings"][:, :working_years]
-    earnings_73 = cohort_data["earnings"]
-    estates_73 = cohort_data["estates"]
-    weights = cohort_data["weights"]
-    srdd_ages = cohort_data["srdd_ages"]
-    shared_death_years = cohort_data["death_years"]
+    earnings_43 = cohort["earnings"][:, :working_years]
+    earnings_58 = cohort["earnings"]
+    weights = cohort["weights"]
+    subject_idx = cohort["subject_idx"]
+    srdd_ages = cohort["srdd_ages"]
+    shared_death_years = cohort["death_years"]
 
     p_shift = float(sf_levers["student_principal_shift_gbp"])
-    p5_principals = np.maximum(5_000.0, cohort_data["plan5_principals"] + p_shift)
-    p2_principals = np.maximum(5_000.0, cohort_data["plan2_principals"] + p_shift)
-    ref_principals = np.maximum(5_000.0, cohort_data["reform_principals"] + p_shift)
+    p5_principals = np.maximum(5_000.0, cohort["plan5_principals"] + p_shift)
+    p2_principals = np.maximum(5_000.0, cohort["plan2_principals"] + p_shift)
+    l1_pbsa_principals = np.maximum(5_000.0, cohort["layer1_pbsa_principals"] + p_shift)
+    l2_choice_b_principals = np.maximum(5_000.0, cohort["layer2_choice_b_principals"] + p_shift)
+    choice_a_principals = np.maximum(5_000.0, cohort["choice_a_principals"] + p_shift)
 
     icr_rate = float(sf_base["icr_marginal_rate"]["value"])
     years_43 = np.arange(1, working_years + 1, dtype=np.float64)
-    years_73 = np.arange(1, lifelong_years + 1, dtype=np.float64)
+    years_58 = np.arange(1, spa_horizon_years + 1, dtype=np.float64)
 
-    # --- 1. Plan 5 Baseline (shared CRN statutory mortality -> £0 estate recovery at death) ---
+    # --- 2. Layer 0 (Current Law Plan 5 Baseline) + Layer 1 (+PBSA Only) + Layer 2 (+Choice B on Plan 5 Terms) ---
     p5_int_rate = float(sf_base["plan5_real_interest_rate"]["value"])
+    p5_wo_yrs = int(sf_base["plan5_writeoff_years"]["value"])
     disc_p5_43 = {
         "pes_frem_budgeting": pes_frem_discount_factors(
             working_years, cfg.valuation_rates, indexation_basis="rpi_real", intrinsic_contractual_rate=p5_int_rate
@@ -579,6 +874,7 @@ def run_student_finance_engine(
         "gilt_financing": gilt_financing_discount_factors(working_years, cfg.valuation_rates),
     }
     p5_thresh = np.full(working_years, float(sf_base["plan5_threshold_2026_gbp"]["value"]), dtype=np.float64)
+
     plan5_res = simulate_icr_cohort(
         principals_gbp=p5_principals,
         earnings_matrix_gbp=earnings_43,
@@ -586,12 +882,36 @@ def run_student_finance_engine(
         icr_marginal_rate=icr_rate,
         contractual_real_interest=p5_int_rate,
         discount_factors_by_basis=disc_p5_43,
-        writeoff_after_year=int(sf_base["plan5_writeoff_years"]["value"]),
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 211),
+        writeoff_after_year=p5_wo_yrs,
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 311),
         death_year_by_borrower=shared_death_years,
     )
 
-    # --- 2. Plan 2 Baseline (live 2026-27 £29,385/£52,885 nominal freeze to Apr 2030 + shared CRN mortality) ---
+    layer1_pbsa_res = simulate_icr_cohort(
+        principals_gbp=l1_pbsa_principals,
+        earnings_matrix_gbp=earnings_43,
+        thresholds_by_year_gbp=p5_thresh,
+        icr_marginal_rate=icr_rate,
+        contractual_real_interest=p5_int_rate,
+        discount_factors_by_basis=disc_p5_43,
+        writeoff_after_year=p5_wo_yrs,
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 312),
+        death_year_by_borrower=shared_death_years,
+    )
+
+    layer2_choice_b_plan5_res = simulate_icr_cohort(
+        principals_gbp=l2_choice_b_principals,
+        earnings_matrix_gbp=earnings_43,
+        thresholds_by_year_gbp=p5_thresh,
+        icr_marginal_rate=icr_rate,
+        contractual_real_interest=p5_int_rate,
+        discount_factors_by_basis=disc_p5_43,
+        writeoff_after_year=p5_wo_yrs,
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 313),
+        death_year_by_borrower=shared_death_years,
+    )
+
+    # --- 3. Plan 2 Baseline Memo (Live 2026-27 £29,385/£52,885 nominal freeze through Apr 2030) ---
     disc_p2_43 = {
         "pes_frem_budgeting": pes_frem_discount_factors(
             working_years, cfg.valuation_rates, indexation_basis="rpi_real", intrinsic_contractual_rate=0.0
@@ -620,104 +940,113 @@ def run_student_finance_engine(
         contractual_real_interest=p2_int_mat,
         discount_factors_by_basis=disc_p2_43,
         writeoff_after_year=int(sf_base["plan2_writeoff_years"]["value"]),
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 212),
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 314),
         death_year_by_borrower=shared_death_years,
     )
 
-    # --- 3. Reform Arms (`REF-FREM-35`, `REF-FREM-40`, `REF-FREM-SPA`, `REF-LIFELONG-PROBATE`) ---
-    # ALL FOUR reform arms share IDENTICAL 73-yr earnings, thresholds, interest, discount factors & CRN mortality!
+    # --- 4. Layer 3 Reform Arms (`REF-FREM-35`, `REF-FREM-40` Lead, `REF-FREM-SPA` Upper Bound) ---
+    # Strictly statutory £0 death cancellation; ZERO Probate arm.
+    interest_cap = float(sf_levers.get("reformed_real_interest_cap", 0.015))
     interest_mode = str(sf_levers.get("reformed_interest_mode", "rpi_plus_0"))
     if interest_mode == "pes_frem_matched":
-        ref_int_73 = pes_frem_rate_schedule(lifelong_years, cfg.valuation_rates, indexation_basis="rpi_real")
+        ref_int_58 = np.minimum(
+            interest_cap,
+            pes_frem_rate_schedule(spa_horizon_years, cfg.valuation_rates, indexation_basis="rpi_real"),
+        )
     elif interest_mode == "rpi_plus_0":
-        r_val = float(sf_levers["reformed_real_interest_rate"])
-        ref_int_73 = np.full(lifelong_years, r_val, dtype=np.float64)
+        r_val = min(interest_cap, float(sf_levers["reformed_real_interest_rate"]))
+        ref_int_58 = np.full(spa_horizon_years, r_val, dtype=np.float64)
     else:
         raise ValueError(f"Unknown reformed_interest_mode: {interest_mode}")
 
-    disc_ref_73 = {
+    disc_ref_58 = {
         "pes_frem_budgeting": pes_frem_discount_factors(
-            lifelong_years, cfg.valuation_rates, indexation_basis="rpi_real", intrinsic_contractual_rate=ref_int_73
+            spa_horizon_years, cfg.valuation_rates, indexation_basis="rpi_real", intrinsic_contractual_rate=ref_int_58
         ),
-        "social_cba_stpr_memo": green_book_stpr_discount_factors(lifelong_years, cfg.valuation_rates),
-        "gilt_financing": gilt_financing_discount_factors(lifelong_years, cfg.valuation_rates),
+        "social_cba_stpr_memo": green_book_stpr_discount_factors(spa_horizon_years, cfg.valuation_rates),
+        "gilt_financing": gilt_financing_discount_factors(spa_horizon_years, cfg.valuation_rates),
     }
 
     thresh_index_mode = str(sf_levers.get("reformed_threshold_indexation", "rpi"))
     base_ref_thresh = float(sf_levers["reformed_icr_threshold_2026_gbp"])
     if thresh_index_mode == "rpi":
-        ref_thresh_73 = np.full(lifelong_years, base_ref_thresh, dtype=np.float64)
+        ref_thresh_58 = np.full(spa_horizon_years, base_ref_thresh, dtype=np.float64)
     elif thresh_index_mode == "awe":
-        ref_thresh_73 = base_ref_thresh * ((1.0 + real_awe) ** (years_73 - 1.0))
+        ref_thresh_58 = base_ref_thresh * ((1.0 + real_awe) ** (years_58 - 1.0))
     else:
         raise ValueError(f"Unknown reformed_threshold_indexation: {thresh_index_mode}")
     ref_icr_rate = float(sf_levers["reformed_icr_marginal_rate"])
 
     ref_frem_35 = simulate_icr_cohort(
-        principals_gbp=ref_principals,
-        earnings_matrix_gbp=earnings_73,
-        thresholds_by_year_gbp=ref_thresh_73,
+        principals_gbp=l2_choice_b_principals,
+        earnings_matrix_gbp=earnings_58,
+        thresholds_by_year_gbp=ref_thresh_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_73,
-        discount_factors_by_basis=disc_ref_73,
+        contractual_real_interest=ref_int_58,
+        discount_factors_by_basis=disc_ref_58,
         writeoff_after_year=int(sf_levers["ref_frem_35_writeoff_years"]),
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 213),
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 315),
         death_year_by_borrower=shared_death_years,
     )
 
     ref_frem_40 = simulate_icr_cohort(
-        principals_gbp=ref_principals,
-        earnings_matrix_gbp=earnings_73,
-        thresholds_by_year_gbp=ref_thresh_73,
+        principals_gbp=l2_choice_b_principals,
+        earnings_matrix_gbp=earnings_58,
+        thresholds_by_year_gbp=ref_thresh_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_73,
-        discount_factors_by_basis=disc_ref_73,
+        contractual_real_interest=ref_int_58,
+        discount_factors_by_basis=disc_ref_58,
         writeoff_after_year=int(sf_levers["ref_frem_40_writeoff_years"]),
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 214),
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 316),
         death_year_by_borrower=shared_death_years,
     )
 
-    # Middle Comparison Arm: REF-FREM-SPA (Write-off at SPA 68 locked at entry -> max(10, 68 - srdd_age))
     spa_writeoff_terms = np.maximum(spa_min_term, spa_cap_age - srdd_ages).astype(np.int32)
     ref_frem_spa = simulate_icr_cohort(
-        principals_gbp=ref_principals,
-        earnings_matrix_gbp=earnings_73,
-        thresholds_by_year_gbp=ref_thresh_73,
+        principals_gbp=l2_choice_b_principals,
+        earnings_matrix_gbp=earnings_58,
+        thresholds_by_year_gbp=ref_thresh_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_73,
-        discount_factors_by_basis=disc_ref_73,
+        contractual_real_interest=ref_int_58,
+        discount_factors_by_basis=disc_ref_58,
         writeoff_after_year=spa_writeoff_terms,
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 216),
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 317),
         death_year_by_borrower=shared_death_years,
     )
 
-    # Extremity Arm: Genuine First-Principles Lifelong + 20% Probate above £15k Ring-Fence (SAME death_years!)
-    probate_spec = ProbateWaterfallSpec(
-        annual_mortality_hazard=ons_uk_mortality_hazard_schedule(start_age=22, horizon_years=lifelong_years),
-        net_estate_values_by_year=estates_73,
-        exempt_ringfence_gbp=float(sf_levers["probate_exempt_ringfence_gbp"]),
-        marginal_recovery_cap=float(sf_levers["probate_marginal_recovery_cap"]),
-    )
-    ref_lifelong_probate = simulate_icr_cohort(
-        principals_gbp=ref_principals,
-        earnings_matrix_gbp=earnings_73,
-        thresholds_by_year_gbp=ref_thresh_73,
+    # --- 5. Sensitivities for Table 3C (AWE threshold, Choice A & Choice C on exact same borrowers!) ---
+    awe_thresh_58 = base_ref_thresh * ((1.0 + real_awe) ** (years_58 - 1.0))
+    ref_frem_40_awe = simulate_icr_cohort(
+        principals_gbp=l2_choice_b_principals,
+        earnings_matrix_gbp=earnings_58,
+        thresholds_by_year_gbp=awe_thresh_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_73,
-        discount_factors_by_basis=disc_ref_73,
-        writeoff_after_year=None,
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 215),
-        probate_waterfall=probate_spec,
+        contractual_real_interest=ref_int_58,
+        discount_factors_by_basis=disc_ref_58,
+        writeoff_after_year=int(sf_levers["ref_frem_40_writeoff_years"]),
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 318),
         death_year_by_borrower=shared_death_years,
     )
 
+    choice_ac_ref40 = simulate_icr_cohort(
+        principals_gbp=choice_a_principals,
+        earnings_matrix_gbp=earnings_58,
+        thresholds_by_year_gbp=ref_thresh_58,
+        icr_marginal_rate=ref_icr_rate,
+        contractual_real_interest=ref_int_58,
+        discount_factors_by_basis=disc_ref_58,
+        writeoff_after_year=int(sf_levers["ref_frem_40_writeoff_years"]),
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 319),
+        death_year_by_borrower=shared_death_years,
+    )
+
+    # --- 6. Build Arms Summary (5 Active Arms — ZERO Probate) ---
     arms_map: Dict[str, CohortICRResult] = {
         "Plan5_Baseline": plan5_res,
         "Plan2_Baseline": plan2_res,
         "REF-FREM-35": ref_frem_35,
         "REF-FREM-40": ref_frem_40,
         "REF-FREM-SPA": ref_frem_spa,
-        "REF-LIFELONG-PROBATE": ref_lifelong_probate,
     }
 
     def _arm_metrics(name: str, res: CohortICRResult) -> Dict[str, Any]:
@@ -726,10 +1055,6 @@ def run_student_finance_engine(
         cba_stpr = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["social_cba_stpr_memo"], weights)
         rab_gilt = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["gilt_financing"], weights)
         wo_share = float(np.sum(weights * res.borrower_writeoff_flag))
-        full_repay_share = 1.0 - wo_share
-        probate_share_nom = float(
-            np.sum(res.annual_probate_inflows_gbp) / max(1.0, np.sum(res.annual_total_inflows_gbp))
-        )
         outlay_bn = mean_p * entering_cohort / 1e9
         return {
             "arm": name,
@@ -737,10 +1062,9 @@ def run_student_finance_engine(
             "rab_pes_frem_budgeting": rab_pes,
             "social_cba_npv_gap_stpr_memo": cba_stpr,
             "rab_gilt_financing": rab_gilt,
-            "full_repayment_share": full_repay_share,
+            "full_repayment_share": 1.0 - wo_share,
             "writeoff_share": wo_share,
             "median_years_to_clear": res.median_years_to_clear_paid,
-            "probate_share_of_nominal_inflows": probate_share_nom,
             "annual_cohort_outlay_bn": outlay_bn,
             "annual_cohort_rab_pes_frem_bn": outlay_bn * rab_pes,
         }
@@ -761,7 +1085,67 @@ def run_student_finance_engine(
     p2_mean_p = float(p2_row["weighted_mean_principal_gbp"])
     p2_rab_pes = float(p2_row["rab_pes_frem_budgeting"])
 
-    # --- 4. Lifetime Earnings Deciles 1-10 ---
+    # --- 7. Table 3: 4-Step Cumulative Recommended Policy Ladder + Live Plan 2 Memo ---
+    waterfall_rows = [
+        _score_waterfall_row(
+            "Layer_0_Plan5",
+            "Layer 0 — Baseline: Current Law (Plan 5, £9,790 Fee, Private Rent)",
+            plan5_res,
+            weights,
+            entering_cohort,
+            status_quo_spg_bn,
+            alpha_gen,
+            non_grat_adults,
+            "Leaves -£1.67bn Eng/NI TRAC deficit",
+        ),
+        _score_waterfall_row(
+            "Layer_1_PBSA_Only",
+            "Layer 1 — + Statutory Public Trust PBSA Only (No-LURA, £9,790 Fee)",
+            layer1_pbsa_res,
+            weights,
+            entering_cohort,
+            status_quo_spg_bn,
+            alpha_gen,
+            non_grat_adults,
+            "Leaves -£1.67bn Eng/NI TRAC deficit",
+        ),
+        _score_waterfall_row(
+            "Layer_2_TRAC_ChoiceB",
+            "Layer 2 — + Net TRAC Fees & Priority/Clinical/STEM Grants (Choice B, Plan 5 Terms)",
+            layer2_choice_b_plan5_res,
+            weights,
+            entering_cohort,
+            choice_b_uni_grants_bn,
+            alpha_gen,
+            non_grat_adults,
+            "£0.00 domestic TRAC deficit",
+        ),
+        _score_waterfall_row(
+            "Layer_3_REF_FREM_40",
+            "Layer 3 — + Reformed ICR Terms (`REF-FREM-40` — Final Combined Package)",
+            ref_frem_40,
+            weights,
+            entering_cohort,
+            choice_b_uni_grants_bn,
+            alpha_gen,
+            non_grat_adults,
+            "£0.00 domestic TRAC deficit (Lead)",
+        ),
+        _score_waterfall_row(
+            "Memo_Plan2",
+            "Memo — Live Plan 2 (2026-27 £29,385/£52,885 Freeze to Apr 2030)",
+            plan2_res,
+            weights,
+            entering_cohort,
+            status_quo_spg_bn,
+            alpha_gen,
+            non_grat_adults,
+            "Legacy cohort comparator",
+        ),
+    ]
+    waterfall_df = pd.DataFrame(waterfall_rows)
+
+    # --- 8. Table 3A: Lifetime Earnings Deciles 1-10 (ZERO Probate column) ---
     lifetime_earn_43 = np.sum(earnings_43, axis=1)
     order = np.argsort(lifetime_earn_43)
     cum_w = np.cumsum(weights[order])
@@ -787,91 +1171,182 @@ def run_student_finance_engine(
                 "plan5_mean_repayment_gbp": p5_d_nom_repay,
                 "plan5_repayment_share_pes_frem": p5_d_rep_share,
                 "plan5_rab_pes_frem": p5_d_rab,
-                "ref_frem_35_rab_pes_frem": _weighted_rab(ref_principals[idx_d], ref_frem_35.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d),
-                "ref_frem_40_rab_pes_frem": _weighted_rab(ref_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d),
-                "ref_frem_spa_rab_pes_frem": _weighted_rab(ref_principals[idx_d], ref_frem_spa.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d),
-                "ref_lifelong_probate_rab_pes_frem": _weighted_rab(ref_principals[idx_d], ref_lifelong_probate.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d),
-                "ref_frem_40_social_cba_stpr_memo": _weighted_rab(ref_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["social_cba_stpr_memo"][idx_d], w_d),
+                "ref_frem_35_rab_pes_frem": _weighted_rab(
+                    l2_choice_b_principals[idx_d], ref_frem_35.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
+                ),
+                "ref_frem_40_rab_pes_frem": _weighted_rab(
+                    l2_choice_b_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
+                ),
+                "ref_frem_spa_rab_pes_frem": _weighted_rab(
+                    l2_choice_b_principals[idx_d], ref_frem_spa.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
+                ),
+                "ref_frem_40_social_cba_stpr_memo": _weighted_rab(
+                    l2_choice_b_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["social_cba_stpr_memo"][idx_d], w_d
+                ),
             }
         )
     deciles_df = pd.DataFrame(decile_rows)
 
-    # --- 5. Dynamic 9 CAH2 Net TRAC Subject Group Simulation (Reconciled to Table 3 & REF-FREM-40) ---
-    tier_name_to_idx = {t["tier_id"]: i for i, t in enumerate(HECOS_TIERS)}
-    cah2_rows: List[Dict[str, Any]] = []
-    cah2_sub_n = min(1_500, n_sim)
-    total_entrants = sum(int(g["entrants"]) for g in CAH2_NET_TRAC_GROUPS)
+    # --- 9. Table 3B: Unified 14-Subject Matrix Sliced DIRECTLY from Layer 3 (`REF-FREM-40`) ---
+    # Guarantees EXACT 0.00pp lending-weighted RAB reconciliation with Table 3 Layer 3!
+    subj_rows: List[Dict[str, Any]] = []
+    tot_lending_m = 0.0
+    tot_rab_m = 0.0
+    tot_uni_grant_m = 0.0
+    for s_idx, spec in enumerate(UNIFIED_14_SUBJECTS):
+        mask_s = subject_idx == s_idx
+        w_s = weights[mask_s]
+        w_s_norm = w_s / np.sum(w_s)
+        p_s = l2_choice_b_principals[mask_s]
+        pv_s = ref_frem_40.borrower_pv_by_basis_gbp["pes_frem_budgeting"][mask_s]
+        wo_s = ref_frem_40.borrower_writeoff_flag[mask_s]
 
-    weighted_away_p = 0.0
-    weighted_68_32_full_p = 0.0
-    weighted_blended_p = 0.0
+        mean_debt_s = float(np.sum(w_s_norm * p_s))
+        rab_s = _weighted_rab(p_s, pv_s, w_s_norm)
+        wo_share_s = float(np.sum(w_s_norm * wo_s))
 
-    for g_idx, grp in enumerate(CAH2_NET_TRAC_GROUPS):
-        t_i = tier_name_to_idx[grp["tier_id"]]
-        mask_t = cohort_data["tier_idx"] == t_i
-        sub_earn = earnings_73[mask_t][:cah2_sub_n] * float(grp["earnings_mult"])
-        sub_deaths = shared_death_years[mask_t][:cah2_sub_n]
+        ent_s = int(spec["entrants"])
+        exact_ent_s = float(spec["share"]) * float(entering_cohort)
+        dur_s = float(spec["study_yrs"])
+        cohort_lending_m = exact_ent_s * mean_debt_s / 1e6
+        cohort_rab_m = cohort_lending_m * rab_s
+        cohort_uni_grant_m = exact_ent_s * dur_s * float(spec["choice_b_uni_grant_gbp"]) / 1e6
+        total_subsidy_m = cohort_rab_m + cohort_uni_grant_m
 
-        dur = float(grp["duration_yrs"])
-        fee = float(grp["net_trac_fee_loan_gbp"])
-        living_away_p = dur * (fee + CAH2_LIVING_AWAY_NON_TUITION_ANNUAL_GBP) + p_shift
-        living_home_p = dur * (fee + CAH2_LIVING_HOME_NON_TUITION_ANNUAL_GBP) + p_shift
-        blended_68_32_full_p = (
-            CAH2_LIVING_AWAY_SHARE * living_away_p + CAH2_LIVING_HOME_SHARE * living_home_p
-        )
-        cohort_blended_mean_p = blended_68_32_full_p * CAH2_EMPIRICAL_TAKEUP_COMPLETION_FACTOR
+        tot_lending_m += cohort_lending_m
+        tot_rab_m += cohort_rab_m
+        tot_uni_grant_m += cohort_uni_grant_m
 
-        # Build explicit 68% living-away / 32% living-at-home borrower principal vector
-        rng_g = np.random.default_rng(int(sim_ctrl["rng_seed"]) + 400 + g_idx)
-        is_away = rng_g.uniform(0.0, 1.0, size=sub_earn.shape[0]) < CAH2_LIVING_AWAY_SHARE
-        subj_prin_vec = np.where(is_away, living_away_p, living_home_p) * CAH2_EMPIRICAL_TAKEUP_COMPLETION_FACTOR
-        subj_prin_vec = np.maximum(5_000.0, subj_prin_vec * (cohort_blended_mean_p / float(np.mean(subj_prin_vec))))
-
-        subj_res = simulate_icr_cohort(
-            principals_gbp=subj_prin_vec,
-            earnings_matrix_gbp=sub_earn,
-            thresholds_by_year_gbp=ref_thresh_73,
-            icr_marginal_rate=ref_icr_rate,
-            contractual_real_interest=ref_int_73,
-            discount_factors_by_basis=disc_ref_73,
-            writeoff_after_year=int(sf_levers["ref_frem_40_writeoff_years"]),
-            rng=rng_g,
-            death_year_by_borrower=sub_deaths,
-        )
-
-        ent_w = float(grp["entrants"]) / float(total_entrants)
-        weighted_away_p += ent_w * living_away_p
-        weighted_68_32_full_p += ent_w * blended_68_32_full_p
-        weighted_blended_p += ent_w * cohort_blended_mean_p
-
-        cah2_rows.append(
+        subj_rows.append(
             {
-                "subject_group": grp["subject_group"],
-                "entrants": grp["entrants"],
-                "duration_yrs": grp["duration_yrs"],
-                "gross_trac_gbp": grp["gross_trac_gbp"],
-                "nhs_lsf_cofund_gbp": grp["nhs_lsf_cofund_gbp"],
-                "ofs_hcca_grant_gbp": grp["ofs_hcca_grant_gbp"],
-                "net_trac_fee_loan_gbp": grp["net_trac_fee_loan_gbp"],
-                "living_away_principal_gbp": living_away_p,
-                "cohort_blended_mean_principal_gbp": cohort_blended_mean_p,
-                "simulated_rab_pes_frem": subj_res.rab_charge_by_basis["pes_frem_budgeting"],
-                "social_cba_npv_gap_stpr_memo": subj_res.rab_charge_by_basis["social_cba_stpr_memo"],
-                "simulated_writeoff_share": subj_res.writeoff_share,
+                "code": spec["code"],
+                "subject_group": spec["subject_group"],
+                "funding_tier": spec["funding_tier"],
+                "entrants": ent_s,
+                "share_pct": float(spec["share"]) * 100.0,
+                "study_yrs": dur_s,
+                "trac_cost_gbp": float(spec["trac_cost_gbp"]),
+                "choice_b_fee_gbp": float(spec["choice_b_fee_gbp"]),
+                "choice_b_uni_grant_gbp": float(spec["choice_b_uni_grant_gbp"]),
+                "leo_yr1_gbp": float(spec["leo_yr1_gbp"]),
+                "leo_yr5_gbp": float(spec["leo_yr5_gbp"]),
+                "leo_yr10_gbp": float(spec["leo_yr10_gbp"]),
+                "leo_yr5_iqr_gbp": float(spec["leo_yr5_iqr_gbp"]),
+                "emp_rate_pct": float(spec["emp_rate"]) * 100.0,
+                "blended_mean_debt_gbp": mean_debt_s,
+                "rab_pes_frem": rab_s,
+                "rab_pes_frem_pct": rab_s * 100.0,
+                "writeoff_share": wo_share_s,
+                "writeoff_share_pct": wo_share_s * 100.0,
+                "cohort_lending_m": cohort_lending_m,
+                "cohort_rab_outlay_m": cohort_rab_m,
+                "cohort_uni_grant_m": cohort_uni_grant_m,
+                "total_subsidy_rab_plus_grant_m": total_subsidy_m,
             }
         )
-    cah2_df = pd.DataFrame(cah2_rows)
+    subjects_14_df = pd.DataFrame(subj_rows)
 
-    table3_ref_mean_p = float(arms_summary_df.loc[arms_summary_df["arm"] == "REF-FREM-40", "weighted_mean_principal_gbp"].iloc[0])
-    cah2_reconciliation = {
-        "entrant_weighted_living_away_principal_gbp": weighted_away_p,
-        "entrant_weighted_68_32_full_takeup_gbp": weighted_68_32_full_p,
-        "entrant_weighted_cohort_blended_gbp": weighted_blended_p,
-        "table3_hecos_mean_principal_gbp": table3_ref_mean_p,
-        "reconciliation_gap_gbp": weighted_blended_p - table3_ref_mean_p,
+    l3_row = waterfall_df.loc[waterfall_df["layer_id"] == "Layer_3_REF_FREM_40"].iloc[0]
+    table3b_lending_weighted_rab = tot_rab_m / max(1e-9, tot_lending_m)
+    table3_layer3_rab = float(l3_row["rab_pes_frem"])
+    rab_reconciliation_gap_pp = (table3b_lending_weighted_rab - table3_layer3_rab) * 100.0
+
+    subject_reconciliation = {
+        "total_entrants": float(subjects_14_df["entrants"].sum()),
+        "weighted_trac_cost_gbp": float(
+            sum(float(s["share"]) * float(s["trac_cost_gbp"]) for s in UNIFIED_14_SUBJECTS)
+        ),
+        "weighted_choice_b_fee_gbp": float(
+            sum(float(s["share"]) * float(s["choice_b_fee_gbp"]) for s in UNIFIED_14_SUBJECTS)
+        ),
+        "weighted_choice_b_uni_grant_gbp": float(
+            sum(float(s["share"]) * float(s["choice_b_uni_grant_gbp"]) for s in UNIFIED_14_SUBJECTS)
+        ),
+        "table3b_weighted_mean_debt_gbp": float(
+            (subjects_14_df["entrants"] * subjects_14_df["blended_mean_debt_gbp"]).sum() / entering_cohort
+        ),
+        "table3_layer3_mean_debt_gbp": float(l3_row["mean_debt_gbp"]),
+        "table3b_lending_weighted_rab_pct": table3b_lending_weighted_rab * 100.0,
+        "table3_layer3_rab_pct": table3_layer3_rab * 100.0,
+        "rab_reconciliation_gap_pp": rab_reconciliation_gap_pp,
+        "table3b_total_rab_bn": tot_rab_m / 1e3,
+        "table3b_total_uni_grant_bn": tot_uni_grant_m / 1e3,
+        "table3b_total_subsidy_bn": (tot_rab_m + tot_uni_grant_m) / 1e3,
     }
 
-    # --- 6. Fiscal Summary for Active Student Reform Arm ---
+    # --- 10. Table 3C: Explored Alternatives & Sensitivities ---
+    l3_subsidy_bn = float(l3_row["total_core_he_subsidy_bn"])
+    l3_rab_outlay_bn = float(l3_row["cohort_rab_outlay_bn"])
+
+    spa_wf = _score_waterfall_row(
+        "Sens_SPA", "REF-FREM-SPA (Upper-Bound Sensitivity: SPA 68 Locked at Entry)",
+        ref_frem_spa, weights, entering_cohort, choice_b_uni_grants_bn, alpha_gen, non_grat_adults,
+        f"Saves £{spa_saving_vs_40_bn:.2f}bn/cohort vs REF-FREM-40 (earmarked for ages 60+ preventative NHS/occupational health)",
+    )
+    r35_wf = _score_waterfall_row(
+        "Sens_35", "REF-FREM-35 (Lower-Bound Sensitivity: 35-Yr Write-Off)",
+        ref_frem_35, weights, entering_cohort, choice_b_uni_grants_bn, alpha_gen, non_grat_adults,
+        "Shorter 35-year write-off tail",
+    )
+    awe_wf = _score_waterfall_row(
+        "Sens_AWE", "AWE Threshold Indexation (+1.2%/yr Real — End Fiscal Drag)",
+        ref_frem_40_awe, weights, entering_cohort, choice_b_uni_grants_bn, alpha_gen, non_grat_adults,
+        "Ends real threshold drag on 40-yr arm",
+    )
+    choice_a_wf = _score_waterfall_row(
+        "Sens_ChoiceA", "Choice A: Full 14-Subject Grants (£4.06bn Grants, Capped Non-Priority Fees)",
+        choice_ac_ref40, weights, entering_cohort, choice_a_uni_grants_bn, alpha_gen, non_grat_adults,
+        "£0.00 domestic TRAC deficit (+£1.29bn extra grant vs Choice B)",
+    )
+    choice_c_wf = _score_waterfall_row(
+        "Sens_ChoiceC", "Choice C: Capped Non-Priority Fees w/o Non-Priority Grants (£2.77bn Grants)",
+        choice_ac_ref40, weights, entering_cohort, choice_b_uni_grants_bn, alpha_gen, non_grat_adults,
+        f"Leaves -£{choice_a_uni_grants_bn - choice_b_uni_grants_bn:.2f}bn/cohort unpaid domestic TRAC deficit on universities",
+    )
+
+    sens_3c_rows: List[Dict[str, Any]] = []
+    for wf in (spa_wf, r35_wf, awe_wf, choice_a_wf, choice_c_wf):
+        sens_3c_rows.append(
+            {
+                "sensitivity_id": wf["layer_id"],
+                "sensitivity_case": wf["policy_layer"],
+                "mean_debt_gbp": wf["mean_debt_gbp"],
+                "rab_pes_frem_pct": wf["rab_pes_frem_pct"],
+                "cohort_rab_outlay_bn": wf["cohort_rab_outlay_bn"],
+                "direct_uni_grants_bn": wf["direct_uni_teaching_grants_bn"],
+                "total_core_subsidy_bn": wf["total_core_he_subsidy_bn"],
+                "delta_subsidy_vs_lead_bn": wf["total_core_he_subsidy_bn"] - l3_subsidy_bn,
+                "static_non_grat_tax_bill_bn": wf["static_non_grat_tax_bill_bn"],
+                "static_non_grat_per_adult_gbp": wf["static_non_grat_per_adult_gbp"],
+                "policy_note": wf["trac_deficit_note"],
+            }
+        )
+
+    # GraT / Non-GraT Tax-Mix Sensitivity rows (42.9% Low / 46.5% Central / 51.2% High Non-GraT share)
+    for label_tm, ng_share in [
+        ("GraT/Non-GraT Tax-Mix Sensitivity — Low Non-GraT (42.9% Non-GraT / 57.1% GraT)", float(grat_box["non_grat_low"])),
+        ("GraT/Non-GraT Tax-Mix Sensitivity — Central (46.5% Non-GraT / 53.5% GraT)", float(grat_box["non_grat_central"])),
+        ("GraT/Non-GraT Tax-Mix Sensitivity — High Non-GraT (51.2% Non-GraT / 48.8% GraT)", float(grat_box["non_grat_high"])),
+    ]:
+        ng_bill = ng_share * l3_subsidy_bn
+        sens_3c_rows.append(
+            {
+                "sensitivity_id": f"Sens_TaxMix_{int(round(ng_share * 1000))}",
+                "sensitivity_case": label_tm,
+                "mean_debt_gbp": float(l3_row["mean_debt_gbp"]),
+                "rab_pes_frem_pct": float(l3_row["rab_pes_frem_pct"]),
+                "cohort_rab_outlay_bn": l3_rab_outlay_bn,
+                "direct_uni_grants_bn": choice_b_uni_grants_bn,
+                "total_core_subsidy_bn": l3_subsidy_bn,
+                "delta_subsidy_vs_lead_bn": 0.0,
+                "static_non_grat_tax_bill_bn": ng_bill,
+                "static_non_grat_per_adult_gbp": (ng_bill * 1e9) / non_grat_adults,
+                "policy_note": f"HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£{l3_subsidy_bn:.2f}bn)",
+            }
+        )
+    sensitivities_3c_df = pd.DataFrame(sens_3c_rows)
+
+    # --- 11. Fiscal Summary for Active Student Reform Arm (Propagating into Table 1) ---
     active_row = arms_summary_df.loc[arms_summary_df["arm"] == active_arm].iloc[0]
 
     base_outlay_bn = float(p5_row["annual_cohort_outlay_bn"])
@@ -882,9 +1357,14 @@ def run_student_finance_engine(
     ref_rab_bn = float(active_row["annual_cohort_rab_pes_frem_bn"])
     net_rab_change_bn = ref_rab_bn - base_rab_bn
 
+    # Incremental Choice B Direct University Teaching Grants above Status-Quo OfS SPG (£0.85bn)
+    incremental_uni_grants_bn = choice_b_uni_grants_bn - status_quo_spg_bn
+
     util_grants = compute_student_utilities_and_grants(cfg, pbsa_beds_active=pbsa_beds_active)
     pscbd_grants_utilities_bn = (
-        util_grants["net_living_grant_marginal_bn"] + util_grants["total_utility_grant_bn"]
+        util_grants["net_living_grant_marginal_bn"]
+        + util_grants["total_utility_grant_bn"]
+        + incremental_uni_grants_bn
     )
 
     base_f4_bn, base_d99_bn = partition_loan_outlay_float(base_outlay_bn, "partitioned", 1.0 - p5_rab_pes)
@@ -892,16 +1372,21 @@ def run_student_finance_engine(
     net_psni_d99_change_bn = ref_d99_bn - base_d99_bn
     net_sf_psnb_bn = pscbd_grants_utilities_bn + net_psni_d99_change_bn
 
+    grat_summary = {k: float(v) for k, v in grat_box.items()}
+
     return StudentFinanceResult(
         plan5_baseline=plan5_res,
         plan2_baseline=plan2_res,
         arms=arms_map,
         arms_summary_df=arms_summary_df,
+        waterfall_df=waterfall_df,
         deciles_df=deciles_df,
-        cah2_df=cah2_df,
-        cah2_reconciliation=cah2_reconciliation,
+        subjects_14_df=subjects_14_df,
+        sensitivities_3c_df=sensitivities_3c_df,
+        subject_reconciliation=subject_reconciliation,
+        grat_incidence_summary=grat_summary,
         utilities_and_grants=util_grants,
-        n_total_simulated_graduates=n_sim * len(HECOS_TIERS),
+        n_total_simulated_graduates=total_n,
         plan5_weighted_mean_principal_gbp=p5_mean_p,
         plan5_weighted_rab_ifrs9=p5_rab_pes,
         plan5_full_repayment_share=p5_full_repay,
@@ -909,6 +1394,12 @@ def run_student_finance_engine(
         plan5_decile1_mean_repayment_gbp=d1_rep_gbp,
         plan2_weighted_mean_principal_gbp=p2_mean_p,
         plan2_weighted_rab_ifrs9=p2_rab_pes,
+        status_quo_ofs_spg_cohort_bn=status_quo_spg_bn,
+        choice_b_uni_grants_cohort_bn=choice_b_uni_grants_bn,
+        choice_a_uni_grants_cohort_bn=choice_a_uni_grants_bn,
+        incremental_uni_grants_bn=incremental_uni_grants_bn,
+        nhs_lsf_student_grants_cohort_bn=nhs_lsf_bn,
+        dhsc_clinical_tariffs_cohort_bn=dhsc_tariffs_bn,
         ref_frem_spa_saving_vs_40_bn=spa_saving_vs_40_bn,
         active_arm_name=active_arm,
         active_arm_rab_ifrs9=ref_rab_pes,

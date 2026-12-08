@@ -3,15 +3,15 @@
 Implements Decision D018: separates generic contractual loan mechanics from
 population-specific earnings, employment, voluntary sale, and mortality inputs.
 Reusable across:
-  - RP-2 Student Finance (Plan 5, Plan 2, REF-STPR-35/40, Lifelong + 20% Probate)
+  - RP-2 Student Finance (Plan 5, Plan 2, REF-FREM-35/40/SPA; statutory £0 death cancellation)
   - RP-3 Mortgage Arrears ICR Loans (PAYE + subordinated voluntary sale equity waterfall)
   - RP-1 Component 6 Essential Appliance ICR Micro-Loans
 
 Anti-Defect Rule #3 strictly enforced:
-  ZERO circular recovery draws (no `clear_mask < 0.902`), ZERO subtracted fixed
-  probate constants (`1.5pp`/`2.5pp`/`3.5pp`). Every pound recovered emerges from
-  dated cash-flow schedules: earnings -> PAYE deduction -> interest accrual ->
-  voluntary sale equity waterfall OR mortality/estate probate waterfall -> discounting.
+  ZERO circular recovery draws (no `clear_mask < 0.902`). Every pound recovered
+  emerges strictly from dated cash-flow schedules: earnings -> PAYE deduction ->
+  interest accrual -> voluntary sale equity waterfall (where secured) -> statutory
+  mortality cancellation (£0 estate recovery) / term write-off -> discounting.
 """
 
 from __future__ import annotations
@@ -135,16 +135,6 @@ class PropertyWaterfallSpec:
 
 
 @dataclass(frozen=True)
-class ProbateWaterfallSpec:
-    """Optional first-principles mortality & estate-recovery waterfall (Lifelong + 20% Probate)."""
-
-    annual_mortality_hazard: np.ndarray        # (T,) ONS age-specific probability of death q_{age+t}
-    net_estate_values_by_year: np.ndarray      # (N, T) correlated net real estate value at year t
-    exempt_ringfence_gbp: float = 15_000.0     # First £15,000 of net estate strictly protected
-    marginal_recovery_cap: float = 0.20        # Max 20% of estate above exempt ring-fence
-
-
-@dataclass(frozen=True)
 class CohortICRResult:
     """Full dated cash-flow, valuation, and distributional output of one ICR origination cohort."""
 
@@ -156,7 +146,6 @@ class CohortICRResult:
     # Annual aggregate cash-flow schedules (length T)
     annual_paye_inflows_gbp: np.ndarray
     annual_sale_inflows_gbp: np.ndarray
-    annual_probate_inflows_gbp: np.ndarray
     annual_total_inflows_gbp: np.ndarray
     annual_closing_debt_gbp: np.ndarray
     annual_writeoffs_gbp: np.ndarray
@@ -190,7 +179,6 @@ def simulate_icr_cohort(
     writeoff_after_year: Optional[int | np.ndarray],
     rng: np.random.Generator,
     property_waterfall: Optional[PropertyWaterfallSpec] = None,
-    probate_waterfall: Optional[ProbateWaterfallSpec] = None,
     death_year_by_borrower: Optional[np.ndarray] = None,
 ) -> CohortICRResult:
     """Simulate a dated origination cohort of N borrowers over T years.
@@ -198,10 +186,8 @@ def simulate_icr_cohort(
     Every repayment pound is generated strictly from:
       1) Annual PAYE deductions: min(balance_grown, icr_rate * max(0, earnings - threshold))
       2) Optional dated voluntary sale & subordinated equity waterfall (mortgage ICR)
-      3) Shared pre-drawn mortality (`death_year_by_borrower`) OR mortality hazard:
-         - When `probate_waterfall` is provided: triggers 20%-above-£15k estate recovery waterfall.
-         - When `probate_waterfall` is None and `death_year_by_borrower` is provided: statutory UK
-           SLC mortality cancellation (£0 estate recovery, remaining debt written off at death).
+      3) Shared pre-drawn mortality (`death_year_by_borrower`): statutory UK SLC mortality
+         cancellation (£0 estate recovery, remaining debt written off at death).
       4) Statutory write-off at `writeoff_after_year` (scalar int or per-borrower 1D array for SPA).
     Then every dated annual cash flow is discounted separately under each named discount basis.
     """
@@ -251,7 +237,6 @@ def simulate_icr_cohort(
 
     paye_cf = np.zeros((n_borrowers, horizon_t), dtype=np.float64)
     sale_cf = np.zeros((n_borrowers, horizon_t), dtype=np.float64)
-    probate_cf = np.zeros((n_borrowers, horizon_t), dtype=np.float64)
     writeoff_cf = np.zeros((n_borrowers, horizon_t), dtype=np.float64)
     closing_bal_hist = np.zeros((n_borrowers, horizon_t), dtype=np.float64)
 
@@ -312,27 +297,11 @@ def simulate_icr_cohort(
                     bal = np.where(selling, 0.0, bal)
                 owns_home = owns_home & (~selling)
 
-        # 4. Shared pre-drawn mortality (CRN) or hazard draw -> statutory cancellation OR probate waterfall
-        if death_vec is not None or probate_waterfall is not None:
-            if death_vec is not None:
-                dying = alive & (death_vec == year_num)
-            else:
-                q_t = float(probate_waterfall.annual_mortality_hazard[t])  # type: ignore[union-attr]
-                death_draws = rng.uniform(0.0, 1.0, size=n_borrowers)
-                dying = alive & (death_draws < q_t)
-
+        # 4. Shared pre-drawn mortality (CRN) -> statutory UK SLC cancellation (£0 estate recovery)
+        if death_vec is not None:
+            dying = alive & (death_vec == year_num)
             if np.any(dying):
-                if probate_waterfall is not None:
-                    estate_t = probate_waterfall.net_estate_values_by_year[:, t]
-                    excess_estate = np.maximum(0.0, estate_t - probate_waterfall.exempt_ringfence_gbp)
-                    max_probate_claim = probate_waterfall.marginal_recovery_cap * excess_estate
-                    probate_rec = np.where(dying & (bal > 1e-6), np.minimum(bal, max_probate_claim), 0.0)
-                    probate_cf[:, t] = probate_rec
-                    bal_after_probate = np.where(dying, np.maximum(0.0, bal - probate_rec), bal)
-                    writeoff_cf[:, t] += np.where(dying, bal_after_probate, 0.0)
-                else:
-                    # Statutory UK SLC mortality cancellation: £0 estate recovery, remaining balance cancelled
-                    writeoff_cf[:, t] += np.where(dying & (bal > 1e-6), bal, 0.0)
+                writeoff_cf[:, t] += np.where(dying & (bal > 1e-6), bal, 0.0)
                 bal = np.where(dying, 0.0, bal)
                 alive = alive & (~dying)
 
@@ -349,7 +318,7 @@ def simulate_icr_cohort(
 
         closing_bal_hist[:, t] = bal
 
-    total_cf = paye_cf + sale_cf + probate_cf
+    total_cf = paye_cf + sale_cf
     total_principal = float(np.sum(principals))
 
     pv_by_basis_borrower: Dict[str, np.ndarray] = {}
@@ -381,7 +350,6 @@ def simulate_icr_cohort(
         mean_principal_gbp=total_principal / n_borrowers,
         annual_paye_inflows_gbp=np.sum(paye_cf, axis=0),
         annual_sale_inflows_gbp=np.sum(sale_cf, axis=0),
-        annual_probate_inflows_gbp=np.sum(probate_cf, axis=0),
         annual_total_inflows_gbp=np.sum(total_cf, axis=0),
         annual_closing_debt_gbp=np.sum(closing_bal_hist, axis=0),
         annual_writeoffs_gbp=np.sum(writeoff_cf, axis=0),
