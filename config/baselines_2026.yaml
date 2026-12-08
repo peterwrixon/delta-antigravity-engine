@@ -542,7 +542,31 @@ student_finance_baseline:
     geography: "England"
     source_url: "https://www.gov.uk/guidance/how-interest-is-calculated-plan-5"
     badge: "A"
-    notes: "Plan 5 statutory real interest rate (RPI + 0%)."
+    notes: "Plan 5 statutory spread above indicative nominal RPI (0.00pp spread -> 3.00% nominal to Feb 2030 / 2.10% nominal from Feb 2030 under HMT PES (2025) 09)."
+  indicative_nominal_rpi_to_feb_2030:
+    value: 0.0300
+    unit: "nominal_rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/publications/dhsc-group-accounting-manual-2025-to-2026/dhsc-group-accounting-manual-2025-to-2026-additional-guidance"
+    badge: "A"
+    notes: "HMT PES (2025) 09 indicative nominal RPI path until Feb 2030 (3.00% nominal; RPI - 0.55% = 2.45% nominal PES)."
+  indicative_nominal_rpi_from_feb_2030:
+    value: 0.0210
+    unit: "nominal_rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/government/publications/dhsc-group-accounting-manual-2025-to-2026/dhsc-group-accounting-manual-2025-to-2026-additional-guidance"
+    badge: "A"
+    notes: "HMT PES (2025) 09 indicative nominal RPI path from Feb 2030 post-RPI/CPIH alignment (2.10% nominal; RPI + 0.35% = 2.45% nominal PES)."
+  plan2_nominal_interest_cap:
+    value: 0.0600
+    unit: "nominal_rate"
+    price_year: 2026
+    geography: "England"
+    source_url: "https://explore-education-statistics.service.gov.uk/methodology/student-loan-forecasts-for-england"
+    badge: "A"
+    notes: "Live 2026-27 Plan 2 statutory nominal interest cap (6.00% nominal)."
   plan2_threshold_2026_gbp:
     value: 29385.0
     unit: "GBP"

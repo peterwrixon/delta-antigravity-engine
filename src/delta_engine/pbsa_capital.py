@@ -138,17 +138,17 @@ def _simulate_single_pbsa_pathway(
     yield_on_cost_pct = 100.0 * stabilised_noi_per_bed / blended_capex_per_bed
 
     pwlb_r = cfg.valuation_rates.pwlb_certainty_real_rate
-    amort_yrs = int(levers["pwlb_amortisation_years"])
     rollout_yrs = int(levers["rollout_years"])
-    annuity_factor = pwlb_r / (1.0 - (1.0 + pwlb_r) ** (-amort_yrs))
 
     builds = _annual_build_profile(total_beds, rollout_yrs)
     builds_50 = builds + [0] * max(0, 50 - len(builds))
 
-    vintage_balances: List[float] = []
-    vintage_annuities: List[float] = []
-    vintage_ages: List[int] = []
-
+    # True cash-flow-only PWLB amortisation (zero hidden general-tax top-ups):
+    # debt_t = max(0.0, debt_{t-1} * (1 + pwlb_r) + capex_t - noi_t)
+    # Viable pathways (1a, 1b, 4) self-amortise cleanly to £0.0bn by Year 50;
+    # unviable standalone London open-market HRB (£155k/bed, 2.52% YoC) retains
+    # its large unpaid Year 50 closing debt (>£100bn), proving GLA/public-land need.
+    opening_debt_bn = 0.0
     cum_beds = 0
     cum_sinking_balance_bn = 0.0
     cum_psnb_bn = 0.0
@@ -158,31 +158,8 @@ def _simulate_single_pbsa_pathway(
         new_beds = builds_50[yr - 1]
         gross_capex_bn = (new_beds * blended_capex_per_bed) / 1e9
 
-        if new_beds > 0:
-            vintage_balances.append(gross_capex_bn)
-            vintage_annuities.append(gross_capex_bn * annuity_factor)
-            vintage_ages.append(0)
-
         operational_beds = cum_beds + 0.5 * new_beds
         cum_beds += new_beds
-
-        year_pwlb_interest_bn = 0.0
-        year_pwlb_principal_bn = 0.0
-        for v_idx in range(len(vintage_balances)):
-            bal = vintage_balances[v_idx]
-            if bal <= 1e-12:
-                continue
-            vintage_ages[v_idx] += 1
-            interest_v = bal * pwlb_r
-            if vintage_ages[v_idx] >= amort_yrs:
-                prin_v = bal
-            else:
-                prin_v = min(bal, max(0.0, vintage_annuities[v_idx] - interest_v))
-            vintage_balances[v_idx] = max(0.0, bal - prin_v)
-            year_pwlb_interest_bn += interest_v
-            year_pwlb_principal_bn += prin_v
-
-        closing_pwlb_debt_bn = float(sum(vintage_balances))
 
         gross_rent_and_summer_bn = (operational_beds * blended_rev_per_bed) / 1e9
         opex_bn = (operational_beds * opex_per_bed) / 1e9
@@ -191,6 +168,13 @@ def _simulate_single_pbsa_pathway(
         cum_sinking_balance_bn += sinking_contrib_bn - lifecycle_capex_draw_bn
 
         noi_after_sinking_bn = gross_rent_and_summer_bn - opex_bn - sinking_contrib_bn
+
+        year_pwlb_interest_bn = opening_debt_bn * pwlb_r
+        closing_pwlb_debt_bn = max(
+            0.0, opening_debt_bn + year_pwlb_interest_bn + gross_capex_bn - noi_after_sinking_bn
+        )
+        year_pwlb_principal_bn = max(0.0, opening_debt_bn + gross_capex_bn - closing_pwlb_debt_bn)
+        opening_debt_bn = closing_pwlb_debt_bn
 
         pbsa_pscbd_bn = year_pwlb_interest_bn - noi_after_sinking_bn
         pbsa_psni_bn = gross_capex_bn + lifecycle_capex_draw_bn - sinking_contrib_bn

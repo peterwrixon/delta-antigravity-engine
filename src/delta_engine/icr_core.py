@@ -327,10 +327,19 @@ def simulate_icr_cohort(
     rab_by_basis: Dict[str, float] = {}
 
     for basis_name, disc_vec in discount_factors_by_basis.items():
-        if len(disc_vec) < horizon_t:
-            raise ValueError(f"Discount vector '{basis_name}' length {len(disc_vec)} < horizon {horizon_t}")
-        d_slice = np.asarray(disc_vec[:horizon_t], dtype=np.float64)
-        b_pv = total_cf @ d_slice
+        d_arr = np.asarray(disc_vec, dtype=np.float64)
+        if d_arr.ndim == 1:
+            if len(d_arr) < horizon_t:
+                raise ValueError(f"Discount vector '{basis_name}' length {len(d_arr)} < horizon {horizon_t}")
+            b_pv = total_cf @ d_arr[:horizon_t]
+        elif d_arr.ndim == 2:
+            if d_arr.shape[0] != n_borrowers or d_arr.shape[1] < horizon_t:
+                raise ValueError(
+                    f"2D discount matrix '{basis_name}' shape {d_arr.shape} incompatible with ({n_borrowers}, {horizon_t})"
+                )
+            b_pv = np.sum(total_cf * d_arr[:, :horizon_t], axis=1)
+        else:
+            raise ValueError(f"Unsupported discount array ndim {d_arr.ndim} for '{basis_name}'")
         tot_pv = float(np.sum(b_pv))
         rec_rate = tot_pv / total_principal if total_principal > 0 else 0.0
         pv_by_basis_borrower[basis_name] = b_pv

@@ -52,27 +52,54 @@ def test_frem_reform_arms_no_negative_rab_and_interest_switch() -> None:
         row = sf.arms_summary_df.loc[sf.arms_summary_df["arm"] == arm_name].iloc[0]
         assert float(row["rab_pes_frem_budgeting"]) >= 0.0, f"Negative RAB artefact on {arm_name}!"
 
-    # Test switchable `pes_frem_matched` AND capped 1.5% real contractual interest
-    sc_matched = copy.deepcopy(cfg.scenarios)
-    sc_matched["student_finance_levers"]["reformed_interest_mode"] = "pes_frem_matched"
-    sf_matched = run_student_finance_engine(cfg.model_copy(update={"scenarios": sc_matched}), n_total=10_000)
-    spa_matched_rab = float(
-        sf_matched.arms_summary_df.loc[
-            sf_matched.arms_summary_df["arm"] == "REF-FREM-SPA", "rab_pes_frem_budgeting"
-        ].iloc[0]
-    )
-    assert spa_matched_rab >= 0.0
-
+    # Test switchable `fixed_nominal_override` at high 4.50% nominal contractual interest:
+    # Under FReM 2025-26 Ch. 8 Table 8.2 IFRS 9 Interpretation 4, max(intrinsic_IRR, 2.45% nominal)
+    # MUST cap fair value at par and prevent negative portfolio RAB!
     sc_hi_int = copy.deepcopy(cfg.scenarios)
-    sc_hi_int["student_finance_levers"]["reformed_interest_mode"] = "rpi_plus_0"
-    sc_hi_int["student_finance_levers"]["reformed_real_interest_rate"] = 0.015
+    sc_hi_int["student_finance_levers"]["reformed_interest_mode"] = "fixed_nominal_override"
+    sc_hi_int["student_finance_levers"]["reformed_nominal_interest_rate"] = 0.045
     sf_hi_int = run_student_finance_engine(cfg.model_copy(update={"scenarios": sc_hi_int}), n_total=10_000)
     spa_hi_rab = float(
         sf_hi_int.arms_summary_df.loc[
             sf_hi_int.arms_summary_df["arm"] == "REF-FREM-SPA", "rab_pes_frem_budgeting"
         ].iloc[0]
     )
-    assert spa_hi_rab >= 0.0, f"FReM max(intrinsic, PES) failed to prevent negative RAB ({spa_hi_rab:.4f})!"
+    assert spa_hi_rab >= 0.0, f"FReM max(intrinsic_IRR, 2.45% nominal) failed to prevent negative RAB ({spa_hi_rab:.4f})!"
+
+
+def test_floating_pes_nominal_dfe_ons_convergence_and_full_repayer_zero_rab() -> None:
+    """Surgical Patch QA Check:
+      1. Layer 0 (Plan 5 unaligned) exhibits a non-zero DfE-ONS valuation gap (>0.5pp),
+         and Live Plan 2 exhibits a large positive DfE-ONS gap (ONS D.99 > DfE FReM RAB).
+      2. Layers 1, 2, and 3 (floating 2.45% nominal PES alignment) collapse DfE FReM RAB
+         and ONS D.99 Transfer Share identically (|DfE RAB - ONS D.99| < 1e-6 -> 0.00pp gap).
+      3. Surviving borrowers who repay in full have an exact 0.00% RAB charge on Layer 1 and Layer 3.
+    """
+    cfg = load_config_bundle()
+    sf = run_student_finance_engine(cfg, n_total=15_000)
+    wf = sf.waterfall_df.set_index("layer_id")
+
+    # 1. Non-zero baseline accounting wedge on Layer 0 (Plan 5) and Live Plan 2
+    l0_dfe = float(wf.loc["Layer_0_Plan5", "rab_pes_frem"])
+    l0_ons = float(wf.loc["Layer_0_Plan5", "ons_d99_transfer"])
+    assert abs(l0_dfe - l0_ons) > 0.005, (
+        f"Expected non-zero baseline DfE-ONS gap on Layer 0 Plan 5 (>0.5pp), got {(l0_ons - l0_dfe)*100:+.2f}pp"
+    )
+    p2_dfe = float(wf.loc["Memo_Plan2", "rab_pes_frem"])
+    p2_ons = float(wf.loc["Memo_Plan2", "ons_d99_transfer"])
+    assert p2_ons > p2_dfe + 0.05, "Expected large positive ONS D.99 > DfE FReM RAB wedge on Plan 2!"
+
+    # 2. Exact 0.00pp DfE-ONS convergence on all floating 2.45% nominal PES-aligned layers
+    for lid in ("Layer_1_PES_Alignment", "Layer_2_PBSA", "Layer_3_REF_FREM_40"):
+        dfe_r = float(wf.loc[lid, "rab_pes_frem"])
+        ons_r = float(wf.loc[lid, "ons_d99_transfer"])
+        assert abs(dfe_r - ons_r) < 1e-6, (
+            f"{lid}: DfE FReM RAB ({dfe_r:.6f}) != ONS D.99 ({ons_r:.6f})"
+        )
+
+    # 3. Exact 0.00% RAB for surviving borrowers who repay in full
+    assert abs(sf.layer1_pes_aligned_surviving_full_repayer_rab) < 1e-6
+    assert abs(sf.layer3_ref_frem_40_surviving_full_repayer_rab) < 1e-6
 
 
 def test_unified_14_subjects_trac_identity_reconciliation_and_grat_scorecard() -> None:

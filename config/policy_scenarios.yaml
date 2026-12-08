@@ -101,14 +101,15 @@ mortgage_levers:
   avoidable_ta_la_only_gbp: 10987.0             # Secondary hurdle: LA-only net TA cost
   avoidable_ta_2yr_family_modal_gbp: 39000.0    # Secondary hurdle: 2-yr modal family stay
 
-# RP-2: Student Finance Levers (v0.3.2 — Unified 14-Subject Choice B; Statutory £0 Death Cancellation)
+# RP-2: Student Finance Levers (v0.3.2 — Unified 14-Subject Choice B; Floating 2.45% Nominal PES Rate)
 student_finance_levers:
   reformed_icr_threshold_2026_gbp: 25000.0
-  reformed_threshold_indexation: "rpi"          # rpi (lead default: flat real £25k) | awe (+1.2% real/yr End Fiscal Drag sensitivity)
+  reformed_threshold_indexation: "rpi"          # rpi (lead default: indicative nominal RPI) | awe (+1.2% real/yr End Fiscal Drag sensitivity)
   reformed_icr_marginal_rate: 0.09
-  reformed_interest_mode: "rpi_plus_0"          # rpi_plus_0 (0% real, capped <=1.5%) | pes_frem_matched (-0.55%/+0.35% real)
-  reformed_real_interest_rate: 0.00             # Default RPI + 0% (strictly capped <= 1.5% real)
-  reformed_real_interest_cap: 0.015             # Statutory upper cap <= 1.5% real
+  reformed_interest_mode: "floating_pes_nominal" # floating_pes_nominal (2.45% nominal PES (2025) 09) | fixed_nominal_override
+  reformed_nominal_interest_rate: 0.0245        # HM Treasury PES (2025) 09 Financial Instruments nominal rate (2.45% nominal)
+  reformed_real_interest_rate: 0.00             # Legacy compatibility field (unused in floating_pes_nominal mode)
+  reformed_real_interest_cap: 0.015             # Statutory upper spread cap above RPI
   ref_frem_35_writeoff_years: 35
   ref_frem_40_writeoff_years: 40
   spa_at_entry_cap_age: 68                      # Legislated SPA 68 locked at course entry (no retrospective extension)

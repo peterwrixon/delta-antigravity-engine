@@ -331,9 +331,10 @@ EMPIRICAL_TAKEUP_COMPLETION_FACTOR: float = 0.785          # Bridges statutory m
 
 # Uniform DfE July 2026 lifecycle calibration anchors (bridges LEO sustained-employment medians
 # to DfE's full SLC borrower pool incl. part-year/career-break/overseas borrowers)
-LEO_2023_TO_2026_SCALAR: float = 0.880
-BASE_LOW_ATTACH_SHARE: float = 0.275
-DISPERSION_LIFECYCLE_SCALE: float = 1.28
+LEO_2023_TO_2026_SCALAR: float = 0.860
+BASE_LOW_ATTACH_SHARE: float = 0.285
+LOW_ATTACH_MEAN_EMP: float = 0.132
+DISPERSION_LIFECYCLE_SCALE: float = 1.00
 
 
 def _allocate_stratified_counts(total_n: int) -> List[int]:
@@ -525,8 +526,8 @@ def _generate_unified_14_subject_cohort(
         is_low_att = rng.uniform(0.0, 1.0, size=(n_s, 1)) < low_att_share
         emp_p = np.where(
             is_low_att,
-            np.clip(rng.normal(0.16, 0.07, size=(n_s, 1)), 0.03, 0.42),
-            np.clip(subj_emp + 0.04 * (u_i / max(0.20, sigma_u)), 0.70, 0.99),
+            np.clip(rng.normal(LOW_ATTACH_MEAN_EMP, 0.055, size=(n_s, 1)), 0.02, 0.30),
+            np.clip(subj_emp + 0.055 + 0.04 * (u_i / max(0.20, sigma_u)), 0.78, 0.99),
         )
         emp_mask = rng.uniform(0.0, 1.0, size=(n_s, horizon_years)) < emp_p
         work_earn_full = raw_work_earn * emp_mask
@@ -600,17 +601,61 @@ def _weighted_rab(principals: np.ndarray, pv_repay: np.ndarray, weights: np.ndar
     return float(1.0 - (tot_pv / tot_p)) if tot_p > 0 else 0.0
 
 
-def _plan2_tapered_real_interest(
-    earnings: np.ndarray,
-    lower_thresholds: np.ndarray,
-    upper_thresholds: np.ndarray,
-    r_min: float = 0.00,
-    r_max: float = 0.03,
+def _plan2_tapered_nominal_interest(
+    earnings_nom: np.ndarray,
+    lower_thresholds_nom: np.ndarray,
+    upper_thresholds_nom: np.ndarray,
+    indicative_rpi_nom: np.ndarray,
+    spread_min: float = 0.00,
+    spread_max: float = 0.03,
+    nominal_cap: float = 0.0600,
 ) -> np.ndarray:
-    """Statutory Plan 2 income-contingent real interest rate (RPI+0% to RPI+3% linear taper)."""
-    span = np.maximum(1.0, upper_thresholds - lower_thresholds)
-    frac = np.clip((earnings - lower_thresholds.reshape(1, -1)) / span.reshape(1, -1), 0.0, 1.0)
-    return r_min + (r_max - r_min) * frac
+    """Statutory Plan 2 income-contingent nominal interest rate (indicative RPI + 0%..3% taper, capped at 6.00% nominal)."""
+    span = np.maximum(1.0, upper_thresholds_nom - lower_thresholds_nom)
+    frac = np.clip((earnings_nom - lower_thresholds_nom.reshape(1, -1)) / span.reshape(1, -1), 0.0, 1.0)
+    raw_nom = indicative_rpi_nom.reshape(1, -1) + spread_min + (spread_max - spread_min) * frac
+    return np.minimum(nominal_cap, raw_nom)
+
+
+def _indicative_nominal_rpi_schedule(
+    horizon_years: int,
+    rpi_to_feb_2030: float = 0.0300,
+    rpi_from_feb_2030: float = 0.0210,
+    switch_after_year: int = 4,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Return (annual_rpi_nom, cumulative_price_index) anchored to Year 1 = 1.000 (2026-27 prices)."""
+    rpi = np.array(
+        [rpi_to_feb_2030 if t <= switch_after_year else rpi_from_feb_2030 for t in range(1, horizon_years + 1)],
+        dtype=np.float64,
+    )
+    price_index = np.ones(horizon_years, dtype=np.float64)
+    for t in range(1, horizon_years):
+        price_index[t] = price_index[t - 1] * (1.0 + rpi[t - 1])
+    return rpi, price_index
+
+
+def _dfe_frem_rab_from_pes_pv(principals: np.ndarray, pv_pes: np.ndarray, weights: np.ndarray) -> float:
+    """FReM 2025-26 Ch. 8 Table 8.2 IFRS 9 Interpretation 4: max(intrinsic_IRR, PES 2.45% nominal) caps FV at par (RAB >= 0%)."""
+    tot_p = float(np.sum(weights * principals))
+    tot_pv = float(np.sum(weights * pv_pes))
+    if tot_p <= 0.0:
+        return 0.0
+    fv_dfe = min(tot_p, tot_pv)
+    return float(1.0 - (fv_dfe / tot_p))
+
+
+def _surviving_full_repayer_rab(res: CohortICRResult, weights: np.ndarray) -> float:
+    """Compute PES FReM RAB strictly over surviving borrowers who clear their balance in full (zero write-off/death)."""
+    full_mask = res.borrower_writeoff_flag < 0.5
+    if not np.any(full_mask):
+        return 0.0
+    w_f = weights[full_mask]
+    w_f = w_f / np.sum(w_f)
+    return _weighted_rab(
+        res.borrower_principals_gbp[full_mask],
+        res.borrower_pv_by_basis_gbp["pes_frem_budgeting"][full_mask],
+        w_f,
+    )
 
 
 # ==============================================================================
@@ -711,14 +756,19 @@ class StudentFinanceResult:
     grat_incidence_summary: Dict[str, float]
     utilities_and_grants: Dict[str, float]
     n_total_simulated_graduates: int
-    # DfE July 2026 calibration checkpoints
+    # DfE July 2026 calibration checkpoints & DfE vs ONS accounting convergence diagnostics
     plan5_weighted_mean_principal_gbp: float
     plan5_weighted_rab_ifrs9: float
+    plan5_ons_d99_transfer_share: float
     plan5_full_repayment_share: float
     plan5_decile1_repayment_share: float
     plan5_decile1_mean_repayment_gbp: float
     plan2_weighted_mean_principal_gbp: float
     plan2_weighted_rab_ifrs9: float
+    plan2_ons_d99_transfer_share: float
+    layer1_pes_aligned_surviving_full_repayer_rab: float
+    layer3_ref_frem_40_surviving_full_repayer_rab: float
+    pes_nominal_rate_pct: float
     # Direct University Teaching Grants & Clinical Zero-Double-Counting Ledgers
     status_quo_ofs_spg_cohort_bn: float
     choice_b_uni_grants_cohort_bn: float
@@ -754,15 +804,25 @@ def _score_waterfall_row(
     non_grat_adults: float,
     trac_deficit_note: str,
 ) -> Dict[str, Any]:
-    """Build one row of Table 3 (Cumulative Policy Ladder + Total Public Subsidy & GraT/Non-GraT)."""
+    """Build one row of Table 3 (Cumulative Policy Ladder + DfE RAB vs ONS D.99 + GraT/Non-GraT)."""
     mean_debt = float(np.sum(weights * res.borrower_principals_gbp))
-    rab_pes = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["pes_frem_budgeting"], weights)
-    cba_stpr = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["social_cba_stpr_memo"], weights)
+    rab_dfe = _dfe_frem_rab_from_pes_pv(
+        res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["pes_frem_budgeting"], weights
+    )
+    ons_d99 = _weighted_rab(
+        res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["ons_contractual_d99"], weights
+    )
+    dfe_ons_gap_pp = (ons_d99 - rab_dfe) * 100.0
+    cba_stpr = _weighted_rab(
+        res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["social_cba_stpr_memo"], weights
+    )
     wo_share = float(np.sum(weights * res.borrower_writeoff_flag))
     full_repay = 1.0 - wo_share
+    surv_full_rab = _surviving_full_repayer_rab(res, weights)
 
     loan_outlay_bn = mean_debt * entering_cohort / 1e9
-    rab_outlay_bn = loan_outlay_bn * rab_pes
+    rab_outlay_bn = loan_outlay_bn * rab_dfe
+    ons_d99_outlay_bn = loan_outlay_bn * ons_d99
     direct_grad_pv_repay_bn = loan_outlay_bn - rab_outlay_bn
     total_core_subsidy_bn = rab_outlay_bn + direct_uni_grants_bn
     total_core_resource_bn = loan_outlay_bn + direct_uni_grants_bn
@@ -777,12 +837,17 @@ def _score_waterfall_row(
         "layer_id": layer_id,
         "policy_layer": layer_label,
         "mean_debt_gbp": mean_debt,
-        "rab_pes_frem_pct": rab_pes * 100.0,
-        "rab_pes_frem": rab_pes,
+        "rab_pes_frem_pct": rab_dfe * 100.0,
+        "rab_pes_frem": rab_dfe,
+        "ons_d99_transfer_pct": ons_d99 * 100.0,
+        "ons_d99_transfer": ons_d99,
+        "dfe_ons_gap_pp": dfe_ons_gap_pp,
+        "surviving_full_repayer_rab_pct": surv_full_rab * 100.0,
         "full_repayment_pct": full_repay * 100.0,
         "writeoff_pct": wo_share * 100.0,
         "cohort_loan_outlay_bn": loan_outlay_bn,
         "cohort_rab_outlay_bn": rab_outlay_bn,
+        "cohort_ons_d99_outlay_bn": ons_d99_outlay_bn,
         "direct_uni_teaching_grants_bn": direct_uni_grants_bn,
         "total_core_he_subsidy_bn": total_core_subsidy_bn,
         "graduate_funded_share_pct": grad_funded_share_pct,
@@ -845,8 +910,8 @@ def run_student_finance_engine(
         rng=rng,
     )
 
-    earnings_43 = cohort["earnings"][:, :working_years]
-    earnings_58 = cohort["earnings"]
+    earnings_real_43 = cohort["earnings"][:, :working_years]
+    earnings_real_58 = cohort["earnings"]
     weights = cohort["weights"]
     subject_idx = cohort["subject_idx"]
     srdd_ages = cohort["srdd_ages"]
@@ -855,134 +920,165 @@ def run_student_finance_engine(
     p_shift = float(sf_levers["student_principal_shift_gbp"])
     p5_principals = np.maximum(5_000.0, cohort["plan5_principals"] + p_shift)
     p2_principals = np.maximum(5_000.0, cohort["plan2_principals"] + p_shift)
-    l1_pbsa_principals = np.maximum(5_000.0, cohort["layer1_pbsa_principals"] + p_shift)
-    l2_choice_b_principals = np.maximum(5_000.0, cohort["layer2_choice_b_principals"] + p_shift)
+    l2_pbsa_principals = np.maximum(5_000.0, cohort["layer1_pbsa_principals"] + p_shift)
+    l3_choice_b_principals = np.maximum(5_000.0, cohort["layer2_choice_b_principals"] + p_shift)
     choice_a_principals = np.maximum(5_000.0, cohort["choice_a_principals"] + p_shift)
 
     icr_rate = float(sf_base["icr_marginal_rate"]["value"])
-    years_43 = np.arange(1, working_years + 1, dtype=np.float64)
     years_58 = np.arange(1, spa_horizon_years + 1, dtype=np.float64)
 
-    # --- 2. Layer 0 (Current Law Plan 5 Baseline) + Layer 1 (+PBSA Only) + Layer 2 (+Choice B on Plan 5 Terms) ---
-    p5_int_rate = float(sf_base["plan5_real_interest_rate"]["value"])
+    # --- Explicit Nominal Inflation & HM Treasury PES (2025) 09 Nominal Discounting ---
+    # PES (2025) 09: 2.45% nominal financial instruments rate across all years;
+    # indicative nominal RPI path = 3.00% nominal until Feb 2030 (Yrs 1-4), 2.10% nominal from Feb 2030 (Yrs 5+).
+    rpi_to_2030 = float(sf_base["indicative_nominal_rpi_to_feb_2030"]["value"])
+    rpi_from_2030 = float(sf_base["indicative_nominal_rpi_from_feb_2030"]["value"])
+    pes_nom_rate = float(cfg.valuation_rates.pes_frem_nominal_rate)  # 2.45% nominal
+
+    rpi_nom_58, price_idx_58 = _indicative_nominal_rpi_schedule(
+        spa_horizon_years, rpi_to_feb_2030=rpi_to_2030, rpi_from_feb_2030=rpi_from_2030, switch_after_year=4
+    )
+    rpi_nom_43 = rpi_nom_58[:working_years]
+    price_idx_43 = price_idx_58[:working_years]
+
+    earnings_nom_43 = earnings_real_43 * price_idx_43.reshape(1, -1)
+    earnings_nom_58 = earnings_real_58 * price_idx_58.reshape(1, -1)
+
+    # Nominal discount factors for PES (2025) 09 (2.45% nominal), Green Book STPR (nominal-equivalent), and Gilts
+    disc_pes_nom_58 = (1.0 + pes_nom_rate) ** (-years_58)
+    disc_pes_nom_43 = disc_pes_nom_58[:working_years]
+    disc_stpr_nom_58 = green_book_stpr_discount_factors(spa_horizon_years, cfg.valuation_rates) / price_idx_58
+    disc_stpr_nom_43 = disc_stpr_nom_58[:working_years]
+    disc_gilt_nom_58 = gilt_financing_discount_factors(spa_horizon_years, cfg.valuation_rates) / price_idx_58
+    disc_gilt_nom_43 = disc_gilt_nom_58[:working_years]
+
+    # --- 2. Layer 0 — Baseline: Current Law (`Plan 5`, Unaligned Accounts) ---
+    # Contractual nominal interest tracks indicative RPI (3.00% nom to Feb 2030 / 2.10% nom from Feb 2030).
+    p5_spread = float(sf_base["plan5_real_interest_rate"]["value"])
+    p5_nom_int_43 = rpi_nom_43 + p5_spread
+    p5_ons_disc_43 = np.cumprod(1.0 / (1.0 + p5_nom_int_43))
     p5_wo_yrs = int(sf_base["plan5_writeoff_years"]["value"])
     disc_p5_43 = {
-        "pes_frem_budgeting": pes_frem_discount_factors(
-            working_years, cfg.valuation_rates, indexation_basis="rpi_real", intrinsic_contractual_rate=p5_int_rate
-        ),
-        "social_cba_stpr_memo": green_book_stpr_discount_factors(working_years, cfg.valuation_rates),
-        "gilt_financing": gilt_financing_discount_factors(working_years, cfg.valuation_rates),
+        "pes_frem_budgeting": disc_pes_nom_43,
+        "ons_contractual_d99": p5_ons_disc_43,
+        "social_cba_stpr_memo": disc_stpr_nom_43,
+        "gilt_financing": disc_gilt_nom_43,
+        "real_2026_undiscounted": 1.0 / price_idx_43,
     }
-    p5_thresh = np.full(working_years, float(sf_base["plan5_threshold_2026_gbp"]["value"]), dtype=np.float64)
+    p5_thresh_nom_43 = float(sf_base["plan5_threshold_2026_gbp"]["value"]) * price_idx_43
 
     plan5_res = simulate_icr_cohort(
         principals_gbp=p5_principals,
-        earnings_matrix_gbp=earnings_43,
-        thresholds_by_year_gbp=p5_thresh,
+        earnings_matrix_gbp=earnings_nom_43,
+        thresholds_by_year_gbp=p5_thresh_nom_43,
         icr_marginal_rate=icr_rate,
-        contractual_real_interest=p5_int_rate,
+        contractual_real_interest=p5_nom_int_43,
         discount_factors_by_basis=disc_p5_43,
         writeoff_after_year=p5_wo_yrs,
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 311),
         death_year_by_borrower=shared_death_years,
     )
 
-    layer1_pbsa_res = simulate_icr_cohort(
-        principals_gbp=l1_pbsa_principals,
-        earnings_matrix_gbp=earnings_43,
-        thresholds_by_year_gbp=p5_thresh,
-        icr_marginal_rate=icr_rate,
-        contractual_real_interest=p5_int_rate,
-        discount_factors_by_basis=disc_p5_43,
-        writeoff_after_year=p5_wo_yrs,
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 312),
-        death_year_by_borrower=shared_death_years,
+    # --- 3. Plan 2 Baseline Memo (Live 2026-27 £29,385/£52,885 nominal freeze to Apr 2030, 6.00% nom cap) ---
+    p2_freeze_yrs = int(sf_base["plan2_nominal_freeze_years"]["value"])  # 4 years (Yrs 1-4 frozen nominally)
+    p2_idx_after_freeze = np.ones(working_years, dtype=np.float64)
+    for t in range(p2_freeze_yrs, working_years):
+        p2_idx_after_freeze[t] = p2_idx_after_freeze[t - 1] * (1.0 + rpi_nom_43[t])
+    p2_lower_nom_43 = float(sf_base["plan2_threshold_2026_gbp"]["value"]) * p2_idx_after_freeze
+    p2_upper_nom_43 = float(sf_base["plan2_upper_interest_threshold_gbp"]["value"]) * p2_idx_after_freeze
+    p2_nom_cap = float(sf_base["plan2_nominal_interest_cap"]["value"])  # 6.00% nominal cap
+    p2_int_nom_mat = _plan2_tapered_nominal_interest(
+        earnings_nom=earnings_nom_43,
+        lower_thresholds_nom=p2_lower_nom_43,
+        upper_thresholds_nom=p2_upper_nom_43,
+        indicative_rpi_nom=rpi_nom_43,
+        spread_min=float(sf_base["plan2_real_interest_min"]["value"]),
+        spread_max=float(sf_base["plan2_real_interest_max"]["value"]),
+        nominal_cap=p2_nom_cap,
     )
-
-    layer2_choice_b_plan5_res = simulate_icr_cohort(
-        principals_gbp=l2_choice_b_principals,
-        earnings_matrix_gbp=earnings_43,
-        thresholds_by_year_gbp=p5_thresh,
-        icr_marginal_rate=icr_rate,
-        contractual_real_interest=p5_int_rate,
-        discount_factors_by_basis=disc_p5_43,
-        writeoff_after_year=p5_wo_yrs,
-        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 313),
-        death_year_by_borrower=shared_death_years,
-    )
-
-    # --- 3. Plan 2 Baseline Memo (Live 2026-27 £29,385/£52,885 nominal freeze through Apr 2030) ---
+    p2_ons_disc_mat = np.cumprod(1.0 / (1.0 + p2_int_nom_mat), axis=1)
     disc_p2_43 = {
-        "pes_frem_budgeting": pes_frem_discount_factors(
-            working_years, cfg.valuation_rates, indexation_basis="rpi_real", intrinsic_contractual_rate=0.0
-        ),
-        "social_cba_stpr_memo": green_book_stpr_discount_factors(working_years, cfg.valuation_rates),
-        "gilt_financing": gilt_financing_discount_factors(working_years, cfg.valuation_rates),
+        "pes_frem_budgeting": disc_pes_nom_43,
+        "ons_contractual_d99": p2_ons_disc_mat,
+        "social_cba_stpr_memo": disc_stpr_nom_43,
+        "gilt_financing": disc_gilt_nom_43,
     }
-    cpi = cfg.valuation_rates.cpi_inflation_steady
-    p2_freeze_yrs = int(sf_base["plan2_nominal_freeze_years"]["value"])
-    freeze_erosion_steps = np.minimum(years_43 - 1.0, float(p2_freeze_yrs - 1))
-    p2_erosion_mult = (1.0 + cpi) ** (-freeze_erosion_steps)
-    p2_lower = float(sf_base["plan2_threshold_2026_gbp"]["value"]) * p2_erosion_mult
-    p2_upper = float(sf_base["plan2_upper_interest_threshold_gbp"]["value"]) * p2_erosion_mult
-    p2_int_mat = _plan2_tapered_real_interest(
-        earnings=earnings_43,
-        lower_thresholds=p2_lower,
-        upper_thresholds=p2_upper,
-        r_min=float(sf_base["plan2_real_interest_min"]["value"]),
-        r_max=float(sf_base["plan2_real_interest_max"]["value"]),
-    )
     plan2_res = simulate_icr_cohort(
         principals_gbp=p2_principals,
-        earnings_matrix_gbp=earnings_43,
-        thresholds_by_year_gbp=p2_lower,
+        earnings_matrix_gbp=earnings_nom_43,
+        thresholds_by_year_gbp=p2_lower_nom_43,
         icr_marginal_rate=icr_rate,
-        contractual_real_interest=p2_int_mat,
+        contractual_real_interest=p2_int_nom_mat,
         discount_factors_by_basis=disc_p2_43,
         writeoff_after_year=int(sf_base["plan2_writeoff_years"]["value"]),
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 314),
         death_year_by_borrower=shared_death_years,
     )
 
-    # --- 4. Layer 3 Reform Arms (`REF-FREM-35`, `REF-FREM-40` Lead, `REF-FREM-SPA` Upper Bound) ---
-    # Strictly statutory £0 death cancellation; ZERO Probate arm.
-    interest_cap = float(sf_levers.get("reformed_real_interest_cap", 0.015))
-    interest_mode = str(sf_levers.get("reformed_interest_mode", "rpi_plus_0"))
-    if interest_mode == "pes_frem_matched":
-        ref_int_58 = np.minimum(
-            interest_cap,
-            pes_frem_rate_schedule(spa_horizon_years, cfg.valuation_rates, indexation_basis="rpi_real"),
-        )
-    elif interest_mode == "rpi_plus_0":
-        r_val = min(interest_cap, float(sf_levers["reformed_real_interest_rate"]))
-        ref_int_58 = np.full(spa_horizon_years, r_val, dtype=np.float64)
+    # --- 4. Reformed Floating PES Nominal Rail (`2.45%` nominal `PES (2025) 09`) ---
+    # Because contractual nominal interest == PES nominal discount rate (2.45% nominal) in every period:
+    #   (a) DfE FReM RAB (%) == ONS D.99 Transfer Share (%) identically (0.00pp valuation gap);
+    #   (b) Surviving Full-Repayer RAB == 0.00% identically.
+    interest_mode = str(sf_levers.get("reformed_interest_mode", "floating_pes_nominal"))
+    if interest_mode == "floating_pes_nominal":
+        ref_nom_int_58 = np.full(spa_horizon_years, pes_nom_rate, dtype=np.float64)
+    elif interest_mode == "fixed_nominal_override":
+        r_nom_val = float(sf_levers.get("reformed_nominal_interest_rate", pes_nom_rate))
+        ref_nom_int_58 = np.full(spa_horizon_years, r_nom_val, dtype=np.float64)
     else:
         raise ValueError(f"Unknown reformed_interest_mode: {interest_mode}")
 
+    ref_ons_disc_58 = np.cumprod(1.0 / (1.0 + ref_nom_int_58))
     disc_ref_58 = {
-        "pes_frem_budgeting": pes_frem_discount_factors(
-            spa_horizon_years, cfg.valuation_rates, indexation_basis="rpi_real", intrinsic_contractual_rate=ref_int_58
-        ),
-        "social_cba_stpr_memo": green_book_stpr_discount_factors(spa_horizon_years, cfg.valuation_rates),
-        "gilt_financing": gilt_financing_discount_factors(spa_horizon_years, cfg.valuation_rates),
+        "pes_frem_budgeting": disc_pes_nom_58,
+        "ons_contractual_d99": ref_ons_disc_58,
+        "social_cba_stpr_memo": disc_stpr_nom_58,
+        "gilt_financing": disc_gilt_nom_58,
     }
 
     thresh_index_mode = str(sf_levers.get("reformed_threshold_indexation", "rpi"))
     base_ref_thresh = float(sf_levers["reformed_icr_threshold_2026_gbp"])
     if thresh_index_mode == "rpi":
-        ref_thresh_58 = np.full(spa_horizon_years, base_ref_thresh, dtype=np.float64)
+        ref_thresh_nom_58 = base_ref_thresh * price_idx_58
     elif thresh_index_mode == "awe":
-        ref_thresh_58 = base_ref_thresh * ((1.0 + real_awe) ** (years_58 - 1.0))
+        ref_thresh_nom_58 = base_ref_thresh * price_idx_58 * ((1.0 + real_awe) ** (years_58 - 1.0))
     else:
         raise ValueError(f"Unknown reformed_threshold_indexation: {thresh_index_mode}")
     ref_icr_rate = float(sf_levers["reformed_icr_marginal_rate"])
+    ref_wo_40 = int(sf_levers["ref_frem_40_writeoff_years"])
 
-    ref_frem_35 = simulate_icr_cohort(
-        principals_gbp=l2_choice_b_principals,
-        earnings_matrix_gbp=earnings_58,
-        thresholds_by_year_gbp=ref_thresh_58,
+    # Layer 1 — + Floating PES Nominal Interest Alignment (2.45% Nominal Lock; holds £9,790 fee & £45,190 debt constant)
+    layer1_pes_align_res = simulate_icr_cohort(
+        principals_gbp=p5_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_58,
+        contractual_real_interest=ref_nom_int_58,
+        discount_factors_by_basis=disc_ref_58,
+        writeoff_after_year=ref_wo_40,
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 312),
+        death_year_by_borrower=shared_death_years,
+    )
+
+    # Layer 2 — + Statutory Public Trust PBSA (No-LURA, £81,800/bed; on floating 2.45% nominal PES rail)
+    layer2_pbsa_pes_res = simulate_icr_cohort(
+        principals_gbp=l2_pbsa_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
+        icr_marginal_rate=ref_icr_rate,
+        contractual_real_interest=ref_nom_int_58,
+        discount_factors_by_basis=disc_ref_58,
+        writeoff_after_year=ref_wo_40,
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 313),
+        death_year_by_borrower=shared_death_years,
+    )
+
+    # Layer 3 Arms (Choice B Net TRAC Fees & Priority/Clinical/STEM Grants on floating 2.45% nominal PES rail)
+    ref_frem_35 = simulate_icr_cohort(
+        principals_gbp=l3_choice_b_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
+        icr_marginal_rate=ref_icr_rate,
+        contractual_real_interest=ref_nom_int_58,
         discount_factors_by_basis=disc_ref_58,
         writeoff_after_year=int(sf_levers["ref_frem_35_writeoff_years"]),
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 315),
@@ -990,52 +1086,52 @@ def run_student_finance_engine(
     )
 
     ref_frem_40 = simulate_icr_cohort(
-        principals_gbp=l2_choice_b_principals,
-        earnings_matrix_gbp=earnings_58,
-        thresholds_by_year_gbp=ref_thresh_58,
+        principals_gbp=l3_choice_b_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_58,
+        contractual_real_interest=ref_nom_int_58,
         discount_factors_by_basis=disc_ref_58,
-        writeoff_after_year=int(sf_levers["ref_frem_40_writeoff_years"]),
+        writeoff_after_year=ref_wo_40,
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 316),
         death_year_by_borrower=shared_death_years,
     )
 
     spa_writeoff_terms = np.maximum(spa_min_term, spa_cap_age - srdd_ages).astype(np.int32)
     ref_frem_spa = simulate_icr_cohort(
-        principals_gbp=l2_choice_b_principals,
-        earnings_matrix_gbp=earnings_58,
-        thresholds_by_year_gbp=ref_thresh_58,
+        principals_gbp=l3_choice_b_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_58,
+        contractual_real_interest=ref_nom_int_58,
         discount_factors_by_basis=disc_ref_58,
         writeoff_after_year=spa_writeoff_terms,
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 317),
         death_year_by_borrower=shared_death_years,
     )
 
-    # --- 5. Sensitivities for Table 3C (AWE threshold, Choice A & Choice C on exact same borrowers!) ---
-    awe_thresh_58 = base_ref_thresh * ((1.0 + real_awe) ** (years_58 - 1.0))
+    # --- 5. Sensitivities for Table 3C (AWE threshold, Choice A & Choice C on floating 2.45% nominal PES rail) ---
+    awe_thresh_nom_58 = base_ref_thresh * price_idx_58 * ((1.0 + real_awe) ** (years_58 - 1.0))
     ref_frem_40_awe = simulate_icr_cohort(
-        principals_gbp=l2_choice_b_principals,
-        earnings_matrix_gbp=earnings_58,
-        thresholds_by_year_gbp=awe_thresh_58,
+        principals_gbp=l3_choice_b_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=awe_thresh_nom_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_58,
+        contractual_real_interest=ref_nom_int_58,
         discount_factors_by_basis=disc_ref_58,
-        writeoff_after_year=int(sf_levers["ref_frem_40_writeoff_years"]),
+        writeoff_after_year=ref_wo_40,
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 318),
         death_year_by_borrower=shared_death_years,
     )
 
     choice_ac_ref40 = simulate_icr_cohort(
         principals_gbp=choice_a_principals,
-        earnings_matrix_gbp=earnings_58,
-        thresholds_by_year_gbp=ref_thresh_58,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
         icr_marginal_rate=ref_icr_rate,
-        contractual_real_interest=ref_int_58,
+        contractual_real_interest=ref_nom_int_58,
         discount_factors_by_basis=disc_ref_58,
-        writeoff_after_year=int(sf_levers["ref_frem_40_writeoff_years"]),
+        writeoff_after_year=ref_wo_40,
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 319),
         death_year_by_borrower=shared_death_years,
     )
@@ -1051,22 +1147,34 @@ def run_student_finance_engine(
 
     def _arm_metrics(name: str, res: CohortICRResult) -> Dict[str, Any]:
         mean_p = float(np.sum(weights * res.borrower_principals_gbp))
-        rab_pes = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["pes_frem_budgeting"], weights)
-        cba_stpr = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["social_cba_stpr_memo"], weights)
-        rab_gilt = _weighted_rab(res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["gilt_financing"], weights)
+        rab_dfe = _dfe_frem_rab_from_pes_pv(
+            res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["pes_frem_budgeting"], weights
+        )
+        ons_d99 = _weighted_rab(
+            res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["ons_contractual_d99"], weights
+        )
+        cba_stpr = _weighted_rab(
+            res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["social_cba_stpr_memo"], weights
+        )
+        rab_gilt = _weighted_rab(
+            res.borrower_principals_gbp, res.borrower_pv_by_basis_gbp["gilt_financing"], weights
+        )
         wo_share = float(np.sum(weights * res.borrower_writeoff_flag))
         outlay_bn = mean_p * entering_cohort / 1e9
         return {
             "arm": name,
             "weighted_mean_principal_gbp": mean_p,
-            "rab_pes_frem_budgeting": rab_pes,
+            "rab_pes_frem_budgeting": rab_dfe,
+            "ons_d99_transfer_share": ons_d99,
+            "dfe_ons_gap_pp": (ons_d99 - rab_dfe) * 100.0,
             "social_cba_npv_gap_stpr_memo": cba_stpr,
             "rab_gilt_financing": rab_gilt,
             "full_repayment_share": 1.0 - wo_share,
             "writeoff_share": wo_share,
             "median_years_to_clear": res.median_years_to_clear_paid,
             "annual_cohort_outlay_bn": outlay_bn,
-            "annual_cohort_rab_pes_frem_bn": outlay_bn * rab_pes,
+            "annual_cohort_rab_pes_frem_bn": outlay_bn * rab_dfe,
+            "annual_cohort_ons_d99_bn": outlay_bn * ons_d99,
         }
 
     arms_summary_df = pd.DataFrame([_arm_metrics(k, v) for k, v in arms_map.items()])
@@ -1081,72 +1189,77 @@ def run_student_finance_engine(
 
     p5_mean_p = float(p5_row["weighted_mean_principal_gbp"])
     p5_rab_pes = float(p5_row["rab_pes_frem_budgeting"])
+    p5_ons_d99 = float(p5_row["ons_d99_transfer_share"])
     p5_full_repay = float(p5_row["full_repayment_share"])
     p2_mean_p = float(p2_row["weighted_mean_principal_gbp"])
     p2_rab_pes = float(p2_row["rab_pes_frem_budgeting"])
+    p2_ons_d99 = float(p2_row["ons_d99_transfer_share"])
 
-    # --- 7. Table 3: 4-Step Cumulative Recommended Policy Ladder + Live Plan 2 Memo ---
+    l1_surv_full_rab = _surviving_full_repayer_rab(layer1_pes_align_res, weights)
+    l3_surv_full_rab = _surviving_full_repayer_rab(ref_frem_40, weights)
+
+    # --- 7. Table 3: Clean 4-Step Cumulative Ladder (Framework Alignment FIRST!) + Live Plan 2 Memo ---
     waterfall_rows = [
         _score_waterfall_row(
             "Layer_0_Plan5",
-            "Layer 0 — Baseline: Current Law (Plan 5, £9,790 Fee, Private Rent)",
+            "Layer 0 — Baseline: Current Law (`Plan 5`, Unaligned Accounts, 3.00%→2.10% Nom. RPI)",
             plan5_res,
             weights,
             entering_cohort,
             status_quo_spg_bn,
             alpha_gen,
             non_grat_adults,
-            "Leaves -£1.67bn Eng/NI TRAC deficit",
+            "Unaligned DfE/ONS gap; leaves -£1.67bn Eng/NI TRAC deficit",
         ),
         _score_waterfall_row(
-            "Layer_1_PBSA_Only",
-            "Layer 1 — + Statutory Public Trust PBSA Only (No-LURA, £9,790 Fee)",
-            layer1_pbsa_res,
+            "Layer_1_PES_Alignment",
+            "Layer 1 — + Floating PES Nominal Interest Alignment (2.45% Nom. `PES (2025) 09` Lock)",
+            layer1_pes_align_res,
             weights,
             entering_cohort,
             status_quo_spg_bn,
             alpha_gen,
             non_grat_adults,
-            "Leaves -£1.67bn Eng/NI TRAC deficit",
+            "0.00pp DfE-ONS gap & 0.00% full-repayer RAB; leaves -£1.67bn TRAC deficit",
         ),
         _score_waterfall_row(
-            "Layer_2_TRAC_ChoiceB",
-            "Layer 2 — + Net TRAC Fees & Priority/Clinical/STEM Grants (Choice B, Plan 5 Terms)",
-            layer2_choice_b_plan5_res,
+            "Layer_2_PBSA",
+            "Layer 2 — + Statutory Public Trust PBSA (No-LURA £81,800/bed, 2.45% Nom. PES Rail)",
+            layer2_pbsa_pes_res,
             weights,
             entering_cohort,
-            choice_b_uni_grants_bn,
+            status_quo_spg_bn,
             alpha_gen,
             non_grat_adults,
-            "£0.00 domestic TRAC deficit",
+            "0.00pp DfE-ONS gap; cuts away rent debt; leaves -£1.67bn TRAC deficit",
         ),
         _score_waterfall_row(
             "Layer_3_REF_FREM_40",
-            "Layer 3 — + Reformed ICR Terms (`REF-FREM-40` — Final Combined Package)",
+            "Layer 3 — + Net TRAC Fees & Priority/Clinical/STEM Grants (Choice B — Final Package, `REF-FREM-40`)",
             ref_frem_40,
             weights,
             entering_cohort,
             choice_b_uni_grants_bn,
             alpha_gen,
             non_grat_adults,
-            "£0.00 domestic TRAC deficit (Lead)",
+            "0.00pp DfE-ONS gap & £0.00 domestic TRAC deficit (Lead)",
         ),
         _score_waterfall_row(
             "Memo_Plan2",
-            "Memo — Live Plan 2 (2026-27 £29,385/£52,885 Freeze to Apr 2030)",
+            "Memo — Live Plan 2 (2026-27 £29,385/£52,885 Freeze to Apr 2030, 6.00% Nom. Cap)",
             plan2_res,
             weights,
             entering_cohort,
             status_quo_spg_bn,
             alpha_gen,
             non_grat_adults,
-            "Legacy cohort comparator",
+            "Legacy cohort comparator (large positive DfE-ONS wedge)",
         ),
     ]
     waterfall_df = pd.DataFrame(waterfall_rows)
 
-    # --- 8. Table 3A: Lifetime Earnings Deciles 1-10 (ZERO Probate column) ---
-    lifetime_earn_43 = np.sum(earnings_43, axis=1)
+    # --- 8. Table 3A: Lifetime Earnings Deciles 1-10 (ZERO Probate column; 2026 constant-price earnings) ---
+    lifetime_earn_43 = np.sum(earnings_real_43, axis=1)
     order = np.argsort(lifetime_earn_43)
     cum_w = np.cumsum(weights[order])
     decile_bins = np.clip(np.floor(cum_w * 10.0).astype(int) + 1, 1, 10)
@@ -1160,28 +1273,28 @@ def run_student_finance_engine(
         w_d = w_d / np.sum(w_d)
         p5_d_rab = _weighted_rab(p5_principals[idx_d], plan5_res.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d)
         p5_d_rep_share = 1.0 - p5_d_rab
-        p5_d_nom_repay = float(np.sum(w_d * plan5_res.borrower_total_nominal_repaid_gbp[idx_d]))
+        p5_d_real_repay = float(np.sum(w_d * plan5_res.borrower_pv_by_basis_gbp["real_2026_undiscounted"][idx_d]))
         if d == 1:
             d1_rep_share = p5_d_rep_share
-            d1_rep_gbp = p5_d_nom_repay
+            d1_rep_gbp = p5_d_real_repay
         decile_rows.append(
             {
                 "decile": d,
                 "mean_lifetime_earnings_43yr_gbp": float(np.sum(w_d * lifetime_earn_43[idx_d])),
-                "plan5_mean_repayment_gbp": p5_d_nom_repay,
+                "plan5_mean_repayment_gbp": p5_d_real_repay,
                 "plan5_repayment_share_pes_frem": p5_d_rep_share,
                 "plan5_rab_pes_frem": p5_d_rab,
                 "ref_frem_35_rab_pes_frem": _weighted_rab(
-                    l2_choice_b_principals[idx_d], ref_frem_35.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
+                    l3_choice_b_principals[idx_d], ref_frem_35.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
                 ),
                 "ref_frem_40_rab_pes_frem": _weighted_rab(
-                    l2_choice_b_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
+                    l3_choice_b_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
                 ),
                 "ref_frem_spa_rab_pes_frem": _weighted_rab(
-                    l2_choice_b_principals[idx_d], ref_frem_spa.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
+                    l3_choice_b_principals[idx_d], ref_frem_spa.borrower_pv_by_basis_gbp["pes_frem_budgeting"][idx_d], w_d
                 ),
                 "ref_frem_40_social_cba_stpr_memo": _weighted_rab(
-                    l2_choice_b_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["social_cba_stpr_memo"][idx_d], w_d
+                    l3_choice_b_principals[idx_d], ref_frem_40.borrower_pv_by_basis_gbp["social_cba_stpr_memo"][idx_d], w_d
                 ),
             }
         )
@@ -1197,7 +1310,7 @@ def run_student_finance_engine(
         mask_s = subject_idx == s_idx
         w_s = weights[mask_s]
         w_s_norm = w_s / np.sum(w_s)
-        p_s = l2_choice_b_principals[mask_s]
+        p_s = l3_choice_b_principals[mask_s]
         pv_s = ref_frem_40.borrower_pv_by_basis_gbp["pes_frem_budgeting"][mask_s]
         wo_s = ref_frem_40.borrower_writeoff_flag[mask_s]
 
@@ -1353,6 +1466,7 @@ def run_student_finance_engine(
     base_rab_bn = float(p5_row["annual_cohort_rab_pes_frem_bn"])
     ref_outlay_bn = float(active_row["annual_cohort_outlay_bn"])
     ref_rab_pes = float(active_row["rab_pes_frem_budgeting"])
+    ref_ons_d99 = float(active_row["ons_d99_transfer_share"])
     ref_cba_stpr = float(active_row["social_cba_npv_gap_stpr_memo"])
     ref_rab_bn = float(active_row["annual_cohort_rab_pes_frem_bn"])
     net_rab_change_bn = ref_rab_bn - base_rab_bn
@@ -1367,8 +1481,10 @@ def run_student_finance_engine(
         + incremental_uni_grants_bn
     )
 
-    base_f4_bn, base_d99_bn = partition_loan_outlay_float(base_outlay_bn, "partitioned", 1.0 - p5_rab_pes)
-    ref_f4_bn, ref_d99_bn = partition_loan_outlay_float(ref_outlay_bn, ons_mode, 1.0 - ref_rab_pes)
+    # ONS National Accounts partitioning uses each loan product's exact ONS D.99 Transfer Share
+    # (for floating 2.45% nominal PES-aligned arms, ONS D.99 == DfE FReM RAB identically!)
+    base_f4_bn, base_d99_bn = partition_loan_outlay_float(base_outlay_bn, "partitioned", 1.0 - p5_ons_d99)
+    ref_f4_bn, ref_d99_bn = partition_loan_outlay_float(ref_outlay_bn, ons_mode, 1.0 - ref_ons_d99)
     net_psni_d99_change_bn = ref_d99_bn - base_d99_bn
     net_sf_psnb_bn = pscbd_grants_utilities_bn + net_psni_d99_change_bn
 
@@ -1389,11 +1505,16 @@ def run_student_finance_engine(
         n_total_simulated_graduates=total_n,
         plan5_weighted_mean_principal_gbp=p5_mean_p,
         plan5_weighted_rab_ifrs9=p5_rab_pes,
+        plan5_ons_d99_transfer_share=p5_ons_d99,
         plan5_full_repayment_share=p5_full_repay,
         plan5_decile1_repayment_share=d1_rep_share,
         plan5_decile1_mean_repayment_gbp=d1_rep_gbp,
         plan2_weighted_mean_principal_gbp=p2_mean_p,
         plan2_weighted_rab_ifrs9=p2_rab_pes,
+        plan2_ons_d99_transfer_share=p2_ons_d99,
+        layer1_pes_aligned_surviving_full_repayer_rab=l1_surv_full_rab,
+        layer3_ref_frem_40_surviving_full_repayer_rab=l3_surv_full_rab,
+        pes_nominal_rate_pct=pes_nom_rate * 100.0,
         status_quo_ofs_spg_cohort_bn=status_quo_spg_bn,
         choice_b_uni_grants_cohort_bn=choice_b_uni_grants_bn,
         choice_a_uni_grants_cohort_bn=choice_a_uni_grants_bn,
