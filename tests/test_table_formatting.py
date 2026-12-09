@@ -25,6 +25,7 @@ from delta_engine.fiscal_reconciler import run_full_delta_pipeline
 from delta_engine.schemas import load_config_bundle
 from delta_engine.table_formatter import (
     format_bn_cell,
+    format_signed_cell,
     load_presentation_standards,
     render_markdown_table,
 )
@@ -104,6 +105,15 @@ def test_table_formatter_rejects_banned_headers_and_multi_datum_cells() -> None:
             rows=[["Row 1", "7.73 (4.96 + 2.77)"]],
             numeric_cols=(1,),
         )
+    with pytest.raises(ValueError, match="Signed zero"):
+        render_markdown_table(
+            headers=["Item", "Delta (£bn)"],
+            rows=[["Row 1", "+0.00"]],
+            numeric_cols=(1,),
+        )
+    assert format_signed_cell(0.0, dp=2) == "0.00"
+    assert format_signed_cell(-0.0001, dp=2) == "0.00"
+    assert format_signed_cell(0.71, dp=2) == "+0.71"
 
 
 def test_locked_tables_v040_markdown_passes_all_presentation_standards(tmp_path: Path) -> None:
@@ -151,6 +161,14 @@ def test_locked_tables_v040_markdown_passes_all_presentation_standards(tmp_path:
         # 6. Zero "&" conjunctions in table headers
         for h in headers:
             assert "&" not in h, f"Banned '&' conjunction in header {h!r} of table {heading}"
+
+        # 6b. Regression check: zero '+0.0', '+0.00', '-0.0', or '-0.00' in ANY rendered table cell
+        signed_zero_re = re.compile(r"^[+-]0(?:\.0+)?$")
+        for r in rows:
+            for c_idx, cell in enumerate(r):
+                assert not signed_zero_re.match(cell.strip()), (
+                    f"Signed zero {cell!r} found in table {heading} column {headers[c_idx]!r}"
+                )
 
         # 3 & 4. Right-alignment on all numeric columns + strictly one datum per numeric cell
         for c_idx, align in enumerate(alignments):

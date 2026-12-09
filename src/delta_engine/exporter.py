@@ -46,6 +46,7 @@ from delta_engine.table_formatter import (
     format_bn_cell,
     format_int_cell,
     format_pct_cell,
+    format_signed_cell,
     load_presentation_standards,
     render_markdown_table,
     render_prose_contract_header,
@@ -159,7 +160,7 @@ def _render_markdown_report(
     )
     f0a_rows.append(
         [
-            "  of which: Model C2 Catering Hub Memo (excluded from core)",
+            "Memo: Model C2 Catering Hub (excluded from core)",
             "255,000",
             "Campus",
             "—",
@@ -272,7 +273,7 @@ def _render_markdown_report(
     )
     opex_rows.append(
         [
-            "  of which: CPIH-Indexed Lifecycle Sinking Fund (separate reserve)",
+            "Memo: CPIH-Indexed Lifecycle Sinking Fund (separate reserve)",
             "864",
             "864",
             "864",
@@ -280,7 +281,7 @@ def _render_markdown_report(
     )
     opex_rows.append(
         [
-            "  of which: Initial Turnkey FF&E Capital Fit-Out (one-off, £19,200 per 6-bed flat)",
+            "Memo: Initial Turnkey FF&E Capital Fit-Out (one-off, £19,200 per 6-bed flat)",
             "3,200",
             "3,200",
             "3,200",
@@ -313,7 +314,7 @@ def _render_markdown_report(
         ["Option T1-B RDEL Administration per 100k Students (£m/yr)", "3.4", "1.5% modelled operational administration"],
         ["Option T1-B 9-Year Cumulative D.99 PSNI (100% England Lead, £bn)", f"{t1b.cumulative_9yr_d99_psni_bn:.2f}", "3.792m unplaced student-years (Years 1 to 9 sunset)"],
         ["Option T1-B 9-Year Cumulative RDEL Admin (100% England Lead, £bn)", f"{t1b.cumulative_9yr_pscbd_admin_bn:.3f}", "Strictly separated from steady-state Layer 3 RAB"],
-        ["  of which: UK 76% All-Student Memo 9-Year D.99 PSNI (£bn)", f"{t1b.uk_76pct_memo_9yr_d99_psni_bn:.2f}", "76% SLC-eligible sensitivity memo (admin £0.099bn)"],
+        ["Memo: UK 76% All-Student Sensitivity 9-Year D.99 PSNI (£bn)", f"{t1b.uk_76pct_memo_9yr_d99_psni_bn:.2f}", "76% SLC-eligible sensitivity memo (admin £0.099bn)"],
         ["S.11001 PIM P.51c Early Hyperbolic Depreciation (Yrs 10 to 20, £bn/yr)", f"{s11['pim_p51c_early_hyperbolic_bn']:.3f}", "0.75x hyperbolic on £84.72bn AN.111 over 50-yr life"],
         ["S.11001 PIM P.51c Steady-State Depreciation (Yr 21+, £bn/yr)", f"{s11['pim_p51c_steady_state_bn']:.3f}", "Strictly PSNB-neutral (+P.51c PSCBD, -P.51c PSNI)"],
         ["S.11001 Raw Statistical PSCBD Wedge Early vs Sinking Fund (£bn/yr)", f"{s11['p51c_pscbd_wedge_early_bn']:.3f}", "Early P.51c (£1.271bn) minus cash sinking (£0.881bn)"],
@@ -379,7 +380,7 @@ def _render_markdown_report(
             numeric_cols=(2, 3, 4, 5, 6, 7),
             is_impact_table=True,
             title="## Table F1: Standalone Higher Education Pillar 5-Year Budget-Style Policy Decisions Scorecard (CBG 2026-27)",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year.*",
+            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£4.96bn) saves £1.61bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £1.20bn/cohort.*",
             standards=std,
         )
     )
@@ -429,7 +430,7 @@ def _render_markdown_report(
             numeric_cols=(1, 2, 3, 4, 5, 6, 7),
             is_impact_table=True,
             title="## Table F2: Standalone Higher Education Pillar ONS PSF and OBR Multi-Horizon Scorecard (Years 1 to 50)",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50; PSNW ex positive values indicate higher public sector net worth from AN.111 dwellings.*",
+            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£4.96bn) saves £1.61bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £1.20bn/cohort. Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*",
             standards=std,
         )
     )
@@ -513,9 +514,9 @@ def _render_markdown_report(
     p_comp = barnett_audit["portfolios"]
     t1a_rows: List[List[str]] = []
     for pid, plabel in [
-        ("portfolio_a", "Portfolio A (Fiscal-Rules Lean Option)"),
-        ("portfolio_b", "Portfolio B (Broad-Base Wealth and Fairness Option)"),
-        ("portfolio_a_plus", "Portfolio A+ (Headroom and High-Basket Reserve)"),
+        ("portfolio_a_plus", "Portfolio A+ (Active UK Consolidated Lead — Headroom and High-Basket Reserve)"),
+        ("portfolio_b", "Portfolio B (Co-Lead — Broad-Base Wealth and Fairness Option)"),
+        ("portfolio_a", "Portfolio A (England-Only Lean Benchmark — requires £1.1bn top-up for UK Barnett)"),
     ]:
         p = p_comp[pid]
         t1a_rows.append(
@@ -763,7 +764,7 @@ def _render_markdown_report(
             f"{float(r['cohort_rab_outlay_bn']):.2f}",
             f"{float(r['direct_uni_grants_bn']):.2f}",
             f"{float(r['total_core_subsidy_bn']):.2f}",
-            f"{float(r['delta_subsidy_vs_lead_bn']):+.2f}",
+            format_signed_cell(float(r["delta_subsidy_vs_lead_bn"]), dp=2),
             f"{float(r['static_non_grat_tax_bill_bn']):.2f}",
             format_int_cell(float(r["static_non_grat_per_adult_gbp"])),
             str(r["policy_note"]),

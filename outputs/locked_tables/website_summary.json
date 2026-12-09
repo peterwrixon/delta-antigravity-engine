@@ -1,7 +1,7 @@
 {
   "active_pbsa_spec": "split_spec_s11001_v040",
   "active_student_arm": "REF-FREM-40",
-  "active_tax_portfolio": "portfolio_a",
+  "active_tax_portfolio": "portfolio_a_plus",
   "active_uc_basket_weekly_gbp": 60.0,
   "barnett_reconciliation_audit": {
     "barnett_multiplier": 0.1986,
@@ -94,7 +94,7 @@
   "engine_version": "0.4.0",
   "fiscal_rules": {
     "psnfl_investment_rule_met": false,
-    "stability_rule_met": false,
+    "stability_rule_met": true,
     "track_b_hard_sunset_year": 4,
     "track_b_year4_plus_max_bn": 0.0
   },

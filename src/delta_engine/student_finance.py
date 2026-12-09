@@ -1382,7 +1382,7 @@ def run_student_finance_engine(
         ),
         _score_waterfall_row(
             "Layer_2_PBSA",
-            "Layer 2 — + Statutory Public Trust PBSA (No-LURA £81,800/bed, 2.45% Nom. PES Rail)",
+            "Layer 2 — + Statutory Public Trust PBSA (Split-Spec S.11001 SPTSA £83,059/bed, 2.45% Nom. PES Rail)",
             layer2_pbsa_pes_res,
             weights,
             entering_cohort,

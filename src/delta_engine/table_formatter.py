@@ -68,10 +68,21 @@ def format_bn_cell(
         return exact_zero
     if abs(val) < thresh:
         return neg_disp
+    if abs(round(val, dp)) == 0.0:
+        return exact_zero
 
     if is_impact:
         return f"+{val:.{dp}f}" if val > 0.0 else f"-{abs(val):.{dp}f}"
     return f"{val:.{dp}f}" if val >= 0.0 else f"-{abs(val):.{dp}f}"
+
+
+def format_signed_cell(val: float, dp: int = 2) -> str:
+    """Format a signed decimal cell, strictly stripping '+' or '-' on zero (never '+0.00')."""
+    if not math.isfinite(val):
+        return "n/a"
+    if abs(round(val, dp)) == 0.0:
+        return f"{0.0:.{dp}f}"
+    return f"+{val:.{dp}f}" if val > 0.0 else f"-{abs(val):.{dp}f}"
 
 
 def format_int_cell(val: float | int) -> str:
@@ -86,7 +97,7 @@ def format_pct_cell(
     is_structural_zero: bool = False,
 ) -> str:
     """Format a percentage cell (unit stated in header, e.g. '(%)', no repeated '%' inside cell)."""
-    if is_structural_zero or abs(val_pct) < 1e-12:
+    if is_structural_zero or abs(round(val_pct, dp)) == 0.0:
         return f"{0.0:.{dp}f}"
     if is_impact:
         return f"+{val_pct:.{dp}f}" if val_pct > 0.0 else f"-{abs(val_pct):.{dp}f}"
@@ -134,6 +145,10 @@ def _validate_numeric_cell(cell: str, col_header: str) -> None:
         raise ValueError(
             f"Repeated unit ('£' or 'bn') inside numeric cell {s!r} (column {col_header!r}). "
             "Place units once in the table title or column header."
+        )
+    if re.match(r"^[+-]0(?:\.0+)?$", s):
+        raise ValueError(
+            f"Signed zero {s!r} banned in numeric cell (column {col_header!r}); strip leading '+' or '-' on zero."
         )
 
 

@@ -21,7 +21,7 @@
 | Tier 1A University Hall Voluntary Transfers and Retrofits (EPC Band B, Layout B) | 180,000 | B | 68 | 23.0 | 44,000 | 7.92 |
 | Tier 1B Option T3 Voluntary Turnkey Commercial PBSA Acquisitions (Decant Buffer) | 40,000 | A/B (~91%) | 52 | 24.0 | 80,000 | 3.20 |
 | **Core SPTSA Total (Zero-CPO, S.11001)** | 1,020,000 | A and B | 47 | 25.0 | 83,059 | 84.72 |
-|   of which: Model C2 Catering Hub Memo (excluded from core) | 255,000 | Campus | — | — | 2,200 | 0.56 |
+| Memo: Model C2 Catering Hub (excluded from core) | 255,000 | Campus | — | — | 2,200 | 0.56 |
 
 *Source: Project DELTA Fiscal Model v0.4.0 (`pbsa_capital.py`). Model C2 Summer-Flex Campus Catering Hub (£0.56bn across 25% of off-campus precincts) is self-financing at 113.1% DSCR (+£22.4m/yr margin vs £19.8m/yr PWLB debt service) and reported strictly as a separate memo.*
 
@@ -54,8 +54,8 @@
 | Commercial Waste, Communal Supplies and RFID Portal Licences | 110 | 130 | 114 |
 | 5.0% Void, Bad-Debt and Real-Wage Contingency Buffer | 220 | 330 | 242 |
 | **Total Bottom-Up Annual OPEX (April 2026 NLW £12.71, 15% ENICs, 10% Pension)** | 1,900 | 2,400 | 2,000 |
-|   of which: CPIH-Indexed Lifecycle Sinking Fund (separate reserve) | 864 | 864 | 864 |
-|   of which: Initial Turnkey FF&E Capital Fit-Out (one-off, £19,200 per 6-bed flat) | 3,200 | 3,200 | 3,200 |
+| Memo: CPIH-Indexed Lifecycle Sinking Fund (separate reserve) | 864 | 864 | 864 |
+| Memo: Initial Turnkey FF&E Capital Fit-Out (one-off, £19,200 per 6-bed flat) | 3,200 | 3,200 | 3,200 |
 
 *Source: Project DELTA Fiscal Model v0.4.0 (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*
 
@@ -68,7 +68,7 @@
 | Option T1-B RDEL Administration per 100k Students (£m/yr) | 3.4 | 1.5% modelled operational administration |
 | Option T1-B 9-Year Cumulative D.99 PSNI (100% England Lead, £bn) | 5.19 | 3.792m unplaced student-years (Years 1 to 9 sunset) |
 | Option T1-B 9-Year Cumulative RDEL Admin (100% England Lead, £bn) | 0.130 | Strictly separated from steady-state Layer 3 RAB |
-|   of which: UK 76% All-Student Memo 9-Year D.99 PSNI (£bn) | 3.94 | 76% SLC-eligible sensitivity memo (admin £0.099bn) |
+| Memo: UK 76% All-Student Sensitivity 9-Year D.99 PSNI (£bn) | 3.94 | 76% SLC-eligible sensitivity memo (admin £0.099bn) |
 | S.11001 PIM P.51c Early Hyperbolic Depreciation (Yrs 10 to 20, £bn/yr) | 1.271 | 0.75x hyperbolic on £84.72bn AN.111 over 50-yr life |
 | S.11001 PIM P.51c Steady-State Depreciation (Yr 21+, £bn/yr) | 1.694 | Strictly PSNB-neutral (+P.51c PSCBD, -P.51c PSNI) |
 | S.11001 Raw Statistical PSCBD Wedge Early vs Sinking Fund (£bn/yr) | 0.390 | Early P.51c (£1.271bn) minus cash sinking (£0.881bn) |
@@ -99,7 +99,7 @@
 | **Total Standalone HE PSNB ex (PSCBD ex + PSNI ex)** | PSNB ex | +7.4 | +11.0 | +15.0 | +16.5 | +17.1 | +67.1 |
 | Memo: Ledger 1 Unverified Prevention or HMO Credits | Firewall | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year.*
+*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£4.96bn) saves £1.61bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £1.20bn/cohort.*
 
 ## Table F2: Standalone Higher Education Pillar ONS PSF and OBR Multi-Horizon Scorecard (Years 1 to 50)
 
@@ -127,7 +127,7 @@
 | Memo: OBR October 2026 Investment Rule Headroom (£bn level) | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 |
 | Memo: Ledger 1 Unverified Prevention or HMO Credits | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50; PSNW ex positive values indicate higher public sector net worth from AN.111 dwellings.*
+*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£4.96bn) saves £1.61bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £1.20bn/cohort. Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*
 
 ## Table F3: Green Book 2026 Value-for-Money and Dual-Ledger Firewall Summary
 
@@ -165,9 +165,9 @@
 
 | Tax Portfolio (v0.4.0 Consolidated) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD excl. Barnett (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB incl. Barnett (£bn) | Yr 10 Post-Tax PSNB incl. Barnett (£bn) | Yr 5 PSNFL Delta (% GDP) | Yr 10 PSNFL Delta (% GDP) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Portfolio A (Fiscal-Rules Lean Option) | 27.5 | +0.1 | +1.1 | +13.2 | -1.4 | +2.18 | +3.02 |
-| Portfolio B (Broad-Base Wealth and Fairness Option) | 29.6 | -2.2 | -1.2 | +10.9 | -3.9 | +1.76 | +2.28 |
-| Portfolio A+ (Headroom and High-Basket Reserve) | 30.7 | -3.3 | -2.3 | +9.8 | -5.1 | +1.72 | +2.08 |
+| Portfolio A+ (Active UK Consolidated Lead — Headroom and High-Basket Reserve) | 30.7 | -3.3 | -2.3 | +9.8 | -5.1 | +1.72 | +2.08 |
+| Portfolio B (Co-Lead — Broad-Base Wealth and Fairness Option) | 29.6 | -2.2 | -1.2 | +10.9 | -3.9 | +1.76 | +2.28 |
+| Portfolio A (England-Only Lean Benchmark — requires £1.1bn top-up for UK Barnett) | 27.5 | +0.1 | +1.1 | +13.2 | -1.4 | +2.18 | +3.02 |
 
 *Barnett and v0.4.0 Year 5 PSCBD Driver Audit:* Explicit UK RDEL Barnett (19.86%) adds **+£0.98bn** (of which Choice B Uni Grants = +£0.382bn, net student living/utility = +£0.598bn, T1-B admin = +£0.003bn); Option T1-B adds **+£0.103bn** PSCBD (admin £0.014bn + trailing D.41 £0.089bn) and +£0.57bn D.99 PSNI; S.11001 Year 5 PIM P.51c wedge = +£0.215bn vs 40 bps NLF consolidation margin £0.118bn.
 
@@ -225,7 +225,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Layer 0 — Baseline: Current Law (Plan 5, Unaligned Accounts, 3.00%→2.10% Nom. RPI) | 45,190 | 32.33 | 30.30 | -2.03 | 52.5 | 6.57 | 0.85 | 7.42 | 83.7 | 3.45 | 95 |
 | Layer 1 — + Floating PES Nominal Interest Alignment (2.45% Nom. PES (2025) 09 Lock) | 45,190 | 31.29 | 31.29 | 0.00 | 51.0 | 6.36 | 0.85 | 7.21 | 84.2 | 3.35 | 92 |
-| Layer 2 — + Statutory Public Trust PBSA (No-LURA £81,800/bed, 2.45% Nom. PES Rail) | 34,247 | 26.76 | 26.76 | 0.00 | 57.9 | 4.12 | 0.85 | 4.97 | 85.8 | 2.31 | 63 |
+| Layer 2 — + Statutory Public Trust PBSA (Split-Spec S.11001 SPTSA £83,059/bed, 2.45% Nom. PES Rail) | 34,247 | 26.76 | 26.76 | 0.00 | 57.9 | 4.12 | 0.85 | 4.97 | 85.8 | 2.31 | 63 |
 | Layer 3 — + Net TRAC Fees & Priority/Clinical/STEM Grants (Choice B — Final Package, REF-FREM-40) | 37,932 | 29.04 | 29.04 | 0.00 | 55.8 | 4.96 | 2.77 | 7.73 | 81.9 | 3.59 | 98 |
 | Memo — Live Plan 2 (2026-27 £29,385/£52,885 Freeze to Apr 2030, 6.00% Nom. Cap) | 52,000 | 38.33 | 52.80 | +14.47 | 19.3 | 8.97 | 0.85 | 9.82 | 81.2 | 4.57 | 125 |
 
@@ -276,9 +276,9 @@
 | AWE Threshold Indexation (+1.2%/yr Real — End Fiscal Drag) | 37,932 | 39.34 | 6.72 | 2.77 | 9.49 | +1.76 | 4.41 | 121 | Ends real threshold drag on 40-yr arm |
 | Choice A: Full 14-Subject Grants (£4.06bn Grants, Capped Non-Priority Fees) | 35,676 | 27.23 | 4.37 | 4.06 | 8.44 | +0.71 | 3.92 | 107 | £0.00 domestic TRAC deficit (+£1.29bn extra grant vs Choice B) |
 | Choice C: Capped Non-Priority Fees w/o Non-Priority Grants (£2.77bn Grants) | 35,676 | 27.23 | 4.37 | 2.77 | 7.14 | -0.58 | 3.32 | 91 | Leaves -£1.29bn/cohort unpaid domestic TRAC deficit on universities |
-| GraT/Non-GraT Tax-Mix Sensitivity — Low Non-GraT (42.9% Non-GraT / 57.1% GraT) | 37,932 | 29.04 | 4.96 | 2.77 | 7.73 | +0.00 | 3.32 | 91 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.73bn) |
-| GraT/Non-GraT Tax-Mix Sensitivity — Central (46.5% Non-GraT / 53.5% GraT) | 37,932 | 29.04 | 4.96 | 2.77 | 7.73 | +0.00 | 3.59 | 98 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.73bn) |
-| GraT/Non-GraT Tax-Mix Sensitivity — High Non-GraT (51.2% Non-GraT / 48.8% GraT) | 37,932 | 29.04 | 4.96 | 2.77 | 7.73 | +0.00 | 3.96 | 108 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.73bn) |
+| GraT/Non-GraT Tax-Mix Sensitivity — Low Non-GraT (42.9% Non-GraT / 57.1% GraT) | 37,932 | 29.04 | 4.96 | 2.77 | 7.73 | 0.00 | 3.32 | 91 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.73bn) |
+| GraT/Non-GraT Tax-Mix Sensitivity — Central (46.5% Non-GraT / 53.5% GraT) | 37,932 | 29.04 | 4.96 | 2.77 | 7.73 | 0.00 | 3.59 | 98 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.73bn) |
+| GraT/Non-GraT Tax-Mix Sensitivity — High Non-GraT (51.2% Non-GraT / 48.8% GraT) | 37,932 | 29.04 | 4.96 | 2.77 | 7.73 | 0.00 | 3.96 | 108 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.73bn) |
 
 *Upper-Bound Health Co-Investment Memo:* REF-FREM-SPA saves **£0.57bn/cohort** vs REF-FREM-40 (earmarked for ages 60+ preventative NHS/occupational health).
 
