@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Deterministic manuscript compiler for Project DELTA Research Papers (RP-1 to RP-4).
+Deterministic manuscript compiler for Project DELTA Research & Policy Papers (RP-1 to RP-4, PP-2).
 Stitches sibling batch files (Single Source of Truth) in exact numerical order
-into manuscripts/RP-X/RP-X.md with lossless SHA-256 verification.
+into manuscripts/<DOC>/<DOC>.md with lossless SHA-256 verification.
 """
 
 import hashlib
@@ -33,6 +33,10 @@ MANUSCRIPTS = {
         "project_delta_rp_4_batch_2_sections_3_4.md",
         "project_delta_rp_4_batch_3_sections_5_6.md",
         "project_delta_rp_4_batch_4_sections_7_8.md",
+    ],
+    "PP-2": [
+        "project_delta_policy_paper_2_batch_1.md",
+        "project_delta_policy_paper_2_batch_2.md",
     ],
 }
 
