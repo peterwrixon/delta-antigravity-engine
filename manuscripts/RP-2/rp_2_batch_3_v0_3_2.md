@@ -53,7 +53,7 @@ For legacy Plan 2 and Plan 5 borrowers, prospective scope guarantees zero retros
 | **5. Non-Graduate Taxpayers (36.5m Non-GraT Adults)** | Pays 46.5% of £7.42bn Plan 5 subsidy (**£3.45bn / £95/adult**) or £9.82bn Plan 2 (**£4.57bn / £125/adult**) with insolvent HEIs & zero PBSA equity. | Zero IT/NICs/VAT rises (RP-4); 81.9% Grad-Funded Share; static Non-GraT bill **£3.59bn (£98/adult)**; PBSA PWLB debt hits **£0.0bn Yr 50**. | Just **+£3/adult/yr vs. Plan 5** (-£27 vs. Plan 2) to end university insolvency; IFS dynamic return **+£75k mean** (59% surplus). | Transparent GraT/Non-GraT accountability; pairs with recycling £700m–£840m Levy surplus to FE. | Ledger 1 [B, C] / Ledger 2 [D] |
 | **6. Rehoused Municipal TA Families (Ledger 2)** | Trapped in nightly-paid B&Bs/annexes costing **£19,500/yr** whole-of-gov net TA (MHCLG RO4). | ~190k released 3–4 bed former student HMOs leased/acquired voluntarily by councils for family housing. | **£0.00 credited in Ledger 1**; cross-programme Ledger 2 High TA strictly capped **≤£2.93bn** RO4 ceiling. | Restores family kitchens, child respiratory health & school stability. | Ledger 2 Only [D] |
 
-*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Tables 1, 3, 3A, 3B, 3C, 4, 6), OfS 2026.64, OfS 2026.40, OfS 2026.36, KPMG RR1641, and December 2026 Verification Dossiers.*
+*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Tables 1, 3, 3A, 3B, 3C, 4, 6), OfS 2026.64, OfS 2026.40, OfS 2026.36, KPMG RR1641, DfE LEO 2023–24, HM Treasury PES (2025) 09, ONS & 2026 QS benchmarks (full register in Section 8.2–8.3).*
 
 ---
 
@@ -117,7 +117,7 @@ In strict compliance with the **HM Treasury Green Book (October 2026 edition)** 
 | **Housing-Release & Homelessness TA Spillovers** | **Strictly £0.00 credited in Ledger 1.** Zero reliance on TA savings or Class N Council Tax restoration to balance Year 5 PSCBD (-£0.21bn surplus) or PSNB. | Quarantined in **Ledger 2 (Table 6)**: cross-programme conditional pathways (-£0.6bn to -£26.5bn across Yrs 1–50), with combined High TA strictly capped **≤£2.93bn MHCLG RO4 ceiling** (£0.44bn Yr 1 → £2.87bn Yr 50). | MHCLG RO4 & Dual-Ledger Rule [A, D] |
 | **Time-Poverty, Attainment & Civic-Capacity Streams** | **Strictly £0.00 credited in Ledger 1.** Zero unverified PAYE uplift or productivity credit scored in primary budgets. | Quarantined in **Unaggregated Civic-Capacity Streams (Table 7)**: unaggregated household coping (420–1,600m hrs/yr), voluntary/food-bank staff (1.2–6.8m hrs/yr) & MP casework (0.45–2.1m hrs/yr) alongside student cognitive bandwidth gains. | Green Book Unmonetised Streams / Table 7 [D] |
 
-*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Tables 1, 3, 3B, 4, 4A, 6, 7) and December 2026 Verification Dossiers.*
+*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Tables 1, 3, 3B, 4, 4A, 6, 7) calibrated to DfE LEO 2023–24, KPMG RR1641, OfS 2026.36/40/64, HM Treasury PES (2025) 09, ONS & 2026 QS benchmarks (full register in Section 8.2–8.3).*
 
 ---
 
@@ -267,4 +267,4 @@ Because HM Treasury's **2.45% nominal** PES (2025) 09 rate reflects a backward-l
 | **7. Macro Shock: ±20% Ofgem Energy Tariffs** | -20% / 0% / +20% on Q4 2026 Ofgem unit & standing rates | -£0.1bn / neg / +£0.1bn | neg / neg / neg | **-£0.1bn / neg / +£0.1bn** | Dampened by 0.90 CCS bulk discount, Band C cap & 70% PBSA heating cut. | [B, E] |
 | **8. Macro Shock: +100 bps Floating PES Drift (2.45% → 3.45% Nom.) & PWLB Spread** | +100 bps rolling PES nominal reset + +100 bps PWLB new-vintage yield | Existing loans: **£0.0bn PSNB** (ONS Sec. 5.4); PBSA covered by **2.2×** Yr 10 NOI cover | Prospective new-cohort D.99: **+£0.5bn to +£0.6bn/cohort** (0.00pp DfE–ONS gap kept) | Existing stock **£0.0bn PSNB**; new cohorts **+£0.5bn to +£0.6bn/cohort** | Floating PES immunises full repayers ($\Delta FV = £0$), routes stock shifts to PSNFL revaluations (zero PSNB) & RAME. | [A, B, E] |
 
-*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Tables 3, 3C, 4, and 4A) and December 2026 Accounting and HE Verification Dossiers. Note: "neg" denotes fiscal variance with absolute magnitude below £0.05bn/yr.*
+*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Tables 3, 3C, 4, and 4A) calibrated to HM Treasury PES (2025) 09, ONS Partitioned Loan-Transfer guidance, DfE LEO 2023–24, KPMG RR1641, OfS 2026.36/40/64, and 2026 QS benchmarks (full register in Section 8.2–8.3). Note: "neg" denotes fiscal variance with absolute magnitude below £0.05bn/yr.*

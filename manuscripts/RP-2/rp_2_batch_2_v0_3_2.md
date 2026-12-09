@@ -66,7 +66,7 @@ Executing the cash-flow recursion directly in nominal sterling enables exact sid
 | **Net TRAC Unit Costs & Clinical Isolation** | KPMG RR1641 2023–24 weighted fEC **£12,317/FTE** (+12% London) uprated +6.5% to **£13,110/FTE** (2026–27); Choice B = **£11,240** fee + **£1,870** Uni grant (**£2.77bn/cohort**; £0.00 deficit). | DfE/KPMG RR1641 (17 Sept 2026); OfS Annual TRAC 2024–25 (OfS 2026.40); NHS LSF (£0.68bn) & DHSC tariffs (£1.75bn) isolated outside Uni TRAC. | [A, B, C] |
 | **Active Non-CPO PBSA Delivery** | **Pathway 1b (Surplus Public/NHS/LA Land — 2026 QS Central): £81,800/bed** (1.02m beds; £83.4bn CapEx; 4.78% YoC at £3,908/bed NOI; 40-wk rents £127.50/wk Nat / £172.50/wk Lon). | Strictly zero LURA 2023 hope-value CPOs; prices full 2026 QS build costs, BSA Gateway 2/3, 2nd staircase & Building Safety Levy. | [B, C] |
 
-*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md) and December 2026 Verification Dossiers.*
+*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md) calibrated to DfE LEO 2023–24, KPMG RR1641, OfS 2026.36/40/64, HM Treasury PES (2025) 09, ONS & 2026 QS benchmarks (full register in Section 8.2–8.3).*
 
 ---
 
@@ -165,7 +165,7 @@ A decisive methodological advantage of **the Project DELTA Fiscal Model v0.3.2**
 
 Table 3.4 integrates the complete **DfE LEO 2023–24 empirical earnings benchmarks** (Year 1 median, Year 5 median and interquartile range, and Year 5 sustained employment/study rates) directly alongside locked **v0.3.2 Table 3B** outputs under Layer 3 (Choice B, REF-FREM-40, floating 2.45% nominal PES rail) across all 14 subject buckets.
 
-### Table 3.4: Unified 14-Subject LEO 2023–24 Empirical Earnings Profile & Layer 3 Choice B Dynamic Simulation (Locked v0.3.2 Table 3B & Verification Dossier Patch Table 1, Constant 2026 Prices)
+### Table 3.4: Unified 14-Subject LEO 2023–24 Empirical Earnings Profile & Layer 3 Choice B Dynamic Simulation (Locked v0.3.2 Table 3B, DfE LEO 2023–24 & KPMG RR1641, Constant 2026 Prices)
 
 | Subject Bucket (14 Unified LEO Groups) | Entrants (Share %) | Study Yrs | LEO Yr 1 / Yr 5 Median (2023–24) | LEO Yr 5 IQR Spread (P25–P75) | Yr 5 Work / Study | Net TRAC Full Cost (£/yr) | Choice B Fee / Uni Grant (£/yr) | Blended Mean Debt (£) | Unified RAB / D.99 (%) | Write-Off (%) | Cohort RAB + Uni Grant (£m) | Badge |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
@@ -185,7 +185,7 @@ Table 3.4 integrates the complete **DfE LEO 2023–24 empirical earnings benchma
 | **12. Allied Health Prof. (ex-Nursing)** | 24,750 (5.5%) | 3.0 | £27.5k / £37.6k | £18.6k (£27.7k–£46.3k) | 90.8% | £13,685 | £5,500 / £8,185 | £22,766 | **21.9%** | 34.9% | £730.9m | [A, B, C] |
 | **Unified Cohort Total / Weighted Mean** | **450,000 (100%)** | **3.15** | **£26.6k / £35.6k** | **£19.0k (DfE Eng)** | **88.1%** | **£13,110** | **£11,240 / £1,870** | **£37,932** | **29.04%** | **44.2%** | **£7,728.4m (£7.73bn)** | **[B, C]** |
 
-*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Table 3B) and UK Higher Education Verification Dossier (Patch Table 1). *Bucket 4A blends Biosciences (£32.9k Yr 5) and Sport Sci (£30.7k) with Chemistry (£38.1k) & Geo/Earth (£35.5k), while Bucket 4B reflects quantitative Mathematical Sciences (£43.9k) & Physics (£43.6k) Integrated Master's. Exact reconciliation: Table 3B lending-weighted RAB (29.04%) == Table 3 Layer 3 RAB (29.04%) (0.00pp residual); £4.96bn Unified RAB + £2.77bn Direct Uni Grants = £7.73bn Total Core HE Subsidy.*
+*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Table 3B) calibrated to DfE LEO 2023–24, KPMG RR1641, and OfS 2026.40/36 (full register in Section 8.2–8.3). *Bucket 4A blends Biosciences (£32.9k Yr 5) and Sport Sci (£30.7k) with Chemistry (£38.1k) & Geo/Earth (£35.5k), while Bucket 4B reflects quantitative Mathematical Sciences (£43.9k) & Physics (£43.6k) Integrated Master's. Exact reconciliation: Table 3B lending-weighted RAB (29.04%) == Table 3 Layer 3 RAB (29.04%) (0.00pp residual); £4.96bn Unified RAB + £2.77bn Direct Uni Grants = £7.73bn Total Core HE Subsidy.*
 
 Two striking actuarial proofs emerge directly from Table 3.4:
 
@@ -314,7 +314,7 @@ Eliminating LURA 2023 CPOs establishes three verifiable non-CPO land pathways un
 | **4. Voluntary Open-Market Brownfield (80% Reg / 20% Lon — Mandatory Sensitivity)** | £20,800 | £82,200 | £103,000 | £105.1bn | 3.79% | £95.5bn | -£1.6bn | **£0.0bn** | Blends Knight Frank £15.5k Reg & Greenwich £42k Lon voluntary land; clears 2.45% PWLB interest comfortably; amortises to £0.0bn on 45–50yr schedule. | [B] |
 | **3. Standalone London Open-Market HRB Memo (≥18m, G2/3 + 2nd Stair)** | £42,000 | £113,000 | £155,000 | £158.1bn | 2.52% | £155.3bn | -£0.2bn | **£143.2bn** | YoC (2.52%) falls far below 3.95% 40-yr PWLB annuity — proves London affordable PBSA requires public/TfL/NHS land transfer or GLA grant. | [B, E] |
 
-*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Table 4A) and UK Higher Education Verification Dossier (Section 3 & Patch Table 2).*
+*Source: the Project DELTA Fiscal Model v0.3.2 (DELTA_v0.3.2_Locked_Tables.md, Table 4A), 2026 QS benchmarks, BSA 2022 / SI 2025/1236, OGP/NHS surplus land guidance, Royal Borough of Greenwich BLVs, and Knight Frank RLV data (full register in Section 8.2–8.3).*
 
 ---
 

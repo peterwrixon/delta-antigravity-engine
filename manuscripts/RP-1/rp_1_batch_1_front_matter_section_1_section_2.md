@@ -83,7 +83,7 @@ Administrative clawbacks erode base adequacy across nearly half of all UC househ
 
 Contrary to public assumptions that benefit deductions primarily penalise claimant fraud, administrative composition shows that the overwhelming bulk recovers state-created transitional debt: **32% recover UC Advance Payments** forced upon new claimants by the statutory five-week assessment wait, **23% recover central government debts** (principally Budgeting Advances for failed domestic white goods and migrated HMRC Tax Credit overpayments), and **11% recover third-party housing, utility, and council tax arrears** (DWP, 2026b). Even under the 15% Fair Repayment Rate cap, deducting £53/month—and up to £63.74/month for a single adult aged 25+—from a £424.90/month Standard Allowance removes roughly one-eighth of an already sub-subsistence living budget during active unemployment, accelerating reliance on charitable food parcels and high-cost credit (JRF, 2026; DWP, 2026b). Compounding this pressure, the *Universal Credit Act 2025* introduced a stark two-tier health cliff-edge on 6 April 2026, splitting the LCWRA health element into **£429.80/month** for protected pre-April 2026, Severe Conditions Criteria, and terminally ill claimants versus **£217.26/month** (frozen in nominal terms through 2029/30) for newly assessed post-April 2026 LCWRA claimants—exposing newly incapacitated working-age adults to an immediate £212.54/month drop in monthly adequacy (House of Commons Library, 2026a).
 
-### 3. Cognitive Bandwidth Load, Jahoda's Latent Deprivation & Unaggregated Civic-Capacity Costs (Unaggregated Civic-Capacity Streams)
+### 3. Cognitive Bandwidth Load, Jahoda's Latent Deprivation & Unaggregated Civic-Capacity Costs
 
 Conventional static fiscal scoring treats benefit inadequacy and administrative unpredictability as fiscally neutral transfer variations, ignoring the operational and behavioural friction they impose on job search, parenting, and public institutions. Experimental and field studies in behavioural economics (Mullainathan and Shafir, 2013; Mani et al., 2013) demonstrate that acute financial preoccupation absorbs finite working memory and attentional capacity, measurably degrading performance on fluid-reasoning and executive-control tasks during periods of acute monetary stress. RP-1 treats this literature with strict methodological rigour: rather than extrapolating laboratory and seasonal-harvest task experiments into literal national IQ-point restoration claims—acknowledging replication debates regarding effect magnitudes outside acute cash-crunch windows—it focuses on the directly observable operational mechanism. When households must continuously manage prepayment meter disconnections, rent arrears, volatile monthly Real-Time Information (RTI) pay spikes, and charitable food sourcing, executive time and cognitive bandwidth available for targeted job applications, accredited training, and child homework support are systematically crowded out (University of Bath IPR, 2024; Mullainathan and Shafir, 2013).
 
@@ -334,7 +334,7 @@ Because real grocery costs vary materially for households with medically prescri
 
 *Derivation Note (Table 2.1):* Anchored to the Project DELTA Fiscal Model v0.3.2 (Table 1.2: £28.6bn Component 1 gross outlay across 6.70 million paid households and 5.35 million paid-HH dependent children, mean 1.81 children per family with children, disaggregated across empirical lone-parent [1.73] and couple-parent [2.01] family sizes). Annual figures use 52.1429 weeks (365/7 days).
 
-### Delivery-Neutral Appraisal (Modular Floor & Delivery-Neutrality Principle): Unrestricted Cash vs. Collective Procurement & Voluntary Delegated Purchasing
+### Delivery-Neutral Appraisal: Unrestricted Cash vs. Collective Procurement & Voluntary Delegated Purchasing
 
 Under the Modular Floor & Delivery-Neutrality Principle, RP-1 compares three delivery mechanisms for Component 1 on **equivalent achieved nutritional and hygiene outcomes** (2,250 kcal/day Eatwell adequacy plus personal care and cleaning), strictly net of administrative, payment-rail, and fulfilment costs:
 
@@ -491,7 +491,7 @@ Applying both filters (5,350,000 × 0.76 × 0.722) yields exactly **2,935,652 ne
 
 *Derivation Note (Table 2.3):* Reproduces Locked Table 2B (the Project DELTA Fiscal Model v0.3.2). Rounded to £9.5bn at £0.1bn macro precision in Table 1.2. Filtered 5–18 eligible child passes (2,935,652 = £0.94bn) exclude 24% ages 0–4 and 27.8% universal free schemes (London Zip Oyster 17.5%, Scotland U22 8.2%, Greater Manchester Our Pass 11–18 2.1%), explicitly retaining Wales's £1 fare-cap regime. Under the 5–15 compulsory-age sensitivity (2,570,568 passes = £0.82bn), total Component 4 outlay falls to **£9.36bn/yr**.
 
-### Delivery-Neutral Appraisal (Delivery-Neutrality Principle): Bulk Urban Smart Passes vs. Rural Cash Mobility
+### Delivery-Neutral Appraisal: Bulk Urban Smart Passes vs. Rural Cash Mobility
 
 Under the Modular Floor & Delivery-Neutrality Principle, Component 4 aligns delivery mode strictly to spatial market structure rather than ideological preference:
 
