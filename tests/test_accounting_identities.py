@@ -164,13 +164,36 @@ def test_uc_36_cell_strata_and_tenure_epc_conservation() -> None:
 
 
 def test_rp4_funding_corridor_both_default_portfolios() -> None:
-    """QA Test #5: Both default RP-4 tax portfolios strictly satisfy Year 5 PSCBD <= 0 without over-taxation."""
+    """QA Test #5: Verify Year 5 Stability Rule funding corridor across v0.4.0 UK-consolidated
+    portfolios (with explicit RDEL Barnett, Option T1-B & S.11001 P.51c) and legacy v0.3.2 baseline.
+      - Under v0.4.0 UK-consolidated accounting: `portfolio_b` (£29.6bn) and `portfolio_a_plus` (£30.7bn)
+        strictly satisfy Year 5 PSCBD <= 0 without over-taxation (>= -6.0), while `portfolio_a` (£27.5bn)
+        transparently exposes the ~+£1.1bn UK RDEL Barnett + T1-B + P.51c funding requirement.
+      - Under the legacy v0.3.2 England-only / Pathway 1b baseline (excl. Barnett & T1-B), both
+        `portfolio_a` and `portfolio_b` satisfy Year 5 PSCBD <= 0.
+    """
     cfg = load_config_bundle()
-    for port_id in ("portfolio_a", "portfolio_b"):
+    for port_id in ("portfolio_a_plus", "portfolio_b"):
         res = run_full_delta_pipeline(cfg, portfolio_override=port_id, fast_mode=True)
         yr5_pscbd = float(res.ledger1_horizons_df.loc[res.ledger1_horizons_df["year"] == 5, "post_tax_pscbd_bn"].iloc[0])
-        assert yr5_pscbd <= 0.0, f"{port_id} failed Year 5 Stability Rule: PSCBD = £{yr5_pscbd:+.2f}bn"
+        assert yr5_pscbd <= 0.0, f"{port_id} failed v0.4.0 Year 5 Stability Rule: PSCBD = £{yr5_pscbd:+.2f}bn"
         assert yr5_pscbd >= -6.0, f"{port_id} over-taxed Year 5 PSCBD: £{yr5_pscbd:+.2f}bn (< -£6.0bn)"
+
+    # Verify legacy v0.3.2 England-perimeter / Pathway 1b baseline preserves portfolio_a & portfolio_b <= 0
+    sc_v032 = copy.deepcopy(cfg.scenarios)
+    sc_v032["simulation_controls"]["active_pbsa_spec"] = "surplus_public_land_central"
+    cfg_v032 = cfg.model_copy(update={"scenarios": sc_v032})
+    for port_id in ("portfolio_a", "portfolio_b"):
+        res_v032 = run_full_delta_pipeline(
+            cfg_v032,
+            portfolio_override=port_id,
+            fast_mode=True,
+            include_rdel_barnett_override=False,
+            enable_option_t1b_override=False,
+        )
+        yr5_pscbd = float(res_v032.ledger1_horizons_df.loc[res_v032.ledger1_horizons_df["year"] == 5, "post_tax_pscbd_bn"].iloc[0])
+        assert yr5_pscbd <= 0.0, f"{port_id} failed legacy v0.3.2 Year 5 Stability Rule: £{yr5_pscbd:+.2f}bn"
+        assert yr5_pscbd >= -6.0, f"{port_id} over-taxed legacy v0.3.2 Year 5 PSCBD: £{yr5_pscbd:+.2f}bn"
 
 
 def test_ledger2_ta_homelessness_cross_pillar_non_duplication_cap() -> None:
@@ -235,11 +258,12 @@ def test_pbsa_declining_debt_amortises_to_zero_by_year_50_and_zero_lura() -> Non
         assert float(df.loc[df["year"] == 50, "sinking_fund_reserve_bn"].iloc[0]) > 0.0
 
     # Table 4A true cash-flow-only amortisation check:
-    # Pathways 1a, 1b (lead), and 4 self-amortise to £0.0bn by Year 50;
+    # Split-Spec v0.4.0 lead plus legacy Pathways 1a, 1b, and 4 self-amortise to £0.0bn by Year 50;
     # Pathway 3 (£155k/bed Standalone London HRB) MUST retain large unpaid Yr 50 debt (>£50bn)!
     t4a = pbsa_1b.pathway_sensitivity_df
-    assert len(t4a) == 4
+    assert len(t4a) == 5
     t4a_idx = t4a.set_index("spec_mode")
+    assert float(t4a_idx.loc["split_spec_s11001_v040", "yr50_closing_pwlb_debt_bn"]) == 0.0
     assert float(t4a_idx.loc["low_rise_campus_floor", "yr50_closing_pwlb_debt_bn"]) == 0.0
     assert float(t4a_idx.loc["surplus_public_land_central", "yr50_closing_pwlb_debt_bn"]) == 0.0
     assert float(t4a_idx.loc["voluntary_open_market_brownfield", "yr50_closing_pwlb_debt_bn"]) == 0.0

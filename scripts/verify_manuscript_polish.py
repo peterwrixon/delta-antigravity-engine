@@ -78,6 +78,43 @@ RP2_REQUIRED = [
     "Credit Portability",
 ]
 
+NAMED_UK_PARTIES = [
+    "Labour Party",
+    "Conservative Party",
+    "Liberal Democrats",
+    "Green Party",
+    "Reform UK",
+    "SNP",
+    "Plaid Cymru",
+]
+
+
+def find_political_party_tables(text: str) -> list[tuple[int, str, list[str]]]:
+    """Flag any Markdown table containing named UK political-party rows (non-partisan guardrail)."""
+    lines = text.splitlines()
+    findings: list[tuple[int, str, list[str]]] = []
+    i = 0
+    last_heading = "(top)"
+    while i < len(lines):
+        if lines[i].startswith("#"):
+            last_heading = lines[i].strip()
+        if lines[i].startswith("|") and i + 1 < len(lines) and lines[i + 1].startswith("|") and "---" in lines[i + 1]:
+            start_line = i + 1
+            j = i + 2
+            matched_parties: list[str] = []
+            while j < len(lines) and lines[j].startswith("|"):
+                first_cell = lines[j].strip().strip("|").split("|")[0]
+                for party in NAMED_UK_PARTIES:
+                    if party in first_cell and party not in matched_parties:
+                        matched_parties.append(party)
+                j += 1
+            if matched_parties:
+                findings.append((start_line, last_heading, matched_parties))
+            i = j
+        else:
+            i += 1
+    return findings
+
 
 def get_git_baseline(rel_path: str) -> str:
     res = subprocess.run(
@@ -196,6 +233,25 @@ def main() -> int:
         if c == 0:
             failures.append(f"RP-2.md missing required NAO Dec 2026 token '{token}'")
         print(f"  RP-2 required '{token}': {c} hits -> {'PASS' if c > 0 else 'FAIL'}")
+
+    print("\n=== 4. NON-PARTISAN POLITICAL-PARTY TABLE CHECK (config/presentation_standards.yaml) ===")
+    audit_targets = [
+        ROOT / "manuscripts/RP-1/RP-1.md",
+        ROOT / "manuscripts/RP-2/RP-2.md",
+        ROOT / "manuscripts/RP-3/RP-3.md",
+        ROOT / "manuscripts/RP-4/RP-4.md",
+    ] + sorted((ROOT / "manuscripts/PP-2").glob("*.md"))
+    for p in audit_targets:
+        if not p.exists():
+            continue
+        rel = str(p.relative_to(ROOT))
+        party_tables = find_political_party_tables(p.read_text(encoding="utf-8"))
+        if party_tables:
+            for line_no, heading, parties in party_tables:
+                print(f"  [FLAG] {rel}:{line_no} ({heading}) -> named party rows: {', '.join(parties)}")
+                failures.append(f"{rel}:{line_no} contains political-party attribution table ({heading}: {', '.join(parties)})")
+        else:
+            print(f"  {rel}: 0 political-party attribution tables -> PASS")
 
     print("\n=== VERIFICATION GATE SUMMARY ===")
     if failures:

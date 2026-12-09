@@ -21,6 +21,7 @@ ONSClassificationMode = Literal["full_loan", "partitioned", "full_expenditure"]
 IFRS9MeasurementMode = Literal["amortised_cost", "FVTPL"]
 StudentReformArm = Literal["REF-FREM-35", "REF-FREM-40", "REF-FREM-SPA"]
 PBSASpecMode = Literal[
+    "split_spec_s11001_v040",
     "surplus_public_land_central",
     "low_rise_campus_floor",
     "voluntary_open_market_brownfield",

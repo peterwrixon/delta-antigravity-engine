@@ -1,0 +1,42 @@
+version: "1.1"
+
+fiscal_tables:
+  sign_convention: "borrowing_impact"        # + increases deficit/debt; - reduces deficit/debt (surplus/saving)
+  require_sign_banner_above_impact_tables: true
+  macro_currency_unit: "£ billion, constant 2026 prices"
+  macro_bn_decimal_places: 1                 # Uniform 1 d.p. in £bn tables (e.g. +1.6, -0.2, 0.0)
+  exact_zero_display: "0.0"                  # Structural zero (e.g. Yr 50 debt = 0.0, L1 prevention = 0.0)
+  nonzero_negligible_threshold_abs_bn: 0.05  # Non-zero values with 0 < |x| < 0.05bn display as "neg"
+  nonzero_negligible_display: "neg"
+  strictly_one_datum_per_table_cell: true    # Never combine values in one cell (ban "£7.73bn (£4.96bn + £2.77bn)")
+  omit_repeated_units_in_numeric_cells: true # Put units once in table title or column header; render cells cleanly
+  right_align_numeric_columns: true          # Markdown "---:" on all numeric columns
+  use_indented_of_which_rows: true
+  of_which_row_prefix: "  of which: "
+  explicit_plus_sign_on_impact_tables: true  # Impact/change tables (F1, F2): +1.6, -0.2, 0.0
+  explicit_plus_sign_on_level_tables: false  # Stock/level tables (F0, rents, closing debt): 37,932, 71.2, 0.0
+  cbg_control_standard: "CBG_2026_27"        # Use RDEL, CDEL, RAME (loan impairments/depreciation), CAME; ban legacy "RF RDEL"
+  banned_header_conjunctions: ["&"]          # Write "and" instead of "&"
+  ban_word_slashes_in_headers: true          # Write "or"/"and" instead of "Fee/Grant"; compound units ("£/bed", "kWh/m²/yr", "2026/27") exempt
+
+prose_contract:
+  max_distinct_numerical_figures_per_sentence: 3  # Counts separate statistics/values (e.g. "£13,100" = 1 figure, NOT 5 digits)
+  ban_leading_plus_minus_signs_in_prose: true     # Write "reduces borrowing by £1.6 billion" or "surplus of £0.2 billion"; ordinary hyphens ("40-week") allowed
+  numeric_range_connector_in_prose: "to"          # Write "80% to 84%" and "Years 1 to 9", not "80%–84%"
+  replace_ampersand_in_prose: "and"
+  policy_paper_rounding:
+    macro_bn: "nearest £0.1 billion or £1 billion"
+    modelled_percentages: "whole numbers"
+    per_person_or_bed: "2 significant figures or nearest £100/£500"
+    keep_exact_statutory_anchors:
+      - "statutory tuition fee caps and thresholds (£9,790, £25,000, £4,500, £5,500)"
+      - "fixed SPTSA weekly rents (£127.50/week, £172.50/week)"
+      - "HM Treasury PES nominal rate (2.45%)"
+      - "official provider counts (136 deficit, 73 at-risk, 15 acute)"
+    tables_remain_exact_locked: true              # Tables in PPs keep exact locked model values for 1:1 CTRL-F into RPs
+  authorial_voice:
+    mode: "independent_analyst"
+    preferred_framing: "this paper proposes / modelling indicates / is designed to"
+    avoid_framing: "Project DELTA fixes / PP-2 legislates / guarantees"
+  ban_political_party_attribution_tables: true    # Never map policy trade-offs to named UK parties; use neutral analytical lenses only
+  dual_ledger_firewall: "£0.0 billion unverified prevention or HMO-release credits in Ledger 1"

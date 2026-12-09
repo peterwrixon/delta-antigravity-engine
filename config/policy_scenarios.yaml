@@ -1,4 +1,4 @@
-# Project DELTA — Policy Scenarios Configuration (Writing Freeze v0.3.2)
+# Project DELTA — Policy Scenarios Configuration (v0.4.0)
 # Explicitly separates APPROVED FOUNDER DIRECTIONS (D017-D041) from
 # SWITCHABLE ILLUSTRATIVE POLICY LEVERS (none ratified by appearing in config).
 
@@ -21,7 +21,10 @@ simulation_controls:
   ifrs9_measurement_mode: "amortised_cost"      # amortised_cost | FVTPL
   active_tax_portfolio: "portfolio_a"           # portfolio_a | portfolio_a_plus | portfolio_b
   active_student_arm: "REF-FREM-40"             # REF-FREM-35 | REF-FREM-40 | REF-FREM-SPA
-  active_pbsa_spec: "surplus_public_land_central" # surplus_public_land_central | low_rise_campus_floor | voluntary_open_market_brownfield | london_open_market_hrb_memo
+  active_pbsa_spec: "split_spec_s11001_v040"    # split_spec_s11001_v040 (v0.4.0 Lead) | surplus_public_land_central | low_rise_campus_floor | voluntary_open_market_brownfield | london_open_market_hrb_memo
+  include_rdel_barnett_in_pscbd: true           # v0.4.0: book +19.86% UK RDEL Barnett consequentials explicitly in consolidated UK PSCBD
+  enable_option_t1b_transition: true            # v0.4.0: include Hybrid Option T1-B transition loan equalisation credit (Years 1-9)
+  option_t1b_slc_eligible_share: 1.00           # 1.00 = England domestic active lead; 0.76 = UK all-student sensitivity memo
 
 # RP-1: Universal Credit & Essential Living Standards Levers
 uc_levers:
@@ -149,6 +152,14 @@ pbsa_levers:
   annual_opex_per_bed_gbp: 1980.0
   annual_sinking_fund_per_bed_gbp: 420.0
   pwlb_amortisation_years: 40
+  # v0.4.0 Split-Spec S.11001 SPTSA Lead Parameters (£84.72bn, Zero-CPO, Decoupled 9-Yr Ramp)
+  split_spec_london_bed_share: 0.20
+  split_spec_sinking_fund_per_bed_gbp: 863.78
+  split_spec_summer_net_margin_central_m: 209.5
+  split_spec_summer_net_margin_downside_m: 102.2
+  split_spec_pim_life_years: 50
+  split_spec_pim_early_hyperbolic_factor: 0.75
+  split_spec_pim_early_years: 20
 
 # Ledger 2: Conditional Prevention Pathway Parameters (NEVER credited in Ledger 1)
 ledger2_conditional_pathways:

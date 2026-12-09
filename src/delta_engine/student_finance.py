@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -42,6 +42,7 @@ from delta_engine.accounting import (
     pes_frem_rate_schedule,
 )
 from delta_engine.icr_core import CohortICRResult, simulate_icr_cohort
+from delta_engine.pbsa_capital import UNPLACED_Y1_Y9_K
 from delta_engine.schemas import DeltaConfigBundle, StudentReformArm
 
 
@@ -739,7 +740,162 @@ def compute_student_utilities_and_grants(
 
 
 # ==============================================================================
-# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.3.2)
+# HYBRID OPTION T1-B TRANSITION MODULE (EX-POST PLAN 5 LOAN EQUALISATION CREDIT)
+# ==============================================================================
+# Strictly separated from steady-state Layer 3 cohort RAB; sunsetted Years 1-9.
+# Formula: Credit_i = max(0, min(Rent_i, Cap_Student_BRMA_30pct) - Rent_SPTSA) * Weeks_i
+
+T1B_NATIONAL_SHARE: float = 0.8182
+T1B_LONDON_SHARE: float = 0.1818
+T1B_SPTSA_RENT_NATIONAL_WK_GBP: float = 127.50
+T1B_SPTSA_RENT_LONDON_WK_GBP: float = 172.50
+T1B_CAP_CENTRAL_NATIONAL_WK_GBP: float = 170.00
+T1B_CAP_CENTRAL_LONDON_WK_GBP: float = 265.00
+T1B_CAP_LOW_NATIONAL_WK_GBP: float = 155.00
+T1B_CAP_LOW_LONDON_WK_GBP: float = 245.00
+T1B_CAP_HIGH_NATIONAL_WK_GBP: float = 185.00
+T1B_CAP_HIGH_LONDON_WK_GBP: float = 295.00
+T1B_WEIGHTED_WEEKS: float = 44.2
+T1B_MARGINAL_PV_FACTOR_CENTRAL: float = 0.60
+T1B_MARGINAL_PV_FACTOR_RANGE: Tuple[float, float] = (0.55, 0.67)
+T1B_ADMIN_RATE: float = 0.015
+
+
+@dataclass(frozen=True)
+class OptionT1BResult:
+    """Hybrid Option T1-B Transition Loan Equalisation Credit (Years 1-9 Sunset)."""
+
+    slc_eligible_share: float
+    blended_weekly_gap_gbp: float
+    weighted_weeks: float
+    annual_credit_per_student_gbp: float
+    marginal_pv_factor: float
+    admin_rate: float
+    per_100k_gross_credit_m_gbp: float
+    per_100k_d99_psni_m_gbp: float
+    per_100k_pscbd_admin_m_gbp: float
+    per_100k_trailing_d41_drag_low_m_gbp: float
+    per_100k_trailing_d41_drag_high_m_gbp: float
+    unplaced_student_years_m: float
+    cumulative_9yr_gross_credit_bn: float
+    cumulative_9yr_d99_psni_bn: float
+    cumulative_9yr_pscbd_admin_bn: float
+    uk_76pct_memo_9yr_d99_psni_bn: float
+    uk_76pct_memo_9yr_pscbd_admin_bn: float
+    cap_sensitivities_gbp_per_student: Dict[str, float]
+    schedule_50yr_df: pd.DataFrame
+
+
+def compute_option_t1b_transition(
+    slc_eligible_share: float = 1.00,
+    unplaced_y1_y9_k: Sequence[int] = UNPLACED_Y1_Y9_K,
+    marginal_pv_factor: float = T1B_MARGINAL_PV_FACTOR_CENTRAL,
+    admin_rate: float = T1B_ADMIN_RATE,
+    rpi_to_2030: float = 0.0300,
+    rpi_from_2030: float = 0.0210,
+    pes_nominal_rate: float = 0.0245,
+) -> OptionT1BResult:
+    """Compute Hybrid Option T1-B Ex-Post Plan 5 Loan-Principal Equalisation Credit (Yrs 1-9).
+
+    Strictly separated from steady-state Layer 3 cohort RAB. Scores:
+      - D.99 capital transfer (PSNI/PSNB/PSNFL) = 0.60 * gross principal credit;
+      - RDEL administration (PSCBD) = 1.5% * gross principal credit;
+      - Trailing D.41 modified interest drag (PSCBD) = RPI * Cumulative_Recoverable_WriteDown
+        (with gradual 3%/yr repayment decay across 40-year loan amortisation).
+    """
+    gap_central_wk = (
+        T1B_NATIONAL_SHARE * max(0.0, T1B_CAP_CENTRAL_NATIONAL_WK_GBP - T1B_SPTSA_RENT_NATIONAL_WK_GBP)
+        + T1B_LONDON_SHARE * max(0.0, T1B_CAP_CENTRAL_LONDON_WK_GBP - T1B_SPTSA_RENT_LONDON_WK_GBP)
+    )  # £51.59/wk
+    gap_low_wk = (
+        T1B_NATIONAL_SHARE * max(0.0, T1B_CAP_LOW_NATIONAL_WK_GBP - T1B_SPTSA_RENT_NATIONAL_WK_GBP)
+        + T1B_LONDON_SHARE * max(0.0, T1B_CAP_LOW_LONDON_WK_GBP - T1B_SPTSA_RENT_LONDON_WK_GBP)
+    )
+    gap_high_wk = (
+        T1B_NATIONAL_SHARE * max(0.0, T1B_CAP_HIGH_NATIONAL_WK_GBP - T1B_SPTSA_RENT_NATIONAL_WK_GBP)
+        + T1B_LONDON_SHARE * max(0.0, T1B_CAP_HIGH_LONDON_WK_GBP - T1B_SPTSA_RENT_LONDON_WK_GBP)
+    )
+
+    credit_per_student = gap_central_wk * T1B_WEIGHTED_WEEKS  # £2,280.28/student/yr
+    per_100k_gross_m = credit_per_student * 100_000.0 / 1e6     # £228.03m
+    per_100k_d99_m = per_100k_gross_m * marginal_pv_factor    # £136.82m
+    per_100k_admin_m = per_100k_gross_m * admin_rate          # £3.42m
+    per_100k_d41_low_m = per_100k_d99_m * pes_nominal_rate    # £3.35m (~£3.4m)
+    per_100k_d41_high_m = per_100k_d99_m * rpi_to_2030        # £4.10m (~£4.1m)
+
+    unplaced_total_sy_m = float(sum(unplaced_y1_y9_k)) / 1_000.0  # 3.792m student-years
+
+    # 50-year schedule (Years 1-9 issuance; trailing D.41 modified interest drag on outstanding stock)
+    cum_recoverable_bn = 0.0
+    rows: List[Dict[str, Any]] = []
+    for yr in range(1, 51):
+        unp_k = float(unplaced_y1_y9_k[yr - 1]) if yr <= len(unplaced_y1_y9_k) else 0.0
+        elig_students = unp_k * 1_000.0 * slc_eligible_share
+        gross_credit_bn = elig_students * credit_per_student / 1e9
+        d99_psni_bn = gross_credit_bn * marginal_pv_factor
+        pscbd_admin_bn = gross_credit_bn * admin_rate
+
+        rpi_yr = rpi_to_2030 if yr <= 4 else rpi_from_2030
+        # Amortise cumulative recoverable write-down gently over 40-year loan life (~2.5% real/yr)
+        cum_recoverable_bn = cum_recoverable_bn * 0.975 + d99_psni_bn
+        trailing_d41_bn = cum_recoverable_bn * rpi_yr
+
+        total_pscbd_bn = pscbd_admin_bn + trailing_d41_bn
+        total_psnb_bn = total_pscbd_bn + d99_psni_bn
+        rows.append(
+            {
+                "year": yr,
+                "unplaced_living_away_k": unp_k,
+                "eligible_students": elig_students,
+                "gross_principal_credit_bn": gross_credit_bn,
+                "d99_psni_bn": d99_psni_bn,
+                "pscbd_admin_bn": pscbd_admin_bn,
+                "trailing_d41_interest_drag_bn": trailing_d41_bn,
+                "total_pscbd_bn": total_pscbd_bn,
+                "total_psnb_bn": total_psnb_bn,
+                "cumulative_recoverable_writedown_bn": cum_recoverable_bn,
+            }
+        )
+
+    df = pd.DataFrame(rows)
+    cum_9yr_gross = float(df.loc[df["year"] <= 9, "gross_principal_credit_bn"].sum())
+    cum_9yr_d99 = float(df.loc[df["year"] <= 9, "d99_psni_bn"].sum())
+    cum_9yr_admin = float(df.loc[df["year"] <= 9, "pscbd_admin_bn"].sum())
+
+    # 100%-scaled base for 76% UK all-student sensitivity memo
+    full_100_gross = unplaced_total_sy_m * 1e6 * credit_per_student / 1e9
+    memo_76_d99 = full_100_gross * 0.76 * marginal_pv_factor
+    memo_76_admin = full_100_gross * 0.76 * admin_rate
+
+    return OptionT1BResult(
+        slc_eligible_share=slc_eligible_share,
+        blended_weekly_gap_gbp=gap_central_wk,
+        weighted_weeks=T1B_WEIGHTED_WEEKS,
+        annual_credit_per_student_gbp=credit_per_student,
+        marginal_pv_factor=marginal_pv_factor,
+        admin_rate=admin_rate,
+        per_100k_gross_credit_m_gbp=per_100k_gross_m,
+        per_100k_d99_psni_m_gbp=per_100k_d99_m,
+        per_100k_pscbd_admin_m_gbp=per_100k_admin_m,
+        per_100k_trailing_d41_drag_low_m_gbp=per_100k_d41_low_m,
+        per_100k_trailing_d41_drag_high_m_gbp=per_100k_d41_high_m,
+        unplaced_student_years_m=unplaced_total_sy_m,
+        cumulative_9yr_gross_credit_bn=cum_9yr_gross,
+        cumulative_9yr_d99_psni_bn=cum_9yr_d99,
+        cumulative_9yr_pscbd_admin_bn=cum_9yr_admin,
+        uk_76pct_memo_9yr_d99_psni_bn=memo_76_d99,
+        uk_76pct_memo_9yr_pscbd_admin_bn=memo_76_admin,
+        cap_sensitivities_gbp_per_student={
+            "low_cap_155_245": gap_low_wk * T1B_WEIGHTED_WEEKS,
+            "central_cap_170_265": credit_per_student,
+            "high_cap_185_295": gap_high_wk * T1B_WEIGHTED_WEEKS,
+        },
+        schedule_50yr_df=df,
+    )
+
+
+# ==============================================================================
+# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.4.0)
 # ==============================================================================
 
 @dataclass(frozen=True)
@@ -791,6 +947,8 @@ class StudentFinanceResult:
     net_psni_loan_d99_change_bn: float
     f4_loan_origination_bn: float
     net_student_finance_psnb_bn: float
+    # v0.4.0 Hybrid Option T1-B Transition Module (strictly separated from Layer 3 steady-state RAB)
+    option_t1b: OptionT1BResult
 
 
 def _score_waterfall_row(
@@ -1489,6 +1647,14 @@ def run_student_finance_engine(
     net_sf_psnb_bn = pscbd_grants_utilities_bn + net_psni_d99_change_bn
 
     grat_summary = {k: float(v) for k, v in grat_box.items()}
+    t1b_share = float(sim_ctrl.get("option_t1b_slc_eligible_share", 1.00))
+    option_t1b_res = compute_option_t1b_transition(
+        slc_eligible_share=t1b_share,
+        unplaced_y1_y9_k=UNPLACED_Y1_Y9_K,
+        rpi_to_2030=rpi_to_2030,
+        rpi_from_2030=rpi_from_2030,
+        pes_nominal_rate=pes_nom_rate,
+    )
 
     return StudentFinanceResult(
         plan5_baseline=plan5_res,
@@ -1534,4 +1700,5 @@ def run_student_finance_engine(
         net_psni_loan_d99_change_bn=net_psni_d99_change_bn,
         f4_loan_origination_bn=ref_f4_bn,
         net_student_finance_psnb_bn=net_sf_psnb_bn,
+        option_t1b=option_t1b_res,
     )

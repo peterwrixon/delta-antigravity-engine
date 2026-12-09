@@ -1,8 +1,70 @@
 {
-  "active_pbsa_spec": "surplus_public_land_central",
+  "active_pbsa_spec": "split_spec_s11001_v040",
   "active_student_arm": "REF-FREM-40",
   "active_tax_portfolio": "portfolio_a",
   "active_uc_basket_weekly_gbp": 60.0,
+  "barnett_reconciliation_audit": {
+    "barnett_multiplier": 0.1986,
+    "enable_option_t1b_in_active_ledger1": true,
+    "include_rdel_barnett_in_active_ledger1": true,
+    "portfolios": {
+      "portfolio_a": {
+        "excl_barnett_yr10_post_tax_psnb_bn": -2.4344422561525034,
+        "excl_barnett_yr10_psnfl_pct_gdp": 2.7344865581915343,
+        "excl_barnett_yr5_post_tax_pscbd_bn": 0.10252210774124748,
+        "excl_barnett_yr5_post_tax_psnb_bn": 12.164245726980164,
+        "excl_barnett_yr5_psnfl_pct_gdp": 2.03081842226332,
+        "incl_barnett_yr10_post_tax_pscbd_bn": 0.5379420069165057,
+        "incl_barnett_yr10_post_tax_psnb_bn": -1.411059929444579,
+        "incl_barnett_yr10_psnfl_pct_gdp": 3.021148112923225,
+        "incl_barnett_yr5_post_tax_pscbd_bn": 1.1416538137370615,
+        "incl_barnett_yr5_post_tax_psnb_bn": 13.203377432975978,
+        "incl_barnett_yr5_psnfl_pct_gdp": 2.1785802952043993,
+        "mature_tax_yield_bn": 27.499999999999996
+      },
+      "portfolio_a_plus": {
+        "excl_barnett_yr10_post_tax_psnb_bn": -6.031350812197277,
+        "excl_barnett_yr10_psnfl_pct_gdp": 1.7887078875513815,
+        "excl_barnett_yr5_post_tax_pscbd_bn": -3.2947348923520536,
+        "excl_barnett_yr5_post_tax_psnb_bn": 8.766988726886863,
+        "excl_barnett_yr5_psnfl_pct_gdp": 1.5757736145479904,
+        "incl_barnett_yr10_post_tax_pscbd_bn": -3.137462152752974,
+        "incl_barnett_yr10_post_tax_psnb_bn": -5.086464089114059,
+        "incl_barnett_yr10_psnfl_pct_gdp": 2.0754734549869513,
+        "incl_barnett_yr5_post_tax_pscbd_bn": -2.2558360803499937,
+        "incl_barnett_yr5_post_tax_psnb_bn": 9.805887538888923,
+        "incl_barnett_yr5_psnfl_pct_gdp": 1.7228056274408874,
+        "mature_tax_yield_bn": 30.699999999999996
+      },
+      "portfolio_b": {
+        "excl_barnett_yr10_post_tax_psnb_bn": -4.931350812197279,
+        "excl_barnett_yr10_psnfl_pct_gdp": 1.9883275405608316,
+        "excl_barnett_yr5_post_tax_pscbd_bn": -2.196009008712057,
+        "excl_barnett_yr5_post_tax_psnb_bn": 9.86571461052686,
+        "excl_barnett_yr5_psnfl_pct_gdp": 1.6126764770207191,
+        "incl_barnett_yr10_post_tax_pscbd_bn": -1.925456036290047,
+        "incl_barnett_yr10_post_tax_psnb_bn": -3.8744579726511317,
+        "incl_barnett_yr10_psnfl_pct_gdp": 2.281812644624523,
+        "incl_barnett_yr5_post_tax_pscbd_bn": -1.1555938362059734,
+        "incl_barnett_yr5_post_tax_psnb_bn": 10.906129783032943,
+        "incl_barnett_yr5_psnfl_pct_gdp": 1.7598033431790137,
+        "mature_tax_yield_bn": 29.599999999999998
+      }
+    },
+    "yr10_rdel_barnett_total_bn": 0.9448867230832172,
+    "yr10_s11001_nlf_40bps_margin_bn": 0.30610088768207744,
+    "yr10_s11001_p51c_wedge_bn": 0.3897444000000003,
+    "yr5_rdel_barnett_living_util_net_bn": 0.597915808047756,
+    "yr5_rdel_barnett_t1b_admin_bn": 0.0028326593835539997,
+    "yr5_rdel_barnett_total_bn": 0.98229689080131,
+    "yr5_rdel_barnett_uni_grants_bn": 0.38154842337,
+    "yr5_s11001_nlf_40bps_margin_bn": 0.11844203379830731,
+    "yr5_s11001_p51c_wedge_bn": 0.2147501400000001,
+    "yr5_t1b_admin_bn": 0.014263138889999999,
+    "yr5_t1b_d41_drag_bn": 0.08880523534657617,
+    "yr5_t1b_d99_psni_bn": 0.5705255556,
+    "yr5_t1b_total_pscbd_bn": 0.10306837423657617
+  },
   "dfe_calibration": {
     "active_arm_rab_pes_frem_pct": 29.04,
     "active_arm_social_cba_stpr_memo_pct": 54.74,
@@ -29,10 +91,10 @@
     "table3b_rab_reconciliation_gap_pp": -0.0,
     "total_entrants": 450000
   },
-  "engine_version": "0.3.2",
+  "engine_version": "0.4.0",
   "fiscal_rules": {
     "psnfl_investment_rule_met": false,
-    "stability_rule_met": true,
+    "stability_rule_met": false,
     "track_b_hard_sunset_year": 4,
     "track_b_year4_plus_max_bn": 0.0
   },
@@ -51,17 +113,52 @@
     "valuation_basis": "PES (2025) 09 Nominal 2.45%"
   },
   "ons_loan_classification_mode": "partitioned",
+  "option_t1b_summary": {
+    "cumulative_9yr_d99_psni_bn": 5.1881,
+    "cumulative_9yr_pscbd_admin_bn": 0.1297,
+    "slc_eligible_share": 1.0,
+    "uk_76pct_memo_9yr_d99_psni_bn": 3.9429,
+    "uk_76pct_memo_9yr_pscbd_admin_bn": 0.0986
+  },
   "pbsa_summary": {
-    "blended_capex_per_bed_gbp": 81800.0,
-    "build_fees_bsa_per_bed_gbp": 75600.0,
-    "land_cost_per_bed_gbp": 6200.0,
+    "blended_capex_per_bed_gbp": 83058.82,
+    "build_fees_bsa_per_bed_gbp": 77803.92,
+    "land_cost_per_bed_gbp": 5254.9,
     "london_40wk_rent_gbp_yr": 6900.0,
     "national_40wk_rent_gbp_yr": 5100.0,
-    "pathway_label": "1b. Surplus Public/NHS/LA Land \u2014 2026 QS Central (v0.3.2 Lead)",
+    "pathway_label": "v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)",
     "total_beds": 1020000,
-    "yield_on_cost_pct": 4.78
+    "total_capex_program_bn": 84.72,
+    "yield_on_cost_pct": 3.78
   },
   "price_year": 2026,
+  "s11001_summary": {
+    "an111_dwellings_capex_bn": 84.72,
+    "consolidated_aggregates": [
+      "PSCBD",
+      "PSNI",
+      "PSNB",
+      "PSND",
+      "PSNFL",
+      "PSNW"
+    ],
+    "consolidated_current_cover_40bps_bn": 1.4294356000000001,
+    "consolidated_current_cover_80bps_bn": 1.7683156,
+    "nlf_40bps_hra_margin_peak_bn": 0.33888,
+    "nlf_80bps_certainty_memo_bn": 0.67776,
+    "ons_sector_code": "S.11001",
+    "ons_sector_name": "Public Non-Financial Corporation (PNFC)",
+    "outside_dfe_cdel": true,
+    "outside_maastricht_gggd": true,
+    "p51c_pscbd_wedge_early_bn": 0.3897443999999999,
+    "p51c_pscbd_wedge_steady_bn": 0.8133443999999999,
+    "p51c_psnb_net_impact_bn": 0.0,
+    "pim_life_years": 50,
+    "pim_p51c_early_hyperbolic_bn": 1.2708,
+    "pim_p51c_steady_state_bn": 1.6944,
+    "sinking_fund_cash_bn": 0.8810556,
+    "summer_surplus_central_bn": 0.2095
+  },
   "student_threshold_indexation": "rpi",
   "uc_empirical_lock": {
     "comp4_5_15_sensitivity_bn": 9.3607,
