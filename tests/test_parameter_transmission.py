@@ -121,9 +121,9 @@ def test_downstream_multi_horizon_scorecard_responds_to_upstream_changes() -> No
         assert hi_psnb > base_psnb + 1.5, f"Year {yr} scorecard failed to respond to UC basket perturbation!"
 
     # Switching tax portfolio changes post-tax PSCBD dynamically
-    res_ld = run_full_delta_pipeline(base_cfg, portfolio_override="lib_dem_fairness_wealth", fast_mode=True)
-    assert res_ld.tax_funding.portfolio_id == "lib_dem_fairness_wealth"
-    assert res_ld.tax_funding.mature_annual_tax_yield_bn != res_base.tax_funding.mature_annual_tax_yield_bn
+    res_pb = run_full_delta_pipeline(base_cfg, portfolio_override="portfolio_b", fast_mode=True)
+    assert res_pb.tax_funding.portfolio_id == "portfolio_b"
+    assert res_pb.tax_funding.mature_annual_tax_yield_bn != res_base.tax_funding.mature_annual_tax_yield_bn
 
 
 def test_end_to_end_rp2_and_rp3_transmission_to_table1() -> None:

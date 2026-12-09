@@ -19,14 +19,14 @@ Table 3.1 presents the complete locked micro-fiscal specification and exact Year
 | Measure ID (Unique tax_base_id) | Static Yield (£bn) | Haircut (%) | Mature Net (£bn) | Yr 1 Cash (£bn) | Yr 2 Cash (£bn) | Yr 3 Cash (£bn) | Yr 4 Cash (£bn) | Yr 5+ Cash (£bn) | Portfolio Assignment | Badge |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|:---:|
 | **TAX-CGT-EQ-RRA** (capital_gains_rates_and_death_uplift) | £14.000 | 25% | **£10.500** | £1.575 | £5.250 | £8.400 | £9.975 | £10.500 | Lab Default / Lab Reserve | [C] |
-| **TAX-CGT-LD-BANDS-PLUS** (capital_gains_rates_and_death_uplift) | £8.500 | 20% | **£6.800** | £1.020 | £3.740 | £5.780 | £6.800 | £6.800 | Lib Dem Default | [C] |
+| **TAX-CGT-GRADUATED-PB** (capital_gains_rates_and_death_uplift) | £8.500 | 20% | **£6.800** | £1.020 | £3.740 | £5.780 | £6.800 | £6.800 | Lib Dem Default | [C] |
 | **TAX-PENSION-CAP-30** (higher_rate_pension_tax_relief) | £7.750 | 20% | **£6.200** | £2.790 | £5.270 | £6.200 | £6.200 | £6.200 | All 3 Active Portfolios | [C] |
-| **TAX-HV-PROPERTY-LAB** (high_value_residential_property) | £4.000 | 20% | **£3.200** | £0.000 | £1.600 | £2.720 | £3.200 | £3.200 | Lab Default / Lab Reserve | [C] |
-| **TAX-HV-PROPERTY-LD** (high_value_residential_property) | £5.000 | 20% | **£4.000** | £0.000 | £2.000 | £3.400 | £4.000 | £4.000 | Lib Dem Default | [C] |
-| **TAX-DST-AVIATION-LAB** (digital_and_aviation_excise) | £4.000 | 20% | **£3.200** | £1.600 | £2.720 | £3.200 | £3.200 | £3.200 | Lab Reserve Only | [C] |
-| **TAX-DST-AVIATION-LD** (digital_and_aviation_excise) | £5.000 | 20% | **£4.000** | £2.000 | £3.400 | £4.000 | £4.000 | £4.000 | Lib Dem Default | [C] |
-| **TAX-BANK-SURCHARGE-LAB** (banking_sector_profit_and_levy) | £3.500 | 20% | **£2.800** | £0.980 | £2.380 | £2.800 | £2.800 | £2.800 | Lab Default / Lab Reserve | [C] |
-| **TAX-BANK-SURCHARGE-LD** (banking_sector_profit_and_levy) | £4.750 | 20% | **£3.800** | £1.330 | £3.230 | £3.800 | £3.800 | £3.800 | Lib Dem Default | [C] |
+| **TAX-HV-PROPERTY-PA** (high_value_residential_property) | £4.000 | 20% | **£3.200** | £0.000 | £1.600 | £2.720 | £3.200 | £3.200 | Lab Default / Lab Reserve | [C] |
+| **TAX-HV-PROPERTY-PB** (high_value_residential_property) | £5.000 | 20% | **£4.000** | £0.000 | £2.000 | £3.400 | £4.000 | £4.000 | Lib Dem Default | [C] |
+| **TAX-DST-AVIATION-PA-PLUS** (digital_and_aviation_excise) | £4.000 | 20% | **£3.200** | £1.600 | £2.720 | £3.200 | £3.200 | £3.200 | Lab Reserve Only | [C] |
+| **TAX-DST-AVIATION-PB** (digital_and_aviation_excise) | £5.000 | 20% | **£4.000** | £2.000 | £3.400 | £4.000 | £4.000 | £4.000 | Lib Dem Default | [C] |
+| **TAX-BANK-SURCHARGE-PA** (banking_sector_profit_and_levy) | £3.500 | 20% | **£2.800** | £0.980 | £2.380 | £2.800 | £2.800 | £2.800 | Lab Default / Lab Reserve | [C] |
+| **TAX-BANK-SURCHARGE-PB** (banking_sector_profit_and_levy) | £4.750 | 20% | **£3.800** | £1.330 | £3.230 | £3.800 | £3.800 | £3.800 | Lib Dem Default | [C] |
 | **TAX-LLP-NICS** (partnership_employer_nics) | £2.375 | 20% | **£1.900** | £0.665 | £1.615 | £1.900 | £1.900 | £1.900 | All 3 Active Portfolios | [C] |
 | **TAX-SHARE-BUYBACK** (corporate_share_buybacks) | £1.750 | 20% | **£1.400** | £0.700 | £1.260 | £1.400 | £1.400 | £1.400 | All 3 Active Portfolios | [C] |
 | **TAX-HMRC-COMPLIANCE** (hmrc_tax_gap_enforcement) | £2.000 | 25% | **£1.500** | £0.225 | £0.600 | £1.050 | £1.350 | £1.500 | All 3 Active Portfolios | [C] |

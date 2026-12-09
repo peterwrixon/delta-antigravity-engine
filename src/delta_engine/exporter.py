@@ -112,7 +112,7 @@ def _render_markdown_report(
     rec = sf.subject_reconciliation
 
     lines: List[str] = [
-        f"# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v{__version__} Writing Freeze)",
+        f"# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v{__version__} Release Edition v1.0)",
         "",
         f"> **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£{wk_basket:.2f}/wk** | Active Tax Portfolio: `{res.tax_funding.portfolio_id}` | Active Student Arm: `{sf.active_arm_name}` (Choice B, {cfg.scenarios['student_finance_levers']['reformed_threshold_indexation'].upper()} threshold) | Active PBSA Pathway: `{res.pbsa.spec_mode}` (£{res.pbsa.blended_capex_per_bed_gbp:,.0f}/bed).",
         "> All internal arithmetic runs at full float64 / `Decimal` precision. Display precision: nearest **£0.1bn** for macro aggregates (sub-£0.05bn flows shown in £m, never obscured as zero) and **2 significant figures** for uncertain micro quantities.",
@@ -605,13 +605,13 @@ def export_locked_outputs(
 
 
 def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Project DELTA v0.3.2 Writing-Freeze RAP Engine")
+    parser = argparse.ArgumentParser(description="Project DELTA v0.3.2 Release Edition v1.0 RAP Engine")
     parser.add_argument("--config-dir", default=None, help="Path to config YAML directory")
     parser.add_argument("--output-dir", default="outputs/locked_tables", help="Output directory")
     parser.add_argument(
         "--portfolio",
         default=None,
-        choices=["labour_fiscal_rules", "labour_high_basket_reserve", "lib_dem_fairness_wealth"],
+        choices=["portfolio_a", "portfolio_a_plus", "portfolio_b"],
     )
     parser.add_argument("--basket-gbp", type=float, default=None, help="Override UC Comp 1 weekly single basket (e.g. 66.0)")
     parser.add_argument("--fast", action="store_true", help="Use smaller Monte Carlo sample for quick check")

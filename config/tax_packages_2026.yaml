@@ -23,9 +23,9 @@ tax_measures:
     badge: "C"
     notes: "Post-AB26 incremental CenTax CGT alignment with RRA; requires ROA-DDD exit tax."
 
-  - measure_id: "TAX-CGT-LD-BANDS-PLUS"
+  - measure_id: "TAX-CGT-GRADUATED-PB"
     tax_base_id: "capital_gains_rates_and_death_uplift"
-    name: "Lib Dem Higher CGT Bands + Death-Uplift Removal & Exit Tax"
+    name: "Graduated Higher CGT Bands + Death-Uplift Removal & Exit Tax (Portfolio B)"
     static_yield_bn: 8.50
     behavioural_haircut: 0.20                   # Net mature yield = £6.80bn/yr
     ramp_profile_10yr: [0.15, 0.55, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
@@ -54,11 +54,11 @@ tax_measures:
     basic_rate_it_impact: false
     source_url: "https://ifs.org.uk/"
     badge: "C"
-    notes: "Held in optional_reserve — excluded from both lean default portfolios so neither party needs family-home RNRB abolition."
+    notes: "Held in optional_iht_reserve — excluded from all default portfolios so neither default requires family-home RNRB abolition."
 
-  - measure_id: "TAX-HV-PROPERTY-LAB"
+  - measure_id: "TAX-HV-PROPERTY-PA"
     tax_base_id: "high_value_residential_property"
-    name: "High-Value Residential Property Proportional Surcharge (Labour, Net of English HVCTS)"
+    name: "High-Value Residential Property Proportional Surcharge (Portfolio A, Net of English HVCTS)"
     static_yield_bn: 4.00
     behavioural_haircut: 0.20                   # Net mature yield = £3.20bn/yr
     ramp_profile_10yr: [0.00, 0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
@@ -67,42 +67,42 @@ tax_measures:
     badge: "C"
     notes: "Zero Year 1 cash due to autumn 2027 VOA valuation roll; net of English HVCTS."
 
-  - measure_id: "TAX-HV-PROPERTY-LD"
+  - measure_id: "TAX-HV-PROPERTY-PB"
     tax_base_id: "high_value_residential_property"
-    name: "High-Value Residential Property Proportional Surcharge (Lib Dem, Net of English HVCTS)"
+    name: "High-Value Residential Property Proportional Surcharge (Portfolio B, Net of English HVCTS)"
     static_yield_bn: 5.00
     behavioural_haircut: 0.20                   # Net mature yield = £4.00bn/yr
     ramp_profile_10yr: [0.00, 0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
     basic_rate_it_impact: false
     source_url: "https://www.libdems.org.uk/"
     badge: "C"
-    notes: "Mutually exclusive with TAX-HV-PROPERTY-LAB; zero Year 1 cash due to autumn 2027 VOA roll."
+    notes: "Mutually exclusive with TAX-HV-PROPERTY-PA; zero Year 1 cash due to autumn 2027 VOA roll."
 
-  - measure_id: "TAX-DST-AVIATION-LAB"
+  - measure_id: "TAX-DST-AVIATION-PA-PLUS"
     tax_base_id: "digital_and_aviation_excise"
-    name: "Digital Services Tax & Frequent Flyer Aviation Levy (Labour Reserve, Gambling Stripped)"
+    name: "Digital Services Tax & Frequent Flyer Aviation Levy (Portfolio A+ Reserve, Gambling Stripped)"
     static_yield_bn: 4.00
     behavioural_haircut: 0.20                   # Net mature yield = £3.20bn/yr
     ramp_profile_10yr: [0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
     basic_rate_it_impact: false
     source_url: "https://www.gov.uk/government/collections/hmrc-tax-receipts-and-national-insurance-contributions-for-the-uk"
     badge: "C"
-    notes: "Gambling duty stripped (already uprated post-AB26); held in labour_high_basket_reserve."
+    notes: "Gambling duty stripped (already uprated post-AB26); held in portfolio_a_plus."
 
-  - measure_id: "TAX-DST-AVIATION-LD"
+  - measure_id: "TAX-DST-AVIATION-PB"
     tax_base_id: "digital_and_aviation_excise"
-    name: "Expanded Digital Services Tax & Frequent Flyer Aviation Levy (Lib Dem, Gambling Stripped)"
+    name: "Expanded Digital Services Tax & Frequent Flyer Aviation Levy (Portfolio B, Gambling Stripped)"
     static_yield_bn: 5.00
     behavioural_haircut: 0.20                   # Net mature yield = £4.00bn/yr
     ramp_profile_10yr: [0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
     basic_rate_it_impact: false
     source_url: "https://www.libdems.org.uk/"
     badge: "C"
-    notes: "Mutually exclusive with TAX-DST-AVIATION-LAB; gambling stripped."
+    notes: "Mutually exclusive with TAX-DST-AVIATION-PA-PLUS; gambling stripped."
 
-  - measure_id: "TAX-BANK-SURCHARGE-LAB"
+  - measure_id: "TAX-BANK-SURCHARGE-PA"
     tax_base_id: "banking_sector_profit_and_levy"
-    name: "Permanent 8% Bank Profit Surcharge & Bank Levy Restoration (Labour, Zero BoE Reserve Tax)"
+    name: "Permanent 8% Bank Profit Surcharge & Bank Levy Restoration (Portfolio A, Zero BoE Reserve Tax)"
     static_yield_bn: 3.50
     behavioural_haircut: 0.20                   # Net mature yield = £2.80bn/yr
     ramp_profile_10yr: [0.35, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
@@ -111,16 +111,16 @@ tax_measures:
     badge: "C"
     notes: "Permanent 8% bank surcharge + restored Bank Levy; zero decaying BoE reserve interest."
 
-  - measure_id: "TAX-BANK-SURCHARGE-LD"
+  - measure_id: "TAX-BANK-SURCHARGE-PB"
     tax_base_id: "banking_sector_profit_and_levy"
-    name: "Permanent 8% Bank Surcharge & Full Bank Levy Restoration (Lib Dem, Zero BoE Reserve Tax)"
+    name: "Permanent 8% Bank Surcharge & Full Bank Levy Restoration (Portfolio B, Zero BoE Reserve Tax)"
     static_yield_bn: 4.75
     behavioural_haircut: 0.20                   # Net mature yield = £3.80bn/yr
     ramp_profile_10yr: [0.35, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
     basic_rate_it_impact: false
     source_url: "https://www.libdems.org.uk/"
     badge: "C"
-    notes: "Mutually exclusive with TAX-BANK-SURCHARGE-LAB; zero decaying BoE reserve interest."
+    notes: "Mutually exclusive with TAX-BANK-SURCHARGE-PA; zero decaying BoE reserve interest."
 
   - measure_id: "TAX-LLP-NICS"
     tax_base_id: "partnership_employer_nics"
@@ -155,44 +155,44 @@ tax_measures:
     badge: "C"
     notes: "Strictly incremental yield net of £12.2-£13.4bn already booked against HMRC's £59.2bn (6.4%) tax gap."
 
-optional_reserve:
+optional_iht_reserve:
   - "TAX-IHT-REFORM"
 
 portfolios:
-  labour_fiscal_rules:
-    display_name: "Labour Fiscal-Rules Default (£27.5bn Mature; Zero IT/NICs/VAT, Drops RNRB & DST)"
-    description: "Lean manifesto-compatible post-AB26 package (£27.5bn mature) balancing Ledger 1 without family-home RNRB abolition or US-trade-sensitive DST/Aviation."
+  portfolio_a:
+    display_name: "Portfolio A — Fiscal-Rules Lean Option (£27.5bn Mature; Zero IT/NICs/VAT, Drops RNRB & DST)"
+    description: "Lean post-AB26 package (£27.5bn mature) stress-tested against 2024-2026 UK fiscal-rules and tax-lock commitments without family-home RNRB abolition or US-trade-sensitive DST/Aviation."
     measures:
       - "TAX-CGT-EQ-RRA"
       - "TAX-PENSION-CAP-30"
-      - "TAX-HV-PROPERTY-LAB"
-      - "TAX-BANK-SURCHARGE-LAB"
+      - "TAX-HV-PROPERTY-PA"
+      - "TAX-BANK-SURCHARGE-PA"
       - "TAX-LLP-NICS"
       - "TAX-SHARE-BUYBACK"
       - "TAX-HMRC-COMPLIANCE"
 
-  labour_high_basket_reserve:
-    display_name: "Labour High-Basket / Headroom Reserve (£30.7bn Mature; Adds DST/Aviation)"
-    description: "Extends labour_fiscal_rules with TAX-DST-AVIATION-LAB (+£3.2bn) to finance £66/wk UC basket or wider fiscal headroom."
+  portfolio_a_plus:
+    display_name: "Portfolio A+ — Headroom & High-Basket Reserve (£30.7bn Mature; Adds DST/Aviation)"
+    description: "Extends portfolio_a with TAX-DST-AVIATION-PA-PLUS (+£3.2bn) to finance £66/wk UC basket or wider fiscal headroom."
     measures:
       - "TAX-CGT-EQ-RRA"
       - "TAX-PENSION-CAP-30"
-      - "TAX-HV-PROPERTY-LAB"
-      - "TAX-DST-AVIATION-LAB"
-      - "TAX-BANK-SURCHARGE-LAB"
+      - "TAX-HV-PROPERTY-PA"
+      - "TAX-DST-AVIATION-PA-PLUS"
+      - "TAX-BANK-SURCHARGE-PA"
       - "TAX-LLP-NICS"
       - "TAX-SHARE-BUYBACK"
       - "TAX-HMRC-COMPLIANCE"
 
-  lib_dem_fairness_wealth:
-    display_name: "Liberal Democrat Fairness & Wealth Default (£29.6bn Mature; Drops RNRB Abolition)"
-    description: "Rebalances CGT bands+exit tax, 30% pension cap, property, banking, aviation/DST, LLP NICs, buybacks and HMRC compliance without Basic Rate IT or RNRB abolition."
+  portfolio_b:
+    display_name: "Portfolio B — Broad-Base Wealth & Fairness Option (£29.6bn Mature; Drops RNRB Abolition)"
+    description: "Broad-base wealth-rebalancing package pairing graduated CGT bands+exit tax, 30% pension cap, property, banking, aviation/DST, LLP NICs, buybacks and HMRC compliance without Basic Rate IT or RNRB abolition."
     measures:
-      - "TAX-CGT-LD-BANDS-PLUS"
+      - "TAX-CGT-GRADUATED-PB"
       - "TAX-PENSION-CAP-30"
-      - "TAX-HV-PROPERTY-LD"
-      - "TAX-DST-AVIATION-LD"
-      - "TAX-BANK-SURCHARGE-LD"
+      - "TAX-HV-PROPERTY-PB"
+      - "TAX-DST-AVIATION-PB"
+      - "TAX-BANK-SURCHARGE-PB"
       - "TAX-LLP-NICS"
       - "TAX-SHARE-BUYBACK"
       - "TAX-HMRC-COMPLIANCE"

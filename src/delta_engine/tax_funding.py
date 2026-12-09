@@ -3,9 +3,10 @@
 Implements:
   - Single unified registry of UK tax measures with strict `tax_base_id` uniqueness
     validation (Anti-Defect Rule #6: zero double-counting of any tax base).
-  - Switchable politically viable portfolios:
-      * `labour_fiscal_rules`: Zero Basic/Higher/Additional IT, Employee NICs or VAT rises.
-      * `lib_dem_fairness_wealth`: Fairness & wealth-rebalancing package, zero Basic IT rise.
+  - Switchable fiscal-rules-compliant portfolios:
+      * `portfolio_a`: Fiscal-Rules Lean Option (£27.5bn; zero Basic/Higher/Additional IT, Employee NICs or VAT rises).
+      * `portfolio_a_plus`: Headroom & High-Basket Reserve (£30.7bn; adds DST & Aviation reserve).
+      * `portfolio_b`: Broad-Base Wealth & Fairness Option (£29.6bn; zero Basic IT rise or RNRB abolition).
   - 10-year phased rollout ledger pooling net outlays across RP-1, RP-2, and RP-3
     into one Exchequer ledger.
   - Two-track sovereign financing:

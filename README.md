@@ -1,6 +1,6 @@
-# Project DELTA — Unified Python RAP Codebase (`delta-antigravity-engine` v0.3.2 — Writing Freeze)
+# Project DELTA — Unified Python RAP Codebase (`delta-antigravity-engine` v0.3.2 — Release Edition v1.0)
 
-**Single Source of Truth** Reproducible Analytical Pipeline (RAP) for **Project DELTA** — covering UK Universal Credit & Essential Living Standards (**RP-1**), Student Finance & Public Trust PBSA (**RP-2**), Mortgage Arrears Income-Contingent Lending (**RP-3**), and a unified Labour/Lib Dem-viable Taxation & Funding Strategy (**RP-4**).
+**Single Source of Truth** Reproducible Analytical Pipeline (RAP) for **Project DELTA** — covering UK Universal Credit & Essential Living Standards (**RP-1**), Student Finance & Public Trust PBSA (**RP-2**), Mortgage Arrears Income-Contingent Lending (**RP-3**), and a unified multi-portfolio Taxation & Funding Strategy (**RP-4**: Portfolio A, Portfolio B, Portfolio A+, and Optional IHT Reserve).
 
 Built to **UK Government Analysis Function "Duck Book" (RAP)**, **HM Treasury AQuA Book (2025)**, **HM Treasury `PES (2025) 09` FReM (effective 31 March 2026)**, **HM Treasury Green Book (Oct 2026)**, and **ONS ESA 2010 / MGDD 2022** standards.
 
@@ -28,8 +28,9 @@ Built to **UK Government Analysis Function "Duck Book" (RAP)**, **HM Treasury AQ
 # Run full deterministic RAP pipeline and generate locked outputs + SHA-256 manifest
 venv/bin/python -m delta_engine.exporter --output-dir outputs/locked_tables
 
-# Switch political tax portfolio (Labour Fiscal-Rules vs Lib Dem Fairness/Wealth)
-venv/bin/python -m delta_engine.exporter --portfolio lib_dem_fairness_wealth --output-dir outputs/libdem_run
+# Switch tax portfolio (Portfolio A Lean vs Portfolio B Broad-Base Wealth vs Portfolio A+ Reserve)
+venv/bin/python -m delta_engine.exporter --portfolio portfolio_b --output-dir outputs/portfolio_b
+venv/bin/python -m delta_engine.exporter --portfolio portfolio_a_plus --basket-gbp 66.0 --output-dir outputs/basket_66_sensitivity
 
 # Execute full pytest assurance suite
 venv/bin/pytest

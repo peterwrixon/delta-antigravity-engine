@@ -26,7 +26,7 @@ PBSASpecMode = Literal[
     "voluntary_open_market_brownfield",
     "london_open_market_hrb_memo",
 ]
-TaxPortfolioId = Literal["labour_fiscal_rules", "labour_high_basket_reserve", "lib_dem_fairness_wealth"]
+TaxPortfolioId = Literal["portfolio_a", "portfolio_a_plus", "portfolio_b"]
 PESIndexationBasis = Literal["rpi_real", "nominal_0pct"]
 ThresholdIndexationMode = Literal["rpi", "awe"]
 

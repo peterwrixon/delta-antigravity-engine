@@ -39,11 +39,11 @@ def test_track_b_hard_sunset_year4_and_all_tax_portfolios_zero_double_counting()
     cfg = load_config_bundle()
     all_measures = parse_tax_measures(cfg)
 
-    # Confirm TAX-PASSIVE-RENTAL-NICS was dropped completely and TAX-IHT-REFORM sits only in optional_reserve
+    # Confirm TAX-PASSIVE-RENTAL-NICS was dropped completely and TAX-IHT-REFORM sits only in optional_iht_reserve
     assert "TAX-PASSIVE-RENTAL-NICS" not in all_measures
-    assert "TAX-IHT-REFORM" in cfg.tax_packages.get("optional_reserve", [])
+    assert "TAX-IHT-REFORM" in cfg.tax_packages.get("optional_iht_reserve", [])
 
-    for port_id in ("labour_fiscal_rules", "labour_high_basket_reserve", "lib_dem_fairness_wealth"):
+    for port_id in ("portfolio_a", "portfolio_a_plus", "portfolio_b"):
         res = run_full_delta_pipeline(cfg, portfolio_override=port_id, fast_mode=True)
         yr1_3_max = float(res.ledger1_50yr_df.loc[res.ledger1_50yr_df["year"] <= 3, "track_b_transition_bridge_bn"].max())
         yr4_plus = res.ledger1_50yr_df.loc[res.ledger1_50yr_df["year"] >= 4, "track_b_transition_bridge_bn"]
@@ -60,7 +60,7 @@ def test_track_b_hard_sunset_year4_and_all_tax_portfolios_zero_double_counting()
     with pytest.raises(ValueError, match="Anti-Defect Rule #6"):
         validate_portfolio_no_double_counting(
             "invalid_double_cgt",
-            ["TAX-CGT-EQ-RRA", "TAX-CGT-LD-BANDS-PLUS"],
+            ["TAX-CGT-EQ-RRA", "TAX-CGT-GRADUATED-PB"],
             all_measures,
         )
 
@@ -166,7 +166,7 @@ def test_uc_36_cell_strata_and_tenure_epc_conservation() -> None:
 def test_rp4_funding_corridor_both_default_portfolios() -> None:
     """QA Test #5: Both default RP-4 tax portfolios strictly satisfy Year 5 PSCBD <= 0 without over-taxation."""
     cfg = load_config_bundle()
-    for port_id in ("labour_fiscal_rules", "lib_dem_fairness_wealth"):
+    for port_id in ("portfolio_a", "portfolio_b"):
         res = run_full_delta_pipeline(cfg, portfolio_override=port_id, fast_mode=True)
         yr5_pscbd = float(res.ledger1_horizons_df.loc[res.ledger1_horizons_df["year"] == 5, "post_tax_pscbd_bn"].iloc[0])
         assert yr5_pscbd <= 0.0, f"{port_id} failed Year 5 Stability Rule: PSCBD = £{yr5_pscbd:+.2f}bn"

@@ -1,9 +1,9 @@
 measure_id,tax_base_id,name,static_yield_bn,behavioural_haircut,mature_net_yield_bn,year1_yield_bn,basic_rate_it_impact,badge
 TAX-CGT-EQ-RRA,capital_gains_rates_and_death_uplift,CGT Rate Equalisation with Rate-of-Return Allowance & ROA-DDD Exit Tax,14,0.25,10.5,1.575,False,C
 TAX-PENSION-CAP-30,higher_rate_pension_tax_relief,30% Pension Tax Relief Cap on 40%/45% Earners ONLY (Basic Rate Stays 20%),7.75,0.2,6.2,2.79,False,C
-TAX-HV-PROPERTY-LAB,high_value_residential_property,"High-Value Residential Property Proportional Surcharge (Labour, Net of English HVCTS)",4,0.2,3.2,0,False,C
-TAX-DST-AVIATION-LAB,digital_and_aviation_excise,"Digital Services Tax & Frequent Flyer Aviation Levy (Labour Reserve, Gambling Stripped)",4,0.2,3.2,1.6,False,C
-TAX-BANK-SURCHARGE-LAB,banking_sector_profit_and_levy,"Permanent 8% Bank Profit Surcharge & Bank Levy Restoration (Labour, Zero BoE Reserve Tax)",3.5,0.2,2.8,0.98,False,C
+TAX-HV-PROPERTY-PA,high_value_residential_property,"High-Value Residential Property Proportional Surcharge (Portfolio A, Net of English HVCTS)",4,0.2,3.2,0,False,C
+TAX-DST-AVIATION-PA-PLUS,digital_and_aviation_excise,"Digital Services Tax & Frequent Flyer Aviation Levy (Portfolio A+ Reserve, Gambling Stripped)",4,0.2,3.2,1.6,False,C
+TAX-BANK-SURCHARGE-PA,banking_sector_profit_and_levy,"Permanent 8% Bank Profit Surcharge & Bank Levy Restoration (Portfolio A, Zero BoE Reserve Tax)",3.5,0.2,2.8,0.98,False,C
 TAX-LLP-NICS,partnership_employer_nics,Employer NICs Extension to Limited Liability Partnerships (LLPs),2.375,0.2,1.9,0.665,False,C
 TAX-SHARE-BUYBACK,corporate_share_buybacks,UK Listed Share Buyback Levy (4%),1.75,0.2,1.4,0.7,False,C
 TAX-HMRC-COMPLIANCE,hmrc_tax_gap_enforcement,Incremental HMRC Compliance Closure (Net of £12.2-£13.4bn Already Booked; £59.2bn Gap),2,0.25,1.5,0.225,False,C

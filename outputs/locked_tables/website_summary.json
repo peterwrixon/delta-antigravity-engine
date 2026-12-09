@@ -1,7 +1,7 @@
 {
   "active_pbsa_spec": "surplus_public_land_central",
   "active_student_arm": "REF-FREM-40",
-  "active_tax_portfolio": "labour_fiscal_rules",
+  "active_tax_portfolio": "portfolio_a",
   "active_uc_basket_weekly_gbp": 60.0,
   "dfe_calibration": {
     "active_arm_rab_pes_frem_pct": 29.04,
