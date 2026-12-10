@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use the Project DELTA fiscal microsimulation engine, locked output tables, charts, or accompanying policy and research papers, please cite this release as below."
+message: "If you use the Project DELTA fiscal microsimulation engine, locked output tables, charts, or accompanying policy and research papers, please cite this release as below. Dual-licensed under MIT (code/scripts/config) and CC BY 4.0 (papers/briefs/charts/tables); see LICENSE."
 type: software
 title: "Project DELTA: Higher Education Finance, Public Accounting Alignment and Non-CPO Public Trust Student Housing (Model v0.4.1)"
 authors:
@@ -7,9 +7,7 @@ authors:
     given-names: "Peter"
 version: "0.4.1"
 date-released: "2026-12-10"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 abstract: >-
   Project DELTA Model v0.4.1 is an open-source Python reproducible analytical
   pipeline (RAP) evaluating a Two-Pockets UK Higher Education settlement that
