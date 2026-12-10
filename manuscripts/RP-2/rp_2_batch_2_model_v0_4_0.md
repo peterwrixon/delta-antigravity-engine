@@ -102,7 +102,7 @@ Evaluating RP-2 across its four cumulative policy layers (locked Table 3 in Sect
 | Decile 9 | 2,956,654 | 1.5 | 0.5 | 0.5 | 0.5 |
 | Decile 10 | 4,498,430 | 0.2 | 0.3 | 0.3 | 0.3 |
 
-*Source: Project DELTA Fiscal Model v0.4.1 (`DELTA_v0.4.1_Locked_Tables.md`, Table 3A). Surviving full-repayer RAB under `REF-FREM-40` is 0.00%; the 0.3% to 0.6% residual in Deciles 7 to 10 reflects strictly statutory premature-mortality cancellation at death with £0.00 estate recovery.*
+*Source: Project DELTA Fiscal Model v0.4.1 (`DELTA_v0.4.1_Locked_Tables.md`, Table 3A). Surviving full-repayer RAB under `REF-FREM-40` is 0.00%; the 0.3% to 0.7% residual in Deciles 7 to 10 reflects strictly statutory premature-mortality cancellation at death with £0.00 estate recovery.*
 
 Four distributional findings stand out from Table 3A: (i) middle-income graduates achieve the sharpest amortisation gains, with Decile 5 RAB falling by 7.3 percentage points (23.0% to 15.7%) and Decile 4 falling by 5.0 percentage points (58.1% to 53.1%) without any increase in monthly 9.0% payroll deductions; (ii) Decile 1 downside credit insurance remains fully protected at 92.2%; (iii) Deciles 7 to 10 collapse to pure premature-mortality residuals (0.3% to 0.7%), eliminating Plan 5's hidden post-2030 interest wedge; and (iv) `REF-FREM-SPA` (State Pension Age 68 locked at entry) grants mature entrants aged 29 and over shorter repayment horizons while saving £0.59 billion per cohort **[B]**.
 

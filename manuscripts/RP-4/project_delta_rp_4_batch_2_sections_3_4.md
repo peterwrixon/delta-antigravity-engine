@@ -179,7 +179,7 @@ Track B exists solely to absorb the unavoidable **Years 1–3 J-curve mismatch**
 
 A candid gilt-market review confirms how v0.4.1's promotion of **Portfolio A+** resolves the Year 4 Ramp Pinch. Under **Portfolio A+** (£30.03bn in Year 4 vs. £30.70bn Year 5 maturity) and **Portfolio B** (£29.45bn in Year 4 vs. £29.60bn maturity), both UK-compliant portfolios clear full Year 4 current balance ahead of the statutory Year 5 Stability Rule deadline even as Track B hard-sunsets strictly to **£0.00**. By contrast, England-only benchmark **Portfolio A** reaches £26.83bn in Year 4 and £27.50bn in Year 5 — sitting +£1.34bn short once explicit +£1.01bn UK RDEL Barnett is included.
 
-From a **DMO market-absorption perspective**, incremental Year 1 Post-Tax PSNB totals **+£14.4bn** under Portfolio A+ (**+£10.4bn** Track B current bridge + **+£3.9bn** PSNI capital) and **+£14.2bn** under Portfolio B (**+£10.2bn** Track B + **+£3.9bn** PSNI). Measured against DMO's **£250.6bn** 2026–27 gross gilt sales remit, Track B represents **4.0%–4.1%** of annual gross supply — a manageable, explicitly time-limited short-to-medium maturity issuance sleeve (2-to-5-year Treasury gilts matched directly to the 3-year hard sunset and post-Year-5 surplus retirement schedule) that avoids crowding the long-dated 20-to-30-year gilt sector where pension-fund LDI demand has thinned. Meanwhile, Track A SPTSA borrowing is naturally matched to long-dated 30-to-50-year PWLB / gilt maturities backed by inflation-linked student housing cash flows.
+From a **DMO market-absorption perspective**, incremental Year 1 Post-Tax PSNB totals **+£14.4bn** under Portfolio A+ (**+£10.4bn** Track B current bridge + **+£4.1bn** PSNI capital) and **+£14.2bn** under Portfolio B (**+£10.2bn** Track B + **+£4.1bn** PSNI). Measured against DMO's **£250.6bn** 2026–27 gross gilt sales remit, Track B represents **4.0%–4.1%** of annual gross supply — a manageable, explicitly time-limited short-to-medium maturity issuance sleeve (2-to-5-year Treasury gilts matched directly to the 3-year hard sunset and post-Year-5 surplus retirement schedule) that avoids crowding the long-dated 20-to-30-year gilt sector where pension-fund LDI demand has thinned. Meanwhile, Track A SPTSA borrowing is naturally matched to long-dated 30-to-50-year PWLB / gilt maturities backed by inflation-linked student housing cash flows.
 
 Table 4.1 summarises the locked Two-Track Sovereign Financing profile across key horizons for both UK-compliant consolidated leads (Portfolio A+ and Portfolio B).
 
@@ -187,15 +187,15 @@ Table 4.1 summarises the locked Two-Track Sovereign Financing profile across key
 
 | Sovereign Financing Metric | Portfolio | Yr 1 | Yr 5 | Yr 10 | Yr 25 | Yr 50 | Governance Rule / Benchmark |
 |---|---|---:|---:|---:|---:|---:|---|
-| **Post-Tax PSCBD (Current Balance, incl. Barnett)** | Portfolio A+ | +10.2 | **-2.3** | -3.1 | -3.2 | -4.3 | Stability Rule met Yr 5 (-£2.05bn exact; 93.3% break-even yield) |
-| **Post-Tax PSCBD (Current Balance, incl. Barnett)** | Portfolio B | +10.0 | **-1.2** | -1.9 | -2.1 | -3.2 | Stability Rule met Yr 5 (-£0.95bn exact; 96.8% break-even yield) |
-| **Consolidated PSNI (Capital + Net D.99 + T1-B)** | Both Leads | +3.9 | +12.1 | **-1.9** | **-2.3** | **-2.4** | Flips permanently negative Yr 10+ once SPTSA CapEx & T1-B end |
-| **Consolidated Post-Tax PSNB** | Portfolio A+ | +14.2 | +9.8 | **-5.1** | **-5.5** | **-6.8** | Structural net Exchequer surplus Yr 10 through Yr 50 |
-| **Consolidated Post-Tax PSNB** | Portfolio B | +14.0 | +10.9 | **-3.9** | **-4.4** | **-5.7** | Structural net Exchequer surplus Yr 10 through Yr 50 |
-| **Track B Transition Bridge Issuance** | Portfolio A+ | **10.2** | **0.0** | **0.0** | **0.0** | **0.0** | **4.1%** of DMO £250.6bn remit (Yr 1); hard sunset Yr 4 (0.0) |
-| **Track B Transition Bridge Issuance** | Portfolio B | **10.0** | **0.0** | **0.0** | **0.0** | **0.0** | **4.0%** of DMO £250.6bn remit (Yr 1); hard sunset Yr 4 (0.0) |
-| **Incremental PSNFL / GDP (%)** | Portfolio A+ | — | **+1.72** | **+2.08** | Declining | Amortising | Peaks at Yr 10 SPTSA completion; declines via £3.2bn/yr NOI |
-| **Incremental PSNFL / GDP (%)** | Portfolio B | — | **+1.76** | **+2.28** | Declining | Amortising | England-only Portfolio A benchmark peaks higher (+2.24% → +3.14%) |
+| **Post-Tax PSCBD (Current Balance, incl. Barnett)** | Portfolio A+ | +10.4 | **-2.1** | -2.9 | -3.0 | -4.1 | Stability Rule met Yr 5 (-£2.05bn exact; 93.3% break-even yield) |
+| **Post-Tax PSCBD (Current Balance, incl. Barnett)** | Portfolio B | +10.2 | **-0.9** | -1.7 | -1.9 | -3.0 | Stability Rule met Yr 5 (-£0.95bn exact; 96.8% break-even yield) |
+| **Consolidated PSNI (Capital + Net D.99 + T1-B)** | Both Leads | +4.1 | +12.3 | **-1.7** | **-2.1** | **-2.2** | Flips permanently negative Yr 10+ once SPTSA CapEx & T1-B end |
+| **Consolidated Post-Tax PSNB** | Portfolio A+ | +14.4 | +10.2 | **-4.7** | **-5.1** | **-6.4** | Structural net Exchequer surplus Yr 10 through Yr 50 |
+| **Consolidated Post-Tax PSNB** | Portfolio B | +14.2 | +11.3 | **-3.4** | **-4.0** | **-5.3** | Structural net Exchequer surplus Yr 10 through Yr 50 |
+| **Track B Transition Bridge Issuance** | Portfolio A+ | **10.4** | **0.0** | **0.0** | **0.0** | **0.0** | **4.1%** of DMO £250.6bn remit (Yr 1); hard sunset Yr 4 (0.0) |
+| **Track B Transition Bridge Issuance** | Portfolio B | **10.2** | **0.0** | **0.0** | **0.0** | **0.0** | **4.0%** of DMO £250.6bn remit (Yr 1); hard sunset Yr 4 (0.0) |
+| **Incremental PSNFL / GDP (%)** | Portfolio A+ | — | **+1.78** | **+2.19** | Declining | Amortising | Peaks at Yr 10 SPTSA completion; declines via £3.2bn/yr NOI |
+| **Incremental PSNFL / GDP (%)** | Portfolio B | — | **+1.82** | **+2.40** | Declining | Amortising | England-only Portfolio A benchmark peaks higher (+2.24% → +3.14%) |
 
 *Source & Provenance [A/C]: Exact locked outputs from *DELTA_v0.4.1_Locked_Tables.md* and *outputs/portfolio_b/DELTA_v0.4.1_Locked_Tables.md* (Project DELTA Fiscal Model v0.4.1) benchmarked against DMO's revised 28 October 2026 Financing Remit (£250.6bn gross gilt sales; £258.6bn NFR). All £bn figures in constant 2026 prices.*
 

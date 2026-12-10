@@ -125,7 +125,7 @@ Accounting unity cleans up Whitehall's ledgers, but it does not reduce the £45,
 
 Proposal 2 aligns student finance with Section 1 of the Family Law Reform Act 1969 by abolishing parental income means-testing for all full-time students aged 18 and over. Every undergraduate receives a universal, non-repayable living grant anchored to the Joseph Rowntree Foundation Minimum Income Standard rather than an unenforceable parental top-up.
 
-The universal living package is built from six itemised sub-baskets:
+The universal living package is built from six core living sub-baskets plus two living-essentials rails:
 
 * **Home-prepared food (£2,300 per year):** Funds healthy self-catered cooking across 39 teaching weeks, plus a £980 summer extension for care-experienced and estranged students.
 * **Personal care and household cleaning (£480 per year):** Covers toiletries, hygiene essentials, and domestic cleaning supplies.
@@ -136,7 +136,7 @@ The universal living package is built from six itemised sub-baskets:
 * **Living-Essentials Rail 1 (Universal £350 Entry Starter Pack Voucher):** A universal, non-repayable £350 Year 1 entry voucher for every incoming English full-time undergraduate (450,000 entrants; £0.16 billion annual England RDEL including 1.5% delivery administration, plus £0.03 billion explicit UK RDEL Barnett) covering bedding, kitchenware, and arrival essentials so zero first-year students start term in commercial overdraft debt.
 * **Living-Essentials Rail 2 (Optional £1,000 per Year Capped Study and Personal Essentials ICR Loan):** A universal, opt-in income-contingent loan capped at £1,000 per year (modelled at 60% optional take-up across both living-away and commuter students, migrating the commuter course-equipment slice cleanly into Rail 2 with zero double-counting) covering textbooks, specialist software, studio supplies, and discretionary personal essentials on the exact same floating 2.45% nominal PES rail (zero RDEL or Barnett impact; £750 per year lower-cap comparator documented in Research Paper 2).
 
-Alongside living grants, an automated **3-Way Tenure EPC 19°C Utility Grant** ends winter student fuel poverty. Using the live Warm Home Discount data-matching spine under Section 35 of the Digital Economy Act 2017, students select their term-time address via GOV.UK One Login. The clearinghouse queries the MHCLG Energy Performance Certificate register and Met Office regional heating data, routing monthly credits directly to energy meters at a 10% sovereign bulk procurement discount.
+Alongside living grants, an automated **3-Way Tenure EPC 19°C Utility Grant** ends winter student fuel poverty. Using the live Warm Home Discount data-matching spine under Section 35 of the Digital Economy Act 2017, students select their term-time address via GOV.UK One Login. The clearinghouse queries the MHCLG Energy Performance Certificate register and Met Office regional heating data, routing monthly credits directly to energy meters at a 10% sovereign bulk procurement discount alongside shared broadband and a 50GB 5G study SIM.
 
 To prevent private landlords from profiting from poor insulation, the system enforces a **Two-Step Landlord Thermal Penalty**. First, the clearinghouse pays 100% of the student's actual 19°C heating requirement upfront—averaging £860 per year in residual private HMOs—so no student rations heating. Second, taxpayer liability is capped strictly at the EPC Band C benchmark (£733 per year). For every sub-Band C HMO, the clearinghouse automatically recoups 100% of the excess thermal cost from the landlord's May 2026 Private Rented Sector Database ledger, averaging £136 per student per year (up to £600 per student in Band G). Commuter students receive a £400 marginal parental-home utility grant with zero duplicated standing charges, while public student housing residents receive £450 per year.
 
@@ -177,7 +177,7 @@ Building 1.02 million beds takes nine years, leaving 870,000 living-away student
 
 This paper therefore proposes **Hybrid Option T1-B plus Option T3**. Option T1-B advances zero extra cash during the academic year. After tenancy verification via the PRS Database, the Student Loans Company applies a sunsetted (Years 1 to 9 only) ex-post principal reduction to the student's Plan 5 loan equalising their private rent back to SPTSA's benchmark, capped at a legislated **VOA Student-BRMA 30th-percentile bills-inclusive ceiling** (£170 per week National; £265 per week London). Because zero upfront cash enters the rental market, estimated landlord capture falls to 0% to 5%. Scored inside capital transfers (D.99 PSNI), Option T1-B costs £5.2 billion over nine years on the England lead basis alongside just £0.1 billion in administration, while 40,000 Option T3 commercial acquisitions shrink the queue from Day 1.
 
-Together, Layer 1 and Pocket 1 cut mean graduation debt to £34,200 and reduce Exchequer loan write-offs by £2.5 billion per cohort—generating the exact fiscal headroom that funds Pocket 2's rescue of English universities.
+Together, Layer 1 and Pocket 1 cut mean graduation debt to £35,200 and reduce Exchequer loan write-offs by £2.2 billion per cohort—generating the exact fiscal headroom that funds Pocket 2's rescue of English universities.
 
 ---
 
