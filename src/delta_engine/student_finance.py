@@ -323,11 +323,13 @@ UNIFIED_14_SUBJECTS: Tuple[Dict[str, Any], ...] = (
     },
 )
 
-# Verified accommodation & take-up parameters
+# Verified accommodation, commuter deduplication (Option A) & take-up parameters
 LIVING_AWAY_SHARE: float = 0.68
 LIVING_HOME_SHARE: float = 0.32
-PBSA_LIVING_AWAY_NON_TUITION_ANNUAL_GBP: float = 5_391.60  # Blended 40-wk PBSA rent (83.8% £5,100 + 16.2% £6,900)
-PBSA_LIVING_HOME_NON_TUITION_ANNUAL_GBP: float = 1_685.00  # Commuter transport + equipment (£0 PBSA rent)
+PBSA_LIVING_AWAY_NON_TUITION_ANNUAL_GBP: float = 5_391.60  # Blended 40-wk SPTSA rent (83.8% £5,100 + 16.2% £6,900; £0 equipment)
+LEGACY_COMMUTER_COMBINED_ANNUAL_GBP: float = 1_685.00      # v0.4.0 legacy commuter transport + embedded equipment bundle
+COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP: float = 1_080.00       # v0.4.1 Option A pure commuter transport (matches RP-1 Comp 4 urban pass; £605/yr equipment migrated to Rail 2)
+PBSA_LIVING_HOME_NON_TUITION_ANNUAL_GBP: float = COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP
 EMPIRICAL_TAKEUP_COMPLETION_FACTOR: float = 0.785          # Bridges statutory max to DfE/SFE cohort mean borrowing
 
 # Uniform DfE July 2026 lifecycle calibration anchors (bridges LEO sustained-employment medians
@@ -462,21 +464,32 @@ def _generate_unified_14_subject_cohort(
     plan2_target_mean_principal: float,
     statutory_2026_fee: float,
     rng: np.random.Generator,
+    commuter_transport_only_gbp: float = COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP,
+    rail2_annual_cap_gbp: float = 1_000.0,
+    rail2_takeup_share: float = 0.60,
+    rail2_sensitivity_cap_gbp: float = 750.0,
+    rng_rail2: Optional[np.random.Generator] = None,
 ) -> Dict[str, Any]:
     """Generate ONE unified bottom-up 14-subject cohort with CRN earnings, ages, mortality & principals."""
     counts = _allocate_stratified_counts(total_n)
     t_idx_mat = np.arange(horizon_years, dtype=np.float64).reshape(1, horizon_years)
     mean_non_emp = 1.0 - 0.881  # Cohort mean non-sustained-employment rate (11.9%)
+    r2_rng = rng_rail2 if rng_rail2 is not None else np.random.default_rng(202601 + 399)
 
     earnings_list: List[np.ndarray] = []
     subj_idx_list: List[np.ndarray] = []
     weights_list: List[np.ndarray] = []
     srdd_age_list: List[np.ndarray] = []
     death_year_list: List[np.ndarray] = []
+    is_away_list: List[np.ndarray] = []
+    is_rail2_optin_list: List[np.ndarray] = []
 
     p_l0_raw_list: List[np.ndarray] = []
     p_l1_pbsa_list: List[np.ndarray] = []
     p_l2_choice_b_list: List[np.ndarray] = []
+    p_l2_choice_b_no_rail2_list: List[np.ndarray] = []
+    p_l2_choice_b_rail2_sens_list: List[np.ndarray] = []
+    p_rail2_inc_list: List[np.ndarray] = []
     p_choice_a_list: List[np.ndarray] = []
 
     for s_idx, spec in enumerate(UNIFIED_14_SUBJECTS):
@@ -550,16 +563,30 @@ def _generate_unified_14_subject_cohort(
         sq_non_tuition = np.where(is_away, 9_800.0, 6_700.0)
         p_l0_raw = dur * (statutory_2026_fee + sq_non_tuition) * eff_takeup
 
-        # Layer 1 (+ Statutory Public Trust PBSA Only): £9,790 fee + capped PBSA rent / commuter loan
-        pbsa_non_tuition = np.where(
+        # v0.4.1 Option A Deduplication + Rail 2 (Optional Capped Study & Personal Essentials ICR Loan):
+        #   - Dedicated independent RNG stream preserves Plan 5 / Plan 2 CRN draws identically.
+        #   - Base non-tuition = pure 40-wk SPTSA rent (£5,391.60 away) OR pure commuter transport
+        #     (£1,080.00 home, migrating the legacy £605/yr commuter equipment slice into universal Rail 2).
+        is_rail2_optin = r2_rng.uniform(0.0, 1.0, size=n_s) < rail2_takeup_share
+        base_non_tuition = np.where(
             is_away,
             PBSA_LIVING_AWAY_NON_TUITION_ANNUAL_GBP,
-            PBSA_LIVING_HOME_NON_TUITION_ANNUAL_GBP,
+            commuter_transport_only_gbp,
         )
+        rail2_annual = np.where(is_rail2_optin, rail2_annual_cap_gbp, 0.0)
+        rail2_sens_annual = np.where(is_rail2_optin, rail2_sensitivity_cap_gbp, 0.0)
+
+        pbsa_non_tuition = base_non_tuition + rail2_annual
+        pbsa_non_tuition_sens = base_non_tuition + rail2_sens_annual
+
+        # Layer 1 (+ Statutory Public Trust PBSA + Rail 2): £9,790 fee + rent/transport + optional Rail 2
         p_l1_pbsa = dur * (statutory_2026_fee + pbsa_non_tuition) * eff_takeup
 
-        # Layer 2 & Layer 3 (+ Choice B Net TRAC Fees & Priority/Clinical/STEM Grants)
+        # Layer 2 & Layer 3 (+ Choice B Net TRAC Fees & Priority/Clinical/STEM Grants + Rail 2)
         p_l2_choice_b = dur * (float(spec["choice_b_fee_gbp"]) + pbsa_non_tuition) * eff_takeup
+        p_l2_choice_b_no_rail2 = dur * (float(spec["choice_b_fee_gbp"]) + base_non_tuition) * eff_takeup
+        p_l2_choice_b_rail2_sens = dur * (float(spec["choice_b_fee_gbp"]) + pbsa_non_tuition_sens) * eff_takeup
+        p_rail2_inc = dur * rail2_annual * eff_takeup
 
         # Sensitivity: Choice A / Choice C capped non-priority fee schedule
         p_choice_a = dur * (float(spec["choice_a_fee_gbp"]) + pbsa_non_tuition) * eff_takeup
@@ -569,10 +596,15 @@ def _generate_unified_14_subject_cohort(
         weights_list.append(np.full(n_s, float(spec["share"]) / float(n_s), dtype=np.float64))
         srdd_age_list.append(srdd_ages)
         death_year_list.append(death_years)
+        is_away_list.append(is_away)
+        is_rail2_optin_list.append(is_rail2_optin)
 
         p_l0_raw_list.append(p_l0_raw)
         p_l1_pbsa_list.append(p_l1_pbsa)
         p_l2_choice_b_list.append(p_l2_choice_b)
+        p_l2_choice_b_no_rail2_list.append(p_l2_choice_b_no_rail2)
+        p_l2_choice_b_rail2_sens_list.append(p_l2_choice_b_rail2_sens)
+        p_rail2_inc_list.append(p_rail2_inc)
         p_choice_a_list.append(p_choice_a)
 
     weights = np.concatenate(weights_list)
@@ -588,10 +620,15 @@ def _generate_unified_14_subject_cohort(
         "weights": weights,
         "srdd_ages": np.concatenate(srdd_age_list),
         "death_years": np.concatenate(death_year_list),
+        "is_away": np.concatenate(is_away_list),
+        "is_rail2_optin": np.concatenate(is_rail2_optin_list),
         "plan5_principals": plan5_principals,
         "plan2_principals": plan2_principals,
         "layer1_pbsa_principals": np.concatenate(p_l1_pbsa_list),
         "layer2_choice_b_principals": np.concatenate(p_l2_choice_b_list),
+        "layer2_choice_b_no_rail2_principals": np.concatenate(p_l2_choice_b_no_rail2_list),
+        "layer2_choice_b_rail2_sens_principals": np.concatenate(p_l2_choice_b_rail2_sens_list),
+        "rail2_principal_increment": np.concatenate(p_rail2_inc_list),
         "choice_a_principals": np.concatenate(p_choice_a_list),
     }
 
@@ -728,6 +765,15 @@ def compute_student_utilities_and_grants(
     existing_grants_replaced_bn = 3.72
     net_living_grant_marginal_bn = living_grant_gross_bn - existing_grants_replaced_bn
 
+    # v0.4.1 Rail 1: Entry Starter Pack Voucher (universal one-off RDEL grant per entering English FT UG cohort)
+    entering_cohort = int(sf_base["annual_entering_ug_cohort"]["value"])  # 450,000
+    r1_voucher_gbp = float(sf_levers.get("rail1_starter_pack_voucher_gbp", 350.0))
+    r1_takeup = float(sf_levers.get("rail1_starter_pack_takeup_share", 1.00))
+    r1_admin_rate = float(sf_levers.get("rail1_starter_pack_admin_rate", 0.015))
+    r1_direct_bn = entering_cohort * r1_voucher_gbp * r1_takeup / 1e9
+    r1_admin_bn = r1_direct_bn * r1_admin_rate
+    r1_total_rdel_bn = r1_direct_bn + r1_admin_bn
+
     return {
         "t1_prs_utility_gbp": t1_net_weighted,
         "t2_parental_utility_gbp": t2_net_weighted,
@@ -736,6 +782,12 @@ def compute_student_utilities_and_grants(
         "living_grant_gross_bn": living_grant_gross_bn,
         "existing_grants_replaced_bn": existing_grants_replaced_bn,
         "net_living_grant_marginal_bn": net_living_grant_marginal_bn,
+        "rail1_starter_pack_voucher_gbp": r1_voucher_gbp,
+        "rail1_starter_pack_takeup_share": r1_takeup,
+        "rail1_starter_pack_admin_rate": r1_admin_rate,
+        "rail1_starter_pack_direct_rdel_bn": r1_direct_bn,
+        "rail1_starter_pack_admin_rdel_bn": r1_admin_bn,
+        "rail1_starter_pack_total_rdel_bn": r1_total_rdel_bn,
     }
 
 
@@ -895,7 +947,7 @@ def compute_option_t1b_transition(
 
 
 # ==============================================================================
-# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.4.0)
+# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.4.1)
 # ==============================================================================
 
 @dataclass(frozen=True)
@@ -949,6 +1001,8 @@ class StudentFinanceResult:
     net_student_finance_psnb_bn: float
     # v0.4.0 Hybrid Option T1-B Transition Module (strictly separated from Layer 3 steady-state RAB)
     option_t1b: OptionT1BResult
+    # v0.4.1 Living-Essentials Rails (Rail 1 Starter Pack Voucher + Rail 2 Optional Capped ICR Loan)
+    living_essentials_rails: Dict[str, Any]
 
 
 def _score_waterfall_row(
@@ -1055,7 +1109,15 @@ def run_student_finance_engine(
     non_grat_adults = float(grat_box["uk_non_grat_adults_count"])
 
     # --- 1. Generate ONE unified 14-subject bottom-up cohort (shared CRN earnings & mortality) ---
+    commuter_transport_gbp = float(
+        sf_levers.get("commuter_transport_only_annual_gbp", COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP)
+    )
+    rail2_cap_gbp = float(sf_levers.get("rail2_essentials_loan_annual_cap_gbp", 1_000.0))
+    rail2_takeup = float(sf_levers.get("rail2_essentials_loan_takeup_share", 0.60))
+    rail2_sens_cap_gbp = float(sf_levers.get("rail2_sensitivity_cap_gbp", 750.0))
+
     rng = np.random.default_rng(int(sim_ctrl["rng_seed"]) + 302)
+    rng_rail2 = np.random.default_rng(int(sim_ctrl["rng_seed"]) + 399)
     cohort = _generate_unified_14_subject_cohort(
         total_n=total_n,
         horizon_years=spa_horizon_years,
@@ -1066,6 +1128,11 @@ def run_student_finance_engine(
         plan2_target_mean_principal=float(sf_base["dfe_plan2_expected_borrowing_gbp"]["value"]),
         statutory_2026_fee=float(sf_base["statutory_tuition_fee_2026_27_gbp"]["value"]),
         rng=rng,
+        commuter_transport_only_gbp=commuter_transport_gbp,
+        rail2_annual_cap_gbp=rail2_cap_gbp,
+        rail2_takeup_share=rail2_takeup,
+        rail2_sensitivity_cap_gbp=rail2_sens_cap_gbp,
+        rng_rail2=rng_rail2,
     )
 
     earnings_real_43 = cohort["earnings"][:, :working_years]
@@ -1080,6 +1147,8 @@ def run_student_finance_engine(
     p2_principals = np.maximum(5_000.0, cohort["plan2_principals"] + p_shift)
     l2_pbsa_principals = np.maximum(5_000.0, cohort["layer1_pbsa_principals"] + p_shift)
     l3_choice_b_principals = np.maximum(5_000.0, cohort["layer2_choice_b_principals"] + p_shift)
+    l3_choice_b_no_rail2_principals = np.maximum(5_000.0, cohort["layer2_choice_b_no_rail2_principals"] + p_shift)
+    l3_choice_b_rail2_sens_principals = np.maximum(5_000.0, cohort["layer2_choice_b_rail2_sens_principals"] + p_shift)
     choice_a_principals = np.maximum(5_000.0, cohort["choice_a_principals"] + p_shift)
 
     icr_rate = float(sf_base["icr_marginal_rate"]["value"])
@@ -1291,6 +1360,30 @@ def run_student_finance_engine(
         discount_factors_by_basis=disc_ref_58,
         writeoff_after_year=ref_wo_40,
         rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 319),
+        death_year_by_borrower=shared_death_years,
+    )
+
+    # v0.4.1 Rail 2 Sensitivities (£750/yr comparator & £0/yr no-Rail-2 base on identical floating 2.45% PES rail)
+    ref_frem_40_rail2_sens = simulate_icr_cohort(
+        principals_gbp=l3_choice_b_rail2_sens_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
+        icr_marginal_rate=ref_icr_rate,
+        contractual_real_interest=ref_nom_int_58,
+        discount_factors_by_basis=disc_ref_58,
+        writeoff_after_year=ref_wo_40,
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 320),
+        death_year_by_borrower=shared_death_years,
+    )
+    ref_frem_40_no_rail2 = simulate_icr_cohort(
+        principals_gbp=l3_choice_b_no_rail2_principals,
+        earnings_matrix_gbp=earnings_nom_58,
+        thresholds_by_year_gbp=ref_thresh_nom_58,
+        icr_marginal_rate=ref_icr_rate,
+        contractual_real_interest=ref_nom_int_58,
+        discount_factors_by_basis=disc_ref_58,
+        writeoff_after_year=ref_wo_40,
+        rng=np.random.default_rng(int(sim_ctrl["rng_seed"]) + 321),
         death_year_by_borrower=shared_death_years,
     )
 
@@ -1574,9 +1667,21 @@ def run_student_finance_engine(
         choice_ac_ref40, weights, entering_cohort, choice_b_uni_grants_bn, alpha_gen, non_grat_adults,
         f"Leaves -£{choice_a_uni_grants_bn - choice_b_uni_grants_bn:.2f}bn/cohort unpaid domestic TRAC deficit on universities",
     )
+    rail2_sens_wf = _score_waterfall_row(
+        "Sens_Rail2_750",
+        f"Rail 2 Essentials ICR Loan Comparator (£{int(round(rail2_sens_cap_gbp)):,}/yr Cap at {int(round(rail2_takeup * 100))}% Take-Up vs £{int(round(rail2_cap_gbp)):,}/yr Lead)",
+        ref_frem_40_rail2_sens, weights, entering_cohort, choice_b_uni_grants_bn, alpha_gen, non_grat_adults,
+        "Lower Rail 2 cap; 0.00pp DfE-ONS gap; Option A commuter transport £1,080/yr deduplicated",
+    )
+    rail2_zero_wf = _score_waterfall_row(
+        "Sens_Rail2_Zero",
+        "Rail 2 Essentials ICR Loan Excluded (£0/yr — Pure Rent and £1,080 Commuter Transport Base)",
+        ref_frem_40_no_rail2, weights, entering_cohort, choice_b_uni_grants_bn, alpha_gen, non_grat_adults,
+        "Baseline without optional Rail 2 drawdown; isolates exact marginal Rail 2 D.99 cost",
+    )
 
     sens_3c_rows: List[Dict[str, Any]] = []
-    for wf in (spa_wf, r35_wf, awe_wf, choice_a_wf, choice_c_wf):
+    for wf in (spa_wf, r35_wf, awe_wf, choice_a_wf, choice_c_wf, rail2_sens_wf, rail2_zero_wf):
         sens_3c_rows.append(
             {
                 "sensitivity_id": wf["layer_id"],
@@ -1636,6 +1741,7 @@ def run_student_finance_engine(
     pscbd_grants_utilities_bn = (
         util_grants["net_living_grant_marginal_bn"]
         + util_grants["total_utility_grant_bn"]
+        + util_grants["rail1_starter_pack_total_rdel_bn"]
         + incremental_uni_grants_bn
     )
 
@@ -1645,6 +1751,38 @@ def run_student_finance_engine(
     ref_f4_bn, ref_d99_bn = partition_loan_outlay_float(ref_outlay_bn, ons_mode, 1.0 - ref_ons_d99)
     net_psni_d99_change_bn = ref_d99_bn - base_d99_bn
     net_sf_psnb_bn = pscbd_grants_utilities_bn + net_psni_d99_change_bn
+
+    # Exact v0.4.1 Rail 1 + Rail 2 living-essentials summary (Option A commuter deduplication audit)
+    rail2_mean_inc_gbp = float(np.sum(weights * cohort["rail2_principal_increment"]))
+    rail2_gross_lending_bn = rail2_mean_inc_gbp * entering_cohort / 1e9
+    rail2_marginal_rab_bn = float(l3_row["cohort_rab_outlay_bn"]) - float(rail2_zero_wf["cohort_rab_outlay_bn"])
+    rail2_marginal_f4_bn = rail2_gross_lending_bn - rail2_marginal_rab_bn
+    living_essentials_rails: Dict[str, Any] = {
+        "rail1_voucher_gbp": util_grants["rail1_starter_pack_voucher_gbp"],
+        "rail1_takeup_share": util_grants["rail1_starter_pack_takeup_share"],
+        "rail1_admin_rate": util_grants["rail1_starter_pack_admin_rate"],
+        "rail1_entering_cohort": entering_cohort,
+        "rail1_direct_rdel_bn": util_grants["rail1_starter_pack_direct_rdel_bn"],
+        "rail1_admin_rdel_bn": util_grants["rail1_starter_pack_admin_rdel_bn"],
+        "rail1_total_rdel_bn": util_grants["rail1_starter_pack_total_rdel_bn"],
+        "commuter_deduplication_mode": "Option_A_pure_transport_split",
+        "legacy_commuter_combined_annual_gbp": LEGACY_COMMUTER_COMBINED_ANNUAL_GBP,
+        "commuter_transport_only_annual_gbp": commuter_transport_gbp,
+        "migrated_commuter_equipment_annual_gbp": LEGACY_COMMUTER_COMBINED_ANNUAL_GBP - commuter_transport_gbp,
+        "rail2_annual_cap_gbp": rail2_cap_gbp,
+        "rail2_takeup_share": rail2_takeup,
+        "rail2_sensitivity_cap_gbp": rail2_sens_cap_gbp,
+        "rail2_mean_principal_increment_gbp": rail2_mean_inc_gbp,
+        "rail2_cohort_gross_lending_bn": rail2_gross_lending_bn,
+        "rail2_marginal_d99_rab_bn": rail2_marginal_rab_bn,
+        "rail2_marginal_f4_asset_bn": rail2_marginal_f4_bn,
+        "rail2_zero_base_mean_debt_gbp": float(rail2_zero_wf["mean_debt_gbp"]),
+        "rail2_zero_base_rab_pct": float(rail2_zero_wf["rab_pes_frem_pct"]),
+        "rail2_sens_750_mean_debt_gbp": float(rail2_sens_wf["mean_debt_gbp"]),
+        "rail2_sens_750_rab_pct": float(rail2_sens_wf["rab_pes_frem_pct"]),
+        "rail2_sens_750_rab_outlay_bn": float(rail2_sens_wf["cohort_rab_outlay_bn"]),
+        "rail2_sens_750_delta_rab_vs_lead_bn": float(rail2_sens_wf["cohort_rab_outlay_bn"]) - float(l3_row["cohort_rab_outlay_bn"]),
+    }
 
     grat_summary = {k: float(v) for k, v in grat_box.items()}
     t1b_share = float(sim_ctrl.get("option_t1b_slc_eligible_share", 1.00))
@@ -1701,4 +1839,5 @@ def run_student_finance_engine(
         f4_loan_origination_bn=ref_f4_bn,
         net_student_finance_psnb_bn=net_sf_psnb_bn,
         option_t1b=option_t1b_res,
+        living_essentials_rails=living_essentials_rails,
     )

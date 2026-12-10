@@ -1,4 +1,4 @@
-"""Dual-Ledger Fiscal Reconciler, Standalone HE F1/F2 Scorecards & Cross-Pillar Engine (v0.4.0).
+"""Dual-Ledger Fiscal Reconciler, Standalone HE F1/F2 Scorecards & Cross-Pillar Engine (v0.4.1).
 
 Dynamically computes Years 1, 5, 10, 15, 20, 25, and 50 directly from upstream engines
 (RP-1 UC, RP-2 Student Finance + Option T1-B + S.11001 SPTSA, RP-3 Mortgage Arrears, RP-4 Tax):
@@ -131,7 +131,9 @@ def run_full_delta_pipeline(
     rdel_barnett_series = np.zeros(50, dtype=np.float64)
     rdel_barnett_uni_series = np.zeros(50, dtype=np.float64)
     rdel_barnett_living_series = np.zeros(50, dtype=np.float64)
+    rdel_barnett_rail1_series = np.zeros(50, dtype=np.float64)
     rdel_barnett_t1b_adm_series = np.zeros(50, dtype=np.float64)
+    rail1_rdel_series = np.zeros(50, dtype=np.float64)
     pbsa_pscbd_series = np.zeros(50, dtype=np.float64)
     pbsa_psni_series = np.zeros(50, dtype=np.float64)
     pbsa_util_synergy_series = np.zeros(50, dtype=np.float64)
@@ -177,12 +179,14 @@ def run_full_delta_pipeline(
 
         # Explicit +19.86% RDEL Barnett consequentials on England incremental HE RDEL grants:
         #   (a) Choice B Direct University Grants (+£1.921bn/yr * sf_phase)
-        #   (b) Net marginal student living + utility grants (net of PBSA utility synergy)
+        #   (b) Net marginal student living + utility grants + Rail 1 Starter Pack Voucher (net of PBSA utility synergy)
         #   (c) Option T1-B RDEL admin
-        # Note: Loan D.99/RAME (AME) and S.11001 SPTSA PWLB CapEx (outside DfE CDEL) do NOT trigger RDEL Barnett.
+        # Note: Loan D.99/RAME (incl. Rail 2 optional essentials loan) and S.11001 SPTSA PWLB CapEx do NOT trigger RDEL Barnett.
         uni_grants_yr = sf_res.incremental_uni_grants_bn * sf_phase[idx]
+        rail1_rdel_yr = sf_res.utilities_and_grants["rail1_starter_pack_total_rdel_bn"] * sf_phase[idx]
         living_util_net_yr = max(0.0, (sf_pscbd - uni_grants_yr) - pbsa_util_synergy_yr)
         b_uni = max(0.0, uni_grants_yr) * barnett_mult
+        b_rail1 = max(0.0, rail1_rdel_yr) * barnett_mult
         b_liv = living_util_net_yr * barnett_mult
         b_t1b_adm = max(0.0, t1b_adm) * barnett_mult
         barnett_rdel_yr = b_uni + b_liv + b_t1b_adm
@@ -217,7 +221,9 @@ def run_full_delta_pipeline(
         rdel_barnett_series[idx] = barnett_rdel_yr
         rdel_barnett_uni_series[idx] = b_uni
         rdel_barnett_living_series[idx] = b_liv
+        rdel_barnett_rail1_series[idx] = b_rail1
         rdel_barnett_t1b_adm_series[idx] = b_t1b_adm
+        rail1_rdel_series[idx] = rail1_rdel_yr
         pbsa_pscbd_series[idx] = pbsa_pscbd
         pbsa_psni_series[idx] = pbsa_psni
         pbsa_util_synergy_series[idx] = pbsa_util_synergy_yr
@@ -265,9 +271,11 @@ def run_full_delta_pipeline(
                 "year": yr,
                 "uni_grants_rdel_bn": uni_grants_yr,
                 "living_util_net_rdel_bn": living_util_net_yr,
+                "rail1_starter_pack_rdel_bn": rail1_rdel_yr,
                 "rdel_barnett_bn": barnett_rdel_yr,
                 "rdel_barnett_uni_bn": b_uni,
                 "rdel_barnett_living_bn": b_liv,
+                "rdel_barnett_rail1_bn": b_rail1,
                 "rdel_barnett_t1b_admin_bn": b_t1b_adm,
                 "t1b_admin_rdel_bn": t1b_adm,
                 "t1b_d41_drag_ame_bn": t1b_d41,
@@ -520,6 +528,8 @@ def run_full_delta_pipeline(
         "yr5_rdel_barnett_total_bn": float(rdel_barnett_series[yr5_idx]),
         "yr5_rdel_barnett_uni_grants_bn": float(rdel_barnett_uni_series[yr5_idx]),
         "yr5_rdel_barnett_living_util_net_bn": float(rdel_barnett_living_series[yr5_idx]),
+        "yr5_rail1_starter_pack_rdel_bn": float(rail1_rdel_series[yr5_idx]),
+        "yr5_rdel_barnett_rail1_bn": float(rdel_barnett_rail1_series[yr5_idx]),
         "yr5_rdel_barnett_t1b_admin_bn": float(rdel_barnett_t1b_adm_series[yr5_idx]),
         "yr10_rdel_barnett_total_bn": float(rdel_barnett_series[yr10_idx]),
         "yr5_t1b_admin_bn": float(t1b_admin_series[yr5_idx]),

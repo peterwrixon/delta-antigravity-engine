@@ -22,6 +22,7 @@ from typing import Dict, List, Tuple
 
 import pytest
 
+from delta_engine import __version__
 from delta_engine.chart_generator import CHART_FILENAMES, load_locked_chart_data
 from delta_engine.exporter import export_locked_outputs
 from delta_engine.fiscal_reconciler import run_full_delta_pipeline
@@ -132,8 +133,8 @@ def test_locked_tables_v040_markdown_passes_all_presentation_standards(tmp_path:
     res = run_full_delta_pipeline(cfg, fast_mode=True)
     export_locked_outputs(cfg, res, tmp_path)
 
-    md_path = tmp_path / "DELTA_v0.4.0_Locked_Tables.md"
-    assert md_path.exists(), "Expected DELTA_v0.4.0_Locked_Tables.md to be generated."
+    md_path = tmp_path / f"DELTA_v{__version__}_Locked_Tables.md"
+    assert md_path.exists(), f"Expected DELTA_v{__version__}_Locked_Tables.md to be generated."
     text = md_path.read_text(encoding="utf-8")
 
     # 1. Auto-generated PROSE AND TABLE DRAFTING CONTRACT header present
@@ -225,8 +226,8 @@ def test_locked_tables_v040_markdown_passes_all_presentation_standards(tmp_path:
             for r in rows:
                 assert r[-1] == "0.0", f"Table 6 Credited in Ledger 1 must be exact '0.0', got {r[-1]!r}"
 
-    assert found_f1, "Table F1 not found in DELTA_v0.4.0_Locked_Tables.md"
-    assert found_f2, "Table F2 not found in DELTA_v0.4.0_Locked_Tables.md"
+    assert found_f1, f"Table F1 not found in DELTA_v{__version__}_Locked_Tables.md"
+    assert found_f2, f"Table F2 not found in DELTA_v{__version__}_Locked_Tables.md"
     assert found_yr50_debt_zero, "Year 50 closing PWLB debt structural zero check not hit in Table F2"
     assert found_l1_prevention_zero, "Ledger 1 unverified prevention structural zero check not hit in Table F2"
 
@@ -254,14 +255,14 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
         assert len(raw) > 20_000, f"Chart PNG {png_path} unexpectedly small ({len(raw)} bytes)"
         assert raw.startswith(png_magic), f"Chart PNG {png_path} is not a valid PNG file"
 
-    # Reconcile exact locked values stored in JSON against live parse of DELTA_v0.4.0_Locked_Tables.md
+    # Reconcile exact locked values stored in JSON against live parse of DELTA_v{__version__}_Locked_Tables.md
     locked = load_locked_chart_data()
     figs = spec["figures"]
 
     assert figs["figure_1"]["exact_data"] == locked["fig1"]
-    assert locked["fig1"]["mean_debt_gbp"] == [45190, 45190, 34247, 37932, 52000]
-    assert locked["fig1"]["dfe_rab_pct"][3] == pytest.approx(29.04, abs=1e-6)
-    assert locked["fig1"]["ons_d99_pct"][3] == pytest.approx(29.04, abs=1e-6)
+    assert locked["fig1"]["mean_debt_gbp"] == [45190, 45190, 35239, 38925, 52000]
+    assert locked["fig1"]["dfe_rab_pct"][3] == pytest.approx(29.50, abs=1e-6)
+    assert locked["fig1"]["ons_d99_pct"][3] == pytest.approx(29.50, abs=1e-6)
 
     assert figs["figure_2"]["exact_data"] == locked["fig2"]
     assert locked["fig2"]["cumulative_active_k"][-1] == 1020
@@ -287,15 +288,15 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
 
     assert figs["figure_4"]["exact_data"] == locked["fig4"]
     assert locked["fig4"]["plan5_rab_pct"][0] == pytest.approx(93.2, abs=1e-6)
-    assert locked["fig4"]["layer3_rab_pct"][0] == pytest.approx(92.0, abs=1e-6)
+    assert locked["fig4"]["layer3_rab_pct"][0] == pytest.approx(92.2, abs=1e-6)
     assert locked["fig4"]["plan5_rab_pct"][4] == pytest.approx(23.0, abs=1e-6)
-    assert locked["fig4"]["layer3_rab_pct"][4] == pytest.approx(14.3, abs=1e-6)
+    assert locked["fig4"]["layer3_rab_pct"][4] == pytest.approx(15.7, abs=1e-6)
 
     assert figs["figure_5"]["exact_data"] == locked["fig5"]
     assert locked["fig5"]["pwlb_debt_bn"][2] == pytest.approx(75.2, abs=1e-6)
     assert locked["fig5"]["pwlb_debt_bn"][-1] == pytest.approx(0.0, abs=1e-6)
-    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][0] == pytest.approx(-2.26, abs=1e-2)
-    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][1] == pytest.approx(-1.16, abs=1e-2)
+    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][0] == pytest.approx(-2.05, abs=1e-2)
+    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][1] == pytest.approx(-0.95, abs=1e-2)
 
     # Verify PP-2.md embeds all 6 PNGs cleanly and preserves zero-backtick / zero-shelter discipline
     pp2_text = pp2_path.read_text(encoding="utf-8")
@@ -307,6 +308,29 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert "shelter" not in pp2_text.lower(), "Disallowed term 'shelter' found in manuscripts/PP-2/PP-2.md"
     h1_lines = [ln for ln in pp2_text.splitlines() if re.match(r"^# [^#]", ln)]
     assert len(h1_lines) == 1, f"Expected strictly 1 H1 document title in PP-2.md, found {len(h1_lines)}: {h1_lines}"
+
+    # Verify Step 3 functional Policy Briefs (PB-2A, PB-2B, PB-2C) exist, pass strict v1.2 PP checks,
+    # and carry an identical Page 1 Shared Spine (Whole-Package Summary + Honest Trade-Offs + Commission Notice)
+    import importlib.util
+
+    vmp_spec = importlib.util.spec_from_file_location("verify_manuscript_polish", root / "scripts" / "verify_manuscript_polish.py")
+    assert vmp_spec is not None and vmp_spec.loader is not None
+    vmp = importlib.util.module_from_spec(vmp_spec)
+    vmp_spec.loader.exec_module(vmp)
+
+    pb_dir = root / "manuscripts" / "PB-2"
+    spines = []
+    for pb_name in ("PB-2A.md", "PB-2B.md", "PB-2C.md"):
+        pb_path = pb_dir / pb_name
+        assert pb_path.exists(), f"Missing Policy Brief: {pb_path}"
+        pb_text = pb_path.read_text(encoding="utf-8")
+        assert vmp.is_policy_paper(pb_path), f"is_policy_paper() must return True for {pb_path}"
+        issues = vmp.verify_manuscript_v12(pb_text, is_pp=True, label=pb_name)
+        assert issues == [], f"{pb_name} failed v1.2 verification: {issues}"
+        start_idx = pb_text.index("## Page 1 Shared Spine:")
+        end_idx = pb_text.index("\n---\n", start_idx)
+        spines.append(pb_text[start_idx:end_idx])
+    assert spines[0] == spines[1] == spines[2], "PB-2A, PB-2B, and PB-2C must carry an identical Page 1 Shared Spine"
 
 
 def test_presentation_standards_v12_schema_and_contract_header() -> None:

@@ -1,7 +1,7 @@
-"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.4.0).
+"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.4.1).
 
 Routes 100% of Markdown tables through `src/delta_engine/table_formatter.py` obeying
-`config/presentation_standards.yaml` v1.1 (borrowing-impact sign convention banners,
+`config/presentation_standards.yaml` v1.2 (borrowing-impact sign convention banners,
 exact structural zero '0.0' vs 'neg', strictly one datum per numeric cell, right-aligned
 numeric columns, CBG 2026-27 RDEL/CDEL/RAME/CAME controls, zero '&' or word slashes in
 headers, and auto-prepended PROSE AND TABLE DRAFTING CONTRACT header).
@@ -111,13 +111,14 @@ def _render_markdown_report(
     cfg: DeltaConfigBundle,
     res: FullDeltaPipelineResult,
 ) -> str:
-    """Render v0.4.0 formatted Markdown tables obeying `config/presentation_standards.yaml` v1.1."""
+    """Render formatted Markdown tables obeying `config/presentation_standards.yaml` v1.2."""
     std = load_presentation_standards()
     wk_basket = float(cfg.scenarios["uc_levers"]["comp1_weekly_single_basket_gbp"])
     sf = res.student_finance
     pbsa = res.pbsa
     t1b = sf.option_t1b
     s11 = pbsa.s11001_summary
+    rails = sf.living_essentials_rails
     grat = sf.grat_incidence_summary
     rec = sf.subject_reconciliation
     barnett_audit = res.barnett_reconciliation_audit
@@ -184,7 +185,7 @@ def _render_markdown_report(
             numeric_cols=(1, 3, 4, 5, 6),
             is_impact_table=False,
             title="## Table F0A: Split-Spec S.11001 SPTSA Capital Build-Up Card (1,020,000 Beds, Constant 2026 Prices)",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`pbsa_capital.py`). Model C2 Summer-Flex Campus Catering Hub (£0.56bn across 25% of off-campus precincts) is self-financing at 113.1% DSCR (+£22.4m/yr margin vs £19.8m/yr PWLB debt service) and reported strictly as a separate memo.*",
+            footnote=f"*Source: Project DELTA Fiscal Model v{__version__} (`pbsa_capital.py`). Model C2 Summer-Flex Campus Catering Hub (£0.56bn across 25% of off-campus precincts) is self-financing at 113.1% DSCR (+£22.4m/yr margin vs £19.8m/yr PWLB debt service) and reported strictly as a separate memo.*",
             standards=std,
         )
     )
@@ -299,7 +300,7 @@ def _render_markdown_report(
             numeric_cols=(1, 2, 3),
             is_impact_table=False,
             title="## Table F0B: Bottom-Up Annual OPEX, Lifecycle Sinking Fund and Initial Turnkey FF&E Build-Up Card",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*",
+            footnote=f"*Source: Project DELTA Fiscal Model v{__version__} (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*",
             standards=std,
         )
     )
@@ -322,15 +323,20 @@ def _render_markdown_report(
         ["Consolidated NLF 40 bps HRA Margin at Peak (£bn/yr)", f"{s11['nlf_40bps_hra_margin_peak_bn']:.3f}", "Intra-sector PWLB D.41 eliminated (80 bps memo £0.678bn)"],
         ["Recalibrated Summer Net Margin with Override (£bn/yr)", f"{s11['summer_surplus_central_bn']:.3f}", "27.6% occupancy (183.1k beds); downside no override £0.102bn"],
         ["Total Consolidated Current-Account Cover at 40 bps (£bn/yr)", f"{s11['consolidated_current_cover_40bps_bn']:.3f}", "Sinking (£0.881bn) + 40 bps NLF (£0.339bn) + Summer (£0.210bn)"],
+        ["Rail 1 Entry Starter Pack Voucher (£ per entering student, RDEL)", f"{rails['rail1_voucher_gbp']:.0f}", f"Universal entry voucher across {rails['rail1_entering_cohort']:,} entrants + {rails['rail1_admin_rate']*100:.1f}% admin"],
+        ["Rail 1 Annual England RDEL Outlay incl. Admin (£bn/yr)", f"{rails['rail1_total_rdel_bn']:.3f}", f"Direct £{rails['rail1_direct_rdel_bn']:.3f}bn + admin £{rails['rail1_admin_rdel_bn']:.3f}bn (triggers 19.86% UK RDEL Barnett)"],
+        ["Option A Commuter Transport Base (£/yr; zero equipment overlap)", f"{rails['commuter_transport_only_annual_gbp']:,.0f}", f"Splits legacy £{rails['legacy_commuter_combined_annual_gbp']:,.0f}/yr bundle; £{rails['migrated_commuter_equipment_annual_gbp']:,.0f}/yr migrated to Rail 2"],
+        ["Rail 2 Optional Study and Essentials ICR Cap (£/yr at 60% take-up)", f"{rails['rail2_annual_cap_gbp']:,.0f}", f"Universal opt-in on floating 2.45% PES rail (£{rails['rail2_sensitivity_cap_gbp']:,.0f}/yr comparator in Table 3C)"],
+        ["Rail 2 Cohort Gross Lending (£bn/yr, F.4 + D.99 RAME)", f"{rails['rail2_cohort_gross_lending_bn']:.3f}", f"Mean increment £{rails['rail2_mean_principal_increment_gbp']:,.0f}/borrower (marginal D.99 RAB £{rails['rail2_marginal_d99_rab_bn']:.3f}bn; £0 RDEL Barnett)"],
     ]
     sections.append(
         render_markdown_table(
-            headers=["Transition and S.11001 Consolidation Parameter", "Locked Value", "Analytical Basis and Statutory Scope"],
+            headers=["Transition, Living-Essentials Rails and S.11001 Parameter", "Locked Value", "Analytical Basis and Statutory Scope"],
             rows=f0c_rows,
             numeric_cols=(1,),
             is_impact_table=False,
-            title="### Table F0C: Hybrid Option T1-B Transition and ONS S.11001 PIM P.51c Consolidation Build-Up Card",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`student_finance.py` and `pbsa_capital.py`).*",
+            title="### Table F0C: Hybrid Option T1-B, Living-Essentials Rails (1 and 2) and ONS S.11001 PIM P.51c Build-Up Card",
+            footnote=f"*Source: Project DELTA Fiscal Model v{__version__} (`student_finance.py` and `pbsa_capital.py`).*",
             standards=std,
         )
     )
@@ -339,16 +345,27 @@ def _render_markdown_report(
     # ==========================================================================
     # TABLE F1: STANDALONE HE PILLAR 5-YEAR HMT BUDGET-STYLE SCORECARD (CBG 2026-27)
     # ==========================================================================
+    p5_ons_d99_bn = sf.baseline_plan5_annual_outlay_bn * sf.plan5_ons_d99_transfer_share
+    dfe_rab_saving_bn = sf.baseline_plan5_rab_cost_bn - sf.active_reform_rab_cost_ifrs9_bn
+    ons_d99_saving_bn = -sf.net_psni_loan_d99_change_bn
+    dfe_ons_reconcil_note = (
+        f"Note: Against Plan 5 DfE FReM RAB (£{sf.baseline_plan5_rab_cost_bn:.2f}bn), Layer 3 "
+        f"(£{sf.active_reform_rab_cost_ifrs9_bn:.2f}bn) saves £{dfe_rab_saving_bn:.2f}bn/cohort; "
+        f"against Plan 5 ONS D.99 (£{p5_ons_d99_bn:.2f}bn, reflecting Plan 5's -2.03pp DfE-ONS gap), "
+        f"the ONS PSNI saving is £{ons_d99_saving_bn:.2f}bn/cohort."
+    )
+
     f1 = res.he_standalone_f1_df.set_index("year")
     f1_specs = [
         ("Choice B Direct University Teaching Grants", "RDEL", "uni_grants_rdel_bn", False),
-        ("Universal Student Living and 19°C Utility Grants (net of PBSA synergy)", "RDEL", "living_util_net_rdel_bn", False),
+        ("Universal Student Living, 19°C Utility and Rail 1 Starter Pack Grants (net)", "RDEL", "living_util_net_rdel_bn", False),
+        ("  of which: Rail 1 Entry Starter Pack Voucher incl. Admin", "RDEL", "rail1_starter_pack_rdel_bn", False),
         ("Devolved RDEL Barnett Consequentials (19.86%)", "RDEL", "rdel_barnett_bn", False),
         ("Hybrid Option T1-B Administration (1.5%)", "RDEL", "t1b_admin_rdel_bn", False),
         ("Hybrid Option T1-B Trailing D.41 Modified Interest Drag", "AME", "t1b_d41_drag_ame_bn", False),
         ("SPTSA S.11001 Consolidated Current Balance (Gilt Int + P.51c - EBITDA)", "S.11001", "s11001_pbsa_pscbd_bn", False),
         ("**Subtotal: Standalone HE PSCBD ex (Current Budget Deficit Impact)**", "PSCBD ex", "he_pscbd_ex_bn", False),
-        ("Student Loan Reform Net D.99 Impairment Saving (REF-FREM-40)", "RAME", "sf_loan_d99_rame_bn", False),
+        ("Student Loan Reform Net D.99 Impairment Saving (REF-FREM-40 incl. Rail 2)", "RAME", "sf_loan_d99_rame_bn", False),
         ("Hybrid Option T1-B Principal Equalisation Write-Down (Yrs 1 to 9)", "RAME", "t1b_d99_rame_bn", False),
         ("SPTSA S.11001 Net Capital Investment (CapEx + Lifecycle - P.51c)", "S.11001", "s11001_pbsa_psni_bn", False),
         ("**Subtotal: Standalone HE PSNI ex (Net Investment Impact)**", "PSNI ex", "he_psni_ex_bn", False),
@@ -380,7 +397,7 @@ def _render_markdown_report(
             numeric_cols=(2, 3, 4, 5, 6, 7),
             is_impact_table=True,
             title="## Table F1: Standalone Higher Education Pillar 5-Year Budget-Style Policy Decisions Scorecard (CBG 2026-27)",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£4.96bn) saves £1.61bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £1.20bn/cohort.*",
+            footnote=f"*Source: Project DELTA Fiscal Model v{__version__} (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. {dfe_ons_reconcil_note}*",
             standards=std,
         )
     )
@@ -405,12 +422,12 @@ def _render_markdown_report(
 
     f2_rows.append(_f2_row("**Standalone HE PSCBD ex (Current Budget Deficit)**", "he_pscbd_ex_bn", True))
     f2_rows.append(_f2_row("  of which: Choice B Direct University Grants (RDEL)", "uni_grants_rdel_bn", True))
-    f2_rows.append(_f2_row("  of which: Student Living and 19°C Utility Grants net (RDEL)", "living_util_net_rdel_bn", True))
+    f2_rows.append(_f2_row("  of which: Student Living, Utility and Rail 1 Starter Pack Grants net (RDEL)", "living_util_net_rdel_bn", True))
     f2_rows.append(_f2_row("  of which: Devolved RDEL Barnett Consequentials (19.86%)", "rdel_barnett_bn", True))
     f2_rows.append(_f2_row("  of which: Option T1-B Admin and Trailing D.41 Drag", "t1b_total_pscbd_bn", True))
     f2_rows.append(_f2_row("  of which: SPTSA S.11001 Consolidated Current Balance", "s11001_pbsa_pscbd_bn", True))
     f2_rows.append(_f2_row("**Standalone HE PSNI ex (Public Sector Net Investment)**", "he_psni_ex_bn", True))
-    f2_rows.append(_f2_row("  of which: Student Loan Reform Net D.99 Saving (RAME)", "sf_loan_d99_rame_bn", True))
+    f2_rows.append(_f2_row("  of which: Student Loan Reform Net D.99 Saving incl. Rail 2 (RAME)", "sf_loan_d99_rame_bn", True))
     f2_rows.append(_f2_row("  of which: Option T1-B Principal Write-Down (D.99 RAME)", "t1b_d99_rame_bn", True))
     f2_rows.append(_f2_row("  of which: SPTSA S.11001 Net Capital Investment", "s11001_pbsa_psni_bn", True))
     f2_rows.append(_f2_row("**Standalone HE PSNB ex (PSCBD ex + PSNI ex)**", "he_psnb_ex_bn", True))
@@ -430,7 +447,7 @@ def _render_markdown_report(
             numeric_cols=(1, 2, 3, 4, 5, 6, 7),
             is_impact_table=True,
             title="## Table F2: Standalone Higher Education Pillar ONS PSF and OBR Multi-Horizon Scorecard (Years 1 to 50)",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£4.96bn) saves £1.61bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £1.20bn/cohort. Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*",
+            footnote=f"*Source: Project DELTA Fiscal Model v{__version__} (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. {dfe_ons_reconcil_note} Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*",
             standards=std,
         )
     )
@@ -456,7 +473,7 @@ def _render_markdown_report(
             numeric_cols=(1,),
             is_impact_table=False,
             title="## Table F3: Green Book 2026 Value-for-Money and Dual-Ledger Firewall Summary",
-            footnote="*Source: Project DELTA Fiscal Model v0.4.0. Financial budgeting (HMT PES 2025 09) and Economic CBA (Green Book Oct 2026 real STPR) are strictly separated.*",
+            footnote=f"*Source: Project DELTA Fiscal Model v{__version__}. Financial budgeting (HMT PES 2025 09) and Economic CBA (Green Book Oct 2026 real STPR) are strictly separated.*",
             standards=std,
         )
     )
@@ -516,7 +533,7 @@ def _render_markdown_report(
     for pid, plabel in [
         ("portfolio_a_plus", "Portfolio A+ (Active UK Consolidated Lead — Headroom and High-Basket Reserve)"),
         ("portfolio_b", "Portfolio B (Co-Lead — Broad-Base Wealth and Fairness Option)"),
-        ("portfolio_a", "Portfolio A (England-Only Lean Benchmark — requires £1.1bn top-up for UK Barnett)"),
+        ("portfolio_a", f"Portfolio A (England-Only Lean Benchmark — requires £{p_comp['portfolio_a']['incl_barnett_yr5_post_tax_pscbd_bn']:.1f}bn top-up for UK Barnett)"),
     ]:
         p = p_comp[pid]
         t1a_rows.append(
@@ -534,7 +551,7 @@ def _render_markdown_report(
     sections.append(
         render_markdown_table(
             headers=[
-                "Tax Portfolio (v0.4.0 Consolidated)",
+                f"Tax Portfolio (v{__version__} Consolidated)",
                 "Mature Tax Yield (£bn)",
                 "Yr 5 Post-Tax PSCBD excl. Barnett (£bn)",
                 "Yr 5 Post-Tax PSCBD incl. Barnett (£bn)",
@@ -548,8 +565,8 @@ def _render_markdown_report(
             is_impact_table=True,
             title="### Table 1A: Consolidated Project DELTA Portfolio Reconciliation — Explicit RDEL Barnett, Option T1-B and S.11001 P.51c Audit",
             footnote=(
-                f"*Barnett and v0.4.0 Year 5 PSCBD Driver Audit:* Explicit UK RDEL Barnett (19.86%) adds **+£{barnett_audit['yr5_rdel_barnett_total_bn']:.2f}bn** "
-                f"(of which Choice B Uni Grants = +£{barnett_audit['yr5_rdel_barnett_uni_grants_bn']:.3f}bn, net student living/utility = +£{barnett_audit['yr5_rdel_barnett_living_util_net_bn']:.3f}bn, T1-B admin = +£{barnett_audit['yr5_rdel_barnett_t1b_admin_bn']:.3f}bn); "
+                f"*Barnett and v{__version__} Year 5 PSCBD Driver Audit:* Explicit UK RDEL Barnett (19.86%) adds **+£{barnett_audit['yr5_rdel_barnett_total_bn']:.2f}bn** "
+                f"(of which Choice B Uni Grants = +£{barnett_audit['yr5_rdel_barnett_uni_grants_bn']:.3f}bn, net student living/utility incl. Rail 1 = +£{barnett_audit['yr5_rdel_barnett_living_util_net_bn']:.3f}bn [Rail 1 Starter Pack = +£{barnett_audit['yr5_rdel_barnett_rail1_bn']:.3f}bn on £{barnett_audit['yr5_rail1_starter_pack_rdel_bn']:.3f}bn RDEL], T1-B admin = +£{barnett_audit['yr5_rdel_barnett_t1b_admin_bn']:.3f}bn); "
                 f"Option T1-B adds **+£{barnett_audit['yr5_t1b_total_pscbd_bn']:.3f}bn** PSCBD (admin £{barnett_audit['yr5_t1b_admin_bn']:.3f}bn + trailing D.41 £{barnett_audit['yr5_t1b_d41_drag_bn']:.3f}bn) and +£{barnett_audit['yr5_t1b_d99_psni_bn']:.2f}bn D.99 PSNI; "
                 f"S.11001 Year 5 PIM P.51c wedge = +£{barnett_audit['yr5_s11001_p51c_wedge_bn']:.3f}bn vs 40 bps NLF consolidation margin £{barnett_audit['yr5_s11001_nlf_40bps_margin_bn']:.3f}bn."
             ),
@@ -969,7 +986,7 @@ def export_locked_outputs(
     output_dir: Path | str,
     repo_root: Path | str | None = None,
 ) -> Path:
-    """Write all locked CSVs, formatted Markdown (v0.4.0), website JSONs, and SHA-256 manifest."""
+    """Write all locked CSVs, formatted Markdown, website JSONs, and SHA-256 manifest."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[2]
@@ -1028,6 +1045,7 @@ def export_locked_outputs(
         "ledger1_unverified_offsets_credited_bn": 0.0,
         "barnett_reconciliation_audit": res.barnett_reconciliation_audit,
         "s11001_summary": res.pbsa.s11001_summary,
+        "living_essentials_rails": sf.living_essentials_rails,
         "option_t1b_summary": {
             "slc_eligible_share": sf.option_t1b.slc_eligible_share,
             "cumulative_9yr_d99_psni_bn": round(sf.option_t1b.cumulative_9yr_d99_psni_bn, 4),

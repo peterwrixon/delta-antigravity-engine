@@ -1,4 +1,4 @@
-# Project DELTA — Policy Scenarios Configuration (v0.4.0)
+# Project DELTA — Policy Scenarios Configuration (v0.4.1)
 # Explicitly separates APPROVED FOUNDER DIRECTIONS (D017-D041) from
 # SWITCHABLE ILLUSTRATIVE POLICY LEVERS (none ratified by appearing in config).
 
@@ -104,7 +104,7 @@ mortgage_levers:
   avoidable_ta_la_only_gbp: 10987.0             # Secondary hurdle: LA-only net TA cost
   avoidable_ta_2yr_family_modal_gbp: 39000.0    # Secondary hurdle: 2-yr modal family stay
 
-# RP-2: Student Finance Levers (v0.3.2 — Unified 14-Subject Choice B; Floating 2.45% Nominal PES Rate)
+# RP-2: Student Finance Levers (v0.4.1 — Unified 14-Subject Choice B; Floating 2.45% Nominal PES; Rail 1 & Rail 2)
 student_finance_levers:
   reformed_icr_threshold_2026_gbp: 25000.0
   reformed_threshold_indexation: "rpi"          # rpi (lead default: indicative nominal RPI) | awe (+1.2% real/yr End Fiscal Drag sensitivity)
@@ -121,6 +121,14 @@ student_finance_levers:
   living_grant_clothing_gbp_yr: 520.00          # Exchequer net cost of hybrid clothing grant
   living_grant_targeted_clinical_gbp_yr: 522.22 # Cohort average targeted clinical/childcare grant
   student_utility_grant_ccs_multiplier: 0.90    # 10% CCS statutory discount
+  # v0.4.1 Student Living-Essentials Rails (Option A Commuter Equipment Deduplication)
+  rail1_starter_pack_voucher_gbp: 350.00        # Universal one-off entry Starter Pack voucher per entering English FT UG student (RDEL)
+  rail1_starter_pack_takeup_share: 1.00         # 1.00 = universal entry entitlement across 450,000 entrants
+  rail1_starter_pack_admin_rate: 0.015          # 1.5% delivery and verification admin (RDEL)
+  commuter_transport_only_annual_gbp: 1080.00   # Option A split of legacy £1,685 commuter bundle into pure transport (matches RP-1 Comp 4 urban pass; £605/yr equipment migrated to Rail 2)
+  rail2_essentials_loan_annual_cap_gbp: 1000.00 # Optional Capped Study & Personal Essentials ICR Loan lead cap (£750/yr sensitivity in Table 3C; F.4 / D.99 RAME)
+  rail2_essentials_loan_takeup_share: 0.60      # 60% optional take-up across both living-away (68%) and commuter (32%) cohorts
+  rail2_sensitivity_cap_gbp: 750.00             # Lower-cap comparator (£750/yr at 60% take-up) scored in Table 3C
   student_earnings_shift_pct: 0.00              # Sensitivity perturbation lever
   student_principal_shift_gbp: 0.00             # Sensitivity perturbation lever
 

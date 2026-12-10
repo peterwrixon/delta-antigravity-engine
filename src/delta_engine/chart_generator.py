@@ -1,7 +1,7 @@
-"""Publication-Grade Chart & Chart.js Spec Generator for Project DELTA Policy Paper 2 (v0.4.0).
+"""Publication-Grade Chart & Chart.js Spec Generator for Project DELTA Policy Paper 2 (v0.4.1).
 
 Single Source of Truth for PP-2 Figures 0 through 5:
-  - Parses exact locked numerical values directly from `outputs/locked_tables/DELTA_v0.4.0_Locked_Tables.md`
+  - Parses exact locked numerical values directly from `outputs/locked_tables/DELTA_v{__version__}_Locked_Tables.md`
     (zero hard-coded drift from locked model outputs).
   - Exports Chart.js v4-compatible structured JSON (`outputs/locked_tables/pp2_charts_spec.json`)
     carrying BOTH exact locked underlying values and human-scale rounded display labels (preserving
@@ -126,7 +126,7 @@ def load_locked_chart_data(
     locked_md_path: Path | str | None = None,
     summary_json_path: Path | str | None = None,
 ) -> Dict[str, Any]:
-    """Extract exact locked numerical datasets directly from `DELTA_v0.4.0_Locked_Tables.md`."""
+    """Extract exact locked numerical datasets directly from `DELTA_v{__version__}_Locked_Tables.md`."""
     md_path = Path(locked_md_path) if locked_md_path is not None else DEFAULT_LOCKED_MD
     sum_path = Path(summary_json_path) if summary_json_path is not None else DEFAULT_SUMMARY_JSON
 
@@ -295,6 +295,20 @@ def _style_axis(ax: plt.Axes, grid_axis: str = "y") -> None:
 # ==============================================================================
 
 def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
+    f1 = data["fig1"]
+    f5 = data["fig5"]
+    ver = data["engine_version"]
+    src_file = data["source_file"]
+    l0_debt_r = _round_half_up_100(f1["mean_debt_gbp"][0])
+    l2_debt_r = _round_half_up_100(f1["mean_debt_gbp"][2])
+    l3_debt_r = _round_half_up_100(f1["mean_debt_gbp"][3])
+    debt_cut_r = _round_half_up_100(f1["mean_debt_gbp"][0] - f1["mean_debt_gbp"][3])
+    l0_rab_bn = f1["rab_outlay_bn"][0]
+    l2_rab_bn = f1["rab_outlay_bn"][2]
+    rab_cut_bn = l0_rab_bn - l2_rab_bn
+    pa_plus_surplus = abs(f5["yr5_pscbd_incl_barnett_table1a_bn"][0])
+    pb_surplus = abs(f5["yr5_pscbd_incl_barnett_table1a_bn"][1])
+
     fig, ax = plt.subplots(figsize=(13.5, 5.4), dpi=300)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 42)
@@ -308,7 +322,7 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
     )
     ax.text(
         1.5, 36.6,
-        "Closed-loop policy architecture joining Layer 1 accounting unity, Pocket 1 student housing, and Pocket 2 Net TRAC funding (Model v0.4.0)",
+        f"Closed-loop policy architecture joining Layer 1 accounting unity, Pocket 1 student housing & rails, and Pocket 2 Net TRAC funding (Model v{ver})",
         fontsize=9.5, color=AF_PALETTE["muted"], va="top",
     )
 
@@ -335,12 +349,12 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
             "Living and S.11001 Housing",
             [
                 "End £25,000 parental test",
-                "1.02m Zero-CPO beds",
+                "1.02m Zero-CPO beds + Rails 1–2",
                 "£127.50/wk Nat / £172.50/wk Lon",
                 "",
-                "• Debt: £45,200 → £34,200",
-                "• Loan RAB: £6.6bn → £4.1bn",
-                "• 19°C EPC heating grants",
+                f"• Debt: £{l0_debt_r:,} → £{l2_debt_r:,}",
+                f"• Loan RAB: £{l0_rab_bn:.1f}bn → £{l2_rab_bn:.1f}bn",
+                "• £350 starter + £1k optional ICR",
             ],
         ),
         (
@@ -349,7 +363,7 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
             "STEP 3 · BRIDGE",
             "Reinvested Headroom",
             [
-                "£2.5 billion per cohort",
+                f"£{rab_cut_bn:.1f} billion per cohort",
                 "in annual Exchequer loan",
                 "write-off savings",
                 "",
@@ -370,7 +384,7 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
                 "",
                 "• £0.00 domestic deficit",
                 "• Nursing £4,500 / AHP £5,500",
-                "• Final debt: £37,900",
+                f"• Final debt: £{l3_debt_r:,}",
             ],
         ),
     ]
@@ -415,14 +429,14 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
     ax.add_patch(ribbon)
     ax.text(
         50.0, 5.7,
-        "COMBINED OUTCOME:  £7,300 lower graduation debt vs Plan 5   |   82% graduate self-funding (£98 per adult static Non-GraT, £3 above Plan 5)\n"
-        "£0 SPTSA debt by Year 50   |   £2.3bn Year 5 current-budget surplus under Portfolio A+ (£1.2bn under Portfolio B)",
+        f"COMBINED OUTCOME:  £{debt_cut_r:,} lower graduation debt vs Plan 5   |   82% graduate self-funding (53.5% GraT / 46.5% Non-GraT)\n"
+        f"£0 SPTSA debt by Year 50   |   £{pa_plus_surplus:.1f}bn Year 5 current-budget surplus under Portfolio A+ (£{pb_surplus:.1f}bn under Portfolio B)",
         fontsize=8.4, fontweight="bold", color=AF_PALETTE["dark_blue"], ha="center", va="center", linespacing=1.45, zorder=3,
     )
 
     ax.text(
         1.5, 0.8,
-        "Source: Project DELTA Fiscal Model v0.4.0 (DELTA_v0.4.0_Locked_Tables.md, Tables 3, 3B, 4 and 1A). Display figures rounded to PP prose standard; statutory anchors exact.",
+        f"Source: Project DELTA Fiscal Model v{ver} ({src_file}, Tables 3, 3B, 4 and 1A). Display figures rounded to PP prose standard; statutory anchors exact.",
         fontsize=8.0, style="italic", color=AF_PALETTE["muted"], va="bottom",
     )
 
@@ -443,9 +457,10 @@ def _render_fig1(data: Dict[str, Any], out_path: Path) -> None:
     ons = d["ons_d99_pct"]
     x = np.arange(len(labels))
 
+    p1_cut_r = _round_half_up_100(debt[0] - debt[2])
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.6), dpi=300)
     fig.suptitle(
-        "Public student housing cuts graduation debt by £10,900, creating headroom for university solvency\nwhile unifying Whitehall's official subsidy accounts",
+        f"Public student housing cuts graduation debt by £{p1_cut_r:,}, creating headroom for university solvency\nwhile unifying Whitehall's official subsidy accounts",
         fontsize=12.5, fontweight="bold", color=AF_PALETTE["text"], x=0.04, ha="left", y=0.98,
     )
 
@@ -465,7 +480,7 @@ def _render_fig1(data: Dict[str, Any], out_path: Path) -> None:
     ax1.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"£{int(v):,}"))
     _style_axis(ax1, "y")
 
-    rounded_debt_labels = ["£45,200", "£45,200", "£34,200", "£37,900", "£52,000"]
+    rounded_debt_labels = [f"£{_round_half_up_100(v):,}" for v in debt]
     for bar, lbl in zip(bars1, rounded_debt_labels):
         ax1.text(
             bar.get_x() + bar.get_width() / 2.0,
@@ -476,8 +491,8 @@ def _render_fig1(data: Dict[str, Any], out_path: Path) -> None:
 
     # Callout annotation for Pocket 1 drop
     ax1.annotate(
-        "Pocket 1 cuts debt\nby £10,900",
-        xy=(2, 34_247 + 4_500),
+        f"Pocket 1 cuts debt\nby £{p1_cut_r:,}",
+        xy=(2, debt[2] + 4_500),
         xytext=(2.0, 52_500),
         ha="center", fontsize=8.3, fontweight="bold", color=AF_PALETTE["turquoise"],
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["turquoise"], lw=1.4),
@@ -518,7 +533,7 @@ def _render_fig1(data: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.01,
-        "Source: Project DELTA Fiscal Model v0.4.0 (DELTA_v0.4.0_Locked_Tables.md, Table 3). Constant 2026 prices; display labels rounded to PP prose standard (exact values stored in pp2_charts_spec.json).",
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Table 3). Constant 2026 prices; display labels rounded to PP prose standard (exact values stored in pp2_charts_spec.json).",
         fontsize=8.0, style="italic", color=AF_PALETTE["muted"],
     )
     fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
@@ -593,7 +608,7 @@ def _render_fig2(data: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.01,
-        "Source: Project DELTA Fiscal Model v0.4.0 (DELTA_v0.4.0_Locked_Tables.md, Table F0A-2). Immediate Year 1 transfers (120k) and T3 turnkey buys (15k) decouple active operation from Gateway-2 retrofits.",
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Table F0A-2). Immediate Year 1 transfers (120k) and T3 turnkey buys (15k) decouple active operation from Gateway-2 retrofits.",
         fontsize=8.0, style="italic", color=AF_PALETTE["muted"],
     )
     fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
@@ -646,7 +661,7 @@ def _render_fig3(data: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.01,
-        "Source: Project DELTA Fiscal Model v0.4.0 (DELTA_v0.4.0_Locked_Tables.md, Table 3B). Weighted Net TRAC = £13,110/yr (£11,240 fee + £1,870 grant; £0.00 domestic deficit). Statutory Nursing (£4,500) and Allied Health (£5,500) fees shown exact.",
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Table 3B). Weighted Net TRAC = £13,110/yr (£11,240 fee + £1,870 grant; £0.00 domestic deficit). Statutory Nursing (£4,500) and Allied Health (£5,500) fees shown exact.",
         fontsize=8.0, style="italic", color=AF_PALETTE["muted"],
     )
     fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.90])
@@ -686,8 +701,12 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
         ax.text(x[idx] - w / 2, p5[idx] + 1.5, f"{_round_half_up_int(p5[idx])}%", ha="center", va="bottom", fontsize=7.8, color=AF_PALETTE["dark_grey"], fontweight="bold")
         ax.text(x[idx] + w / 2, l3[idx] + 1.5, f"{_round_half_up_int(l3[idx])}%", ha="center", va="bottom", fontsize=7.8, color=AF_PALETTE["dark_blue"], fontweight="bold")
 
+    d5_p5_r = _round_half_up_int(p5[4])
+    d5_l3_r = _round_half_up_int(l3[4])
+    d5_drop = d5_p5_r - d5_l3_r
+    d1_l3_r = _round_half_up_int(l3[0])
     ax.annotate(
-        "Decile 5 RAB drops 9pp\n(23% → 14%) on identical\n9% monthly deductions",
+        f"Decile 5 RAB drops {d5_drop}pp\n({d5_p5_r}% → {d5_l3_r}%) on identical\n9% monthly deductions",
         xy=(4 + w / 2, l3[4] + 6.0),
         xytext=(5.7, 46.0),
         ha="center", fontsize=8.4, fontweight="bold", color=AF_PALETTE["dark_blue"],
@@ -696,8 +715,8 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
     )
 
     ax.annotate(
-        "Decile 1 downside protection\npreserved at 92%",
-        xy=(0 + w / 2 + 0.16, 91.5),
+        f"Decile 1 downside protection\npreserved at {d1_l3_r}%",
+        xy=(0 + w / 2 + 0.16, l3[0] - 0.5),
         xytext=(2.6, 98.5),
         ha="center", fontsize=8.2, fontweight="bold", color=AF_PALETTE["turquoise"],
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["turquoise"], lw=1.3),
@@ -706,7 +725,7 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.01,
-        "Source: Project DELTA Fiscal Model v0.4.0 (DELTA_v0.4.0_Locked_Tables.md, Table 3A). Floating 2.45% nominal PES (2025) 09 valuation; statutory £0 estate recovery at death; labels rounded to whole %.",
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Table 3A). Floating 2.45% nominal PES (2025) 09 valuation; statutory £0 estate recovery at death; labels rounded to whole %.",
         fontsize=8.0, style="italic", color=AF_PALETTE["muted"],
     )
     fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
@@ -769,7 +788,11 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
     )
     _style_axis(ax2, "y")
 
-    disp_labels = ["£2.3bn\nsurplus", "£1.2bn\nsurplus", "£1.1bn\ngap"]
+    t1a_vals = d["yr5_pscbd_incl_barnett_table1a_bn"]
+    disp_labels = [
+        f"£{abs(val):.1f}bn\nsurplus" if val < 0 else f"£{val:.1f}bn\ngap"
+        for val in t1a_vals
+    ]
     for bar, val, lbl, col in zip(bars2, pscbd, disp_labels, bar_cols):
         if val < 0:
             ax2.text(bar.get_x() + bar.get_width() / 2, val - 0.18, lbl, ha="center", va="top", fontsize=8.8, fontweight="bold", color=col)
@@ -784,7 +807,7 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.01,
-        "Source: Project DELTA Fiscal Model v0.4.0 (DELTA_v0.4.0_Locked_Tables.md, Tables 4 and 1A). Constant 2026 prices; Panel B includes £0.98bn explicit Year 5 UK RDEL Barnett consequentials.",
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Tables 4 and 1A). Constant 2026 prices; Panel B includes explicit Year 5 UK RDEL Barnett consequentials.",
         fontsize=8.0, style="italic", color=AF_PALETTE["muted"],
     )
     fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
@@ -822,15 +845,18 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
             },
             "figure_1": {
                 "id": "figure_1",
-                "title": "Public student housing cuts graduation debt by £10,900, creating the headroom to fund university solvency while unifying Whitehall's subsidy accounts",
+                "title": f"Public student housing cuts graduation debt by £{_round_half_up_100(f1['mean_debt_gbp'][0] - f1['mean_debt_gbp'][2]):,}, creating the headroom to fund university solvency while unifying Whitehall's subsidy accounts",
                 "type": "two_panel_bar",
                 "png_path": f"outputs/locked_tables/charts/{CHART_FILENAMES['figure_1']}",
                 "source_tables": ["Table 3"],
-                "alt_text": "Two-panel bar chart showing mean student debt dropping from £45,200 under Plan 5 to £34,200 with public student housing and settling at £37,900 after university solvency grants, alongside DfE and ONS subsidy rates converging identically to 29% in the final package.",
+                "alt_text": f"Two-panel bar chart showing mean student debt dropping from £{_round_half_up_100(f1['mean_debt_gbp'][0]):,} under Plan 5 to £{_round_half_up_100(f1['mean_debt_gbp'][2]):,} with public student housing and living-essentials rails and settling at £{_round_half_up_100(f1['mean_debt_gbp'][3]):,} after university solvency grants, alongside DfE and ONS subsidy rates converging identically to {_round_half_up_int(f1['dfe_rab_pct'][3])}% in the final package.",
                 "exact_data": f1,
                 "rounded_display_labels": {
-                    "mean_debt": ["£45,200", "£45,200", "£34,200", "£37,900", "£52,000"],
-                    "subsidy_pct": ["32% DfE / 30% ONS", "31% Unified", "27% Unified", "29% Unified", "38% DfE / 53% ONS"],
+                    "mean_debt": [f"£{_round_half_up_100(v):,}" for v in f1["mean_debt_gbp"]],
+                    "subsidy_pct": [
+                        f"{_round_half_up_int(d)}% Unified" if abs(d - o) < 0.05 else f"{_round_half_up_int(d)}% DfE / {_round_half_up_int(o)}% ONS"
+                        for d, o in zip(f1["dfe_rab_pct"], f1["ons_d99_pct"])
+                    ],
                 },
                 "chartjs_panels": {
                     "panel_a": {
@@ -956,7 +982,10 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                 "exact_data": f5,
                 "rounded_display_labels": {
                     "pwlb_debt_milestones": ["£3bn (Yr 1)", "£42bn (Yr 5)", "£75bn peak (Yr 10)", "£51bn (Yr 25)", "£0 (Yr 50)"],
-                    "yr5_pscbd_labels": ["£2.3bn surplus", "£1.2bn surplus", "£1.1bn gap"],
+                    "yr5_pscbd_labels": [
+                        f"£{abs(v):.1f}bn surplus" if v < 0 else f"£{v:.1f}bn gap"
+                        for v in f5["yr5_pscbd_incl_barnett_table1a_bn"]
+                    ],
                 },
                 "chartjs_panels": {
                     "panel_a": {

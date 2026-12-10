@@ -1,6 +1,6 @@
 # Section 4: 3-Way Tenure EPC 19°C Utilities Engine and Complete `S.11001` Split-Spec SPTSA Engineering Blueprint
 
-Delivering a £7,258 (16.1%) reduction in mean student graduation debt under Layer 3—while eliminating winter student fuel poverty and ending £190 to £462 per week commercial Purpose-Built Student Accommodation (PBSA) rent extraction—depends on two tightly engineered physical-infrastructure systems. The first is an automated **3-Way Tenure EPC 19°C Student Utilities and Connectivity Engine** (Section 4.1). The second is the **1,020,000-bed Zero-CPO `S.11001` Split-Spec Statutory Public Trust for Student Accommodation (SPTSA)**, benchmarked against live 2026 UK quantity-surveyor construction rates, Building Safety Act 2022 gateways, university hall encumbrance realities, and ONS Public Non-Financial Corporation (`S.11001`) national-accounts rules (Sections 4.2 to 4.6).
+Delivering a £6,265 (16.1%) reduction in mean student graduation debt under Layer 3—while eliminating winter student fuel poverty and ending £190 to £462 per week commercial Purpose-Built Student Accommodation (PBSA) rent extraction—depends on two tightly engineered physical-infrastructure systems. The first is an automated **3-Way Tenure EPC 19°C Student Utilities and Connectivity Engine** (Section 4.1). The second is the **1,020,000-bed Zero-CPO `S.11001` Split-Spec Statutory Public Trust for Student Accommodation (SPTSA)**, benchmarked against live 2026 UK quantity-surveyor construction rates, Building Safety Act 2022 gateways, university hall encumbrance realities, and ONS Public Non-Financial Corporation (`S.11001`) national-accounts rules (Sections 4.2 to 4.6).
 
 ## 4.1 3-Way Tenure EPC 19°C Student Utilities and Connectivity Engine
 
@@ -8,7 +8,7 @@ Under baseline student finance, students receive uncalibrated, means-tested cash
 
 ### First-Principles Building-Physics Algebra and 10% Sovereign CCS Bulk Procurement
 
-The utilities engine inside the Project DELTA Fiscal Model `v0.4.0` calculates property-specific annual energy, water, and digital connectivity grants directly from Q4 2026 Ofgem regulatory tariffs, English Housing Survey (EHS) SAP 10.2 thermal demand profiles, Ofwat PR24 metered water charges, and Ofcom telecoms benchmarks **[A, B]**:
+The utilities engine inside the Project DELTA Fiscal Model `v0.4.1` calculates property-specific annual energy, water, and digital connectivity grants directly from Q4 2026 Ofgem regulatory tariffs, English Housing Survey (EHS) SAP 10.2 thermal demand profiles, Ofwat PR24 metered water charges, and Ofcom telecoms benchmarks **[A, B]**:
 
 * **Regulatory Unit Tariffs and Standing Charges:** Single-rate electricity is priced at £0.2632 per kWh with a £200.13 annual standing charge, while mains gas is priced at £0.0797 per kWh with a £108.33 annual standing charge **[A]**. Metered water and sewerage is priced at £3.75 per cubic metre across 30 cubic metres per year per student (plus a £25.00 household standing charge, or £95.00 per year communal low-flow water in PBSA), alongside £96.00 per student for shared full-fibre HMO broadband (£48.00 institutional Janet eduroam Wi-Fi in PBSA) and £96.00 per year for an individual 50GB 5G study SIM **[A, B]**.
 * **10% Crown Commercial Service (CCS) Sovereign Bulk Discount (0.90 Multiplier):** Aggregating England's 1,500,000 active full-time student accounts onto a single virtual sovereign settlement ledger under CCS Framework RM6251 (Supply of Energy), Water UK single-ledger billing, and CCS telecoms frameworks strips out negotiable retail supplier EBIT, bad-debt premia, acquisition costs, and forward wholesale spreads—strictly respecting the 28% non-negotiable monopoly network and policy-levy share of the Ofgem cap—to lock a verified 0.90 statutory procurement multiplier **[A, C]**.
@@ -41,13 +41,13 @@ Entitlements differentiate cleanly across England's three residential student te
 | Band G (355.0 kWh/m²/yr — 2% PRS) | 8,307 | 1,479 | 1,331 | 598 | 548 | — | [B] |
 | **Stock-Weighted Mean (EHS Weights)** | 3,677 | 959 | 863 | 136 | 399 | 446 | [B, C] |
 
-*Source: Project DELTA Fiscal Model v0.4.0 utilities module calibrated to Q4 2026 Ofgem tariffs (£0.2632/kWh electricity, £0.0797/kWh gas), Ofwat PR24 water (£3.75/m³), Ofcom telecoms, and EHS SAP 10.2 stock distributions.*
+*Source: Project DELTA Fiscal Model v0.4.1 utilities module calibrated to Q4 2026 Ofgem tariffs (£0.2632/kWh electricity, £0.0797/kWh gas), Ofwat PR24 water (£3.75/m³), Ofcom telecoms, and EHS SAP 10.2 stock distributions.*
 
 ---
 
 ## 4.2 Split-Spec Building Physics and HM Treasury Green Book Marginal Value-for-Money Proof
 
-A central engineering upgrade in `v0.4.0` is transitioning the SPTSA capital specification from a blanket Certified Passivhaus Band A+ mandate (15 kWh/m²/yr) to a **Value-Engineered Split-Spec EPC Band A/B portfolio**. Building-physics modelling exposes sharp diminishing marginal returns when whole-house Passivhaus studies are transposed uncritically onto compact student cluster flats.
+A central engineering upgrade in `v0.4.1` is transitioning the SPTSA capital specification from a blanket Certified Passivhaus Band A+ mandate (15 kWh/m²/yr) to a **Value-Engineered Split-Spec EPC Band A/B portfolio**. Building-physics modelling exposes sharp diminishing marginal returns when whole-house Passivhaus studies are transposed uncritically onto compact student cluster flats.
 
 In a standardised 6-bed SPTSA cluster flat (Layout A), net heated floor area per student is just 18.67 square metres, thermally buffered by heated neighbouring flats on four to five sides **[B, C]**. Served by communal all-electric Air-Source Heat Pumps (ASHPs) operating at a seasonal Coefficient of Performance (COP) of 3.0 and supplied via CCS RM6251 at a net tariff of roughly 24p per kWh, annual space-heating electricity costs just £22 per year under Passivhaus Band A+ (93 kWh), £62 per year under Standard EPC Band A (42 kWh/m²/yr; 261 kWh), and £100 per year under Standard EPC Band B (68 kWh/m²/yr; 423 kWh) **[B, C]**.
 
@@ -71,14 +71,14 @@ Across contrasting UK university geographies, three **Spatial Campus Archetypes*
 
 ### University Hall Encumbrance Audit and Rebalancing to 800k / 180k / 40k (£84.72bn)
 
-A decisive empirical audit in `v0.4.0` tested the earlier assumption that 220,000 unencumbered university hall beds could transfer at £0 land cost and undergo 50,000 beds per year of deep EPC Band B retrofit during 10-week summer vacations. Because OfS ended mandatory English HESA Estates Management Record (EMR) reporting after 2018/19, encumbrance totals are triangulated from Unite Group's H1 2026 census and audited partner filings **[B, E]**:
+A decisive empirical audit in `v0.4.1` tested the earlier assumption that 220,000 unencumbered university hall beds could transfer at £0 land cost and undergo 50,000 beds per year of deep EPC Band B retrofit during 10-week summer vacations. Because OfS ended mandatory English HESA Estates Management Record (EMR) reporting after 2018/19, encumbrance totals are triangulated from Unite Group's H1 2026 census and audited partner filings **[B, E]**:
 
 * **Total UK University-Operated Stock:** 325,000 beds UK-wide (roughly 270,000 in England) **[B, E]**.
 * **Less DBFO, PFI and SPV Concessions (~85,000 UK Beds; range 75,000 to 95,000):** Ring-fenced 40-to-125-year concessions operated by UPP Group (34,000+ rooms), Campus Living Villages (13,000+ beds), Balfour Beatty (6,851 beds), HICL/Catalyst (4,191 Sheffield beds), Equitix/Equans (Manchester Fallowfield 3,300 beds), Uliving, and Unite University Partnerships—blocked from voluntary early exit by prohibitive **Spens make-whole penalties** embedded in long-dated project bonds **[A, B, E]**.
 * **Less Directly Debt-Encumbered and Negative-Pledge Stock (~55,000 UK Beds; range 45,000 to 70,000):** Across £13.7 billion to £15.0 billion of external UK university borrowing, transferring halls at £0 without lender waivers triggers negative-pledge and EBITDA covenant breaches requiring OfS notification under Regulatory Advice 16 **[A, B, E]**.
 * **Net Immediately Unencumbered Pool:** Leaves roughly **185,000 UK beds** (roughly 154,000 in England)—a 35,000-bed UK shortfall against the legacy 220,000 target—augmented over Years 3 to 9 by roughly **12,000 natural 2026 to 2036 PFI handbacks** (range 10,000 to 15,000 from first-wave 25-to-30-year availability PFIs) **[B, E]**.
 
-Concurrently, executing 50,000 deep retrofits per year inside 10-week summer windows is blocked by 16-to-33-week BSR Gateway 2 determination times on HRBs, 6-to-24-month full-block decanting requirements for ASHP, facade, RAAC, and asbestos remediation, and CITB/HPA heat-pump installer constraints **[A, B, D]**. Version `v0.4.0` resolves both blockers cleanly by reallocating 40,000 beds from Tier 1A retrofits (220,000 down to **180,000**) into **Tier 1B `Option T3` Voluntary Turnkey Commercial PBSA Acquisitions (40,000 beds at £80,000 per bed all-in; 91% already EPC A/B)**—lifting total CapEx by £1.44 billion (1.73%) from £83.28 billion to **£84.72 billion (£83,059 per bed)**—and decoupling immediate Year 1 active public operation (**120,000 transferred beds** plus 15,000 `T3` buys and 15,000 new builds = 150,000 active Year 1 beds) from a realistic Gateway-2-compliant retrofit ramp (**15,000 in Year 1, 25,000 in Year 2, 35,000 in Years 3 and 4**) using the 40,000 `T3` beds as a rolling decant buffer **[B, C]**.
+Concurrently, executing 50,000 deep retrofits per year inside 10-week summer windows is blocked by 16-to-33-week BSR Gateway 2 determination times on HRBs, 6-to-24-month full-block decanting requirements for ASHP, facade, RAAC, and asbestos remediation, and CITB/HPA heat-pump installer constraints **[A, B, D]**. Version `v0.4.1` resolves both blockers cleanly by reallocating 40,000 beds from Tier 1A retrofits (220,000 down to **180,000**) into **Tier 1B `Option T3` Voluntary Turnkey Commercial PBSA Acquisitions (40,000 beds at £80,000 per bed all-in; 91% already EPC A/B)**—lifting total CapEx by £1.44 billion (1.73%) from £83.28 billion to **£84.72 billion (£83,059 per bed)**—and decoupling immediate Year 1 active public operation (**120,000 transferred beds** plus 15,000 `T3` buys and 15,000 new builds = 150,000 active Year 1 beds) from a realistic Gateway-2-compliant retrofit ramp (**15,000 in Year 1, 25,000 in Year 2, 35,000 in Years 3 and 4**) using the 40,000 `T3` beds as a rolling decant buffer **[B, C]**.
 
 ### Table F0A: Split-Spec S.11001 SPTSA Capital Build-Up Card (1,020,000 Beds, Constant 2026 Prices)
 
@@ -90,7 +90,7 @@ Concurrently, executing 50,000 deep retrofits per year inside 10-week summer win
 | **Core SPTSA Total (Zero-CPO, S.11001)** | 1,020,000 | A and B | 47 | 25.0 | 83,059 | 84.72 |
 | Memo: Model C2 Catering Hub (excluded from core) | 255,000 | Campus | — | — | 2,200 | 0.56 |
 
-*Source: Project DELTA Fiscal Model v0.4.0 (`pbsa_capital.py`). Model C2 Summer-Flex Campus Catering Hub (£0.56bn across 25% of off-campus precincts) is self-financing at 113.1% DSCR (£22.4 million annual margin versus £19.8 million PWLB debt service) and reported strictly as a separate memo.*
+*Source: Project DELTA Fiscal Model v0.4.1 (`pbsa_capital.py`). Model C2 Summer-Flex Campus Catering Hub (£0.56bn across 25% of off-campus precincts) is self-financing at 113.1% DSCR (£22.4 million annual margin versus £19.8 million PWLB debt service) and reported strictly as a separate memo.*
 
 ### Table F0A-2: Decoupled 9-Year SPTSA Delivery Ramp and Unplaced Living-Away Vector (Years 1 to 9)
 
@@ -169,7 +169,7 @@ Recurring annual OPEX is engineered bottom-up at **£1,900 per bed National**, *
 | Memo: CPIH-Indexed Lifecycle Sinking Fund (separate reserve) | 864 | 864 | 864 |
 | Memo: Initial Turnkey FF&E Capital Fit-Out (one-off, £19,200 per 6-bed flat) | 3,200 | 3,200 | 3,200 |
 
-*Source: Project DELTA Fiscal Model v0.4.0 (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*
+*Source: Project DELTA Fiscal Model v0.4.1 (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*
 
 ### 5. In-House 1:18 Commercial Heat-Pump Laundry Hubs and Model C2 Summer Catering Hubs
 
@@ -229,7 +229,7 @@ Crucially, `S.11001` status does *not* place SPTSA off the UK fiscal balance she
 | 4. Voluntary Open-Market Brownfield (80% Reg / 20% Lon — Mandatory Sensitivity) | 20,800 | 82,200 | 103,000 | 105.06 | 3.79 | 95.5 | -1.6 | 0.0 | Clears 2.45% PWLB interest comfortably; modest GLA grant or 45-50yr term closes principal gap. |
 | 3. Standalone London Open-Market HRB Memo (>=18m, G2/3 + 2nd Staircase) | 42,000 | 113,000 | 155,000 | 158.10 | 2.52 | 155.3 | -0.2 | 143.2 | YoC < 3.95% 40-yr PWLB annuity — requires public/TfL land transfer or GLA capital grant. |
 
-*Source: Project DELTA Fiscal Model v0.4.0 (`DELTA_v0.4.0_Locked_Tables.md`, Tables 4 and 4A).*
+*Source: Project DELTA Fiscal Model v0.4.1 (`DELTA_v0.4.1_Locked_Tables.md`, Tables 4 and 4A).*
 
 ### Year-50 End-of-Annuity Generation-2 Asset Strategy (Pathways 50A and 50B)
 

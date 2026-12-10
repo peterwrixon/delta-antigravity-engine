@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "delta-antigravity-engine"
-version = "0.3.2"
+version = "0.4.1"
 description = "Project DELTA — Unified UK Public Policy Reproducible Analytical Pipeline (RAP)"
 readme = "README.md"
 requires-python = ">=3.11"

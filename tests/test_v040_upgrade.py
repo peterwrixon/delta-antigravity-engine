@@ -161,4 +161,75 @@ def test_v040_standalone_he_f1_f2_and_barnett_reconciliation() -> None:
 
     # Confirm explicit RDEL Barnett adds exact positive delta between excl_barnett and incl_barnett PSCBD
     pa = audit["portfolios"]["portfolio_a"]
-    assert pa["incl_barnett_yr5_post_tax_pscbd_bn"] > pa["excl_barnett_yr5_post_tax_pscbd_bn"] + 0.90
+    assert pa["incl_barnett_yr5_post_tax_pscbd_bn"] > pa["excl_barnett_yr5_post_tax_pscbd_bn"] + 0.95
+
+
+def test_v041_living_essentials_rails_and_commuter_deduplication() -> None:
+    """Assert v0.4.1 Rail 1 Starter Pack Voucher (RDEL + 19.86% Barnett) and Rail 2 Optional ICR Loan
+    (£1,000/yr lead vs £750/yr comparator at 60% take-up, Option A £1,080 commuter transport deduplication,
+    0.00pp DfE-ONS convergence, and zero surviving full-repayer RAB)."""
+    from delta_engine.student_finance import (
+        COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP,
+        LEGACY_COMMUTER_COMBINED_ANNUAL_GBP,
+        run_student_finance_engine,
+    )
+
+    cfg = load_config_bundle()
+    res = run_full_delta_pipeline(cfg, fast_mode=True)
+    sf = res.student_finance
+    rails = sf.living_essentials_rails
+
+    # 1. Rail 1 Starter Pack Voucher: £350 * 450,000 = £0.1575bn direct + 1.5% admin = £0.1598625bn RDEL
+    assert rails["rail1_voucher_gbp"] == pytest.approx(350.0, abs=1e-9)
+    assert rails["rail1_direct_rdel_bn"] == pytest.approx(0.1575, abs=1e-9)
+    assert rails["rail1_admin_rdel_bn"] == pytest.approx(0.1575 * 0.015, abs=1e-9)
+    assert rails["rail1_total_rdel_bn"] == pytest.approx(0.1575 * 1.015, abs=1e-9)
+
+    # Rail 1 triggers explicit +19.86% UK RDEL Barnett inside Year 5 audit
+    audit = res.barnett_reconciliation_audit
+    assert audit["yr5_rail1_starter_pack_rdel_bn"] == pytest.approx(rails["rail1_total_rdel_bn"], abs=1e-9)
+    assert audit["yr5_rdel_barnett_rail1_bn"] == pytest.approx(
+        rails["rail1_total_rdel_bn"] * audit["barnett_multiplier"], abs=1e-9
+    )
+
+    # 2. Option A Commuter Deduplication: £1,685 split into £1,080 pure transport + £605 migrated to Rail 2
+    assert COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP == 1_080.0
+    assert LEGACY_COMMUTER_COMBINED_ANNUAL_GBP - COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP == 605.0
+    assert rails["commuter_transport_only_annual_gbp"] == 1_080.0
+    assert rails["migrated_commuter_equipment_annual_gbp"] == 605.0
+
+    # 3. Rail 2 monotonic ordering across £0 < £750 < £1,000 lead cap on identical floating 2.45% PES rail
+    l3_row = sf.waterfall_df.loc[sf.waterfall_df["layer_id"] == "Layer_3_REF_FREM_40"].iloc[0]
+    assert rails["rail2_zero_base_mean_debt_gbp"] < rails["rail2_sens_750_mean_debt_gbp"] < float(l3_row["mean_debt_gbp"])
+    assert rails["rail2_marginal_d99_rab_bn"] > 0.0
+    assert rails["rail2_sens_750_delta_rab_vs_lead_bn"] < 0.0
+
+    # Floating 2.45% nominal PES guarantees exact 0.00pp DfE-ONS gap & 0.00% surviving full-repayer RAB with Rail 2 active
+    assert abs(float(l3_row["dfe_ons_gap_pp"])) < 1e-6
+    assert abs(sf.layer3_ref_frem_40_surviving_full_repayer_rab) < 1e-6
+
+    # Verify Table 3C carries both Rail 2 sensitivity rows
+    sens_ids = set(sf.sensitivities_3c_df["sensitivity_id"].tolist())
+    assert "Sens_Rail2_750" in sens_ids
+    assert "Sens_Rail2_Zero" in sens_ids
+
+    # Perturbing Rail 1 voucher £350 -> £500 raises PSCBD and RDEL Barnett strictly monotonically
+    import copy
+    sc_hi = copy.deepcopy(cfg.scenarios)
+    sc_hi["student_finance_levers"]["rail1_starter_pack_voucher_gbp"] = 500.0
+    res_hi = run_full_delta_pipeline(cfg.model_copy(update={"scenarios": sc_hi}), fast_mode=True)
+    assert (
+        res_hi.barnett_reconciliation_audit["yr5_rail1_starter_pack_rdel_bn"]
+        > audit["yr5_rail1_starter_pack_rdel_bn"] + 0.06
+    )
+    assert (
+        res_hi.barnett_reconciliation_audit["yr5_rdel_barnett_total_bn"]
+        > audit["yr5_rdel_barnett_total_bn"] + 0.01
+    )
+
+    # Perturbing Rail 2 cap £1,000 -> £750 reduces Layer 3 mean debt & cohort RAB monotonically
+    sc_750 = copy.deepcopy(cfg.scenarios)
+    sc_750["student_finance_levers"]["rail2_essentials_loan_annual_cap_gbp"] = 750.0
+    sf_750 = run_student_finance_engine(cfg.model_copy(update={"scenarios": sc_750}), n_total=15_000)
+    assert sf_750.active_reform_annual_loan_outlay_bn < sf.active_reform_annual_loan_outlay_bn
+    assert sf_750.active_reform_rab_cost_ifrs9_bn < sf.active_reform_rab_cost_ifrs9_bn

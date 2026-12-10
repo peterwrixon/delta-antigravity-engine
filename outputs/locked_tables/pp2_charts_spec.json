@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "engine_version": "0.4.0",
-  "source_locked_tables": "outputs/locked_tables/DELTA_v0.4.0_Locked_Tables.md",
+  "engine_version": "0.4.1",
+  "source_locked_tables": "outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md",
   "presentation_standards_version": "1.2",
   "palette": {
     "dark_blue": "#12436D",
@@ -42,9 +42,9 @@
           "colour": "#28A197",
           "metrics_exact": {
             "mean_debt_layer0_gbp": 45190,
-            "mean_debt_layer2_gbp": 34247,
+            "mean_debt_layer2_gbp": 35239,
             "rab_outlay_layer0_bn": 6.57,
-            "rab_outlay_layer2_bn": 4.12,
+            "rab_outlay_layer2_bn": 4.33,
             "national_40wk_rent_wk_gbp": 127.5,
             "london_40wk_rent_wk_gbp": 172.5
           }
@@ -54,7 +54,7 @@
           "label": "Causal Bridge — Reinvested Headroom",
           "colour": "#F46A25",
           "metrics_exact": {
-            "pocket1_rab_saving_bn": 2.45
+            "pocket1_rab_saving_bn": 2.24
           }
         },
         {
@@ -63,7 +63,7 @@
           "colour": "#801650",
           "metrics_exact": {
             "direct_uni_grants_bn": 2.77,
-            "final_mean_debt_gbp": 37932,
+            "final_mean_debt_gbp": 38925,
             "nursing_fee_gbp": 4500,
             "allied_health_fee_gbp": 5500
           }
@@ -72,13 +72,13 @@
     },
     "figure_1": {
       "id": "figure_1",
-      "title": "Public student housing cuts graduation debt by £10,900, creating the headroom to fund university solvency while unifying Whitehall's subsidy accounts",
+      "title": "Public student housing cuts graduation debt by £10,000, creating the headroom to fund university solvency while unifying Whitehall's subsidy accounts",
       "type": "two_panel_bar",
       "png_path": "outputs/locked_tables/charts/pp2_fig1_waterfall_debt_and_rab.png",
       "source_tables": [
         "Table 3"
       ],
-      "alt_text": "Two-panel bar chart showing mean student debt dropping from £45,200 under Plan 5 to £34,200 with public student housing and settling at £37,900 after university solvency grants, alongside DfE and ONS subsidy rates converging identically to 29% in the final package.",
+      "alt_text": "Two-panel bar chart showing mean student debt dropping from £45,200 under Plan 5 to £35,200 with public student housing and living-essentials rails and settling at £38,900 after university solvency grants, alongside DfE and ONS subsidy rates converging identically to 30% in the final package.",
       "exact_data": {
         "labels": [
           "Layer 0:\nPlan 5",
@@ -90,29 +90,29 @@
         "mean_debt_gbp": [
           45190,
           45190,
-          34247,
-          37932,
+          35239,
+          38925,
           52000
         ],
         "dfe_rab_pct": [
           32.33,
           31.29,
-          26.76,
-          29.04,
+          27.28,
+          29.5,
           38.33
         ],
         "ons_d99_pct": [
           30.3,
           31.29,
-          26.76,
-          29.04,
+          27.28,
+          29.5,
           52.8
         ],
         "rab_outlay_bn": [
           6.57,
           6.36,
-          4.12,
-          4.96,
+          4.33,
+          5.17,
           8.97
         ],
         "uni_grants_bn": [
@@ -127,15 +127,15 @@
         "mean_debt": [
           "£45,200",
           "£45,200",
-          "£34,200",
-          "£37,900",
+          "£35,200",
+          "£38,900",
           "£52,000"
         ],
         "subsidy_pct": [
           "32% DfE / 30% ONS",
           "31% Unified",
           "27% Unified",
-          "29% Unified",
+          "30% Unified",
           "38% DfE / 53% ONS"
         ]
       },
@@ -156,8 +156,8 @@
                 "data": [
                   45190,
                   45190,
-                  34247,
-                  37932,
+                  35239,
+                  38925,
                   52000
                 ],
                 "backgroundColor": [
@@ -195,8 +195,8 @@
                 "data": [
                   32.33,
                   31.29,
-                  26.76,
-                  29.04,
+                  27.28,
+                  29.5,
                   38.33
                 ],
                 "backgroundColor": "#12436D"
@@ -206,8 +206,8 @@
                 "data": [
                   30.3,
                   31.29,
-                  26.76,
-                  29.04,
+                  27.28,
+                  29.5,
                   52.8
                 ],
                 "backgroundColor": "#28A197"
@@ -705,13 +705,13 @@
           0.2
         ],
         "layer3_rab_pct": [
-          92.0,
-          74.7,
-          54.6,
-          52.1,
-          14.3,
-          1.9,
-          0.6,
+          92.2,
+          75.4,
+          55.5,
+          53.1,
+          15.7,
+          2.2,
+          0.7,
           0.5,
           0.5,
           0.3
@@ -733,9 +733,9 @@
         "layer3_rab_pct": [
           "92%",
           "75%",
-          "55%",
-          "52%",
-          "14%",
+          "56%",
+          "53%",
+          "16%",
           "2%",
           "1%",
           "1%",
@@ -779,13 +779,13 @@
               {
                 "label": "Layer 3 REF-FREM-40 Lead RAB (%)",
                 "data": [
-                  92.0,
-                  74.7,
-                  54.6,
-                  52.1,
-                  14.3,
-                  1.9,
-                  0.6,
+                  92.2,
+                  75.4,
+                  55.5,
+                  53.1,
+                  15.7,
+                  2.2,
+                  0.7,
                   0.5,
                   0.5,
                   0.3
@@ -840,14 +840,14 @@
           "Portfolio A\n(England-Only, £27.5bn)"
         ],
         "yr5_pscbd_incl_barnett_exact_bn": [
-          -2.26,
-          -1.16,
-          1.14
+          -2.05,
+          -0.95,
+          1.34
         ],
         "yr5_pscbd_incl_barnett_table1a_bn": [
-          -2.3,
-          -1.2,
-          1.1
+          -2.1,
+          -0.9,
+          1.3
         ]
       },
       "rounded_display_labels": {
@@ -859,9 +859,9 @@
           "£0 (Yr 50)"
         ],
         "yr5_pscbd_labels": [
-          "£2.3bn surplus",
-          "£1.2bn surplus",
-          "£1.1bn gap"
+          "£2.1bn surplus",
+          "£0.9bn surplus",
+          "£1.3bn gap"
         ]
       },
       "chartjs_panels": {
@@ -916,9 +916,9 @@
               {
                 "label": "Year 5 Consolidated Post-Tax PSCBD incl. Barnett (£bn)",
                 "data": [
-                  -2.26,
-                  -1.16,
-                  1.14
+                  -2.05,
+                  -0.95,
+                  1.34
                 ],
                 "backgroundColor": [
                   "#28A197",

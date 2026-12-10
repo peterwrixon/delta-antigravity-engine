@@ -77,13 +77,13 @@ STALE_MAIN_BODY_PATTERNS = [
 ]
 
 RP1_REQUIRED = [
-    "-£2.26bn",
-    "-£1.16bn",
+    "-£2.05bn",
+    "-£0.95bn",
     "£83,059",
     "£84.72bn",
     "£75.2bn",
-    "£37,932",
-    "29.04%",
+    "£38,925",
+    "29.50%",
     "80%–84%",
 ]
 
@@ -91,6 +91,8 @@ RP1_FORBIDDEN_STALE = [
     "-£2.11bn",
     "-£0.21bn",
     "-£2.51bn",
+    "-£2.26bn",
+    "-£1.16bn",
     "£10.1bn",
     "£70,990",
     "£65.6bn",
@@ -98,9 +100,11 @@ RP1_FORBIDDEN_STALE = [
     "£83.44bn",
     "£71.2bn",
     "£35,532",
+    "£37,932",
     "£4.73bn",
     "£6.81bn",
     "29.56%",
+    "29.04%",
     "1.34%",
     "1.40%",
 ]
@@ -157,9 +161,14 @@ def load_standards(config_path: Path | None = None) -> Dict[str, Any]:
 
 
 def is_policy_paper(path: Path) -> bool:
-    """Return True if path belongs to a Policy Paper (`PP-*` directory or `policy_paper` filename)."""
+    """Return True if path belongs to a Policy Paper (`PP-*`) or Policy Brief (`PB-*`)."""
     parts_upper = [p.upper() for p in path.parts]
-    return any(p.startswith("PP-") for p in parts_upper) or "policy_paper" in path.name.lower()
+    name_lower = path.name.lower()
+    return (
+        any(p.startswith(("PP-", "PB-")) for p in parts_upper)
+        or "policy_paper" in name_lower
+        or "policy_brief" in name_lower
+    )
 
 
 def find_political_party_tables(text: str) -> List[Tuple[int, str, List[str]]]:
@@ -535,18 +544,18 @@ def main(argv: List[str] | None = None) -> int:
         for pat, c in rp_hits:
             print(f"    [FAIL] {pat}: {c}")
 
-    print("\n=== 3. v0.4.0 & NAO 9 DECEMBER 2026 SYNC VERIFICATION ===")
+    print("\n=== 3. v0.4.1 & NAO 9 DECEMBER 2026 SYNC VERIFICATION ===")
     rp1_text = (ROOT / "manuscripts/RP-1/RP-1.md").read_text(encoding="utf-8")
     for token in RP1_REQUIRED:
         c = rp1_text.count(token)
         if c == 0:
-            failures.append(f"RP-1.md missing required v0.4.0 token '{token}'")
+            failures.append(f"RP-1.md missing required v0.4.1 token '{token}'")
         print(f"  RP-1 required '{token}': {c} hits -> {'PASS' if c > 0 else 'FAIL'}")
 
     for token in RP1_FORBIDDEN_STALE:
         c = rp1_text.count(token)
         if c > 0:
-            failures.append(f"RP-1.md still contains stale pre-v0.4.0 token '{token}' ({c}x)")
+            failures.append(f"RP-1.md still contains stale pre-v0.4.1 token '{token}' ({c}x)")
         print(f"  RP-1 forbidden '{token}': {c} hits -> {'PASS' if c == 0 else 'FAIL'}")
 
     rp2_text = (ROOT / "manuscripts/RP-2/RP-2.md").read_text(encoding="utf-8")
@@ -556,13 +565,16 @@ def main(argv: List[str] | None = None) -> int:
             failures.append(f"RP-2.md missing required NAO Dec 2026 token '{token}'")
         print(f"  RP-2 required '{token}': {c} hits -> {'PASS' if c > 0 else 'FAIL'}")
 
-    print(f"\n=== 4. PRESENTATION STANDARDS v{std_ver} AUDIT (RP-1..RP-4 & PP-2) ===")
+    print(f"\n=== 4. PRESENTATION STANDARDS v{std_ver} AUDIT (RP-1..RP-4, PP-2 & PB-2A..C) ===")
     audit_targets = [
         ROOT / "manuscripts/RP-1/RP-1.md",
         ROOT / "manuscripts/RP-2/RP-2.md",
         ROOT / "manuscripts/RP-3/RP-3.md",
         ROOT / "manuscripts/RP-4/RP-4.md",
         ROOT / "manuscripts/PP-2/PP-2.md",
+        ROOT / "manuscripts/PB-2/PB-2A.md",
+        ROOT / "manuscripts/PB-2/PB-2B.md",
+        ROOT / "manuscripts/PB-2/PB-2C.md",
     ]
     for p in audit_targets:
         if not p.exists():
