@@ -170,6 +170,8 @@ def load_locked_chart_data(
         grant = int(round(_num(r[5])))
         if "Engineering" in raw_name:
             display = "Engineering (3-Yr and 4-Yr)"
+        elif "Social Sciences" in raw_name:
+            display = "Social Sciences and Psychology"
         elif "Sciences" in raw_name or "Phys., Math" in raw_name:
             display = "Sciences (3-Yr and 4-Yr)"
         elif "Medicine" in raw_name:
@@ -186,8 +188,6 @@ def load_locked_chart_data(
             display = "Computing"
         elif "Business" in raw_name:
             display = "Business"
-        elif "Social Sciences" in raw_name:
-            display = "Social Sciences"
         elif "Economics" in raw_name:
             display = "Economics"
         elif "Law" in raw_name:
@@ -336,7 +336,7 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
             [
                 "End £25,000 parental test",
                 "1.02m Zero-CPO beds",
-                "£127.50 Nat / £172.50 Lon",
+                "£127.50/wk Nat / £172.50/wk Lon",
                 "",
                 "• Debt: £45,200 → £34,200",
                 "• Loan RAB: £6.6bn → £4.1bn",
@@ -349,7 +349,7 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
             "STEP 3 · BRIDGE",
             "Reinvested Headroom",
             [
-                "£2.4 billion per cohort",
+                "£2.5 billion per cohort",
                 "in annual Exchequer loan",
                 "write-off savings",
                 "",
@@ -415,7 +415,7 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
     ax.add_patch(ribbon)
     ax.text(
         50.0, 5.7,
-        "COMBINED OUTCOME:  £7,200 lower graduation debt vs Plan 5   |   82% graduate self-funding (£98 per adult static Non-GraT, £3 above Plan 5)\n"
+        "COMBINED OUTCOME:  £7,300 lower graduation debt vs Plan 5   |   82% graduate self-funding (£98 per adult static Non-GraT, £3 above Plan 5)\n"
         "£0 SPTSA debt by Year 50   |   £2.3bn Year 5 current-budget surplus under Portfolio A+ (£1.2bn under Portfolio B)",
         fontsize=8.4, fontweight="bold", color=AF_PALETTE["dark_blue"], ha="center", va="center", linespacing=1.45, zorder=3,
     )
@@ -613,7 +613,7 @@ def _render_fig3(data: Dict[str, Any], out_path: Path) -> None:
     tracs = np.array([s["trac"] for s in subjs][::-1])
     y = np.arange(len(labels))
 
-    fig, ax = plt.subplots(figsize=(12.5, 6.4), dpi=300)
+    fig, ax = plt.subplots(figsize=(12.5, 6.8), dpi=300)
     fig.suptitle(
         "Choice B funds 100% of audited teaching costs across all 14 subjects\nwhile targeting £2.8 billion in grants to Clinical and STEM pipelines",
         fontsize=12.5, fontweight="bold", color=AF_PALETTE["text"], x=0.04, ha="left", y=0.98,
@@ -697,8 +697,8 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
 
     ax.annotate(
         "Decile 1 downside protection\npreserved at 92%",
-        xy=(0 + w / 2 + 0.14, 86.0),
-        xytext=(2.6, 97.5),
+        xy=(0 + w / 2 + 0.16, 91.5),
+        xytext=(2.6, 98.5),
         ha="center", fontsize=8.2, fontweight="bold", color=AF_PALETTE["turquoise"],
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["turquoise"], lw=1.3),
         bbox=dict(boxstyle="round,pad=0.3", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.0),
@@ -803,7 +803,7 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
         "schema_version": "1.0",
         "engine_version": data["engine_version"],
         "source_locked_tables": data["source_file"],
-        "presentation_standards_version": "1.1",
+        "presentation_standards_version": "1.2",
         "palette": {k: v for k, v in AF_PALETTE.items() if k in ("dark_blue", "turquoise", "dark_pink", "orange", "dark_grey", "light_purple", "bg")},
         "figures": {
             "figure_0": {

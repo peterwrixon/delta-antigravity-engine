@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "engine_version": "0.4.0",
   "source_locked_tables": "outputs/locked_tables/DELTA_v0.4.0_Locked_Tables.md",
-  "presentation_standards_version": "1.1",
+  "presentation_standards_version": "1.2",
   "palette": {
     "dark_blue": "#12436D",
     "turquoise": "#28A197",
@@ -504,6 +504,12 @@
             "trac": 11770
           },
           {
+            "label": "Social Sciences and Psychology",
+            "fee": 11660,
+            "grant": 0,
+            "trac": 11660
+          },
+          {
             "label": "Economics",
             "fee": 11555,
             "grant": 0,
@@ -573,6 +579,12 @@
           "trac_disp": "£11,800"
         },
         {
+          "label": "Social Sciences and Psychology",
+          "fee_disp": "£11,700",
+          "grant_disp": "£0",
+          "trac_disp": "£11,700"
+        },
+        {
           "label": "Economics",
           "fee_disp": "£11,600",
           "grant_disp": "£0",
@@ -599,6 +611,7 @@
               "Humanities",
               "Computing",
               "Business",
+              "Social Sciences and Psychology",
               "Economics",
               "Law"
             ],
@@ -615,6 +628,7 @@
                   12250,
                   11200,
                   11770,
+                  11660,
                   11555,
                   10090
                 ],
@@ -631,6 +645,7 @@
                   8970,
                   0,
                   780,
+                  0,
                   0,
                   0,
                   0

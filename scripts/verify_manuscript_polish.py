@@ -290,6 +290,21 @@ def has_verbatim_commission_notice(text: str) -> bool:
     return CANONICAL_COMMISSION_NOTICE in text
 
 
+def find_h1_headings(text: str) -> List[Tuple[int, str]]:
+    """Return list of `(line_no, heading_text)` for every H1 (`# `) heading outside fenced code blocks."""
+    findings: List[Tuple[int, str]] = []
+    in_fence = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if re.match(r"^# [^#]", line):
+            findings.append((line_no, line.strip()))
+    return findings
+
+
 def find_signed_zero_table_cells(text: str) -> List[Tuple[int, str, str]]:
     """Flag any `+0.0`, `+0.00`, `-0.0`, or `-0.00` cell inside Markdown pipe tables."""
     findings: List[Tuple[int, str, str]] = []
@@ -331,6 +346,15 @@ def verify_manuscript_v12(
     if is_pp and pc.get("ban_inline_monospace_in_policy_papers", True):
         for ln, sample in find_inline_monospace(text):
             issues.append(f"{label}:{ln} inline monospace banned in Policy Papers ({sample})")
+
+    # 1b. Single-H1 document title guard for compiled Policy Papers (`PP-*`)
+    if is_pp and "batch_" not in label.lower():
+        h1s = find_h1_headings(text)
+        if len(h1s) != 1:
+            locs = ", ".join(f"L{ln}: {h}" for ln, h in h1s) if h1s else "none"
+            issues.append(
+                f"{label} expected strictly 1 H1 ('# ') document title in Policy Paper, found {len(h1s)} ({locs})"
+            )
 
     # 2. Banned prose terms & PP shorthand
     banned_terms = list(pc.get("banned_terms_in_prose", []))

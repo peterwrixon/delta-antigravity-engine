@@ -1,8 +1,8 @@
-# Section 4: Pocket 2 — Ending University Insolvency and Rebalancing Priority Fees (Layer 3)
+## Section 4: Pocket 2 — Ending University Insolvency and Rebalancing Priority Fees (Layer 3)
 
-Pocket 1 cuts average graduation debt by £10,900 and reduces Exchequer loan write-offs by £2.4 billion per cohort. Pocket 2 (Layer 3) reinvests that fiscal headroom directly into English universities to end the December 2026 solvency crisis permanently.
+Pocket 1 cuts average graduation debt by £10,900 and reduces Exchequer loan write-offs by £2.5 billion per cohort. Pocket 2 (Layer 3) reinvests that fiscal headroom directly into English universities to end the December 2026 solvency crisis permanently.
 
-## Proposal 4: Choice B 14-Subject Net TRAC Funding
+### Proposal 4: Choice B 14-Subject Net TRAC Funding
 
 England's flat £9,790 tuition cap fails because teaching costs vary by more than double across disciplines. Under KPMG's September 2026 unit-cost audit (RR1641), uprated to 2026–27 prices, the weighted full economic cost of teaching an English undergraduate stands at £13,100 per year—ranging from £21,300 in Medicine and Dentistry down to £10,100 in Law.
 
@@ -43,7 +43,7 @@ Choice B targets taxpayer teaching grants strictly where public-service pipeline
 
 *Figure 3: Choice B covers 100% of audited 2026–27 Net TRAC teaching costs across all 14 subject groups while focusing £2.8 billion in direct grants on Clinical and STEM pipelines. Rounded Policy Paper display basis (statutory £4,500 Nursing and £5,500 Allied Health fees exact); exact locked values in DELTA_v0.4.0_Locked_Tables.md (Table 3B).*
 
-## Five Anti-Inflation Regulatory Guardrails and the Student Credit-Portability Guarantee
+### Five Anti-Inflation Regulatory Guardrails and the Student Credit-Portability Guarantee
 
 Linking statutory fee caps to audited teaching costs must never become a blank cheque for administrative bloat. This paper therefore proposes codifying **five binding anti-inflation regulatory guardrails** inside OfS Conditions of Registration:
 
@@ -59,27 +59,27 @@ Linking statutory fee caps to audited teaching costs must never become a blank c
 
 To close the operational failure gap highlighted by the NAO on 9 December 2026 across 73 at-risk and 15 acute-risk providers, Proposal 4 adds a **Three-Point Statutory Student Credit-Portability and Disorderly-Exit Guarantee**: mandatory central academic-credit escrow backed by automatic LLE credit portability paying receiving universities 100% pro-rata Choice B funding; automatic statutory loan remission for any study year rendered non-transferable by disorderly collapse (funded by a risk-weighted provider protection levy); and a rule-based Day-1 Stabilization Bridge replacing ad-hoc Treasury bailouts.
 
-# Section 5: What the Whole Package Delivers — Four-Group Impact Walkthrough and Flagship Personas
+## Section 5: What the Whole Package Delivers — Four-Group Impact Walkthrough and Flagship Personas
 
 Evaluating the four interlocking proposals together shows how accounting unity, affordable public student housing, and Net TRAC university funding land on real households and public services.
 
-## 5.1 Improvements for Students While Studying
+### 5.1 Improvements for Students While Studying
 
 Students experience immediate relief from day one of their degree. Abolishing parental means-testing at age 18 replaces unenforceable parental top-ups with universal living grants (£2,300 for food, £480 for personal care, £350 for circular clothing, and universal NHS HC2 exemption) alongside automated 19°C heating grants. Living-away students housed in S.11001 SPTSA clusters pay £127.50 per week nationally or £172.50 per week in London on 40-week inclusive leases, saving £240 to £590 per year through free fair-use laundry hubs. Reduced living-cost pressure cuts reliance on 13 to 19 hours per week of late-night shift work, while unplaced students during Years 1 to 9 receive automatic ex-post Option T1-B loan credits delivering full debt parity.
 
-## 5.2 Improvements for Students as Graduates
+### 5.2 Improvements for Students as Graduates
 
-Graduates leave university with £7,200 less debt than under Plan 5 (£37,900 versus £45,200) and £14,100 less than under Plan 2 (£52,000), accruing interest at HM Treasury's floating 2.45% nominal PES rate rather than 4.1% to 6.0%. Because monthly payroll deductions remain unchanged at 9% above £25,000, middle-income earners benefit most sharply: Lifetime Earnings Decile 5 sees its RAB subsidy drop by 9 percentage points (from 23% to 14%) and Decile 6 drops from 7% to 2%, meaning middle earners clear their smaller balance years earlier while Decile 1 remains fully protected at 92%. Nursing and Allied Health graduates see their debt roughly halved, every loan cancels automatically at death with £0 probate, and once SPTSA debt extinguishes at Year 50, Generation-2 students benefit from 28% to 35% lower real rents.
+Graduates leave university with £7,300 less debt than under Plan 5 (£37,900 versus £45,200) and £14,100 less than under Plan 2 (£52,000), accruing interest at HM Treasury's floating 2.45% nominal PES rate rather than 4.1% to 6.0%. Because monthly payroll deductions remain unchanged at 9% above £25,000, middle-income earners benefit most sharply: Lifetime Earnings Decile 5 sees its RAB subsidy drop by 9 percentage points (from 23% to 14%) and Decile 6 drops from 7% to 2%, meaning middle earners clear their smaller balance years earlier while Decile 1 remains fully protected at 92%. Nursing and Allied Health graduates see their debt roughly halved, every loan cancels automatically at death with £0 probate, and once SPTSA debt extinguishes at Year 50, Generation-2 students benefit from 28% to 35% lower real rents.
 
 ![Grouped bar chart across ten lifetime earnings deciles showing Layer 3 reform reducing RAB sharply for middle earners in Deciles 4 to 6 while preserving 92% downside protection for Decile 1.](../../outputs/locked_tables/charts/pp2_fig4_decile_rab_incidence.png)
 
 *Figure 4: Middle-income graduates experience the largest reduction in loan write-off rates—with Decile 5 dropping 9 percentage points from 23% to 14% on unchanged 9% monthly deductions—while Decile 1 remains protected at 92%. Display labels rounded to whole percentages; exact locked values in DELTA_v0.4.0_Locked_Tables.md (Table 3A).*
 
-## 5.3 Improvements for Universities and Public Services
+### 5.3 Improvements for Universities and Public Services
 
 English universities move from a £1.7 billion domestic teaching deficit to £0.00 domestic deficit immediately, ending structural reliance on volatile overseas postgraduate visas and insulating budgets ahead of the August 2028 £925 overseas levy. Voluntary transfers of up to 180,000 unencumbered legacy halls clear deferred estates backlogs, per-credit Choice B pricing makes January 2027 LLE technical modules financially viable, and £4,500 Nursing and £5,500 Allied Health fees strengthen the domestic NHS clinical workforce pipeline.
 
-## 5.4 Improvements for Taxpayers and Parents
+### 5.4 Improvements for Taxpayers and Parents
 
 Parents gain immediate cashflow relief: abolishing the frozen 2008 £25,000 parental means-test saves squeezed-middle parents earning £55,000 roughly £4,500 per year out of post-tax pay.
 
@@ -87,7 +87,7 @@ For taxpayers generally, transparent incidence data refutes the common **67% Hea
 
 > **A Candid Note on "Naive Per-Household" Cost Claims:** Critics sometimes divide headline programme outlays by the total number of UK households to imply every family pays hundreds of pounds in extra tax. That shortcut is misleading for three reasons: first, progressive UK tax bands mean higher earners and graduates pay the majority of core household taxes; second, under Policy Paper 4's Portfolio A+ and Portfolio B, 80% to 84% of households pay £0 in additional direct tax; and third, SPTSA's £84.7 billion capital build is 100% self-amortising from student rents, retiring to £0 debt by Year 50.
 
-## 5.5 Four Flagship Household Personas
+### 5.5 Four Flagship Household Personas
 
 Table 3 summarises how the combined Model v0.4.0 package lands across four representative households, reconciled directly to Research Paper 2.
 
@@ -102,9 +102,9 @@ Table 3 summarises how the combined Model v0.4.0 package lands across four repre
 
 *Source: Project DELTA Fiscal Model v0.4.0 (DELTA_v0.4.0_Locked_Tables.md, Tables 3 and 3B; RP-2 Section 5.1).*
 
-# Section 6: Public Finances, Delivery Roadmap and Candid Scrutiny Q&A
+## Section 6: Public Finances, Delivery Roadmap and Candid Scrutiny Q&A
 
-## Public Finances and Dual-Ledger Discipline
+### Public Finances and Dual-Ledger Discipline
 
 Table 4 consolidates the standalone Higher Education scorecard (CBG 2026–27 controls: RDEL, RAME, and S.11001) with Project DELTA's UK-wide post-tax fiscal envelope. Every direct grant—including **£1.0 billion in explicit Year 5 UK RDEL Barnett consequentials** for Scotland, Wales, and Northern Ireland—is scored transparently inside the Public Sector Current Budget Deficit. England's student loan write-off savings sit outside Barnett (creating £0.00 negative Barnett clawback), while Scotland, Wales, and Northern Ireland gain statutory opt-in PWLB borrowing access alongside Legislative Consent Motions for the summer planning clause. Under S.11001 consolidation, ONS Perpetual Inventory Model depreciation (P.51c) is covered in the early years by SPTSA's cash sinking fund, the 40 basis point National Loans Fund consolidation margin (£0.3 billion at peak), and £0.2 billion in recalibrated summer surplus.
 
@@ -139,7 +139,7 @@ Anchored against the Office for Budget Responsibility's October 2026 £15.0 bill
 
 *Figure 5: SPTSA PWLB debt peaks at £75 billion in Year 10 and amortises to £0 by Year 50 from student rents alone, while Portfolios A+ and B deliver Year 5 consolidated current-budget surpluses of £2.3 billion and £1.2 billion after explicit UK Barnett consequentials. Rounded Policy Paper display basis; exact locked values in DELTA_v0.4.0_Locked_Tables.md (Tables 4 and 1A).*
 
-## Three-Phase Delivery Roadmap
+### Three-Phase Delivery Roadmap
 
 * **Phase 1 — Day-1 Solvency Bridge and Launch (Year 1):** Enact the three-part SPTSA Act, floating 2.45% PES lock, Choice B Net TRAC fees and grants, five anti-inflation guardrails, and Credit-Portability Guarantee; abolish parental means-testing; open 150,000 active SPTSA beds (120,000 transfers, 15,000 Option T3 buys, 15,000 new builds); and activate Hybrid Option T1-B for 870,000 unplaced living-away students.
 
@@ -147,7 +147,7 @@ Anchored against the Office for Budget Responsibility's October 2026 £15.0 bill
 
 * **Phase 3 — Stability-Rule Checkpoint and 50-Year Paydown (Years 5 to 50):** Pass the Year 5 Stability-Rule audit at 603,000 active beds with a £2.3 billion current-budget surplus under Portfolio A+; complete 1.02 million beds in Year 9 as Option T1-B sunsets permanently; cross into net borrowing surplus in Year 10; and extinguish 100% of SPTSA PWLB debt to £0.0 billion by Year 50.
 
-## Seven-Question Candid Scrutiny Q&A
+### Seven-Question Candid Scrutiny Q&A
 
 **1. Is it fair to students who attend university during Years 1 to 9 before all 1.02 million SPTSA beds are built?**
 Yes. Hybrid Option T1-B applies an automatic ex-post Plan 5 principal credit equalising private rents back to SPTSA's benchmark (capped at £170 per week nationally and £265 in London), delivering graduation debt parity with near-zero landlord rent capture, while 40,000 Option T3 acquisitions expand public beds from Day 1.
@@ -170,14 +170,14 @@ Yes. Locking 90% of annuity revenue with domestic students (65% on 40-week lease
 **7. What about existing Plan 2 borrowers facing frozen thresholds until April 2030?**
 This paper reforms prospective cohorts rather than altering existing contracts retroactively. However, because Portfolio A+ delivers a £2.3 billion Year 5 current-budget surplus, Parliament could choose to legislate targeted Plan 2 threshold relief transparently as a separate fiscal decision.
 
-# Annex: One-Page Consultation Response Map — Mapping Choice B Net TRAC to OfS 2026.63 (Closing 4 February 2027)
+## Annex: One-Page Consultation Response Map — Mapping Choice B Net TRAC to OfS 2026.63 (Closing 4 February 2027)
 
 On 7 December 2026, the Office for Students launched its consultation on Strategic Priorities Grant reform (OfS 2026.63, closing 4 February 2027). The mapping table below connects Project DELTA's Model v0.4.0 evidence directly to OfS 2026.63's core consultation themes for immediate Select Committee, university, and sector submissions.
 
 | OfS 2026.63 Consultation Theme | December 2026 Status Quo Gap | Project DELTA Choice B Response (Model v0.4.0) | Reconciled RP-2 and PP-2 Evidence Anchor |
 |---|---|---|---|
 | **1. Priority Subject Selection (10 CAH2 Disciplines)** | OfS 2026.36 zeroed out Price Groups C1.1 (Nursing, Computing) and C1.2 (Creative Arts) inside a £1.25bn cap. | Fund 100% of audited Net TRAC across Medicine, Engineering, Sciences, Computing, Nursing (£4,500 fee), and Allied Health (£5,500 fee) via £2.77bn Direct University Grants. | Table 2 (Table 3B); £0.00 domestic teaching deficit; reverses C1.1 abolition cleanly. |
-| **2. Budget Envelope and Domestic TRAC Sustainability** | Redistributing an unexpanded £1.25bn SPG pot leaves England's £1.67bn domestic TRAC deficit and 136 deficit HEIs unresolved. | Reinvest £2.4bn in Pocket 1 loan write-off savings (from S.11001 SPTSA and floating 2.45% PES) to expand Direct University Grants by £1.92bn without overburdening non-graduates. | Table 1 (Table 3); static Non-GraT cost £98 per adult (just £3 above Plan 5). |
+| **2. Budget Envelope and Domestic TRAC Sustainability** | Redistributing an unexpanded £1.25bn SPG pot leaves England's £1.67bn domestic TRAC deficit and 136 deficit HEIs unresolved. | Reinvest £2.5bn in Pocket 1 loan write-off savings (from S.11001 SPTSA and floating 2.45% PES) to expand Direct University Grants by £1.92bn without overburdening non-graduates. | Table 1 (Table 3); static Non-GraT cost £98 per adult (just £3 above Plan 5). |
 | **3. TEF Quality Gating and Condition B3 Outcomes** | Risk of funding low-outcome courses without clear cost-control or student-protection rules. | Embed TEF quality gating and Condition B3 enforcement directly as Guardrail 4, paired with yardstick CPI-X caps, UCAS True Cost Value Boxes, and the High-RAB Circuit-Breaker. | Section 4 (Five Statutory Anti-Inflation Regulatory Guardrails). |
 | **4. January 2027 LLE Modular Viability** | Flat £9,790 cap makes 30-credit technical Engineering, Sciences, and Healthcare LLE modules loss-making. | Divide Choice B fees and Priority grants by 120 credits so universities and FE colleges recover 100% of audited unit costs on every 30-credit technical module from Day 1. | Section 4 (Proposal 4 LLE per-credit pricing). |
 | **5. Provider Failure and Student Protection (NAO 9 Dec 2026)** | 73 at-risk providers (394,000 students) and 15 acute-risk (44,000 students) lack automatic credit portability. | Pair Choice B stabilisation with mandatory HESA/SLC credit escrow, automatic LLE credit portability, statutory loan remission for stranded years, and a Day-1 Stabilization Bridge. | Section 4 (Three-Point Statutory Student Credit-Portability Guarantee). |

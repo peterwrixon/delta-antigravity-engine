@@ -239,7 +239,7 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
 
     assert spec_path.exists(), f"Missing Chart.js spec: {spec_path}"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    assert spec["presentation_standards_version"] == "1.1"
+    assert spec["presentation_standards_version"] == "1.2"
     assert spec["palette"]["bg"] == "#FFFFFF"
     assert spec["palette"]["dark_blue"] == "#12436D"
     assert spec["palette"]["turquoise"] == "#28A197"
@@ -269,10 +269,21 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert locked["fig2"]["unplaced_queue_k"][-1] == 0
 
     assert figs["figure_3"]["exact_data"] == locked["fig3"]
-    subj_by_name = {s["label"]: s for s in locked["fig3"]["subjects"]}
+    fig3_subjs = locked["fig3"]["subjects"]
+    assert len(fig3_subjs) == 12, (
+        f"Expected 12 subject bars in Figure 3 (covering all 14 Table 3B subject groups), got {len(fig3_subjs)}"
+    )
+    assert len(figs["figure_3"]["chartjs_panels"]["main"]["data"]["labels"]) == 12
+    subj_by_name = {s["label"]: s for s in fig3_subjs}
     assert subj_by_name["Medicine and Dentistry"]["trac"] == 21285
     assert subj_by_name["Nursing and Midwifery"]["fee"] == 4500
     assert subj_by_name["Allied Health"]["fee"] == 5500
+    assert "Social Sciences and Psychology" in subj_by_name
+    assert subj_by_name["Social Sciences and Psychology"]["trac"] == 11660
+    assert subj_by_name["Social Sciences and Psychology"]["fee"] == 11660
+    assert subj_by_name["Social Sciences and Psychology"]["grant"] == 0
+    ordered_names = [s["label"] for s in fig3_subjs]
+    assert ordered_names.index("Business") < ordered_names.index("Social Sciences and Psychology") < ordered_names.index("Economics")
 
     assert figs["figure_4"]["exact_data"] == locked["fig4"]
     assert locked["fig4"]["plan5_rab_pct"][0] == pytest.approx(93.2, abs=1e-6)
@@ -294,6 +305,8 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert "> **Figure " not in pp2_text, "Unreplaced Figure placeholder blockquote left in manuscripts/PP-2/PP-2.md"
     assert "`" not in pp2_text, "Inline monospace backtick found in manuscripts/PP-2/PP-2.md"
     assert "shelter" not in pp2_text.lower(), "Disallowed term 'shelter' found in manuscripts/PP-2/PP-2.md"
+    h1_lines = [ln for ln in pp2_text.splitlines() if re.match(r"^# [^#]", ln)]
+    assert len(h1_lines) == 1, f"Expected strictly 1 H1 document title in PP-2.md, found {len(h1_lines)}: {h1_lines}"
 
 
 def test_presentation_standards_v12_schema_and_contract_header() -> None:
@@ -351,6 +364,7 @@ def test_verify_manuscript_polish_catches_v12_violations() -> None:
     dirty_pp = (
         "# Test Policy Paper\n\n"
         "This paper uses `portfolio_a_plus` and offers emergency shelter at £100 per yr.\n\n"
+        "# Section 4: Accidental Extra H1 Heading\n\n"
         "Graduates pay 54% of taxes, leaving 47% to non-graduates.\n\n"
         "| Metric | Delta |\n"
         "|---|---:|\n"
@@ -359,6 +373,7 @@ def test_verify_manuscript_polish_catches_v12_violations() -> None:
     issues = verify_manuscript_v12(dirty_pp, is_pp=True, label="PP-TEST.md")
     joined = "\n".join(issues)
     assert "inline monospace banned" in joined
+    assert "expected strictly 1 H1" in joined
     assert "banned prose term 'shelter'" in joined
     assert "Policy Paper shorthand 'per yr'" in joined
     assert "54% paired with 47%" in joined
