@@ -14,12 +14,14 @@ tmp_path and verified against exported outputs) and enforces all Part 4.1 invari
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 import pytest
 
+from delta_engine.chart_generator import CHART_FILENAMES, load_locked_chart_data
 from delta_engine.exporter import export_locked_outputs
 from delta_engine.fiscal_reconciler import run_full_delta_pipeline
 from delta_engine.schemas import load_config_bundle
@@ -218,3 +220,68 @@ def test_locked_tables_v040_markdown_passes_all_presentation_standards(tmp_path:
     assert found_f2, "Table F2 not found in DELTA_v0.4.0_Locked_Tables.md"
     assert found_yr50_debt_zero, "Year 50 closing PWLB debt structural zero check not hit in Table F2"
     assert found_l1_prevention_zero, "Ledger 1 unverified prevention structural zero check not hit in Table F2"
+
+
+def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> None:
+    root = Path(__file__).resolve().parent.parent
+    spec_path = root / "outputs" / "locked_tables" / "pp2_charts_spec.json"
+    charts_dir = root / "outputs" / "locked_tables" / "charts"
+    pp2_path = root / "manuscripts" / "PP-2" / "PP-2.md"
+
+    assert spec_path.exists(), f"Missing Chart.js spec: {spec_path}"
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    assert spec["presentation_standards_version"] == "1.1"
+    assert spec["palette"]["bg"] == "#FFFFFF"
+    assert spec["palette"]["dark_blue"] == "#12436D"
+    assert spec["palette"]["turquoise"] == "#28A197"
+
+    # Verify all 6 PNGs exist, are non-empty, and carry valid PNG headers
+    png_magic = b"\x89PNG\r\n\x1a\n"
+    for fig_key, filename in CHART_FILENAMES.items():
+        assert fig_key in spec["figures"], f"Missing {fig_key} in pp2_charts_spec.json"
+        png_path = charts_dir / filename
+        assert png_path.exists(), f"Missing rendered chart PNG: {png_path}"
+        raw = png_path.read_bytes()
+        assert len(raw) > 20_000, f"Chart PNG {png_path} unexpectedly small ({len(raw)} bytes)"
+        assert raw.startswith(png_magic), f"Chart PNG {png_path} is not a valid PNG file"
+
+    # Reconcile exact locked values stored in JSON against live parse of DELTA_v0.4.0_Locked_Tables.md
+    locked = load_locked_chart_data()
+    figs = spec["figures"]
+
+    assert figs["figure_1"]["exact_data"] == locked["fig1"]
+    assert locked["fig1"]["mean_debt_gbp"] == [45190, 45190, 34247, 37932, 52000]
+    assert locked["fig1"]["dfe_rab_pct"][3] == pytest.approx(29.04, abs=1e-6)
+    assert locked["fig1"]["ons_d99_pct"][3] == pytest.approx(29.04, abs=1e-6)
+
+    assert figs["figure_2"]["exact_data"] == locked["fig2"]
+    assert locked["fig2"]["cumulative_active_k"][-1] == 1020
+    assert locked["fig2"]["total_unplaced_student_years_k"] == 3792
+    assert locked["fig2"]["unplaced_queue_k"][-1] == 0
+
+    assert figs["figure_3"]["exact_data"] == locked["fig3"]
+    subj_by_name = {s["label"]: s for s in locked["fig3"]["subjects"]}
+    assert subj_by_name["Medicine and Dentistry"]["trac"] == 21285
+    assert subj_by_name["Nursing and Midwifery"]["fee"] == 4500
+    assert subj_by_name["Allied Health"]["fee"] == 5500
+
+    assert figs["figure_4"]["exact_data"] == locked["fig4"]
+    assert locked["fig4"]["plan5_rab_pct"][0] == pytest.approx(93.2, abs=1e-6)
+    assert locked["fig4"]["layer3_rab_pct"][0] == pytest.approx(92.0, abs=1e-6)
+    assert locked["fig4"]["plan5_rab_pct"][4] == pytest.approx(23.0, abs=1e-6)
+    assert locked["fig4"]["layer3_rab_pct"][4] == pytest.approx(14.3, abs=1e-6)
+
+    assert figs["figure_5"]["exact_data"] == locked["fig5"]
+    assert locked["fig5"]["pwlb_debt_bn"][2] == pytest.approx(75.2, abs=1e-6)
+    assert locked["fig5"]["pwlb_debt_bn"][-1] == pytest.approx(0.0, abs=1e-6)
+    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][0] == pytest.approx(-2.26, abs=1e-2)
+    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][1] == pytest.approx(-1.16, abs=1e-2)
+
+    # Verify PP-2.md embeds all 6 PNGs cleanly and preserves zero-backtick / zero-shelter discipline
+    pp2_text = pp2_path.read_text(encoding="utf-8")
+    for filename in CHART_FILENAMES.values():
+        expected_rel = f"../../outputs/locked_tables/charts/{filename}"
+        assert expected_rel in pp2_text, f"Missing image link {expected_rel} in manuscripts/PP-2/PP-2.md"
+    assert "> **Figure " not in pp2_text, "Unreplaced Figure placeholder blockquote left in manuscripts/PP-2/PP-2.md"
+    assert "`" not in pp2_text, "Inline monospace backtick found in manuscripts/PP-2/PP-2.md"
+    assert "shelter" not in pp2_text.lower(), "Disallowed term 'shelter' found in manuscripts/PP-2/PP-2.md"

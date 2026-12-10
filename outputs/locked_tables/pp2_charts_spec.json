@@ -1,0 +1,928 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.4.0",
+  "source_locked_tables": "outputs/locked_tables/DELTA_v0.4.0_Locked_Tables.md",
+  "presentation_standards_version": "1.1",
+  "palette": {
+    "dark_blue": "#12436D",
+    "turquoise": "#28A197",
+    "dark_pink": "#801650",
+    "orange": "#F46A25",
+    "dark_grey": "#3D3D3D",
+    "light_purple": "#A285D1",
+    "bg": "#FFFFFF"
+  },
+  "figures": {
+    "figure_0": {
+      "id": "figure_0",
+      "title": "Conceptual System Map: The Two Separate Pockets Architecture",
+      "type": "conceptual_flow_diagram",
+      "png_path": "outputs/locked_tables/charts/pp2_fig0_two_pockets.png",
+      "source_tables": [
+        "Table 3",
+        "Table 3B",
+        "Table 4",
+        "Table 1A"
+      ],
+      "alt_text": "Conceptual loop diagram showing how Layer 1 accounting alignment and Pocket 1 affordable student housing lower student loan debt and write-offs, generating the fiscal headroom that funds Pocket 2 university solvency grants inside one self-contained package.",
+      "nodes": [
+        {
+          "step": 1,
+          "label": "Layer 1 — Accounting Unity",
+          "colour": "#12436D",
+          "metrics_exact": {
+            "pes_nominal_rate_pct": 2.45,
+            "dfe_ons_gap_pp": 0.0,
+            "surviving_full_repayer_rab_pct": 0.0
+          }
+        },
+        {
+          "step": 2,
+          "label": "Pocket 1 — Student Living and S.11001 Housing",
+          "colour": "#28A197",
+          "metrics_exact": {
+            "mean_debt_layer0_gbp": 45190,
+            "mean_debt_layer2_gbp": 34247,
+            "rab_outlay_layer0_bn": 6.57,
+            "rab_outlay_layer2_bn": 4.12,
+            "national_40wk_rent_wk_gbp": 127.5,
+            "london_40wk_rent_wk_gbp": 172.5
+          }
+        },
+        {
+          "step": 3,
+          "label": "Causal Bridge — Reinvested Headroom",
+          "colour": "#F46A25",
+          "metrics_exact": {
+            "pocket1_rab_saving_bn": 2.45
+          }
+        },
+        {
+          "step": 4,
+          "label": "Pocket 2 — Choice B University Solvency",
+          "colour": "#801650",
+          "metrics_exact": {
+            "direct_uni_grants_bn": 2.77,
+            "final_mean_debt_gbp": 37932,
+            "nursing_fee_gbp": 4500,
+            "allied_health_fee_gbp": 5500
+          }
+        }
+      ]
+    },
+    "figure_1": {
+      "id": "figure_1",
+      "title": "Public student housing cuts graduation debt by £10,900, creating the headroom to fund university solvency while unifying Whitehall's subsidy accounts",
+      "type": "two_panel_bar",
+      "png_path": "outputs/locked_tables/charts/pp2_fig1_waterfall_debt_and_rab.png",
+      "source_tables": [
+        "Table 3"
+      ],
+      "alt_text": "Two-panel bar chart showing mean student debt dropping from £45,200 under Plan 5 to £34,200 with public student housing and settling at £37,900 after university solvency grants, alongside DfE and ONS subsidy rates converging identically to 29% in the final package.",
+      "exact_data": {
+        "labels": [
+          "Layer 0:\nPlan 5",
+          "Layer 1:\nFloating PES",
+          "Layer 2:\nSPTSA Housing",
+          "Layer 3:\nFinal Package",
+          "Memo:\nPlan 2"
+        ],
+        "mean_debt_gbp": [
+          45190,
+          45190,
+          34247,
+          37932,
+          52000
+        ],
+        "dfe_rab_pct": [
+          32.33,
+          31.29,
+          26.76,
+          29.04,
+          38.33
+        ],
+        "ons_d99_pct": [
+          30.3,
+          31.29,
+          26.76,
+          29.04,
+          52.8
+        ],
+        "rab_outlay_bn": [
+          6.57,
+          6.36,
+          4.12,
+          4.96,
+          8.97
+        ],
+        "uni_grants_bn": [
+          0.85,
+          0.85,
+          0.85,
+          2.77,
+          0.85
+        ]
+      },
+      "rounded_display_labels": {
+        "mean_debt": [
+          "£45,200",
+          "£45,200",
+          "£34,200",
+          "£37,900",
+          "£52,000"
+        ],
+        "subsidy_pct": [
+          "32% DfE / 30% ONS",
+          "31% Unified",
+          "27% Unified",
+          "29% Unified",
+          "38% DfE / 53% ONS"
+        ]
+      },
+      "chartjs_panels": {
+        "panel_a": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Layer 0: Plan 5",
+              "Layer 1: Floating PES",
+              "Layer 2: SPTSA Housing",
+              "Layer 3: Final Package",
+              "Memo: Plan 2"
+            ],
+            "datasets": [
+              {
+                "label": "Mean Graduation Debt (£)",
+                "data": [
+                  45190,
+                  45190,
+                  34247,
+                  37932,
+                  52000
+                ],
+                "backgroundColor": [
+                  "#3D3D3D",
+                  "#12436D",
+                  "#28A197",
+                  "#801650",
+                  "#A285D1"
+                ]
+              }
+            ]
+          },
+          "options": {
+            "scales": {
+              "y": {
+                "min": 0,
+                "max": 60000
+              }
+            }
+          }
+        },
+        "panel_b": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Layer 0: Plan 5",
+              "Layer 1: Floating PES",
+              "Layer 2: SPTSA Housing",
+              "Layer 3: Final Package",
+              "Memo: Plan 2"
+            ],
+            "datasets": [
+              {
+                "label": "DfE FReM RAB (%)",
+                "data": [
+                  32.33,
+                  31.29,
+                  26.76,
+                  29.04,
+                  38.33
+                ],
+                "backgroundColor": "#12436D"
+              },
+              {
+                "label": "ONS D.99 Transfer (%)",
+                "data": [
+                  30.3,
+                  31.29,
+                  26.76,
+                  29.04,
+                  52.8
+                ],
+                "backgroundColor": "#28A197"
+              }
+            ]
+          },
+          "options": {
+            "scales": {
+              "y": {
+                "min": 0,
+                "max": 60
+              }
+            }
+          }
+        }
+      }
+    },
+    "figure_2": {
+      "id": "figure_2",
+      "title": "A decoupled 9-year ramp delivers 1.02 million public student beds while shrinking the unplaced queue from 870,000 to zero",
+      "type": "two_panel_stacked_bar_and_area",
+      "png_path": "outputs/locked_tables/charts/pp2_fig2_spts_ramp_and_queue.png",
+      "source_tables": [
+        "Table F0A-2"
+      ],
+      "alt_text": "Two-panel chart showing annual SPTSA bed additions across voluntary hall transfers, Option T3 turnkey buys, and new builds reaching 1.02 million beds by Year 9, alongside the unplaced living-away student queue falling smoothly from 870,000 in Year 1 to zero in Year 9.",
+      "exact_data": {
+        "years": [
+          "Yr 1",
+          "Yr 2",
+          "Yr 3",
+          "Yr 4",
+          "Yr 5",
+          "Yr 6",
+          "Yr 7",
+          "Yr 8",
+          "Yr 9"
+        ],
+        "tier1a_transfers_k": [
+          120,
+          35,
+          13,
+          3,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "tier1b_turnkey_k": [
+          15,
+          15,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tier2_newbuild_k": [
+          15,
+          45,
+          85,
+          115,
+          130,
+          130,
+          120,
+          95,
+          65
+        ],
+        "cumulative_active_k": [
+          150,
+          245,
+          353,
+          471,
+          603,
+          735,
+          857,
+          954,
+          1020
+        ],
+        "unplaced_queue_k": [
+          870,
+          775,
+          667,
+          549,
+          417,
+          285,
+          163,
+          66,
+          0
+        ],
+        "total_unplaced_student_years_k": 3792
+      },
+      "rounded_display_labels": {
+        "cumulative_milestones": [
+          "150k (Yr 1)",
+          "603k (Yr 5)",
+          "1.02m (Yr 9)"
+        ],
+        "queue_milestones": [
+          "870k (Yr 1)",
+          "667k (Yr 3)",
+          "417k (Yr 5)",
+          "163k (Yr 7)",
+          "0 (Yr 9 Sunset)"
+        ]
+      },
+      "chartjs_panels": {
+        "panel_a": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Yr 1",
+              "Yr 2",
+              "Yr 3",
+              "Yr 4",
+              "Yr 5",
+              "Yr 6",
+              "Yr 7",
+              "Yr 8",
+              "Yr 9"
+            ],
+            "datasets": [
+              {
+                "label": "Tier 1A Transfers (000s)",
+                "data": [
+                  120,
+                  35,
+                  13,
+                  3,
+                  2,
+                  2,
+                  2,
+                  2,
+                  1
+                ],
+                "backgroundColor": "#12436D"
+              },
+              {
+                "label": "Tier 1B T3 Turnkey (000s)",
+                "data": [
+                  15,
+                  15,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "backgroundColor": "#F46A25"
+              },
+              {
+                "label": "Tier 2 New Build (000s)",
+                "data": [
+                  15,
+                  45,
+                  85,
+                  115,
+                  130,
+                  130,
+                  120,
+                  95,
+                  65
+                ],
+                "backgroundColor": "#28A197"
+              }
+            ]
+          },
+          "options": {
+            "scales": {
+              "x": {
+                "stacked": true
+              },
+              "y": {
+                "stacked": true,
+                "min": 0,
+                "max": 180
+              }
+            }
+          }
+        },
+        "panel_b": {
+          "type": "line",
+          "data": {
+            "labels": [
+              "Yr 1",
+              "Yr 2",
+              "Yr 3",
+              "Yr 4",
+              "Yr 5",
+              "Yr 6",
+              "Yr 7",
+              "Yr 8",
+              "Yr 9"
+            ],
+            "datasets": [
+              {
+                "label": "Unplaced Living-Away Queue (000s)",
+                "data": [
+                  870,
+                  775,
+                  667,
+                  549,
+                  417,
+                  285,
+                  163,
+                  66,
+                  0
+                ],
+                "borderColor": "#801650",
+                "backgroundColor": "#F9EDF3",
+                "fill": true
+              }
+            ]
+          },
+          "options": {
+            "scales": {
+              "y": {
+                "min": 0,
+                "max": 1000
+              }
+            }
+          }
+        }
+      }
+    },
+    "figure_3": {
+      "id": "figure_3",
+      "title": "Choice B funds 100% of audited teaching costs across all 14 subjects while targeting £2.8 billion in grants to Clinical and STEM pipelines",
+      "type": "horizontal_stacked_bar",
+      "png_path": "outputs/locked_tables/charts/pp2_fig3_choice_b_net_trac.png",
+      "source_tables": [
+        "Table 3B"
+      ],
+      "alt_text": "Horizontal stacked bar chart showing how graduate tuition fees and direct university teaching grants combine to cover 100% of audited Net TRAC costs across all 14 subject groups, from £21,300 in Medicine down to £10,100 in Law.",
+      "exact_data": {
+        "subjects": [
+          {
+            "label": "Medicine and Dentistry",
+            "fee": 13750,
+            "grant": 7535,
+            "trac": 21285
+          },
+          {
+            "label": "Engineering (3-Yr and 4-Yr)",
+            "fee": 12000,
+            "grant": 3440,
+            "trac": 15440
+          },
+          {
+            "label": "Sciences (3-Yr and 4-Yr)",
+            "fee": 11800,
+            "grant": 2950,
+            "trac": 14750
+          },
+          {
+            "label": "Creative Arts",
+            "fee": 14485,
+            "grant": 0,
+            "trac": 14485
+          },
+          {
+            "label": "Allied Health",
+            "fee": 5500,
+            "grant": 8185,
+            "trac": 13685
+          },
+          {
+            "label": "Nursing and Midwifery",
+            "fee": 4500,
+            "grant": 8970,
+            "trac": 13470
+          },
+          {
+            "label": "Humanities",
+            "fee": 12250,
+            "grant": 0,
+            "trac": 12250
+          },
+          {
+            "label": "Computing",
+            "fee": 11200,
+            "grant": 780,
+            "trac": 11980
+          },
+          {
+            "label": "Business",
+            "fee": 11770,
+            "grant": 0,
+            "trac": 11770
+          },
+          {
+            "label": "Economics",
+            "fee": 11555,
+            "grant": 0,
+            "trac": 11555
+          },
+          {
+            "label": "Law",
+            "fee": 10090,
+            "grant": 0,
+            "trac": 10090
+          }
+        ]
+      },
+      "rounded_display_labels": [
+        {
+          "label": "Medicine and Dentistry",
+          "fee_disp": "£13,800",
+          "grant_disp": "£7,500",
+          "trac_disp": "£21,300"
+        },
+        {
+          "label": "Engineering (3-Yr and 4-Yr)",
+          "fee_disp": "£12,000",
+          "grant_disp": "£3,400",
+          "trac_disp": "£15,400"
+        },
+        {
+          "label": "Sciences (3-Yr and 4-Yr)",
+          "fee_disp": "£11,800",
+          "grant_disp": "£3,000",
+          "trac_disp": "£14,800"
+        },
+        {
+          "label": "Creative Arts",
+          "fee_disp": "£14,500",
+          "grant_disp": "£0",
+          "trac_disp": "£14,500"
+        },
+        {
+          "label": "Allied Health",
+          "fee_disp": "£5,500",
+          "grant_disp": "£8,200",
+          "trac_disp": "£13,700"
+        },
+        {
+          "label": "Nursing and Midwifery",
+          "fee_disp": "£4,500",
+          "grant_disp": "£9,000",
+          "trac_disp": "£13,500"
+        },
+        {
+          "label": "Humanities",
+          "fee_disp": "£12,300",
+          "grant_disp": "£0",
+          "trac_disp": "£12,300"
+        },
+        {
+          "label": "Computing",
+          "fee_disp": "£11,200",
+          "grant_disp": "£800",
+          "trac_disp": "£12,000"
+        },
+        {
+          "label": "Business",
+          "fee_disp": "£11,800",
+          "grant_disp": "£0",
+          "trac_disp": "£11,800"
+        },
+        {
+          "label": "Economics",
+          "fee_disp": "£11,600",
+          "grant_disp": "£0",
+          "trac_disp": "£11,600"
+        },
+        {
+          "label": "Law",
+          "fee_disp": "£10,100",
+          "grant_disp": "£0",
+          "trac_disp": "£10,100"
+        }
+      ],
+      "chartjs_panels": {
+        "main": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Medicine and Dentistry",
+              "Engineering (3-Yr and 4-Yr)",
+              "Sciences (3-Yr and 4-Yr)",
+              "Creative Arts",
+              "Allied Health",
+              "Nursing and Midwifery",
+              "Humanities",
+              "Computing",
+              "Business",
+              "Economics",
+              "Law"
+            ],
+            "datasets": [
+              {
+                "label": "Graduate Tuition Fee (£/yr)",
+                "data": [
+                  13750,
+                  12000,
+                  11800,
+                  14485,
+                  5500,
+                  4500,
+                  12250,
+                  11200,
+                  11770,
+                  11555,
+                  10090
+                ],
+                "backgroundColor": "#12436D"
+              },
+              {
+                "label": "Direct University Teaching Grant (£/yr)",
+                "data": [
+                  7535,
+                  3440,
+                  2950,
+                  0,
+                  8185,
+                  8970,
+                  0,
+                  780,
+                  0,
+                  0,
+                  0
+                ],
+                "backgroundColor": "#28A197"
+              }
+            ]
+          },
+          "options": {
+            "indexAxis": "y",
+            "scales": {
+              "x": {
+                "stacked": true,
+                "min": 0,
+                "max": 24000
+              },
+              "y": {
+                "stacked": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "figure_4": {
+      "id": "figure_4",
+      "title": "Middle-income graduates see the sharpest loan relief, clearing their smaller debt years earlier while lower earners stay fully protected",
+      "type": "grouped_vertical_bar",
+      "png_path": "outputs/locked_tables/charts/pp2_fig4_decile_rab_incidence.png",
+      "source_tables": [
+        "Table 3A"
+      ],
+      "alt_text": "Grouped bar chart across ten lifetime earnings deciles showing Layer 3 reform reducing RAB sharply for middle earners in Deciles 4 to 6 while preserving 92% downside protection for Decile 1.",
+      "exact_data": {
+        "deciles": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "D10"
+        ],
+        "plan5_rab_pct": [
+          93.2,
+          78.7,
+          59.8,
+          58.1,
+          23.0,
+          6.6,
+          3.6,
+          2.5,
+          1.5,
+          0.2
+        ],
+        "layer3_rab_pct": [
+          92.0,
+          74.7,
+          54.6,
+          52.1,
+          14.3,
+          1.9,
+          0.6,
+          0.5,
+          0.5,
+          0.3
+        ]
+      },
+      "rounded_display_labels": {
+        "plan5_rab_pct": [
+          "93%",
+          "79%",
+          "60%",
+          "58%",
+          "23%",
+          "7%",
+          "4%",
+          "3%",
+          "2%",
+          "0%"
+        ],
+        "layer3_rab_pct": [
+          "92%",
+          "75%",
+          "55%",
+          "52%",
+          "14%",
+          "2%",
+          "1%",
+          "1%",
+          "1%",
+          "0%"
+        ]
+      },
+      "chartjs_panels": {
+        "main": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Decile 1",
+              "Decile 2",
+              "Decile 3",
+              "Decile 4",
+              "Decile 5",
+              "Decile 6",
+              "Decile 7",
+              "Decile 8",
+              "Decile 9",
+              "Decile 10"
+            ],
+            "datasets": [
+              {
+                "label": "Plan 5 Baseline RAB (%)",
+                "data": [
+                  93.2,
+                  78.7,
+                  59.8,
+                  58.1,
+                  23.0,
+                  6.6,
+                  3.6,
+                  2.5,
+                  1.5,
+                  0.2
+                ],
+                "backgroundColor": "#3D3D3D"
+              },
+              {
+                "label": "Layer 3 REF-FREM-40 Lead RAB (%)",
+                "data": [
+                  92.0,
+                  74.7,
+                  54.6,
+                  52.1,
+                  14.3,
+                  1.9,
+                  0.6,
+                  0.5,
+                  0.5,
+                  0.3
+                ],
+                "backgroundColor": "#12436D"
+              }
+            ]
+          },
+          "options": {
+            "scales": {
+              "y": {
+                "min": 0,
+                "max": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    "figure_5": {
+      "id": "figure_5",
+      "title": "Public student housing debt extinguishes to £0 by Year 50 while Portfolios A+ and B deliver Year 5 current-budget surpluses after UK Barnett",
+      "type": "two_panel_line_and_bar",
+      "png_path": "outputs/locked_tables/charts/pp2_fig5_debt_and_fiscal.png",
+      "source_tables": [
+        "Table 4",
+        "Table 1A"
+      ],
+      "alt_text": "Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, alongside Year 5 consolidated current-budget surpluses of £2.3 billion under Portfolio A+ and £1.2 billion under Portfolio B.",
+      "exact_data": {
+        "years": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          50
+        ],
+        "pwlb_debt_bn": [
+          3.0,
+          41.9,
+          75.2,
+          68.0,
+          60.0,
+          50.8,
+          0.0
+        ],
+        "portfolio_labels": [
+          "Portfolio A+\n(UK Lead, £30.7bn)",
+          "Portfolio B\n(Co-Lead, £29.6bn)",
+          "Portfolio A\n(England-Only, £27.5bn)"
+        ],
+        "yr5_pscbd_incl_barnett_exact_bn": [
+          -2.26,
+          -1.16,
+          1.14
+        ],
+        "yr5_pscbd_incl_barnett_table1a_bn": [
+          -2.3,
+          -1.2,
+          1.1
+        ]
+      },
+      "rounded_display_labels": {
+        "pwlb_debt_milestones": [
+          "£3bn (Yr 1)",
+          "£42bn (Yr 5)",
+          "£75bn peak (Yr 10)",
+          "£51bn (Yr 25)",
+          "£0 (Yr 50)"
+        ],
+        "yr5_pscbd_labels": [
+          "£2.3bn surplus",
+          "£1.2bn surplus",
+          "£1.1bn gap"
+        ]
+      },
+      "chartjs_panels": {
+        "panel_a": {
+          "type": "line",
+          "data": {
+            "labels": [
+              "Year 1",
+              "Year 5",
+              "Year 10",
+              "Year 15",
+              "Year 20",
+              "Year 25",
+              "Year 50"
+            ],
+            "datasets": [
+              {
+                "label": "SPTSA Closing PWLB Debt (£bn)",
+                "data": [
+                  3.0,
+                  41.9,
+                  75.2,
+                  68.0,
+                  60.0,
+                  50.8,
+                  0.0
+                ],
+                "borderColor": "#12436D",
+                "backgroundColor": "#EDF4FA",
+                "fill": true
+              }
+            ]
+          },
+          "options": {
+            "scales": {
+              "y": {
+                "min": 0,
+                "max": 85
+              }
+            }
+          }
+        },
+        "panel_b": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Portfolio A+ (UK Lead, £30.7bn)",
+              "Portfolio B (Co-Lead, £29.6bn)",
+              "Portfolio A (England-Only, £27.5bn)"
+            ],
+            "datasets": [
+              {
+                "label": "Year 5 Consolidated Post-Tax PSCBD incl. Barnett (£bn)",
+                "data": [
+                  -2.26,
+                  -1.16,
+                  1.14
+                ],
+                "backgroundColor": [
+                  "#28A197",
+                  "#12436D",
+                  "#F46A25"
+                ]
+              }
+            ]
+          },
+          "options": {
+            "scales": {
+              "y": {
+                "min": -3.0,
+                "max": 2.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
