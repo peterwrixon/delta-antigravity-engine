@@ -326,6 +326,7 @@ UNIFIED_14_SUBJECTS: Tuple[Dict[str, Any], ...] = (
 # Verified accommodation, commuter deduplication (Option A) & take-up parameters
 LIVING_AWAY_SHARE: float = 0.68
 LIVING_HOME_SHARE: float = 0.32
+CLINICAL_52WK_SUBJECT_CODES: Tuple[str, ...] = ("1", "11", "12")  # Medicine & Dentistry, Nursing & Midwifery, Allied Health (52-wk clinical placements)
 PBSA_LIVING_AWAY_NON_TUITION_ANNUAL_GBP: float = 5_391.60  # Blended 40-wk SPTSA rent (83.8% £5,100 + 16.2% £6,900; £0 equipment)
 LEGACY_COMMUTER_COMBINED_ANNUAL_GBP: float = 1_685.00      # v0.4.0 legacy commuter transport + embedded equipment bundle
 COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP: float = 1_080.00       # v0.4.1 Option A pure commuter transport (matches RP-1 Comp 4 urban pass; £605/yr equipment migrated to Rail 2)
@@ -960,6 +961,7 @@ class StudentFinanceResult:
     deciles_df: pd.DataFrame            # Table 3A: Lifetime Earnings Deciles 1-10 (NO Probate)
     subjects_14_df: pd.DataFrame        # Table 3B: Unified 14-Subject LEO & Net TRAC Matrix
     sensitivities_3c_df: pd.DataFrame   # Table 3C: Explored Alternatives & Sensitivities
+    course_funding_3d_df: pd.DataFrame  # Table 3D: Per-Course-Completion-Head Lifetime Funding Decomposition (Layer 3 Choice B)
     subject_reconciliation: Dict[str, float]
     grat_incidence_summary: Dict[str, float]
     utilities_and_grants: Dict[str, float]
@@ -1738,6 +1740,69 @@ def run_student_finance_engine(
     incremental_uni_grants_bn = choice_b_uni_grants_bn - status_quo_spg_bn
 
     util_grants = compute_student_utilities_and_grants(cfg, pbsa_beds_active=pbsa_beds_active)
+    util_grants_steady = compute_student_utilities_and_grants(cfg, pbsa_beds_active=1_020_000.0)
+
+    # --- 10B. Table 3D: Per-Course-Completion-Head Lifetime Funding Decomposition (Layer 3 Choice B) ---
+    # Exact 68/32 steady-state SPTSA/Parental tenure mix and 40-week vs 52-week clinical lease rules
+    # (Medicine & Dentistry, Nursing & Midwifery, Allied Health Professions receive 52/40 clinical duration).
+    # Cohort-weighted mean annual living grant conserves `per_student_living_grant` identically.
+    food_care_40wk = float(sf_levers["living_grant_food_care_gbp_yr"])
+    clothing_yr = float(sf_levers["living_grant_clothing_gbp_yr"])
+    targeted_avg_yr = float(sf_levers["living_grant_targeted_clinical_gbp_yr"])
+    starter_pack_gbp = float(util_grants_steady["rail1_starter_pack_voucher_gbp"])
+
+    blended_util_40wk = (
+        LIVING_AWAY_SHARE * float(util_grants_steady["t3_pbsa_utility_gbp"])
+        + LIVING_HOME_SHARE * float(util_grants_steady["t2_parental_utility_gbp"])
+    )
+    clinical_cohort_share = sum(
+        float(s["share"]) for s in UNIFIED_14_SUBJECTS if str(s["code"]) in CLINICAL_52WK_SUBJECT_CODES
+    )
+    clinical_extra_food_care = food_care_40wk * (12.0 / 40.0)  # 52-wk vs 40-wk clinical placement uplift
+    universal_targeted_yr = max(0.0, targeted_avg_yr - clinical_cohort_share * clinical_extra_food_care)
+
+    t3d_rows: List[Dict[str, Any]] = []
+    for _, row_s in subjects_14_df.iterrows():
+        code_s = str(row_s["code"])
+        is_clin_52wk = code_s in CLINICAL_52WK_SUBJECT_CODES
+        dur_s = float(row_s["study_yrs"])
+        lease_weeks = 52 if is_clin_52wk else 40
+
+        ann_living_s = food_care_40wk * (52.0 / 40.0 if is_clin_52wk else 1.0) + clothing_yr + universal_targeted_yr
+        ann_util_s = blended_util_40wk * (52.0 / 40.0 if is_clin_52wk else 1.0)
+
+        uni_grant_course = float(row_s["choice_b_uni_grant_gbp"]) * dur_s
+        living_util_course = (ann_living_s + ann_util_s) * dur_s
+        non_repay_grants = uni_grant_course + living_util_course + starter_pack_gbp
+
+        mean_debt_s = float(row_s["blended_mean_debt_gbp"])
+        rab_frac_s = float(row_s["rab_pes_frem"])
+        loan_writeoff_rab_gbp = mean_debt_s * rab_frac_s
+        expected_repaid_gbp = mean_debt_s * (1.0 - rab_frac_s)
+        total_funding_gbp = non_repay_grants + loan_writeoff_rab_gbp + expected_repaid_gbp
+
+        t3d_rows.append(
+            {
+                "code": code_s,
+                "subject_group": str(row_s["subject_group"]),
+                "funding_tier": str(row_s["funding_tier"]),
+                "study_yrs": dur_s,
+                "lease_weeks": lease_weeks,
+                "direct_uni_grant_course_gbp": uni_grant_course,
+                "living_and_utility_course_gbp": living_util_course,
+                "starter_pack_gbp": starter_pack_gbp,
+                "Non_Repayable_Grants_GBP": non_repay_grants,
+                "blended_mean_debt_gbp": mean_debt_s,
+                "rab_pes_frem_pct": rab_frac_s * 100.0,
+                "Loan_WriteOff_RAB_Subsidy_GBP": loan_writeoff_rab_gbp,
+                "Expected_Student_Repaid_GBP": expected_repaid_gbp,
+                "Total_Course_Funding_GBP": total_funding_gbp,
+                "grants_share_pct": 100.0 * non_repay_grants / max(1e-9, total_funding_gbp),
+                "rab_share_pct": 100.0 * loan_writeoff_rab_gbp / max(1e-9, total_funding_gbp),
+                "repaid_share_pct": 100.0 * expected_repaid_gbp / max(1e-9, total_funding_gbp),
+            }
+        )
+    course_funding_3d_df = pd.DataFrame(t3d_rows)
     pscbd_grants_utilities_bn = (
         util_grants["net_living_grant_marginal_bn"]
         + util_grants["total_utility_grant_bn"]
@@ -1803,6 +1868,7 @@ def run_student_finance_engine(
         deciles_df=deciles_df,
         subjects_14_df=subjects_14_df,
         sensitivities_3c_df=sensitivities_3c_df,
+        course_funding_3d_df=course_funding_3d_df,
         subject_reconciliation=subject_reconciliation,
         grat_incidence_summary=grat_summary,
         utilities_and_grants=util_grants,

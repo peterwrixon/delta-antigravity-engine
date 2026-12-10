@@ -1,6 +1,6 @@
 # Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v0.4.1)
 
-## PROSE AND TABLE DRAFTING CONTRACT (Auto-Generated from `config/presentation_standards.yaml` v1.2)
+## PROSE AND TABLE DRAFTING CONTRACT (Auto-Generated from `config/presentation_standards.yaml` v1.3)
 
 > **Mandatory Drafting and Verification Rules for All Downstream Research Papers (RP) and Policy Papers (PP):**
 > 1. **Fiscal Table Sign Convention (`borrowing_impact`):** Positive (`+`) increases public sector borrowing or debt; negative (`-`) reduces borrowing or debt (surplus or saving). Every borrowing-impact table (`F1`, `F2`) carries an explicit bold **Sign convention** banner. Units (£ billion, constant 2026 prices) appear once in titles or column headers, never repeated inside numeric cells.
@@ -290,6 +290,27 @@
 | GraT/Non-GraT Tax-Mix Sensitivity — High Non-GraT (51.2% Non-GraT / 48.8% GraT) | 38,925 | 29.50 | 5.17 | 2.77 | 7.94 | 0.00 | 4.06 | 111 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.94bn) |
 
 *Upper-Bound Health Co-Investment Memo:* REF-FREM-SPA saves **£0.59bn/cohort** vs REF-FREM-40 (earmarked for ages 60+ preventative NHS/occupational health).
+
+### Table 3D: Per-Course-Completion-Head Lifetime Funding Decomposition Under Layer 3 (REF-FREM-40, Choice B, Constant 2026 Prices)
+
+| Subject Group | Study Years | Lease Weeks | Direct Uni Grant (£) | Living, Utility and Starter Pack (£) | Non-Repayable Grants Total (£) | Loan Write-Off RAB Subsidy (£) | Expected Student Repaid (£) | Total Course Funding (£) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1. Medicine and Dentistry | 5.0 | 52 | 37,675 | 26,878 | 64,553 | 13,913 | 58,242 | 136,708 |
+| 2B. Engineering and Tech — 4-Yr MEng | 4.0 | 40 | 13,760 | 17,518 | 31,278 | 9,145 | 42,555 | 82,978 |
+| 4B. Phys., Math and Nat. Sci. — 4-Yr Int. Master's | 4.0 | 40 | 11,800 | 17,518 | 29,318 | 9,133 | 42,569 | 81,020 |
+| 11. Nursing and Midwifery | 3.0 | 52 | 26,910 | 16,267 | 43,177 | 4,720 | 16,787 | 64,684 |
+| 12. Allied Health Professions (ex-Nursing) | 3.0 | 52 | 24,555 | 16,267 | 40,822 | 5,350 | 18,379 | 64,551 |
+| 2A. Engineering and Tech — 3-Yr BEng or BSc | 3.0 | 40 | 10,320 | 13,226 | 23,546 | 7,072 | 31,939 | 62,556 |
+| 4A. Sciences and Biosciences — 3-Yr BSc | 3.0 | 40 | 8,850 | 13,226 | 22,076 | 8,951 | 29,615 | 60,642 |
+| 10. Creative Arts, Design and Perf. Arts | 3.0 | 40 | 0 | 13,226 | 13,226 | 23,481 | 21,462 | 58,168 |
+| 9. Humanities, History and Languages | 3.1 | 40 | 0 | 13,655 | 13,655 | 12,824 | 28,239 | 54,719 |
+| 3. Computing | 3.1 | 40 | 2,418 | 13,655 | 16,073 | 10,003 | 28,544 | 54,621 |
+| 6. Business and Management | 3.0 | 40 | 0 | 13,226 | 13,226 | 10,810 | 27,782 | 51,817 |
+| 8. Social Sciences and Psychology | 3.0 | 40 | 0 | 13,226 | 13,226 | 13,508 | 24,822 | 51,556 |
+| 5. Economics (Standalone) | 3.0 | 40 | 0 | 13,226 | 13,226 | 4,611 | 33,713 | 51,550 |
+| 7. Law | 3.0 | 40 | 0 | 13,226 | 13,226 | 8,484 | 26,135 | 47,845 |
+
+*Source: Project DELTA Fiscal Model v0.4.1 (`student_finance.py`). Per course completer across all 14 subject groups, sorted descending by Total Course Funding. Non-Repayable Grants combine Choice B Direct University Teaching Grants over full course length, steady-state 68-32 SPTSA/parental living and 19°C utility grants (52-week clinical placement leases for Medicine, Nursing, and Allied Health; 40-week leases otherwise), and the universal £350 Rail 1 Starter Pack voucher. Loan Write-Off RAB Subsidy plus Expected Student Repaid equals Blended Mean Debt exactly within £1 across all 14 subject groups (cohort mean under 9% income-contingent repayment; individual outcomes vary around the mean).*
 
 ## 4. RP-2 SPTSA 50-Year Split-Spec S.11001 Capital and Declining-Debt Milestones
 

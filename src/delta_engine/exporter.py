@@ -812,6 +812,52 @@ def _render_markdown_report(
     )
     sections.append("")
 
+    t3d_sorted = sf.course_funding_3d_df.sort_values("Total_Course_Funding_GBP", ascending=False)
+    t3d_rows = [
+        [
+            str(r["subject_group"]).replace(" & ", " and ").replace("/", " or "),
+            f"{float(r['study_yrs']):.1f}",
+            f"{int(r['lease_weeks'])}",
+            format_int_cell(float(r["direct_uni_grant_course_gbp"])),
+            format_int_cell(float(r["living_and_utility_course_gbp"]) + float(r["starter_pack_gbp"])),
+            format_int_cell(float(r["Non_Repayable_Grants_GBP"])),
+            format_int_cell(float(r["Loan_WriteOff_RAB_Subsidy_GBP"])),
+            format_int_cell(float(r["Expected_Student_Repaid_GBP"])),
+            format_int_cell(float(r["Total_Course_Funding_GBP"])),
+        ]
+        for _, r in t3d_sorted.iterrows()
+    ]
+    sections.append(
+        render_markdown_table(
+            headers=[
+                "Subject Group",
+                "Study Years",
+                "Lease Weeks",
+                "Direct Uni Grant (£)",
+                "Living, Utility and Starter Pack (£)",
+                "Non-Repayable Grants Total (£)",
+                "Loan Write-Off RAB Subsidy (£)",
+                "Expected Student Repaid (£)",
+                "Total Course Funding (£)",
+            ],
+            rows=t3d_rows,
+            numeric_cols=(1, 2, 3, 4, 5, 6, 7, 8),
+            is_impact_table=False,
+            title="### Table 3D: Per-Course-Completion-Head Lifetime Funding Decomposition Under Layer 3 (REF-FREM-40, Choice B, Constant 2026 Prices)",
+            footnote=(
+                "*Source: Project DELTA Fiscal Model v"
+                + __version__
+                + " (`student_finance.py`). Per course completer across all 14 subject groups, sorted descending by Total Course Funding. "
+                "Non-Repayable Grants combine Choice B Direct University Teaching Grants over full course length, steady-state 68-32 SPTSA/parental "
+                "living and 19°C utility grants (52-week clinical placement leases for Medicine, Nursing, and Allied Health; 40-week leases otherwise), "
+                "and the universal £350 Rail 1 Starter Pack voucher. Loan Write-Off RAB Subsidy plus Expected Student Repaid equals Blended Mean Debt "
+                "exactly within £1 across all 14 subject groups (cohort mean under 9% income-contingent repayment; individual outcomes vary around the mean).*"
+            ),
+            standards=std,
+        )
+    )
+    sections.append("")
+
     # ==========================================================================
     # TABLE 4 & TABLE 4A: SPTSA 50-YEAR MILESTONES & NON-CPO PATHWAY SENSITIVITY
     # ==========================================================================
@@ -1010,6 +1056,7 @@ def export_locked_outputs(
         "student_finance_deciles.csv": res.student_finance.deciles_df,
         "student_finance_subjects_14.csv": res.student_finance.subjects_14_df,
         "student_finance_sensitivities_3c.csv": res.student_finance.sensitivities_3c_df,
+        "student_finance_course_funding_3d.csv": res.student_finance.course_funding_3d_df,
         "pbsa_50yr_schedule.csv": res.pbsa.schedule_50yr_df,
         "pbsa_no_lura_pathways_4a.csv": res.pbsa.pathway_sensitivity_df,
         "mortgage_arrears_10yr_stacked.csv": res.mortgage.stacked_10yr_df,

@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
 CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 A4_CHARTS_DIR = CHARTS_DIR / "a4_print"
+POLICY_BRIEF_CSS_PATH = ROOT / "templates" / "policy_brief.css"
 CHROME_BIN = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 BRIEF_SPECS: List[Tuple[str, str, str]] = [
@@ -54,6 +55,7 @@ A4_CHART_OVERRIDES: Dict[str, str] = {
     "pp2_fig2_spts_ramp_and_queue.png": "a4_pp2_fig2_spts_ramp_and_queue.png",
     "pp2_fig3_choice_b_net_trac.png": "a4_pp2_fig3_choice_b_net_trac.png",
     "pp2_fig5_debt_and_fiscal.png": "a4_pp2_fig5_debt_and_fiscal.png",
+    "pb2_fig_course_funding_split.png": "a4_pb2_fig_course_funding_split.png",
 }
 
 
@@ -93,8 +95,7 @@ def markdown_to_html_body(md_path: Path, chart_mode: str = "a4") -> str:
     out: List[str] = []
     i = 0
     n = len(lines)
-    seen_first_hr = False
-    seen_spine_end = False
+    seen_spine_heading = False
 
     while i < n:
         line = lines[i]
@@ -104,16 +105,12 @@ def markdown_to_html_body(md_path: Path, chart_mode: str = "a4") -> str:
             i += 1
             continue
 
-        # Horizontal rule
+        # Horizontal rule: before spine heading = decorative rule; after spine heading = explicit page break (<hr />)
         if stripped == "---":
-            if not seen_first_hr:
-                seen_first_hr = True
-                out.append('<hr class="header-rule" />')
-            elif not seen_spine_end:
-                seen_spine_end = True
-                out.append('<div class="page-break"></div>')
+            if not seen_spine_heading:
+                out.append('<div class="header-rule"></div>')
             else:
-                out.append('<hr class="section-rule" />')
+                out.append("<hr />")
             i += 1
             continue
 
@@ -125,8 +122,11 @@ def markdown_to_html_body(md_path: Path, chart_mode: str = "a4") -> str:
             if level == 1:
                 out.append(f'<h1 class="doc-title">{title_html}</h1>')
             elif level == 2:
-                cls = "spine-heading" if "Page 1 Shared Spine" in stripped else "sec-heading"
-                out.append(f'<h2 class="{cls}">{title_html}</h2>')
+                if "Page 1 Shared Spine" in stripped:
+                    seen_spine_heading = True
+                    out.append(f'<h2 class="spine-heading">{title_html}</h2>')
+                else:
+                    out.append(f'<h2 class="sec-heading">{title_html}</h2>')
             else:
                 out.append(f'<h3 class="sub-heading">{title_html}</h3>')
             i += 1
@@ -269,8 +269,7 @@ def markdown_to_html_body(md_path: Path, chart_mode: str = "a4") -> str:
             i += 1
 
         # Handle metadata block immediately after H1
-        joined_raw = "\n".join(para_lines)
-        if not seen_first_hr and para_lines[0].strip().startswith("**Functional Brief"):
+        if not seen_spine_heading and para_lines[0].strip().startswith("**Functional Brief"):
             meta_html = "<br />".join(_inline_md(pl.strip()) for pl in para_lines)
             out.append(f'<p class="meta-block">{meta_html}</p>')
         elif len(para_lines) == 1 and para_lines[0].strip().startswith("*Transparency Routing:") and para_lines[0].strip().endswith("*"):
@@ -286,267 +285,48 @@ def markdown_to_html_body(md_path: Path, chart_mode: str = "a4") -> str:
     return "\n".join(out)
 
 
-def build_html_document(title: str, footer_label: str, body_html: str) -> str:
-    """Wrap HTML body in publication-grade A4 CSS Paged Media template."""
-    css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+def load_policy_brief_css(footer_label: str, *, for_chrome: bool = False) -> str:
+    """Load canonical UK Parliament / GOV.UK 10.5pt stylesheet from `templates/policy_brief.css`."""
+    css_text = POLICY_BRIEF_CSS_PATH.read_text(encoding="utf-8")
+    if for_chrome:
+        css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+        css_text = css_text.replace("content: string(doc-footer);", f'content: "{css_footer}";')
+    return css_text
+
+
+def build_html_document(title: str, footer_label: str, body_html: str, *, for_chrome: bool = False) -> str:
+    """Wrap HTML body in publication-grade A4 CSS Paged Media template backed by `templates/policy_brief.css`."""
+    css_text = load_policy_brief_css(footer_label, for_chrome=for_chrome)
+    footer_attr = html.escape(footer_label, quote=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <title>{html.escape(title)}</title>
 <style>
-  @page {{
-    size: A4 portrait;
-    margin: 9.5mm 12mm 11.5mm 12mm;
-    @bottom-left {{
-      content: "{css_footer}";
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 7.2pt;
-      color: #64748B;
-    }}
-    @bottom-right {{
-      content: "Page " counter(page) " of " counter(pages);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 7.2pt;
-      font-weight: 600;
-      color: #475569;
-    }}
-  }}
-
-  * {{
-    box-sizing: border-box;
-  }}
-
-  html, body {{
-    margin: 0;
-    padding: 0;
-    background: #FFFFFF;
-    color: #0F172A;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
-    font-size: 8.2pt;
-    line-height: 1.31;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }}
-
-  .doc-title {{
-    font-size: 14.2pt;
-    line-height: 1.14;
-    font-weight: 800;
-    color: #12436D;
-    margin: 0 0 3px 0;
-    letter-spacing: -0.015em;
-  }}
-
-  .meta-block {{
-    font-size: 7.7pt;
-    line-height: 1.28;
-    color: #334155;
-    margin: 0 0 5px 0;
-  }}
-
-  .header-rule {{
-    border: none;
-    border-top: 1.8pt solid #12436D;
-    margin: 0 0 6px 0;
-  }}
-
-  .section-rule {{
-    border: none;
-    border-top: 0.7pt solid #CBD5E1;
-    margin: 6px 0;
-  }}
-
-  .page-break {{
-    page-break-before: always;
-    break-before: page;
-  }}
-
-  h2.spine-heading, h2.sec-heading {{
-    font-size: 10.8pt;
-    font-weight: 800;
-    color: #12436D;
-    margin: 6px 0 4px 0;
-    padding-bottom: 2px;
-    border-bottom: 1.3pt solid #28A197;
-    page-break-after: avoid;
-    break-after: avoid;
-  }}
-
-  h2.spine-heading {{
-    margin-top: 0;
-  }}
-
-  h3.sub-heading {{
-    font-size: 9.2pt;
-    font-weight: 700;
-    color: #12436D;
-    margin: 4.5px 0 2.5px 0;
-    page-break-after: avoid;
-    break-after: avoid;
-  }}
-
-  p {{
-    margin: 0 0 4px 0;
-    text-align: left;
-  }}
-
-  ul, ol {{
-    margin: 0 0 4.5px 0;
-    padding-left: 14px;
-  }}
-
-  li {{
-    margin: 0 0 2.2px 0;
-  }}
-
-  .commission-notice {{
-    margin: 3px 0 5px 0;
-    padding: 4.5px 8px;
-    background: #F1F5F9;
-    border-left: 2.8pt solid #12436D;
-    font-size: 7.35pt;
-    line-height: 1.27;
-    color: #1E293B;
-    break-inside: avoid;
-  }}
-
-  .redlines-box {{
-    margin: 4px 0 4px 0;
-    padding: 4.5px 8px;
-    background: #FEF2EB;
-    border-left: 2.8pt solid #F46A25;
-    font-size: 7.8pt;
-    line-height: 1.29;
-    color: #1E293B;
-    break-inside: avoid;
-  }}
-
-  .routing-note {{
-    font-size: 7.25pt;
-    line-height: 1.26;
-    font-style: italic;
-    color: #475569;
-    margin: 3px 0 0 0;
-    padding-top: 3.5px;
-    border-top: 0.6pt solid #CBD5E1;
-  }}
-
-  .sign-banner {{
-    font-size: 7.6pt;
-    background: #EDF4FA;
-    border-left: 2.5pt solid #12436D;
-    padding: 3.5px 7px;
-    margin: 3px 0 4px 0;
-    color: #0F172A;
-    page-break-after: avoid;
-    break-after: avoid;
-  }}
-
-  .chart-figure {{
-    margin: 5px 0 6px 0;
-    padding: 5px 5px 4px 5px;
-    background: #FFFFFF;
-    border: 0.7pt solid #E2E8F0;
-    border-radius: 3px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }}
-
-  .chart-figure img {{
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 168mm;
-    object-fit: contain;
-    margin: 0 auto;
-  }}
-
-  .chart-figure figcaption {{
-    margin-top: 4px;
-    font-size: 7.4pt;
-    line-height: 1.28;
-    font-style: italic;
-    color: #334155;
-  }}
-
-  .table-wrap {{
-    margin: 4px 0 6px 0;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }}
-
-  table.data-table {{
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 7.7pt;
-    line-height: 1.28;
-  }}
-
-  table.data-table.compact-table {{
-    font-size: 6.9pt;
-    line-height: 1.20;
-  }}
-
-  table.data-table thead th {{
-    background: #12436D;
-    color: #FFFFFF;
-    font-weight: 700;
-    padding: 3.5px 4.5px;
-    border: 0.5pt solid #12436D;
-    vertical-align: bottom;
-  }}
-
-  table.data-table tbody td {{
-    padding: 2.8px 4.5px;
-    border-bottom: 0.5pt solid #CBD5E1;
-    vertical-align: top;
-  }}
-
-  table.data-table.compact-table thead th,
-  table.data-table.compact-table tbody td {{
-    padding: 2.3px 3.5px;
-  }}
-
-  table.data-table tbody tr:nth-child(even) {{
-    background: #F8FAFC;
-  }}
-
-  table.data-table tbody tr.row-of-which td:first-child {{
-    padding-left: 14px;
-    font-style: italic;
-    color: #334155;
-  }}
-
-  table.data-table tbody tr.row-subtotal {{
-    background: #EDF4FA !important;
-    border-top: 1pt solid #12436D;
-    border-bottom: 1pt solid #12436D;
-  }}
-
-  table.data-table tbody tr.row-memo {{
-    background: #FEF2EB !important;
-    font-style: italic;
-  }}
-
-  .align-left {{ text-align: left; }}
-  .align-right {{ text-align: right; font-variant-numeric: tabular-nums; }}
-  .align-center {{ text-align: center; }}
-
-  .table-footnote {{
-    margin: 3.5px 0 0 0;
-    font-size: 6.95pt;
-    line-height: 1.26;
-    font-style: italic;
-    color: #475569;
-  }}
+{css_text}
 </style>
 </head>
 <body>
+<div class="doc-footer-source" data-footer="{footer_attr}"></div>
 {body_html}
 </body>
 </html>
 """
+
+
+def _weasyprint_available() -> bool:
+    try:
+        import weasyprint  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def render_pdf_with_weasyprint(html_content: str, pdf_path: Path) -> None:
+    import weasyprint  # type: ignore
+
+    weasyprint.HTML(string=html_content, base_url=str(ROOT)).write_pdf(str(pdf_path))
 
 
 def render_pdf_with_chrome(html_content: str, pdf_path: Path) -> None:
@@ -573,16 +353,26 @@ def render_pdf_with_chrome(html_content: str, pdf_path: Path) -> None:
             raise RuntimeError(f"Chrome PDF print failed ({res.returncode}): {res.stderr.strip()}")
 
 
-def build_all_pdfs(chart_mode: str = "a4") -> List[Path]:
+def build_all_pdfs(chart_mode: str = "a4", engine: str = "auto") -> List[Path]:
+    use_weasyprint = (engine == "weasyprint") or (engine == "auto" and _weasyprint_available())
+    engine_label = "weasyprint" if use_weasyprint else "chrome"
     outputs: List[Path] = []
     for md_name, pdf_name, footer_label in BRIEF_SPECS:
         md_path = PB2_DIR / md_name
         pdf_path = PB2_DIR / pdf_name
         body_html = markdown_to_html_body(md_path, chart_mode=chart_mode)
-        doc_html = build_html_document(title=footer_label, footer_label=footer_label, body_html=body_html)
-        render_pdf_with_chrome(doc_html, pdf_path)
+        doc_html = build_html_document(
+            title=footer_label,
+            footer_label=footer_label,
+            body_html=body_html,
+            for_chrome=not use_weasyprint,
+        )
+        if use_weasyprint:
+            render_pdf_with_weasyprint(doc_html, pdf_path)
+        else:
+            render_pdf_with_chrome(doc_html, pdf_path)
         outputs.append(pdf_path)
-        print(f"[PDF] {pdf_path.relative_to(ROOT)} ({pdf_path.stat().st_size:,} bytes; mode={chart_mode})")
+        print(f"[PDF] {pdf_path.relative_to(ROOT)} ({pdf_path.stat().st_size:,} bytes; mode={chart_mode}; engine={engine_label})")
     return outputs
 
 
@@ -594,8 +384,14 @@ def main(argv: List[str] | None = None) -> int:
         default="a4",
         help="Use 'web' for existing landscape charts or 'a4' for A4-print-optimised vertical charts (default: a4).",
     )
+    parser.add_argument(
+        "--engine",
+        choices=("auto", "weasyprint", "chrome"),
+        default="auto",
+        help="PDF rendering engine: WeasyPrint when available, falling back to headless Chrome (default: auto).",
+    )
     args = parser.parse_args(argv)
-    build_all_pdfs(chart_mode=args.chart_mode)
+    build_all_pdfs(chart_mode=args.chart_mode, engine=args.engine)
     return 0
 
 

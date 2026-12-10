@@ -1,4 +1,4 @@
-version: "1.2"
+version: "1.3"
 
 fiscal_tables:
   sign_convention: "borrowing_impact"        # + increases deficit/debt; - reduces deficit/debt (surplus/saving)
@@ -77,3 +77,15 @@ charts:
     light_purple: "#A285D1"
   underlying_data_source: "exact_locked_tables"
   display_labels_policy_papers: "rounded_prose_standard_keeping_statutory_anchors_exact"
+
+policy_brief:
+  css_template: "templates/policy_brief.css"
+  target_pages: 4
+  body_font_pt_min: 10.0
+  body_font_pt_target: 10.5
+  table_font_pt_min: 8.0
+  page_1_shared_spine_words: [310, 380]
+  total_words: [1350, 1700]
+  max_charts_per_brief: 2
+  max_charts_pb2c_exception: 3
+  page_vertical_fill_pct: [65, 93]

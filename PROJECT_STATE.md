@@ -1,7 +1,7 @@
 # Project DELTA — Master Project State & Active Order of Play
 
 **Last Updated:** 10 December 2026  
-**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.4.1** | `config/presentation_standards.yaml` **v1.2** | `venv/bin/pytest -q`: **43/43 passing**  
+**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.4.1** | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **44/44 passing**  
 **Single Source of Numeric Truth:** `outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md` (active UK lead `portfolio_a_plus`) and `outputs/portfolio_b/DELTA_v0.4.1_Locked_Tables.md` (co-lead `portfolio_b`). Both files auto-prepend the full **v1.2 PROSE AND TABLE DRAFTING CONTRACT**.
 
 ---
@@ -31,12 +31,12 @@
 
 | Workstream / Deliverable | Status | Notes / Immediate Action |
 |---|---|---|
-| Engine v0.4.1 & Locked Tables | **LOCKED** | `43/43` pytest passing; Rail 1 (`£350` Starter Pack), Option A (`£1,080` commuter transport), and Rail 2 (`£1,000/yr` optional Essentials ICR) locked; `v1.2` Drafting Contract auto-stamped in both `DELTA_v0.4.1_Locked_Tables.md` packs. |
-| Standards & QA Harness (`v1.2`) | **LOCKED** | `presentation_standards.yaml` v1.2, `clean_manuscript_markdown.py` (wired into `compile_manuscripts.py`), `verify_manuscript_polish.py` (extended to `PB-*` briefs & `v0.4.1` tokens), dynamic `chart_generator.py`, updated `AGENTS.md`. |
+| Engine v0.4.1 & Locked Tables | **LOCKED** | `44/44` pytest passing; Rail 1 (`£350` Starter Pack), Option A (`£1,080` commuter transport), Rail 2 (`£1,000/yr` optional Essentials ICR), and **Table 3D** (14-subject per-course-completer lifetime funding decomposition) locked; `v1.3` Drafting Contract auto-stamped in both `DELTA_v0.4.1_Locked_Tables.md` packs. |
+| Standards & QA Harness (`v1.3`) | **LOCKED** | `presentation_standards.yaml` v1.3 (adds `policy_brief` 10.5pt / 4-page profile), `templates/policy_brief.css` (UK Parliament / GOV.UK 10.5pt print CSS), `clean_manuscript_markdown.py`, `verify_manuscript_polish.py` (with `verify_pb_pdf_layout()` gate), dynamic `chart_generator.py` (8 web PNGs + 7 A4 print PNGs incl. `pb2_fig_course_funding_split.png`), updated `AGENTS.md`. |
 | **RP-2** (v0.4.1, 39,025 words) | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; 43/43 pytest & `v0.4.1` Rail 1/Rail 2 synced across all 5 canonical batches; 100% v1.2 compliant). |
 | **PP-2** (v0.4.1, 9,562 words) + 6 Charts | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; Single-H1 verified; all 6 PNG charts & `pp2_charts_spec.json` regenerated from `v0.4.1` locked tables). |
 | **RP-1, RP-3, RP-4** (v0.4.1 Synced) | **LOCKED** | All 3 canonical batch sets synced to `DELTA_v0.4.1_Locked_Tables.md` (`Portfolio A+` `-£2.05bn` UK lead, `Portfolio B` `-£0.95bn` co-lead, `Portfolio A` `+£1.34bn` benchmark, verbatim `Table 1` & `Table 1A`, Rail 1 + Rail 2 + `S.11001` SPTSA), recompiled via `compile_manuscripts.py`, passing `verify_manuscript_polish.py` (0 issues). |
-| **PB-2A, PB-2B, PB-2C** (v0.4.1 Briefs & A4 PDFs) | **LOCKED** | All 3 revised functional briefs (`policy_brief_2a_*`, `policy_brief_2b_*`, `policy_brief_2c_*`) + 4-page A4 portrait PDFs (`PB-2A_*.pdf`, `PB-2B_*.pdf`, `PB-2C_*.pdf`) built via `scripts/build_policy_brief_pdfs.py` with identical Page 1 Shared Spine, 7 landscape web PNGs (`outputs/locked_tables/charts/`) + 6 A4-native vertical/2×2 print PNGs (`outputs/locked_tables/charts/a4_print/`), visually audited across all 12 A4 pages, passing strict `v1.2` PP verification (0 issues; ready to tag `v0.4.1-pillar2-complete`). |
+| **PB-2A, PB-2B, PB-2C** (v0.4.1 Briefs & 4-Page 10.0pt PDFs) | **LOCKED** | All 3 briefs pass `v1.3` Markdown polish (0 issues), embed all updated full-width A4 charts (incl. `pb2a_fig2` £7,500 bar & `pb2_fig_course_funding_split.png`), and render cleanly to **exact 4-page A4 portrait PDFs** via continuous flow (`templates/policy_brief.css`: `10.0pt` Arial body, `8.0–8.2pt` tables, `12mm/13mm/13.5mm/13mm` margins, printed chart labels `~7.5–9.0pt`). All 12/12 pages visually verified with zero overlaps or truncation. |
 | **PP-3 + PB-3**, **PP-1 + PB-1**, **PP-4 + PB-4** | **QUEUED** | Follow proven 2-batch causal PP template (Mechanism-First + 4-Group Walkthrough + 4 Flagship Personas + dual-output Chart.js/300 DPI PNG charts) (Steps 5–7). |
 
 ---

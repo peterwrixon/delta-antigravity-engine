@@ -65,6 +65,7 @@ CHART_FILENAMES: Dict[str, str] = {
     "figure_4": "pp2_fig4_decile_rab_incidence.png",
     "figure_5": "pp2_fig5_debt_and_fiscal.png",
     "pb2a_figure_2": "pb2a_fig2_fairness_and_family_relief.png",
+    "pb2_course_funding_split": "pb2_fig_course_funding_split.png",
 }
 
 A4_CHART_FILENAMES: Dict[str, str] = {
@@ -74,6 +75,7 @@ A4_CHART_FILENAMES: Dict[str, str] = {
     "figure_3": "a4_pp2_fig3_choice_b_net_trac.png",
     "figure_5": "a4_pp2_fig5_debt_and_fiscal.png",
     "pb2a_figure_2": "a4_pb2a_fig2_fairness_and_family_relief.png",
+    "pb2_course_funding_split": "a4_pb2_fig_course_funding_split.png",
 }
 
 
@@ -262,6 +264,47 @@ def load_locked_chart_data(
         "clinical_laundry_annual_saving_gbp": 590,
     }
 
+    # 7. Table 3D — Per-Course-Completion-Head Lifetime Funding Decomposition (14 Subject Groups)
+    _, t3d_rows = _find_table(tables, "### Table 3D:")
+
+    def _clean_t3d_label(raw: str, yrs_str: str) -> str:
+        s = re.sub(r"^\d+[AB]?\.\s*", "", raw).strip()
+        s = s.replace(" and Tech — 4-Yr MEng", " (4-Yr MEng)")
+        s = s.replace(" and Tech — 3-Yr BEng or BSc", " (3-Yr BEng/BSc)")
+        s = s.replace("Phys., Math and Nat. Sci. — 4-Yr Int. Master's", "Phys., Math & Nat. Sci. (4-Yr)")
+        s = s.replace("Sciences and Biosciences — 3-Yr BSc", "Sciences & Biosciences (3-Yr)")
+        s = s.replace("Allied Health Professions (ex-Nursing)", "Allied Health (3-Yr, 52-wk)")
+        s = s.replace("Nursing and Midwifery", "Nursing & Midwifery (3-Yr, 52-wk)")
+        s = s.replace("Medicine and Dentistry", "Medicine & Dentistry (5-Yr, 52-wk)")
+        s = s.replace("Creative Arts, Design and Perf. Arts", "Creative Arts & Design (3-Yr)")
+        s = s.replace("Humanities, History and Languages", "Humanities & Languages (3.1-Yr)")
+        s = s.replace("Social Sciences and Psychology", "Social Sciences & Psych. (3-Yr)")
+        s = s.replace("Business and Management", "Business & Management (3-Yr)")
+        s = s.replace("Economics (Standalone)", "Economics (3-Yr)")
+        if s == "Computing":
+            s = "Computing (3.1-Yr)"
+        elif s == "Law":
+            s = "Law (3-Yr)"
+        return s
+
+    t3d_subjects: List[Dict[str, Any]] = []
+    for r in t3d_rows:
+        t3d_subjects.append(
+            {
+                "raw_label": r[0],
+                "label": _clean_t3d_label(r[0], r[1]),
+                "study_yrs": float(r[1]),
+                "lease_weeks": int(r[2]),
+                "direct_uni_grant_gbp": int(round(_num(r[3]))),
+                "living_utility_starter_gbp": int(round(_num(r[4]))),
+                "non_repayable_grants_gbp": int(round(_num(r[5]))),
+                "loan_writeoff_rab_gbp": int(round(_num(r[6]))),
+                "expected_student_repaid_gbp": int(round(_num(r[7]))),
+                "total_course_funding_gbp": int(round(_num(r[8]))),
+            }
+        )
+    t3d_subjects = sorted(t3d_subjects, key=lambda x: x["total_course_funding_gbp"], reverse=True)
+
     return {
         "source_file": str(md_path.relative_to(ROOT)) if md_path.is_relative_to(ROOT) else str(md_path),
         "engine_version": __version__,
@@ -298,6 +341,9 @@ def load_locked_chart_data(
             "yr5_pscbd_incl_barnett_table1a_bn": fig5_yr5_pscbd_table1a,
         },
         "pb2a_fig2": pb2a_fig2_data,
+        "pb2_course_funding_split": {
+            "subjects": t3d_subjects,
+        },
     }
 
 
@@ -931,12 +977,11 @@ def _render_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     # Callout box cleanly anchored inside Panel A (strictly within 0%–96% width, zero overlap with Panel B)
     ax1.text(
         0.02, 0.04,
-        f"80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B\n"
-        f"(zero PAYE, Employee NICs, VAT, or family-home IHT rises;\n"
-        f"statistical avg. non-grad cost: £{d['non_grat_per_adult_gbp']}/yr — £{d['non_grat_delta_vs_plan5_gbp']} above Plan 5)",
-        transform=ax1.transAxes, fontsize=7.5, fontweight="bold", color=AF_PALETTE["dark_blue"],
-        va="bottom", ha="left", linespacing=1.32,
-        bbox=dict(boxstyle="round,pad=0.42", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.1),
+        "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ & B)\n"
+        ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE/NICs/VAT/IHT)",
+        transform=ax1.transAxes, fontsize=7.2, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        va="bottom", ha="left", linespacing=1.35,
+        bbox=dict(boxstyle="round,pad=0.40", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.1),
     )
 
     # --- Panel B: Concrete Relief for Local Families (£) ---
@@ -996,17 +1041,187 @@ def _render_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
 
 
 # ==============================================================================
+# POLICY BRIEF 2B FIGURE 2: PER-COURSE-COMPLETION-HEAD FUNDING SPLIT (TABLE 3D)
+# ==============================================================================
+
+def _adaptive_segment_fontsize(val_gbp: float, a4_mode: bool = False) -> float:
+    """Adaptive bold white font size by segment value so narrow segments stay crisp."""
+    if val_gbp >= 11_500.0:
+        return 7.4 if a4_mode else 8.0
+    if val_gbp >= 7_000.0:
+        return 6.6 if a4_mode else 7.0
+    return 6.2 if a4_mode else 6.5
+
+
+def _render_pb2_course_funding_split(
+    data: Dict[str, Any], out_path: Path, a4_mode: bool = False
+) -> List[Dict[str, Any]]:
+    """Horizontal 3-segment stacked bar chart of total lifetime course funding per completer (all 14 subjects).
+
+    Enforces a £4,000 inline label threshold with adaptive bold white font sizing and a programmatic
+    renderer bounding-box width check (`text_width_px <= 0.90 * bar_width_px`), falling back cleanly
+    to an end-of-bar parenthetical note in muted dark orange if any narrow segment would clip.
+    """
+    subjs = data["pb2_course_funding_split"]["subjects"]
+    y = np.arange(len(subjs))[::-1]
+
+    grants = np.array([s["non_repayable_grants_gbp"] for s in subjs], dtype=float)
+    rab = np.array([s["loan_writeoff_rab_gbp"] for s in subjs], dtype=float)
+    repaid = np.array([s["expected_student_repaid_gbp"] for s in subjs], dtype=float)
+    totals = np.array([s["total_course_funding_gbp"] for s in subjs], dtype=float)
+    labels = [s["label"] for s in subjs]
+
+    seg_min_gbp = 4_000.0
+    if a4_mode:
+        fig, ax = plt.subplots(figsize=(7.6, 4.75), dpi=300)
+        title_fs, sub_fs, tick_fs, tot_fs, leg_fs, src_fs = 9.6, 7.4, 7.6, 7.6, 7.3, 6.4
+        sub_txt = (
+            f"Model v{data['engine_version']} Layer 3 (Choice B, 2026 prices). Cohort-mean funding per completer;\n"
+            "individual repayments vary around the subject mean under 9% income-contingent rules."
+        )
+        sub_y = 0.875
+        rect_top = 0.855
+    else:
+        fig, ax = plt.subplots(figsize=(12.4, 6.8), dpi=300)
+        title_fs, sub_fs, tick_fs, tot_fs, leg_fs, src_fs = 12.2, 8.9, 9.0, 8.8, 8.6, 7.8
+        sub_txt = (
+            f"Model v{data['engine_version']} Layer 3 (Choice B, 2026 prices). Cohort-mean funding per completer; "
+            "individual repayments vary around the subject mean under 9% income-contingent rules."
+        )
+        sub_y = 0.892
+        rect_top = 0.865
+
+    _style_axis(ax, grid_axis="x")
+
+    fig.suptitle(
+        "Total lifetime course funding per completer: non-repayable grants,\n"
+        "expected loan write-off subsidy, and expected graduate repayment",
+        fontsize=title_fs, fontweight="bold", x=0.02, y=0.985, ha="left",
+    )
+    fig.text(
+        0.02, sub_y, sub_txt,
+        fontsize=sub_fs, color=AF_PALETTE["muted"], linespacing=1.28,
+    )
+
+    h = 0.68
+    ax.barh(
+        y, grants, height=h, color=AF_PALETTE["turquoise"],
+        label="Non-Repayable Grants (Teaching + Living/Utility + £350 Starter Pack)", zorder=3,
+    )
+    ax.barh(
+        y, rab, left=grants, height=h, color=AF_PALETTE["orange"],
+        label="Expected Loan Write-Off Subsidy (Unrepaid RAB Portion)", zorder=3,
+    )
+    ax.barh(
+        y, repaid, left=grants + rab, height=h, color=AF_PALETTE["dark_blue"],
+        label="Expected Student Loan Repayment (Cohort Mean)", zorder=3,
+    )
+
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=tick_fs, fontweight="bold")
+    ax.set_xlim(0, 160_000)
+    ax.set_xticks([0, 20_000, 40_000, 60_000, 80_000, 100_000, 120_000, 140_000])
+    ax.set_xticklabels(["£0", "£20k", "£40k", "£60k", "£80k", "£100k", "£120k", "£140k"], fontsize=tick_fs)
+    ax.spines["bottom"].set_bounds(0, 140_000)
+    ax.set_xlabel("Total Lifetime Course Funding per Completer (£, constant 2026 prices)", fontsize=tick_fs + 0.4, fontweight="bold")
+
+    ax.legend(
+        frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.005),
+        ncol=1 if a4_mode else 2, fontsize=leg_fs, handlelength=1.2, labelspacing=0.25,
+    )
+
+    fig.text(
+        0.02, 0.008,
+        f"Source: Project DELTA Model v{data['engine_version']} ({Path(data['source_file']).name}, Tables 3B and 3D). "
+        "Component labels rounded to nearest £1k; totals reflect unrounded sums.",
+        fontsize=src_fs, style="italic", color=AF_PALETTE["muted"],
+    )
+
+    # Finalise geometry BEFORE creating and measuring inline labels so pixel widths match 300 DPI output exactly.
+    fig.tight_layout(rect=[0.01, 0.030, 0.99, rect_top])
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+
+    placement_report: List[Dict[str, Any]] = []
+    muted_orange = "#B84A0B"
+
+    for subj, yi, g_v, r_v, p_v, tot_v in zip(subjs, y, grants, rab, repaid, totals):
+        if g_v >= seg_min_gbp:
+            ax.text(
+                g_v / 2.0, yi, f"£{int(round(g_v / 1000.0))}k",
+                ha="center", va="center",
+                fontsize=_adaptive_segment_fontsize(g_v, a4_mode=a4_mode),
+                fontweight="bold", color="#FFFFFF", zorder=4,
+            )
+
+        rab_k_str = f"£{int(round(r_v / 1000.0))}k"
+        rab_fallback = False
+        ratio_px = 0.0
+        r_fs = _adaptive_segment_fontsize(r_v, a4_mode=a4_mode)
+        if r_v >= seg_min_gbp:
+            x0_px = ax.transData.transform((g_v, yi))[0]
+            x1_px = ax.transData.transform((g_v + r_v, yi))[0]
+            bar_w_px = max(1.0, abs(x1_px - x0_px))
+            rab_txt = ax.text(
+                g_v + r_v / 2.0, yi, rab_k_str,
+                ha="center", va="center", fontsize=r_fs, fontweight="bold", color="#FFFFFF", zorder=4,
+            )
+            txt_w_px = rab_txt.get_window_extent(renderer=renderer).width
+            ratio_px = txt_w_px / bar_w_px
+            if ratio_px > 0.90:
+                rab_txt.remove()
+                rab_fallback = True
+        else:
+            rab_fallback = True
+
+        if p_v >= seg_min_gbp:
+            ax.text(
+                g_v + r_v + p_v / 2.0, yi, f"£{int(round(p_v / 1000.0))}k",
+                ha="center", va="center",
+                fontsize=_adaptive_segment_fontsize(p_v, a4_mode=a4_mode),
+                fontweight="bold", color="#FFFFFF", zorder=4,
+            )
+
+        tot_label = f"£{int(round(tot_v / 1000.0))}k total"
+        tot_txt = ax.text(
+            tot_v + 1_600.0, yi, tot_label,
+            ha="left", va="center", fontsize=tot_fs, fontweight="bold", color=AF_PALETTE["text"], zorder=4,
+        )
+        if rab_fallback:
+            tot_bbox = tot_txt.get_window_extent(renderer=renderer)
+            x_after_tot_data = ax.transData.inverted().transform((tot_bbox.x1 + 5.0, tot_bbox.y0))[0]
+            ax.text(
+                x_after_tot_data, yi, f"({rab_k_str} RAB)",
+                ha="left", va="center", fontsize=tot_fs - 0.5, fontweight="bold", color=muted_orange, zorder=4,
+            )
+
+        placement_report.append({
+            "subject": subj["label"],
+            "rab_gbp": round(float(r_v), 1),
+            "rab_label": rab_k_str,
+            "fontsize_pt": r_fs,
+            "width_ratio_px": round(float(ratio_px), 3),
+            "placement": "fallback_end_of_bar" if rab_fallback else "inline",
+        })
+
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return placement_report
+
+
+# ==============================================================================
 # CHART.JS v4 STRUCTURED SPECIFICATION BUILDER
 # ==============================================================================
 
 def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
     """Build Chart.js v4-ready JSON specification storing exact locked data + PP rounded display labels."""
     f1, f2, f3, f4, f5, pb2a = data["fig1"], data["fig2"], data["fig3"], data["fig4"], data["fig5"], data["pb2a_fig2"]
+    t3d = data["pb2_course_funding_split"]
     return {
         "schema_version": "1.0",
         "engine_version": data["engine_version"],
         "source_locked_tables": data["source_file"],
-        "presentation_standards_version": "1.2",
+        "presentation_standards_version": "1.3",
         "palette": {k: v for k, v in AF_PALETTE.items() if k in ("dark_blue", "turquoise", "dark_pink", "orange", "dark_grey", "light_purple", "bg")},
         "figures": {
             "figure_0": {
@@ -1201,7 +1416,7 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                     "Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, "
                     "46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share "
                     "of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax "
-                    "under Portfolios A+ and B (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). "
+                    "under full DELTA (Portfolios A+ and B) and over 98% are untouched if Higher Education is funded standalone via the £6.1bn 3-measure option (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). "
                     "Panel B titled Concrete Relief for Local Families compares four horizontal bars on a £0 to £25,000 axis: "
                     "£23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, "
                     "£13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, "
@@ -1215,6 +1430,10 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                         "grat_tax_share": f"{pb2a['grat_core_tax_share_pct']:.1f}%",
                         "non_grat_tax_share": f"{pb2a['non_grat_core_tax_share_pct']:.1f}%",
                         "grad_self_funding": f"{pb2a['grad_self_funding_share_pct']:.1f}%",
+                        "callout_lines": [
+                            "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ & B)",
+                            ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE/NICs/VAT/IHT)",
+                        ],
                     },
                     "panel_b": {
                         "nursing_debt_cut": f"£{_round_half_up_100(pb2a['nursing_debt_cut_gbp']):,}",
@@ -1263,6 +1482,46 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                     },
                 },
             },
+            "pb2_course_funding_split": {
+                "id": "pb2_course_funding_split",
+                "title": "Total lifetime course funding per completer: non-repayable grants, expected loan write-off subsidy, and expected graduate repayment",
+                "type": "horizontal_three_segment_stacked_bar",
+                "png_path": f"outputs/locked_tables/charts/{CHART_FILENAMES['pb2_course_funding_split']}",
+                "source_tables": ["Table 3B", "Table 3D"],
+                "alt_text": (
+                    "Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups "
+                    "under Model v0.4.1 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). "
+                    "Each bar splits total per-completer funding into non-repayable upfront grants (teal), expected Exchequer loan write-off subsidy "
+                    "(orange), and expected graduate loan repayment (dark blue)."
+                ),
+                "exact_data": t3d,
+                "inline_label_threshold_gbp": 4000,
+                "rounding_note": "Component labels rounded to nearest £1k; totals reflect unrounded sums.",
+                "rounded_display_labels": [
+                    {
+                        "label": s["label"],
+                        "grants_k": f"£{int(round(s['non_repayable_grants_gbp'] / 1000.0))}k",
+                        "rab_k": f"£{int(round(s['loan_writeoff_rab_gbp'] / 1000.0))}k",
+                        "repaid_k": f"£{int(round(s['expected_student_repaid_gbp'] / 1000.0))}k",
+                        "total_k": f"£{int(round(s['total_course_funding_gbp'] / 1000.0))}k total",
+                    }
+                    for s in t3d["subjects"]
+                ],
+                "chartjs_panels": {
+                    "main": {
+                        "type": "bar",
+                        "data": {
+                            "labels": [s["label"] for s in t3d["subjects"]],
+                            "datasets": [
+                                {"label": "Non-Repayable Grants (£)", "data": [s["non_repayable_grants_gbp"] for s in t3d["subjects"]], "backgroundColor": AF_PALETTE["turquoise"]},
+                                {"label": "Expected Loan Write-Off Subsidy (£)", "data": [s["loan_writeoff_rab_gbp"] for s in t3d["subjects"]], "backgroundColor": AF_PALETTE["orange"]},
+                                {"label": "Expected Student Loan Repayment (£)", "data": [s["expected_student_repaid_gbp"] for s in t3d["subjects"]], "backgroundColor": AF_PALETTE["dark_blue"]},
+                            ],
+                        },
+                        "options": {"indexAxis": "y", "scales": {"x": {"stacked": True, "min": 0, "max": 145000}, "y": {"stacked": True}}},
+                    },
+                },
+            },
         },
     }
 
@@ -1290,6 +1549,7 @@ def generate_pp2_charts(
     _render_fig4(data, c_dir / CHART_FILENAMES["figure_4"])
     _render_fig5(data, c_dir / CHART_FILENAMES["figure_5"])
     _render_pb2a_fig2(data, c_dir / CHART_FILENAMES["pb2a_figure_2"])
+    _render_pb2_course_funding_split(data, c_dir / CHART_FILENAMES["pb2_course_funding_split"], a4_mode=False)
 
     s_path.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {
@@ -1531,12 +1791,12 @@ def _render_a4_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     ax1.set_title("A. Who Really Pays for Higher Education", fontsize=10.2, fontweight="bold", loc="left", pad=6)
 
     ax1.text(
-        0.015, 0.035,
-        f"80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B\n"
-        f"(Zero PAYE, Employee NICs, VAT, or family-home IHT rises; avg. non-grad cost £{d['non_grat_per_adult_gbp']}/yr)",
-        transform=ax1.transAxes, fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_blue"],
-        va="bottom", ha="left", linespacing=1.32,
-        bbox=dict(boxstyle="round,pad=0.38", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.0),
+        0.012, 0.035,
+        "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ & B)\n"
+        ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE/NICs/VAT/IHT)",
+        transform=ax1.transAxes, fontsize=7.2, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        va="bottom", ha="left", linespacing=1.34,
+        bbox=dict(boxstyle="round,pad=0.36", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.0),
     )
 
     # --- Panel B (Bottom): Concrete Relief for Local Families (£) ---
@@ -1599,7 +1859,7 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
     """Vertically stacked A4 print variant of Figure 1 (Mean Debt over Unified Subsidy Rate)."""
     f1 = data["fig1"]
     debt_cut_l2 = _round_half_up_100(f1["mean_debt_gbp"][0] - f1["mean_debt_gbp"][2])
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.75), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 4.95), dpi=300)
 
     fig.suptitle(
         f"Public student housing cuts graduation debt by £{debt_cut_l2:,}, creating headroom for university solvency\n"
@@ -1678,7 +1938,7 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
         f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({Path(data['source_file']).name}, Table 3). Constant 2026 prices; Policy Paper rounded display labels.",
         fontsize=7.2, style="italic", color=AF_PALETTE["muted"],
     )
-    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.905], h_pad=1.45)
+    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.91], h_pad=1.05)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -1694,7 +1954,7 @@ def _render_a4_fig2(data: Dict[str, Any], out_path: Path) -> None:
     cum = d["cumulative_active_k"]
     unp = np.array(d["unplaced_queue_k"])
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.65), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 4.85), dpi=300)
     fig.suptitle(
         "A decoupled 9-year ramp delivers 1.02 million public student beds\n"
         "while shrinking the unplaced living-away queue from 870,000 to zero",
@@ -1755,7 +2015,7 @@ def _render_a4_fig2(data: Dict[str, Any], out_path: Path) -> None:
         f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({Path(data['source_file']).name}, Table F0A-2). Immediate Yr 1 transfers (120k) and T3 turnkey buys (15k) decouple active operation.",
         fontsize=7.0, style="italic", color=AF_PALETTE["muted"],
     )
-    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.905], h_pad=1.35)
+    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.91], h_pad=1.0)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -1817,7 +2077,7 @@ def _render_a4_fig3(data: Dict[str, Any], out_path: Path) -> None:
 def _render_a4_fig5(data: Dict[str, Any], out_path: Path) -> None:
     """Vertically stacked A4 print variant of Figure 5 (50-Yr PWLB Paydown over Yr 5 Consolidated PSCBD)."""
     f5 = data["fig5"]
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 4.35), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 3.95), dpi=300)
 
     fig.suptitle(
         "Public student housing debt extinguishes to £0 by Year 50 while Portfolios A+ and B\n"
@@ -1985,6 +2245,7 @@ def generate_a4_print_charts(
     _render_a4_fig3(data, out_dir / A4_CHART_FILENAMES["figure_3"])
     _render_a4_fig5(data, out_dir / A4_CHART_FILENAMES["figure_5"])
     _render_a4_pb2a_fig2(data, out_dir / A4_CHART_FILENAMES["pb2a_figure_2"])
+    _render_pb2_course_funding_split(data, out_dir / A4_CHART_FILENAMES["pb2_course_funding_split"], a4_mode=True)
 
     return {k: str(out_dir / v) for k, v in A4_CHART_FILENAMES.items()}
 

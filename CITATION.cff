@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use the Project DELTA fiscal microsimulation engine, locked output tables, charts, or accompanying policy and research papers, please cite this release as below."
+type: software
+title: "Project DELTA: Higher Education Finance, Public Accounting Alignment and Non-CPO Public Trust Student Housing (Model v0.4.1)"
+authors:
+  - family-names: "Wrixon"
+    given-names: "Peter"
+version: "0.4.1"
+date-released: "2026-12-10"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Project DELTA Model v0.4.1 is an open-source Python reproducible analytical
+  pipeline (RAP) evaluating a Two-Pockets UK Higher Education settlement that
+  aligns prospective student loan interest to HM Treasury's floating 2.45%
+  nominal PES (2025) 09 discount rate, pairs universal living and utility grants
+  with 1.02 million self-funding non-CPO public student housing beds (S.11001),
+  and reinvests £2.2 billion per cohort in loan write-off savings to fund 100%
+  of audited 14-subject Net TRAC university teaching costs. All numerical
+  scorecards are verified end-to-end by an automated pytest assurance suite
+  (covering all 43 core Model v0.4.1 accounting, calibration, and transmission
+  invariants, plus Table 3D and presentation compliance checks) with zero
+  hard-coded plugs and £0.0 billion in unverified prevention offsets in Ledger 1.
+  The release documents both a standalone £6.1 billion three-measure modular
+  Higher Education funding route (leaving pensions, Capital Gains Tax, Digital
+  Services Tax, and over 98% of UK households untouched) and consolidated
+  three-pillar Project DELTA tax packages led by Portfolio A+ (£30.7 billion)
+  and Portfolio B (£29.6 billion).
+keywords:
+  - UK higher education
+  - student finance
+  - public sector finances
+  - ESA 2010
+  - OfS 2026.63
+  - microsimulation
+  - public policy

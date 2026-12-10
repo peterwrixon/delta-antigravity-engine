@@ -7,7 +7,7 @@
     "data/assumptions_register.csv": "2ecf40f80d9d558486079c8a01400532f081319f3db787967e24ed664162f230"
   },
   "output_sha256": {
-    "DELTA_v0.4.1_Locked_Tables.md": "9837cd3feaadc764423785d489a7dd1e5df8ecd7809bd52e802931b1dbf2912b",
+    "DELTA_v0.4.1_Locked_Tables.md": "913ac88512fd02d6e8ae269fd70370dace2fd2af05e3a7d0c6ab8e6c383c8574",
     "cross_pillar_interactions.csv": "a0aafccd1b71801046b070fe898edc0adc0163c578ca673864c10a3a4f07d19e",
     "d041_time_streams.csv": "dc457be11274feac289d15cc412eb75a981cdf5c84872f5053fa4acb5e9d5fec",
     "he_standalone_50yr.csv": "d5f3272695406b8b3c267a942067076fac934d1612b365d90aa687ee9cd75207",
@@ -22,6 +22,7 @@
     "pbsa_no_lura_pathways_4a.csv": "9fc3754661ada2ebc9ee26fd6bcf3a7b282f794c251c15b304d3baac2383ac87",
     "pbsa_sinking_fund_60yr.csv": "1f7d892d459d9b2768373c9552354f6ccf0c758fc00e4b646908291b132d01e6",
     "student_finance_arms.csv": "8d2b55237eab0a48f49fb67960c397b18a90f375ebd7872dbf675b646ac67190",
+    "student_finance_course_funding_3d.csv": "e9a3c983fb5aa69d06c1dbea9fab759dfb3409c47ca92d872e7caa66c2d991d8",
     "student_finance_deciles.csv": "e6173371a104f214520df858ebf2a1f4f36c16350722aedf352c4e53da2d57b7",
     "student_finance_sensitivities_3c.csv": "04ecff43d48982a9c604658cd4b5a6345fedc85dc13de48f4693977500e0e8c5",
     "student_finance_subjects_14.csv": "e8c049d4cda174dc217844f594f3a7ef22bd784c8dfd5e2abe21026c45991b38",
@@ -37,19 +38,19 @@
     "website_horizons.json": "db875ac926538da2ea5c5bf454a285725942cf4dcc659a18e22e284c202faa08",
     "website_summary.json": "8df4332f44aa0df7ae2653263684479bd816387da73e4a393acee8e24cf0a93e"
   },
-  "presentation_standards_sha256": "aaff31f669a48c9476a895cb9bbdbf33828248afd9b0c8a34f27bf14d9670f61",
+  "presentation_standards_sha256": "0243a5c1e7e73ab81e5971b2356125d34bd097a4b96508a20af43e876b4c4454",
   "rng_seed": 202601,
   "source_sha256": {
     "src/delta_engine/__init__.py": "3b579249061ae58e00b22de496d852d6a5aa7f34869b8e60919c329986f6c720",
     "src/delta_engine/accounting.py": "b1aab77ab65a76fd491597a56cf754c74da3e62856bd52222d81e6c1acb4c68f",
-    "src/delta_engine/chart_generator.py": "71083562891fd144a3ac1a4103ffd7f61cd2e0d7a2f38d25a9f62b3831a8351a",
-    "src/delta_engine/exporter.py": "382b642bacd3552199c2259140f97770479d40b20e60596e134bf28a39231f1b",
+    "src/delta_engine/chart_generator.py": "8853b5bbc17827d6b77df27dfb4fd5a2936758b84d0a8588e2bba1f9cc818e41",
+    "src/delta_engine/exporter.py": "f66daa0cb2f4fdf3e17863c23c562e9cf35682523c83fa2b9854ab42d94fea92",
     "src/delta_engine/fiscal_reconciler.py": "cd3241fe6d644942a1403c909a43b6bef46f8b1eed2e2ac5d41af03f6bba9f37",
     "src/delta_engine/icr_core.py": "f4b63ce42b4ce2ad43040434106febe95a0e9bca4971e252ea5d832d7e386ba8",
     "src/delta_engine/mortgage_arrears.py": "dbda47a057a29870473aad1b931426fd4c8358e21ef05e1fede2806ea8a58258",
     "src/delta_engine/pbsa_capital.py": "339618ac498051478a6a83ea60012104626c5f30fa4897094bf33340cb41d419",
     "src/delta_engine/schemas.py": "bf3af3cfe65e04d0b6ca1548f9efcc7850402b4e4382c5bc4cb27d5dec36d813",
-    "src/delta_engine/student_finance.py": "1d14d7185d0d1f096ca943761b0a6aed4eef08293e764d242147cbac9a6ed798",
+    "src/delta_engine/student_finance.py": "074dcfe19bab99b46c21a4ece6f5aa8cd98668d59891d3220e6f528174836395",
     "src/delta_engine/table_formatter.py": "dcf7900ab8ad45523d2c62e9c9f2ea1fccf1b3f5cc3f8d44291ea480a31e2d1f",
     "src/delta_engine/tax_funding.py": "f9a1bd5482966bc1c17a43d376ebaad03f3481010c892c6b59f4b72412cd5f0a",
     "src/delta_engine/uc_living_standards.py": "037d5ddd49bb6519650fcf5e0810860d825b452dab3f4b23dd02a45f9bdeb4e7"

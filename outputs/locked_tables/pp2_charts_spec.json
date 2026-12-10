@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "engine_version": "0.4.1",
   "source_locked_tables": "outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md",
-  "presentation_standards_version": "1.2",
+  "presentation_standards_version": "1.3",
   "palette": {
     "dark_blue": "#12436D",
     "turquoise": "#28A197",
@@ -949,7 +949,7 @@
         "Table 3B",
         "Table 3C"
       ],
-      "alt_text": "Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, 46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). Panel B titled Concrete Relief for Local Families compares four horizontal bars on a £0 to £25,000 axis: £23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, £13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, £7,500 Three-Year Away-from-Home Housing Loan Saving versus £190 per week regional commercial rents, and £6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900.",
+      "alt_text": "Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, 46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ and B) and over 98% are untouched if Higher Education is funded standalone via the £6.1bn 3-measure option (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). Panel B titled Concrete Relief for Local Families compares four horizontal bars on a £0 to £25,000 axis: £23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, £13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, £7,500 Three-Year Away-from-Home Housing Loan Saving versus £190 per week regional commercial rents, and £6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900.",
       "exact_data": {
         "non_grat_adult_headcount_pct": 67.1,
         "grat_core_tax_share_pct": 53.5,
@@ -971,7 +971,11 @@
           "non_grat_headcount": "67%",
           "grat_tax_share": "53.5%",
           "non_grat_tax_share": "46.5%",
-          "grad_self_funding": "81.8%"
+          "grad_self_funding": "81.8%",
+          "callout_lines": [
+            "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ & B)",
+            ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE/NICs/VAT/IHT)"
+          ]
         },
         "panel_b": {
           "nursing_debt_cut": "£23,700",
@@ -1075,6 +1079,389 @@
               "x": {
                 "min": 0,
                 "max": 26000
+              }
+            }
+          }
+        }
+      }
+    },
+    "pb2_course_funding_split": {
+      "id": "pb2_course_funding_split",
+      "title": "Total lifetime course funding per completer: non-repayable grants, expected loan write-off subsidy, and expected graduate repayment",
+      "type": "horizontal_three_segment_stacked_bar",
+      "png_path": "outputs/locked_tables/charts/pb2_fig_course_funding_split.png",
+      "source_tables": [
+        "Table 3B",
+        "Table 3D"
+      ],
+      "alt_text": "Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups under Model v0.4.1 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). Each bar splits total per-completer funding into non-repayable upfront grants (teal), expected Exchequer loan write-off subsidy (orange), and expected graduate loan repayment (dark blue).",
+      "exact_data": {
+        "subjects": [
+          {
+            "raw_label": "1. Medicine and Dentistry",
+            "label": "Medicine & Dentistry (5-Yr, 52-wk)",
+            "study_yrs": 5.0,
+            "lease_weeks": 52,
+            "direct_uni_grant_gbp": 37675,
+            "living_utility_starter_gbp": 26878,
+            "non_repayable_grants_gbp": 64553,
+            "loan_writeoff_rab_gbp": 13913,
+            "expected_student_repaid_gbp": 58242,
+            "total_course_funding_gbp": 136708
+          },
+          {
+            "raw_label": "2B. Engineering and Tech — 4-Yr MEng",
+            "label": "Engineering (4-Yr MEng)",
+            "study_yrs": 4.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 13760,
+            "living_utility_starter_gbp": 17518,
+            "non_repayable_grants_gbp": 31278,
+            "loan_writeoff_rab_gbp": 9145,
+            "expected_student_repaid_gbp": 42555,
+            "total_course_funding_gbp": 82978
+          },
+          {
+            "raw_label": "4B. Phys., Math and Nat. Sci. — 4-Yr Int. Master's",
+            "label": "Phys., Math & Nat. Sci. (4-Yr)",
+            "study_yrs": 4.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 11800,
+            "living_utility_starter_gbp": 17518,
+            "non_repayable_grants_gbp": 29318,
+            "loan_writeoff_rab_gbp": 9133,
+            "expected_student_repaid_gbp": 42569,
+            "total_course_funding_gbp": 81020
+          },
+          {
+            "raw_label": "11. Nursing and Midwifery",
+            "label": "Nursing & Midwifery (3-Yr, 52-wk)",
+            "study_yrs": 3.0,
+            "lease_weeks": 52,
+            "direct_uni_grant_gbp": 26910,
+            "living_utility_starter_gbp": 16267,
+            "non_repayable_grants_gbp": 43177,
+            "loan_writeoff_rab_gbp": 4720,
+            "expected_student_repaid_gbp": 16787,
+            "total_course_funding_gbp": 64684
+          },
+          {
+            "raw_label": "12. Allied Health Professions (ex-Nursing)",
+            "label": "Allied Health (3-Yr, 52-wk)",
+            "study_yrs": 3.0,
+            "lease_weeks": 52,
+            "direct_uni_grant_gbp": 24555,
+            "living_utility_starter_gbp": 16267,
+            "non_repayable_grants_gbp": 40822,
+            "loan_writeoff_rab_gbp": 5350,
+            "expected_student_repaid_gbp": 18379,
+            "total_course_funding_gbp": 64551
+          },
+          {
+            "raw_label": "2A. Engineering and Tech — 3-Yr BEng or BSc",
+            "label": "Engineering (3-Yr BEng/BSc)",
+            "study_yrs": 3.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 10320,
+            "living_utility_starter_gbp": 13226,
+            "non_repayable_grants_gbp": 23546,
+            "loan_writeoff_rab_gbp": 7072,
+            "expected_student_repaid_gbp": 31939,
+            "total_course_funding_gbp": 62556
+          },
+          {
+            "raw_label": "4A. Sciences and Biosciences — 3-Yr BSc",
+            "label": "Sciences & Biosciences (3-Yr)",
+            "study_yrs": 3.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 8850,
+            "living_utility_starter_gbp": 13226,
+            "non_repayable_grants_gbp": 22076,
+            "loan_writeoff_rab_gbp": 8951,
+            "expected_student_repaid_gbp": 29615,
+            "total_course_funding_gbp": 60642
+          },
+          {
+            "raw_label": "10. Creative Arts, Design and Perf. Arts",
+            "label": "Creative Arts & Design (3-Yr)",
+            "study_yrs": 3.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 0,
+            "living_utility_starter_gbp": 13226,
+            "non_repayable_grants_gbp": 13226,
+            "loan_writeoff_rab_gbp": 23481,
+            "expected_student_repaid_gbp": 21462,
+            "total_course_funding_gbp": 58168
+          },
+          {
+            "raw_label": "9. Humanities, History and Languages",
+            "label": "Humanities & Languages (3.1-Yr)",
+            "study_yrs": 3.1,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 0,
+            "living_utility_starter_gbp": 13655,
+            "non_repayable_grants_gbp": 13655,
+            "loan_writeoff_rab_gbp": 12824,
+            "expected_student_repaid_gbp": 28239,
+            "total_course_funding_gbp": 54719
+          },
+          {
+            "raw_label": "3. Computing",
+            "label": "Computing (3.1-Yr)",
+            "study_yrs": 3.1,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 2418,
+            "living_utility_starter_gbp": 13655,
+            "non_repayable_grants_gbp": 16073,
+            "loan_writeoff_rab_gbp": 10003,
+            "expected_student_repaid_gbp": 28544,
+            "total_course_funding_gbp": 54621
+          },
+          {
+            "raw_label": "6. Business and Management",
+            "label": "Business & Management (3-Yr)",
+            "study_yrs": 3.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 0,
+            "living_utility_starter_gbp": 13226,
+            "non_repayable_grants_gbp": 13226,
+            "loan_writeoff_rab_gbp": 10810,
+            "expected_student_repaid_gbp": 27782,
+            "total_course_funding_gbp": 51817
+          },
+          {
+            "raw_label": "8. Social Sciences and Psychology",
+            "label": "Social Sciences & Psych. (3-Yr)",
+            "study_yrs": 3.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 0,
+            "living_utility_starter_gbp": 13226,
+            "non_repayable_grants_gbp": 13226,
+            "loan_writeoff_rab_gbp": 13508,
+            "expected_student_repaid_gbp": 24822,
+            "total_course_funding_gbp": 51556
+          },
+          {
+            "raw_label": "5. Economics (Standalone)",
+            "label": "Economics (3-Yr)",
+            "study_yrs": 3.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 0,
+            "living_utility_starter_gbp": 13226,
+            "non_repayable_grants_gbp": 13226,
+            "loan_writeoff_rab_gbp": 4611,
+            "expected_student_repaid_gbp": 33713,
+            "total_course_funding_gbp": 51550
+          },
+          {
+            "raw_label": "7. Law",
+            "label": "Law (3-Yr)",
+            "study_yrs": 3.0,
+            "lease_weeks": 40,
+            "direct_uni_grant_gbp": 0,
+            "living_utility_starter_gbp": 13226,
+            "non_repayable_grants_gbp": 13226,
+            "loan_writeoff_rab_gbp": 8484,
+            "expected_student_repaid_gbp": 26135,
+            "total_course_funding_gbp": 47845
+          }
+        ]
+      },
+      "inline_label_threshold_gbp": 4000,
+      "rounding_note": "Component labels rounded to nearest £1k; totals reflect unrounded sums.",
+      "rounded_display_labels": [
+        {
+          "label": "Medicine & Dentistry (5-Yr, 52-wk)",
+          "grants_k": "£65k",
+          "rab_k": "£14k",
+          "repaid_k": "£58k",
+          "total_k": "£137k total"
+        },
+        {
+          "label": "Engineering (4-Yr MEng)",
+          "grants_k": "£31k",
+          "rab_k": "£9k",
+          "repaid_k": "£43k",
+          "total_k": "£83k total"
+        },
+        {
+          "label": "Phys., Math & Nat. Sci. (4-Yr)",
+          "grants_k": "£29k",
+          "rab_k": "£9k",
+          "repaid_k": "£43k",
+          "total_k": "£81k total"
+        },
+        {
+          "label": "Nursing & Midwifery (3-Yr, 52-wk)",
+          "grants_k": "£43k",
+          "rab_k": "£5k",
+          "repaid_k": "£17k",
+          "total_k": "£65k total"
+        },
+        {
+          "label": "Allied Health (3-Yr, 52-wk)",
+          "grants_k": "£41k",
+          "rab_k": "£5k",
+          "repaid_k": "£18k",
+          "total_k": "£65k total"
+        },
+        {
+          "label": "Engineering (3-Yr BEng/BSc)",
+          "grants_k": "£24k",
+          "rab_k": "£7k",
+          "repaid_k": "£32k",
+          "total_k": "£63k total"
+        },
+        {
+          "label": "Sciences & Biosciences (3-Yr)",
+          "grants_k": "£22k",
+          "rab_k": "£9k",
+          "repaid_k": "£30k",
+          "total_k": "£61k total"
+        },
+        {
+          "label": "Creative Arts & Design (3-Yr)",
+          "grants_k": "£13k",
+          "rab_k": "£23k",
+          "repaid_k": "£21k",
+          "total_k": "£58k total"
+        },
+        {
+          "label": "Humanities & Languages (3.1-Yr)",
+          "grants_k": "£14k",
+          "rab_k": "£13k",
+          "repaid_k": "£28k",
+          "total_k": "£55k total"
+        },
+        {
+          "label": "Computing (3.1-Yr)",
+          "grants_k": "£16k",
+          "rab_k": "£10k",
+          "repaid_k": "£29k",
+          "total_k": "£55k total"
+        },
+        {
+          "label": "Business & Management (3-Yr)",
+          "grants_k": "£13k",
+          "rab_k": "£11k",
+          "repaid_k": "£28k",
+          "total_k": "£52k total"
+        },
+        {
+          "label": "Social Sciences & Psych. (3-Yr)",
+          "grants_k": "£13k",
+          "rab_k": "£14k",
+          "repaid_k": "£25k",
+          "total_k": "£52k total"
+        },
+        {
+          "label": "Economics (3-Yr)",
+          "grants_k": "£13k",
+          "rab_k": "£5k",
+          "repaid_k": "£34k",
+          "total_k": "£52k total"
+        },
+        {
+          "label": "Law (3-Yr)",
+          "grants_k": "£13k",
+          "rab_k": "£8k",
+          "repaid_k": "£26k",
+          "total_k": "£48k total"
+        }
+      ],
+      "chartjs_panels": {
+        "main": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Medicine & Dentistry (5-Yr, 52-wk)",
+              "Engineering (4-Yr MEng)",
+              "Phys., Math & Nat. Sci. (4-Yr)",
+              "Nursing & Midwifery (3-Yr, 52-wk)",
+              "Allied Health (3-Yr, 52-wk)",
+              "Engineering (3-Yr BEng/BSc)",
+              "Sciences & Biosciences (3-Yr)",
+              "Creative Arts & Design (3-Yr)",
+              "Humanities & Languages (3.1-Yr)",
+              "Computing (3.1-Yr)",
+              "Business & Management (3-Yr)",
+              "Social Sciences & Psych. (3-Yr)",
+              "Economics (3-Yr)",
+              "Law (3-Yr)"
+            ],
+            "datasets": [
+              {
+                "label": "Non-Repayable Grants (£)",
+                "data": [
+                  64553,
+                  31278,
+                  29318,
+                  43177,
+                  40822,
+                  23546,
+                  22076,
+                  13226,
+                  13655,
+                  16073,
+                  13226,
+                  13226,
+                  13226,
+                  13226
+                ],
+                "backgroundColor": "#28A197"
+              },
+              {
+                "label": "Expected Loan Write-Off Subsidy (£)",
+                "data": [
+                  13913,
+                  9145,
+                  9133,
+                  4720,
+                  5350,
+                  7072,
+                  8951,
+                  23481,
+                  12824,
+                  10003,
+                  10810,
+                  13508,
+                  4611,
+                  8484
+                ],
+                "backgroundColor": "#F46A25"
+              },
+              {
+                "label": "Expected Student Loan Repayment (£)",
+                "data": [
+                  58242,
+                  42555,
+                  42569,
+                  16787,
+                  18379,
+                  31939,
+                  29615,
+                  21462,
+                  28239,
+                  28544,
+                  27782,
+                  24822,
+                  33713,
+                  26135
+                ],
+                "backgroundColor": "#12436D"
+              }
+            ]
+          },
+          "options": {
+            "indexAxis": "y",
+            "scales": {
+              "x": {
+                "stacked": true,
+                "min": 0,
+                "max": 145000
+              },
+              "y": {
+                "stacked": true
               }
             }
           }

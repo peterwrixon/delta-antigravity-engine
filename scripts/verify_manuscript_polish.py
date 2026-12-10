@@ -20,11 +20,13 @@ CLI Usage:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from pathlib import Path
 import re
 import subprocess
 import sys
 from typing import Any, Dict, List, Tuple
+import zlib
 
 ROOT = Path(__file__).resolve().parent.parent
 STANDARDS_PATH = ROOT / "config" / "presentation_standards.yaml"
@@ -408,6 +410,270 @@ def verify_manuscript_v12(
     return issues
 
 
+def _read_css_vertical_margins_pt() -> Tuple[float, float]:
+    """Read @page top/bottom margins (pt) from `templates/policy_brief.css` (fallback 18mm)."""
+    css_path = ROOT / "templates" / "policy_brief.css"
+    default_pt = 18.0 * 72.0 / 25.4
+    if not css_path.exists():
+        return default_pt, default_pt
+    text = css_path.read_text(encoding="utf-8")
+    m = re.search(r"@page\s*\{[^}]*?margin\s*:\s*([^;]+);", text, re.S)
+    if not m:
+        return default_pt, default_pt
+    toks = [float(x) for x in re.findall(r"([\d.]+)\s*mm", m.group(1))]
+    if len(toks) == 1:
+        v = toks[0] * 72.0 / 25.4
+        return v, v
+    if len(toks) == 2:
+        v = toks[0] * 72.0 / 25.4
+        return v, v
+    if len(toks) >= 3:
+        return toks[0] * 72.0 / 25.4, toks[2] * 72.0 / 25.4
+    return default_pt, default_pt
+
+
+def _inspect_pdf_pure_python(pdf_path: Path) -> Dict[str, Any]:
+    """Zero-dependency pure-Python PDF layout inspector (fallback when pdfminer/fitz are absent).
+
+    Extracts page count, per-page printable-box vertical fill %, modal body font size (pt),
+    and minimum body/table/footnote font size (pt) directly from PDF page objects and FlateDecode
+    content streams produced by WeasyPrint or headless Chrome.
+    """
+    raw = pdf_path.read_bytes()
+
+    # Map PDF object number -> raw object body
+    obj_map: Dict[int, bytes] = {}
+    for m in re.finditer(rb"(\d+)\s+0\s+obj\b(.*?)endobj", raw, re.S):
+        obj_map[int(m.group(1))] = m.group(2)
+
+    def _get_stream_text(obj_num: int) -> bytes:
+        body = obj_map.get(obj_num, b"")
+        ms = re.search(rb"stream\r?\n(.*?)\r?\nendstream", body, re.S)
+        if not ms:
+            return b""
+        data = ms.group(1)
+        if b"/FlateDecode" in body:
+            try:
+                return zlib.decompress(data)
+            except Exception:
+                return b""
+        return data
+
+    # Locate Page objects (exclude /Type /Pages)
+    page_objs: List[Tuple[int, bytes]] = []
+    for num, body in sorted(obj_map.items()):
+        if re.search(rb"/Type\s*/Page(?![a-zA-Z])", body):
+            page_objs.append((num, body))
+
+    # Default A4 MediaBox (595.28 x 841.89 pt) and active @page top/bottom margins
+    default_h = 841.89
+    top_margin_pt, bot_margin_pt = _read_css_vertical_margins_pt()
+    font_weights: Counter[float] = Counter()
+    all_content_fonts: List[float] = []
+    page_fills: List[float] = []
+
+    for _, pbody in page_objs:
+        page_h = default_h
+        mb = re.search(rb"/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*\]", pbody)
+        if mb:
+            page_h = abs(float(mb.group(4)) - float(mb.group(2)))
+
+        content_refs: List[int] = []
+        m_arr = re.search(rb"/Contents\s*\[([^\]]+)\]", pbody)
+        if m_arr:
+            content_refs = [int(x) for x in re.findall(rb"(\d+)\s+0\s+R", m_arr.group(1))]
+        else:
+            m_one = re.search(rb"/Contents\s+(\d+)\s+0\s+R", pbody)
+            if m_one:
+                content_refs = [int(m_one.group(1))]
+
+        stream_bytes = b"\n".join(_get_stream_text(ref) for ref in content_refs)
+        txt = stream_bytes.decode("latin1", errors="ignore")
+
+        # Track CTM (cm) stack + current font size + y positions of content (text + images)
+        ctm_stack: List[Tuple[float, float, float, float, float, float]] = [(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)]
+        cur_tf = 0.0
+        cur_tm = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+        ys: List[float] = []
+
+        def _mul(m1: Tuple[float, ...], m2: Tuple[float, ...]) -> Tuple[float, float, float, float, float, float]:
+            a1, b1, c1, d1, e1, f1 = m1
+            a2, b2, c2, d2, e2, f2 = m2
+            return (
+                a1 * a2 + b1 * c2,
+                a1 * b2 + b1 * d2,
+                c1 * a2 + d1 * c2,
+                c1 * b2 + d1 * d2,
+                e1 * a2 + f1 * c2 + e2,
+                e1 * b2 + f1 * d2 + f2,
+            )
+
+        def _y_in_page(x_local: float, y_local: float, mat: Tuple[float, ...]) -> float:
+            return mat[1] * x_local + mat[3] * y_local + mat[5]
+
+        # Tokenise line by line (Chrome & WeasyPrint emit one operator per line or whitespace-delimited)
+        for line in txt.splitlines():
+            s = line.strip()
+            if not s:
+                continue
+            if s == "q":
+                ctm_stack.append(ctm_stack[-1])
+                continue
+            if s == "Q":
+                if len(ctm_stack) > 1:
+                    ctm_stack.pop()
+                continue
+            m_cm = re.match(r"^([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+cm$", s)
+            if m_cm:
+                vals = tuple(float(m_cm.group(k)) for k in range(1, 7))
+                ctm_stack[-1] = _mul(vals, ctm_stack[-1])
+                continue
+            if s == "BT":
+                cur_tm = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+                continue
+            m_tf = re.search(r"/\S+\s+([\d.\-]+)\s+Tf\b", s)
+            if m_tf:
+                cur_tf = abs(float(m_tf.group(1)))
+            m_tm = re.search(r"([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+Tm\b", s)
+            if m_tm:
+                cur_tm = tuple(float(m_tm.group(k)) for k in range(1, 7))
+            m_td = re.search(r"([\d.\-]+)\s+([\d.\-]+)\s+T[dD]\b", s)
+            if m_td:
+                tx, ty = float(m_td.group(1)), float(m_td.group(2))
+                cur_tm = _mul((1.0, 0.0, 0.0, 1.0, tx, ty), cur_tm)
+
+            # Image placement (Do)
+            if re.search(r"/\S+\s+Do\b", s):
+                c = ctm_stack[-1]
+                y0 = _y_in_page(0.0, 0.0, c)
+                y1 = _y_in_page(0.0, 1.0, c)
+                if 20.0 <= min(y0, y1) and max(y0, y1) <= page_h - 10.0:
+                    ys.extend([y0, y1])
+
+            # Text show operator (Tj / TJ)
+            if ("Tj" in s or "TJ" in s) and cur_tf > 0.0:
+                eff_mat = _mul(cur_tm, ctm_stack[-1])
+                eff_pt = round(cur_tf * (eff_mat[3] ** 2 + eff_mat[2] ** 2) ** 0.5, 1)
+                y_pos = eff_mat[5]
+                # Estimate character count from parentheses/hex strings
+                n_chars = sum(len(g) for g in re.findall(r"\(([^)]*)\)", s))
+                if n_chars == 0:
+                    n_chars = sum(max(1, len(g) // 4) for g in re.findall(r"<([0-9A-Fa-f]+)>", s))
+                n_chars = max(1, n_chars)
+                # Exclude @page running margin boxes (footer/header outside printable margin box)
+                if bot_margin_pt - 6.0 <= y_pos <= page_h - top_margin_pt + 6.0:
+                    ys.append(y_pos)
+                    ys.append(y_pos + eff_pt)
+                    if eff_pt >= 5.0:
+                        font_weights[eff_pt] += n_chars
+                        all_content_fonts.append(eff_pt)
+
+        printable_h = max(1.0, page_h - top_margin_pt - bot_margin_pt)
+        if ys:
+            y_top = min(page_h - top_margin_pt, max(ys))
+            y_bot = max(bot_margin_pt, min(ys))
+            span = max(0.0, y_top - y_bot)
+            fill_pct = min(100.0, 100.0 * span / printable_h)
+        else:
+            fill_pct = 0.0
+        page_fills.append(round(fill_pct, 1))
+
+    modal_body_pt = font_weights.most_common(1)[0][0] if font_weights else 0.0
+    min_font_pt = min(all_content_fonts) if all_content_fonts else 0.0
+    return {
+        "page_count": len(page_objs),
+        "modal_body_font_pt": modal_body_pt,
+        "min_font_pt": min_font_pt,
+        "page_fill_pcts": page_fills,
+        "font_histogram": dict(font_weights.most_common(8)),
+    }
+
+
+def verify_pb_pdf_layout(
+    pdf_path: Path | str,
+    standards: Dict[str, Any] | None = None,
+) -> Tuple[Dict[str, Any], List[str]]:
+    """Verify a compiled Policy Brief PDF against `config/presentation_standards.yaml` (`policy_brief` profile).
+
+    Asserts:
+      - Exact page count == `target_pages` (4)
+      - Modal body font size >= `body_font_pt_min` (10.0pt)
+      - Minimum table/footnote font size >= `table_font_pt_min` (8.0pt)
+      - Vertical fill on each page within `page_vertical_fill_pct` ([65%, 93%])
+    """
+    p = Path(pdf_path)
+    if not p.exists():
+        return {}, [f"{p}: PDF file not found"]
+
+    std = standards or load_standards()
+    pb = std.get("policy_brief", {})
+    target_pages = int(pb.get("target_pages", 4))
+    body_min = float(pb.get("body_font_pt_min", 10.0))
+    table_min = float(pb.get("table_font_pt_min", 8.0))
+    fill_bounds = pb.get("page_vertical_fill_pct", [65, 93])
+    fill_lo, fill_hi = float(fill_bounds[0]), float(fill_bounds[1])
+
+    # Prefer pdfminer.six if installed; fall back cleanly to zero-dependency pure-Python PDF parser
+    metrics: Dict[str, Any]
+    try:
+        from pdfminer.high_level import extract_pages  # type: ignore
+        from pdfminer.layout import LTChar, LTFigure, LTImage, LTTextContainer  # type: ignore
+
+        font_weights: Counter[float] = Counter()
+        all_fonts: List[float] = []
+        page_fills: List[float] = []
+        margin_pt = 18.0 * 72.0 / 25.4
+        pages_list = list(extract_pages(str(p)))
+        for layout in pages_list:
+            page_h = float(layout.height)
+            ys: List[float] = []
+            for el in layout:
+                if isinstance(el, (LTImage, LTFigure)):
+                    if margin_pt - 6.0 <= el.y0 and el.y1 <= page_h - margin_pt + 6.0:
+                        ys.extend([el.y0, el.y1])
+                elif isinstance(el, LTTextContainer):
+                    if margin_pt - 6.0 <= el.y0 and el.y1 <= page_h - margin_pt + 6.0:
+                        ys.extend([el.y0, el.y1])
+                        for line_el in el:
+                            for ch in line_el:
+                                if isinstance(ch, LTChar):
+                                    sz = round(float(ch.size), 1)
+                                    if sz >= 5.0:
+                                        font_weights[sz] += 1
+                                        all_fonts.append(sz)
+            printable_h = max(1.0, page_h - 2.0 * margin_pt)
+            fill = min(100.0, 100.0 * max(0.0, min(page_h - margin_pt, max(ys)) - max(margin_pt, min(ys))) / printable_h) if ys else 0.0
+            page_fills.append(round(fill, 1))
+        metrics = {
+            "page_count": len(pages_list),
+            "modal_body_font_pt": font_weights.most_common(1)[0][0] if font_weights else 0.0,
+            "min_font_pt": min(all_fonts) if all_fonts else 0.0,
+            "page_fill_pcts": page_fills,
+            "font_histogram": dict(font_weights.most_common(8)),
+        }
+    except ModuleNotFoundError:
+        metrics = _inspect_pdf_pure_python(p)
+
+    issues: List[str] = []
+    label = str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
+    if metrics["page_count"] != target_pages:
+        issues.append(f"{label}: expected exactly {target_pages} pages, got {metrics['page_count']}")
+    if metrics["modal_body_font_pt"] < body_min:
+        issues.append(
+            f"{label}: modal body font size {metrics['modal_body_font_pt']:.1f}pt below minimum {body_min:.1f}pt"
+        )
+    if metrics["min_font_pt"] < table_min:
+        issues.append(
+            f"{label}: minimum table/footnote font size {metrics['min_font_pt']:.1f}pt below minimum {table_min:.1f}pt"
+        )
+    for idx, fill in enumerate(metrics["page_fill_pcts"], start=1):
+        if not (fill_lo <= fill <= fill_hi):
+            issues.append(
+                f"{label} Page {idx}: vertical fill {fill:.1f}% outside target [{fill_lo:.0f}%, {fill_hi:.0f}%]"
+            )
+    return metrics, issues
+
+
 def get_git_baseline(rel_path: str) -> str:
     res = subprocess.run(
         ["git", "show", f"main:{rel_path}"],
@@ -464,9 +730,24 @@ def main(argv: List[str] | None = None) -> int:
             if not p.exists():
                 print(f"  [ERROR] File not found: {target}")
                 return 2
+            rel = str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
+            if p.suffix.lower() == ".pdf":
+                metrics, issues = verify_pb_pdf_layout(p, standards=standards)
+                fills_str = ", ".join(f"P{i+1}={f:.0f}%" for i, f in enumerate(metrics.get("page_fill_pcts", [])))
+                summary = (
+                    f"{metrics.get('page_count', 0)} pages, modal={metrics.get('modal_body_font_pt', 0):.1f}pt, "
+                    f"min={metrics.get('min_font_pt', 0):.1f}pt, fill=[{fills_str}]"
+                )
+                if issues:
+                    print(f"  [FAIL] {rel} (PDF layout: {summary}) — {len(issues)} issue(s):")
+                    for iss in issues:
+                        print(f"    - {iss}")
+                    all_issues.extend(issues)
+                else:
+                    print(f"  [PASS] {rel} (PDF layout: {summary}) — 0 issues (100% v{std_ver} compliant)")
+                continue
             text = p.read_text(encoding="utf-8")
             pp_mode = is_policy_paper(p)
-            rel = str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
             issues = verify_manuscript_v12(text, is_pp=pp_mode, label=rel, standards=standards)
             words = len(text.split())
             mode_str = "PP" if pp_mode else "RP"

@@ -240,7 +240,7 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
 
     assert spec_path.exists(), f"Missing Chart.js spec: {spec_path}"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    assert spec["presentation_standards_version"] == "1.2"
+    assert spec["presentation_standards_version"] == "1.3"
     assert spec["palette"]["bg"] == "#FFFFFF"
     assert spec["palette"]["dark_blue"] == "#12436D"
     assert spec["palette"]["turquoise"] == "#28A197"
@@ -307,6 +307,14 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert locked["pb2a_fig2"]["away_housing_3yr_saving_gbp"] == 7500
     assert locked["pb2a_fig2"]["typical_student_debt_cut_gbp"] == 45190 - 38925
 
+    # Reconcile PB-2B Table 3D lifetime funding decomposition chart data
+    assert figs["pb2_course_funding_split"]["exact_data"] == locked["pb2_course_funding_split"]
+    t3d_subjs = locked["pb2_course_funding_split"]["subjects"]
+    assert len(t3d_subjs) == 14, f"Expected 14 subject rows in Table 3D chart, got {len(t3d_subjs)}"
+    assert t3d_subjs[0]["total_course_funding_gbp"] > t3d_subjs[-1]["total_course_funding_gbp"]
+    assert "Medicine" in t3d_subjs[0]["label"]
+    assert "Law" in t3d_subjs[-1]["label"]
+
     # Verify PP-2.md embeds all 6 PP-2 PNGs cleanly and preserves zero-backtick / zero-shelter discipline
     pp2_text = pp2_path.read_text(encoding="utf-8")
     for fig_key, filename in CHART_FILENAMES.items():
@@ -337,6 +345,7 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
         ],
         "policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md": [
             "pp2_fig3_choice_b_net_trac.png",
+            "pb2_fig_course_funding_split.png",
         ],
         "policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md": [
             "pp2_fig1_waterfall_debt_and_rab.png",
@@ -360,17 +369,28 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
         for img_rel in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", pb_text):
             assert (pb_path.parent / img_rel).resolve().exists(), f"Broken image link {img_rel} in {pb_name}"
         start_idx = pb_text.index("## Page 1 Shared Spine:")
-        end_idx = pb_text.index("\n---\n", start_idx)
-        spines.append(pb_text[start_idx:end_idx])
+        m_next_h2 = re.search(r"\n## (?!Page 1 Shared Spine:)", pb_text[start_idx + 1 :])
+        assert m_next_h2 is not None, f"Could not find section heading after Page 1 Shared Spine in {pb_name}"
+        end_idx = start_idx + 1 + m_next_h2.start()
+        spines.append(pb_text[start_idx:end_idx].strip())
     assert spines[0] == spines[1] == spines[2], "Policy Briefs 2A, 2B, and 2C must carry an identical Page 1 Shared Spine"
 
 
 def test_presentation_standards_v12_schema_and_contract_header() -> None:
     std = load_presentation_standards()
-    assert str(std["version"]) == "1.2"
+    assert str(std["version"]) == "1.3"
     ft = std["fiscal_tables"]
     pc = std["prose_contract"]
     ch = std["charts"]
+    pb = std["policy_brief"]
+
+    assert pb["target_pages"] == 4
+    assert pb["body_font_pt_min"] == pytest.approx(10.0, abs=1e-6)
+    assert pb["body_font_pt_target"] == pytest.approx(10.5, abs=1e-6)
+    assert pb["table_font_pt_min"] == pytest.approx(8.0, abs=1e-6)
+    assert pb["page_1_shared_spine_words"] == [310, 380]
+    assert pb["total_words"] == [1350, 1700]
+    assert pb["page_vertical_fill_pct"] == [65, 93]
 
     assert ft["ban_signed_zeros"] is True
     assert ft["enforce_of_which_subset_only"] is True
@@ -388,11 +408,35 @@ def test_presentation_standards_v12_schema_and_contract_header() -> None:
     assert ch["strictly_single_axis_per_panel"] is True
 
     header = render_prose_contract_header()
-    assert "config/presentation_standards.yaml` v1.2" in header
+    assert "config/presentation_standards.yaml` v1.3" in header
     assert "Memo:" in header
     assert "53.5% and 46.5%" in header
     assert "£15.0 billion" in header
     assert "ppX_charts_spec.json" in header
+
+
+def test_table_3d_course_funding_conservation_across_all_14_subjects() -> None:
+    """Assert Table 3D Loan Write-Off RAB + Expected Student Repaid == Blended Mean Debt within £1 across all 14 subjects."""
+    cfg = load_config_bundle()
+    res = run_full_delta_pipeline(cfg, fast_mode=True)
+    df = res.student_finance.course_funding_3d_df
+    assert len(df) == 14, f"Expected 14 subject groups in Table 3D, got {len(df)}"
+    for _, row in df.iterrows():
+        debt = float(row["blended_mean_debt_gbp"])
+        rab_sub = float(row["Loan_WriteOff_RAB_Subsidy_GBP"])
+        repaid = float(row["Expected_Student_Repaid_GBP"])
+        grants = float(row["Non_Repayable_Grants_GBP"])
+        total = float(row["Total_Course_Funding_GBP"])
+        assert abs((rab_sub + repaid) - debt) <= 1.0, (
+            f"Table 3D conservation violated for {row['subject_group']}: "
+            f"RAB ({rab_sub:.2f}) + Repaid ({repaid:.2f}) != Debt ({debt:.2f})"
+        )
+        assert abs((grants + rab_sub + repaid) - total) <= 1.0
+        assert float(row["starter_pack_gbp"]) == pytest.approx(350.0, abs=1e-6)
+        if str(row["code"]) in ("1", "11", "12"):
+            assert int(row["lease_weeks"]) == 52
+        else:
+            assert int(row["lease_weeks"]) == 40
 
 
 def test_clean_manuscript_markdown_strips_escapes_and_restores_alignment() -> None:
