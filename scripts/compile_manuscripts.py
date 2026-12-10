@@ -5,6 +5,9 @@ Stitches sibling batch files (Single Source of Truth) in exact numerical order
 into manuscripts/<DOC>/<DOC>.md with lossless SHA-256 verification.
 """
 
+from __future__ import annotations
+
+import argparse
 import hashlib
 from pathlib import Path
 
@@ -18,10 +21,11 @@ MANUSCRIPTS = {
         "rp_1_batch_4_sections_7_8_9_10.md",
     ],
     "RP-2": [
-        "rp_2_batch_1_v0_3_2.md",
-        "rp_2_batch_2_v0_3_2.md",
-        "rp_2_batch_3_v0_3_2.md",
-        "rp_2_batch_4_v0_3_2.md",
+        "rp_2_batch_1_model_v0_4_0.md",
+        "rp_2_batch_2_model_v0_4_0.md",
+        "rp_2_batch_3_model_v0_4_0.md",
+        "rp_2_batch_4_model_v0_4_0.md",
+        "rp_2_batch_5_model_v0_4_0.md",
     ],
     "RP-3": [
         "rp_3_batch_1_front_matter_sections_1_2.md",
@@ -44,8 +48,9 @@ MANUSCRIPTS = {
 SEPARATOR = "\n\n---\n\n"
 
 
-def compile_all() -> None:
-    for rp, batches in MANUSCRIPTS.items():
+def compile_all(only: list[str] | None = None) -> None:
+    targets = {k: v for k, v in MANUSCRIPTS.items() if only is None or k in only}
+    for rp, batches in targets.items():
         folder = ROOT / "manuscripts" / rp
         out_path = folder / f"{rp}.md"
 
@@ -84,4 +89,7 @@ def compile_all() -> None:
 
 
 if __name__ == "__main__":
-    compile_all()
+    parser = argparse.ArgumentParser(description="Deterministic Project DELTA manuscript compiler")
+    parser.add_argument("--only", nargs="+", choices=list(MANUSCRIPTS.keys()), default=None)
+    args = parser.parse_args()
+    compile_all(only=args.only)
