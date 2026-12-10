@@ -34,3 +34,6 @@ This file governs all automated agents and contributors working in this reposito
   python3 scripts/verify_manuscript_polish.py
   ```
 - Confirm **100% of `pytest` checks pass** (zero failures, zero skipped core invariants), all `v1.2` manuscript polish rules pass on target manuscripts, and deterministic output manifests remain reproducible.
+
+## 6. PROJECT_STATE.md file for fresh Gemini and Antigravity agents
+- Read PROJECT_STATE.md at session start for current deliverables and active order of play, and update its Status Matrix and Next Action after every completed milestone.
