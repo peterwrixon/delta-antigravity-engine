@@ -949,7 +949,7 @@
         "Table 3B",
         "Table 3C"
       ],
-      "alt_text": "Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, 46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B. Panel B titled Concrete Relief for Local Families compares four horizontal bars: £23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, £13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, £6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900, and £590 Annual Clinical Laundry Saving in Public Student Housing.",
+      "alt_text": "Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, 46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). Panel B titled Concrete Relief for Local Families compares four horizontal bars on a £0 to £25,000 axis: £23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, £13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, £7,500 Three-Year Away-from-Home Housing Loan Saving versus £190 per week regional commercial rents, and £6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900.",
       "exact_data": {
         "non_grat_adult_headcount_pct": 67.1,
         "grat_core_tax_share_pct": 53.5,
@@ -962,6 +962,7 @@
         "nursing_mean_debt_gbp": 21507,
         "nursing_debt_cut_gbp": 23683,
         "parents_3yr_cashflow_saving_gbp": 13500,
+        "away_housing_3yr_saving_gbp": 7500,
         "typical_student_debt_cut_gbp": 6265,
         "clinical_laundry_annual_saving_gbp": 590
       },
@@ -975,8 +976,8 @@
         "panel_b": {
           "nursing_debt_cut": "£23,700",
           "parents_3yr_saving": "£13,500",
-          "typical_student_debt_cut": "£6,300",
-          "clinical_laundry_saving": "£590 per year"
+          "away_housing_3yr_saving": "£7,500",
+          "typical_student_debt_cut": "£6,300"
         }
       },
       "chartjs_panels": {
@@ -1047,23 +1048,23 @@
             "labels": [
               "Clinical Nursing Graduation Debt Cut",
               "Squeezed-Middle Parents (£55,000; 3-Year Saving)",
-              "Typical Student Graduation Debt Cut",
-              "Clinical Laundry Saving (Public Student Housing)"
+              "Away-from-Home Housing Loan Saving (3 Years)",
+              "Typical Student Graduation Debt Cut"
             ],
             "datasets": [
               {
-                "label": "Household Cashflow or Debt Relief (£)",
+                "label": "Household Cashflow, Housing Loan or Debt Relief (£)",
                 "data": [
                   23683,
                   13500,
-                  6265,
-                  590
+                  7500,
+                  6265
                 ],
                 "backgroundColor": [
                   "#801650",
                   "#12436D",
-                  "#28A197",
-                  "#F46A25"
+                  "#F46A25",
+                  "#28A197"
                 ]
               }
             ]

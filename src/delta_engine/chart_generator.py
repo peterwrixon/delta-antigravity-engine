@@ -70,6 +70,7 @@ CHART_FILENAMES: Dict[str, str] = {
 A4_CHART_FILENAMES: Dict[str, str] = {
     "figure_0": "a4_pp2_fig0_two_pockets.png",
     "figure_1": "a4_pp2_fig1_waterfall_debt_and_rab.png",
+    "figure_2": "a4_pp2_fig2_spts_ramp_and_queue.png",
     "figure_3": "a4_pp2_fig3_choice_b_net_trac.png",
     "figure_5": "a4_pp2_fig5_debt_and_fiscal.png",
     "pb2a_figure_2": "a4_pb2a_fig2_fairness_and_family_relief.png",
@@ -256,6 +257,7 @@ def load_locked_chart_data(
         "nursing_mean_debt_gbp": nursing_mean_debt_gbp,
         "nursing_debt_cut_gbp": fig1_mean_debt[0] - nursing_mean_debt_gbp,
         "parents_3yr_cashflow_saving_gbp": 13500,
+        "away_housing_3yr_saving_gbp": int(round((190.0 - 127.50) * 40 * 3)),
         "typical_student_debt_cut_gbp": fig1_mean_debt[0] - fig1_mean_debt[3],
         "clinical_laundry_annual_saving_gbp": 590,
     }
@@ -929,12 +931,12 @@ def _render_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     # Callout box cleanly anchored inside Panel A (strictly within 0%–96% width, zero overlap with Panel B)
     ax1.text(
         0.02, 0.04,
-        f"80% to 84% of UK households pay £0 extra direct tax\n"
-        f"under Portfolios A+ and B (statistical average non-graduate\n"
-        f"cost: £{d['non_grat_per_adult_gbp']} per adult per year — £{d['non_grat_delta_vs_plan5_gbp']} above Plan 5)",
-        transform=ax1.transAxes, fontsize=7.8, fontweight="bold", color=AF_PALETTE["dark_blue"],
-        va="bottom", ha="left", linespacing=1.35,
-        bbox=dict(boxstyle="round,pad=0.45", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.1),
+        f"80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B\n"
+        f"(zero PAYE, Employee NICs, VAT, or family-home IHT rises;\n"
+        f"statistical avg. non-grad cost: £{d['non_grat_per_adult_gbp']}/yr — £{d['non_grat_delta_vs_plan5_gbp']} above Plan 5)",
+        transform=ax1.transAxes, fontsize=7.5, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        va="bottom", ha="left", linespacing=1.32,
+        bbox=dict(boxstyle="round,pad=0.42", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.1),
     )
 
     # --- Panel B: Concrete Relief for Local Families (£) ---
@@ -948,21 +950,21 @@ def _render_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     labels_b = [
         "Clinical Nursing\nGraduation Debt Cut",
         "Squeezed-Middle Parents\n(£55,000; 3-Year Saving)",
+        "Away-from-Home Housing\nLoan Saving (3 Years)",
         "Typical Student\nGraduation Debt Cut",
-        "Clinical Laundry Saving\n(Public Student Housing)",
     ]
     vals_b = [
         d["nursing_debt_cut_gbp"],
         d["parents_3yr_cashflow_saving_gbp"],
+        d["away_housing_3yr_saving_gbp"],
         d["typical_student_debt_cut_gbp"],
-        d["clinical_laundry_annual_saving_gbp"],
     ]
-    cols_b = [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["turquoise"], AF_PALETTE["orange"]]
+    cols_b = [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["orange"], AF_PALETTE["turquoise"]]
     ann_b = [
         f"£{nurs_cut_r:,}  (£{p5_r:,} down to £{nurs_r:,})",
         f"£{d['parents_3yr_cashflow_saving_gbp']:,}  (£4,500 per year cashflow)",
+        f"£{d['away_housing_3yr_saving_gbp']:,}  (vs £190/wk commercial rent)",
         f"£{typ_cut_r:,}  (£{p5_r:,} down to £{l3_r:,})",
-        f"£{d['clinical_laundry_annual_saving_gbp']:,} per year  (free fair-use hubs)",
     ]
 
     y_b = np.arange(len(labels_b))[::-1]
@@ -979,7 +981,7 @@ def _render_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     ax2.set_xticks([0, 5000, 10000, 15000, 20000, 25000])
     ax2.set_xticklabels(["£0", "£5k", "£10k", "£15k", "£20k", "£25k"], fontsize=8.8)
     ax2.spines["bottom"].set_bounds(0, 25000)
-    ax2.set_xlabel("Household Cashflow or Graduation Debt Relief (£, 2026 prices)", fontsize=9.5, fontweight="bold")
+    ax2.set_xlabel("Household Cashflow, Housing Loan or Debt Relief (£, 2026 prices)", fontsize=9.5, fontweight="bold")
     ax2.set_title("B. Concrete Relief for Local Families", fontsize=10.8, fontweight="bold", loc="left", pad=10)
 
     fig.text(
@@ -1199,11 +1201,12 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                     "Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, "
                     "46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share "
                     "of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax "
-                    "under Portfolios A+ and B. Panel B titled Concrete Relief for Local Families compares four horizontal bars: "
+                    "under Portfolios A+ and B (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). "
+                    "Panel B titled Concrete Relief for Local Families compares four horizontal bars on a £0 to £25,000 axis: "
                     "£23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, "
                     "£13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, "
-                    "£6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900, and "
-                    "£590 Annual Clinical Laundry Saving in Public Student Housing."
+                    "£7,500 Three-Year Away-from-Home Housing Loan Saving versus £190 per week regional commercial rents, and "
+                    "£6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900."
                 ),
                 "exact_data": pb2a,
                 "rounded_display_labels": {
@@ -1216,8 +1219,8 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                     "panel_b": {
                         "nursing_debt_cut": f"£{_round_half_up_100(pb2a['nursing_debt_cut_gbp']):,}",
                         "parents_3yr_saving": f"£{pb2a['parents_3yr_cashflow_saving_gbp']:,}",
+                        "away_housing_3yr_saving": f"£{pb2a['away_housing_3yr_saving_gbp']:,}",
                         "typical_student_debt_cut": f"£{_round_half_up_100(pb2a['typical_student_debt_cut_gbp']):,}",
-                        "clinical_laundry_saving": f"£{pb2a['clinical_laundry_annual_saving_gbp']:,} per year",
                     },
                 },
                 "chartjs_panels": {
@@ -1240,19 +1243,19 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                             "labels": [
                                 "Clinical Nursing Graduation Debt Cut",
                                 "Squeezed-Middle Parents (£55,000; 3-Year Saving)",
+                                "Away-from-Home Housing Loan Saving (3 Years)",
                                 "Typical Student Graduation Debt Cut",
-                                "Clinical Laundry Saving (Public Student Housing)",
                             ],
                             "datasets": [
                                 {
-                                    "label": "Household Cashflow or Debt Relief (£)",
+                                    "label": "Household Cashflow, Housing Loan or Debt Relief (£)",
                                     "data": [
                                         pb2a["nursing_debt_cut_gbp"],
                                         pb2a["parents_3yr_cashflow_saving_gbp"],
+                                        pb2a["away_housing_3yr_saving_gbp"],
                                         pb2a["typical_student_debt_cut_gbp"],
-                                        pb2a["clinical_laundry_annual_saving_gbp"],
                                     ],
-                                    "backgroundColor": [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["turquoise"], AF_PALETTE["orange"]],
+                                    "backgroundColor": [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["orange"], AF_PALETTE["turquoise"]],
                                 }
                             ],
                         },
@@ -1318,7 +1321,7 @@ def _render_a4_fig0(data: Dict[str, Any], out_path: Path) -> None:
     pa_plus_surplus = abs(f5["yr5_pscbd_incl_barnett_table1a_bn"][0])
     pb_surplus = abs(f5["yr5_pscbd_incl_barnett_table1a_bn"][1])
 
-    fig, ax = plt.subplots(figsize=(7.6, 5.85), dpi=300)
+    fig, ax = plt.subplots(figsize=(7.6, 5.35), dpi=300)
     fig.subplots_adjust(left=0.008, right=0.992, top=0.992, bottom=0.008)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 80)
@@ -1463,7 +1466,7 @@ def _render_a4_fig0(data: Dict[str, Any], out_path: Path) -> None:
 def _render_a4_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     """Vertically stacked A4 print variant of Policy Brief 2A Figure 2 (Panel A over Panel B)."""
     d = data["pb2a_fig2"]
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 6.7), dpi=300, gridspec_kw={"height_ratios": [1.05, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.65), dpi=300, gridspec_kw={"height_ratios": [1.08, 1.0]})
 
     fig.suptitle(
         f"Graduates self-fund {d['grad_self_funding_share_pct']:.1f}% of core HE costs while local families see concrete relief",
@@ -1520,7 +1523,7 @@ def _render_a4_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
         fontsize=8.8, fontweight="bold",
     )
     ax1.set_xlim(0, 108)
-    ax1.set_ylim(-1.18, 2.55)
+    ax1.set_ylim(-1.32, 2.55)
     ax1.set_xticks([0, 20, 40, 60, 80, 100])
     ax1.set_xticklabels(["0%", "20%", "40%", "60%", "80%", "100%"], fontsize=8.5)
     ax1.spines["bottom"].set_bounds(0, 100)
@@ -1528,10 +1531,10 @@ def _render_a4_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     ax1.set_title("A. Who Really Pays for Higher Education", fontsize=10.2, fontweight="bold", loc="left", pad=6)
 
     ax1.text(
-        0.015, 0.04,
+        0.015, 0.035,
         f"80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B\n"
-        f"(Statistical average non-graduate cost: £{d['non_grat_per_adult_gbp']} per adult per year — £{d['non_grat_delta_vs_plan5_gbp']} above Plan 5)",
-        transform=ax1.transAxes, fontsize=8.2, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        f"(Zero PAYE, Employee NICs, VAT, or family-home IHT rises; avg. non-grad cost £{d['non_grat_per_adult_gbp']}/yr)",
+        transform=ax1.transAxes, fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_blue"],
         va="bottom", ha="left", linespacing=1.32,
         bbox=dict(boxstyle="round,pad=0.38", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.0),
     )
@@ -1547,21 +1550,21 @@ def _render_a4_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     labels_b = [
         "Clinical Nursing\nGraduation Debt Cut",
         "Squeezed-Middle Parents\n(£55,000; 3-Year Saving)",
+        "Away-from-Home Housing\nLoan Saving (3 Years)",
         "Typical Student\nGraduation Debt Cut",
-        "Clinical Laundry Saving\n(Public Student Housing)",
     ]
     vals_b = [
         d["nursing_debt_cut_gbp"],
         d["parents_3yr_cashflow_saving_gbp"],
+        d["away_housing_3yr_saving_gbp"],
         d["typical_student_debt_cut_gbp"],
-        d["clinical_laundry_annual_saving_gbp"],
     ]
-    cols_b = [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["turquoise"], AF_PALETTE["orange"]]
+    cols_b = [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["orange"], AF_PALETTE["turquoise"]]
     ann_b = [
         f"£{nurs_cut_r:,}  (£{p5_r:,} down to £{nurs_r:,})",
         f"£{d['parents_3yr_cashflow_saving_gbp']:,}  (£4,500 per year cashflow)",
+        f"£{d['away_housing_3yr_saving_gbp']:,}  (vs £190/wk commercial rent)",
         f"£{typ_cut_r:,}  (£{p5_r:,} down to £{l3_r:,})",
-        f"£{d['clinical_laundry_annual_saving_gbp']:,} per year  (free fair-use hubs)",
     ]
 
     y_b = np.arange(len(labels_b))[::-1]
@@ -1578,16 +1581,16 @@ def _render_a4_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
     ax2.set_xticks([0, 5000, 10000, 15000, 20000, 25000])
     ax2.set_xticklabels(["£0", "£5k", "£10k", "£15k", "£20k", "£25k"], fontsize=8.5)
     ax2.spines["bottom"].set_bounds(0, 25000)
-    ax2.set_xlabel("Household Cashflow or Graduation Debt Relief (£, 2026 prices)", fontsize=8.8, fontweight="bold")
-    ax2.set_title("B. Concrete Relief for Local Families", fontsize=10.2, fontweight="bold", loc="left", pad=6)
+    ax2.set_xlabel("Household Cashflow, Housing Loan or Debt Relief (£, 2026 prices)", fontsize=8.6, fontweight="bold")
+    ax2.set_title("B. Concrete Relief for Local Families", fontsize=10.0, fontweight="bold", loc="left", pad=5)
 
     fig.text(
         0.02, 0.008,
-        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Tables 3, 3B and 3C). "
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({Path(data['source_file']).name}, Tables 3, 3B and 3C). "
         "Policy Paper rounded display; exact 53.5% / 46.5% tax shares.",
-        fontsize=7.3, style="italic", color=AF_PALETTE["muted"],
+        fontsize=7.2, style="italic", color=AF_PALETTE["muted"],
     )
-    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.925], h_pad=1.5)
+    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.915], h_pad=1.25)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -1596,7 +1599,7 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
     """Vertically stacked A4 print variant of Figure 1 (Mean Debt over Unified Subsidy Rate)."""
     f1 = data["fig1"]
     debt_cut_l2 = _round_half_up_100(f1["mean_debt_gbp"][0] - f1["mean_debt_gbp"][2])
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 6.8), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.75), dpi=300)
 
     fig.suptitle(
         f"Public student housing cuts graduation debt by £{debt_cut_l2:,}, creating headroom for university solvency\n"
@@ -1641,13 +1644,16 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
     w = 0.34
     b_dfe = ax2.bar(x - w / 2, f1["dfe_rab_pct"], width=w, label="DfE FReM RAB (%)", color=AF_PALETTE["dark_blue"], zorder=3)
     b_ons = ax2.bar(x + w / 2, f1["ons_d99_pct"], width=w, label="ONS D.99 Transfer (%)", color=AF_PALETTE["turquoise"], zorder=3)
-    ax2.set_title("Panel B: Official Subsidy Rate — DfE RAB vs ONS D.99 (%)", fontsize=10.0, fontweight="bold", loc="left", pad=8)
-    ax2.set_ylim(0, 65)
+    ax2.set_title("Panel B: Official Subsidy Rate — DfE RAB vs ONS D.99 (%)", fontsize=9.8, fontweight="bold", loc="left", pad=22)
+    ax2.set_ylim(0, 66)
     ax2.set_yticks([0, 15, 30, 45, 60])
-    ax2.set_yticklabels(["0%", "15%", "30%", "45%", "60%"], fontsize=8.5)
+    ax2.set_yticklabels(["0%", "15%", "30%", "45%", "60%"], fontsize=8.4)
     ax2.set_xticks(x)
-    ax2.set_xticklabels(f1["labels"], fontsize=8.4, fontweight="bold")
-    ax2.legend(frameon=False, loc="upper left", fontsize=8.5, ncol=2)
+    ax2.set_xticklabels(f1["labels"], fontsize=8.3, fontweight="bold")
+    ax2.legend(
+        frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.005),
+        fontsize=8.1, ncol=2, handlelength=1.2, columnspacing=1.4,
+    )
 
     for idx in range(len(x)):
         d_val = f1["dfe_rab_pct"][idx]
@@ -1655,24 +1661,101 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
         if abs(d_val - o_val) < 0.05:
             ax2.text(
                 x[idx], max(d_val, o_val) + 1.5, f"{_round_half_up_int(d_val)}%\nUnified",
-                ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=AF_PALETTE["dark_blue"],
+                ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=AF_PALETTE["dark_blue"],
             )
         else:
-            ax2.text(b_dfe[idx].get_x() + w / 2, d_val + 1.2, f"{_round_half_up_int(d_val)}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color=AF_PALETTE["dark_blue"])
-            ax2.text(b_ons[idx].get_x() + w / 2, o_val + 1.2, f"{_round_half_up_int(o_val)}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color=AF_PALETTE["turquoise"])
+            ax2.text(b_dfe[idx].get_x() + w / 2, d_val + 1.2, f"{_round_half_up_int(d_val)}%", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=AF_PALETTE["dark_blue"])
+            ax2.text(b_ons[idx].get_x() + w / 2, o_val + 1.2, f"{_round_half_up_int(o_val)}%", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=AF_PALETTE["turquoise"])
 
     ax2.text(
-        2.0, 53.5, "0.00pp DfE–ONS gap across Layers 1 to 3",
-        ha="center", va="center", fontsize=8.3, fontweight="bold", color=AF_PALETTE["dark_blue"],
-        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"]),
+        2.0, 55.5, "0.00pp DfE–ONS gap across Layers 1 to 3",
+        ha="center", va="center", fontsize=8.1, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        bbox=dict(boxstyle="round,pad=0.30", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"]),
     )
 
     fig.text(
         0.02, 0.008,
-        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Table 3). Constant 2026 prices; Policy Paper rounded display labels.",
-        fontsize=7.3, style="italic", color=AF_PALETTE["muted"],
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({Path(data['source_file']).name}, Table 3). Constant 2026 prices; Policy Paper rounded display labels.",
+        fontsize=7.2, style="italic", color=AF_PALETTE["muted"],
     )
-    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.915], h_pad=1.6)
+    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.905], h_pad=1.45)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def _render_a4_fig2(data: Dict[str, Any], out_path: Path) -> None:
+    """Vertically stacked A4 print variant of Figure 2 (9-Year SPTSA Ramp over Unplaced Queue)."""
+    d = data["fig2"]
+    yrs = d["years"]
+    x = np.arange(len(yrs))
+    t1a = np.array(d["tier1a_transfers_k"])
+    t1b = np.array(d["tier1b_turnkey_k"])
+    t2 = np.array(d["tier2_newbuild_k"])
+    cum = d["cumulative_active_k"]
+    unp = np.array(d["unplaced_queue_k"])
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.65), dpi=300)
+    fig.suptitle(
+        "A decoupled 9-year ramp delivers 1.02 million public student beds\n"
+        "while shrinking the unplaced living-away queue from 870,000 to zero",
+        fontsize=10.5, fontweight="bold", x=0.02, y=0.985, ha="left",
+    )
+
+    # Panel A (Top): Stacked Annual SPTSA Active Bed Additions
+    _style_axis(ax1, grid_axis="y")
+    ax1.bar(x, t1a, width=0.58, color=AF_PALETTE["dark_blue"], label="Tier 1A Transfers (180k)", zorder=3)
+    ax1.bar(x, t1b, bottom=t1a, width=0.58, color=AF_PALETTE["orange"], label="Tier 1B T3 Turnkey (40k)", zorder=3)
+    ax1.bar(x, t2, bottom=t1a + t1b, width=0.58, color=AF_PALETTE["turquoise"], label="Tier 2 New Build (800k)", zorder=3)
+    ax1.set_title("Panel A: Annual SPTSA Active Bed Additions (thousands)", fontsize=9.8, fontweight="bold", loc="left", pad=6)
+    ax1.set_ylim(0, 232)
+    ax1.set_yticks([0, 50, 100, 150, 200])
+    ax1.set_yticklabels(["0", "50k", "100k", "150k", "200k"], fontsize=8.3)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(yrs, fontsize=8.4, fontweight="bold")
+    ax1.legend(frameon=False, loc="upper right", fontsize=7.9, ncol=1)
+
+    totals = t1a + t1b + t2
+    for idx, tot in enumerate(totals):
+        ax1.text(x[idx], tot + 4.5, f"{int(tot)}k", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=AF_PALETTE["text"])
+
+    ax1.text(
+        0.015, 0.94,
+        f"Cumulative active beds:\nYr 1: {cum[0]}k | Yr 5: {cum[4]}k | Yr 9: 1.02m",
+        transform=ax1.transAxes, fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        va="top", linespacing=1.32,
+        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"], lw=0.8),
+    )
+
+    # Panel B (Bottom): Unplaced Living-Away Queue Covered by Option T1-B
+    _style_axis(ax2, grid_axis="y")
+    ax2.fill_between(x, unp, color=AF_PALETTE["tint_pink"], alpha=0.88, zorder=2)
+    ax2.plot(x, unp, color=AF_PALETTE["dark_pink"], linewidth=2.4, marker="o", markersize=5.8, zorder=3)
+    ax2.set_title("Panel B: Unplaced Living-Away Queue Covered by Option T1-B", fontsize=9.8, fontweight="bold", loc="left", pad=6)
+    ax2.set_ylim(0, 1050)
+    ax2.set_yticks([0, 250, 500, 750, 1000])
+    ax2.set_yticklabels(["0", "250k", "500k", "750k", "1,000k"], fontsize=8.3)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(yrs, fontsize=8.4, fontweight="bold")
+
+    for idx in (0, 2, 4, 6, 8):
+        lbl = f"{int(unp[idx])}k" if unp[idx] > 0 else "0 (Sunset)"
+        offset_y = 42 if unp[idx] > 0 else 58
+        ha = "right" if idx == 8 else "center"
+        ax2.text(x[idx], unp[idx] + offset_y, lbl, ha=ha, va="bottom", fontsize=8.3, fontweight="bold", color=AF_PALETTE["dark_pink"])
+
+    ax2.text(
+        0.985, 0.92,
+        "Total coverage: 3.8m student-years\n(3,792k exact; Years 1 to 9 sunset)",
+        transform=ax2.transAxes, ha="right", va="top", fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_pink"],
+        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"], lw=0.8),
+    )
+
+    fig.text(
+        0.02, 0.008,
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({Path(data['source_file']).name}, Table F0A-2). Immediate Yr 1 transfers (120k) and T3 turnkey buys (15k) decouple active operation.",
+        fontsize=7.0, style="italic", color=AF_PALETTE["muted"],
+    )
+    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.905], h_pad=1.35)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -1734,12 +1817,12 @@ def _render_a4_fig3(data: Dict[str, Any], out_path: Path) -> None:
 def _render_a4_fig5(data: Dict[str, Any], out_path: Path) -> None:
     """Vertically stacked A4 print variant of Figure 5 (50-Yr PWLB Paydown over Yr 5 Consolidated PSCBD)."""
     f5 = data["fig5"]
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 6.7), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 4.35), dpi=300)
 
     fig.suptitle(
         "Public student housing debt extinguishes to £0 by Year 50 while Portfolios A+ and B\n"
         "deliver Year 5 current-budget surpluses after explicit UK Barnett consequentials",
-        fontsize=10.5, fontweight="bold", x=0.02, y=0.985, ha="left",
+        fontsize=10.1, fontweight="bold", x=0.02, y=0.985, ha="left",
     )
 
     # Panel A (Top): 50-Year PWLB Debt Stock (£bn)
@@ -1747,26 +1830,26 @@ def _render_a4_fig5(data: Dict[str, Any], out_path: Path) -> None:
     yrs = f5["years"]
     debt = f5["pwlb_debt_bn"]
     ax1.fill_between(yrs, 0, debt, color=AF_PALETTE["tint_blue"], alpha=0.95, zorder=2)
-    ax1.plot(yrs, debt, color=AF_PALETTE["dark_blue"], linewidth=2.4, marker="o", markersize=6.0, zorder=3)
-    ax1.set_title("Panel A: SPTSA Closing PWLB Debt Stock (£bn, Years 1 to 50)", fontsize=10.0, fontweight="bold", loc="left", pad=8)
+    ax1.plot(yrs, debt, color=AF_PALETTE["dark_blue"], linewidth=2.2, marker="o", markersize=5.2, zorder=3)
+    ax1.set_title("Panel A: SPTSA Closing PWLB Debt Stock (£bn, Years 1 to 50)", fontsize=9.4, fontweight="bold", loc="left", pad=5)
     ax1.set_xlim(0, 52)
-    ax1.set_ylim(0, 88)
+    ax1.set_ylim(0, 92)
     ax1.set_xticks(yrs)
-    ax1.set_xticklabels([f"Yr {y}" for y in yrs], fontsize=8.4, fontweight="bold")
-    ax1.set_yticks([0, 20, 40, 60, 80])
-    ax1.set_yticklabels(["£0bn", "£20bn", "£40bn", "£60bn", "£80bn"], fontsize=8.4)
+    ax1.set_xticklabels([f"Yr {y}" for y in yrs], fontsize=8.1, fontweight="bold")
+    ax1.set_yticks([0, 40, 80])
+    ax1.set_yticklabels(["£0bn", "£40bn", "£80bn"], fontsize=8.1)
 
     ann_pts = [
-        (1, debt[0], f"£{_round_half_up_int(debt[0])}bn", (14, 2)),
-        (5, debt[1], f"£{_round_half_up_int(debt[1])}bn", (14, -4)),
-        (10, debt[2], f"£{_round_half_up_int(debt[2])}bn peak", (2, 10)),
-        (25, debt[5], f"£{_round_half_up_int(debt[5])}bn", (6, 9)),
-        (50, debt[6], "£0", (-6, 10)),
+        (1, debt[0], f"£{_round_half_up_int(debt[0])}bn", (12, 1)),
+        (5, debt[1], f"£{_round_half_up_int(debt[1])}bn", (12, -4)),
+        (10, debt[2], f"£{_round_half_up_int(debt[2])}bn peak", (2, 7)),
+        (25, debt[5], f"£{_round_half_up_int(debt[5])}bn", (6, 6)),
+        (50, debt[6], "£0", (-6, 7)),
     ]
     for x_p, y_p, lbl, ofs in ann_pts:
         ax1.annotate(
             lbl, xy=(x_p, y_p), xytext=ofs, textcoords="offset points",
-            fontsize=8.6, fontweight="bold", color=AF_PALETTE["dark_blue"],
+            fontsize=8.2, fontweight="bold", color=AF_PALETTE["dark_blue"],
         )
 
     # Panel B (Bottom): Year 5 Consolidated Post-Tax PSCBD incl. Barnett (£bn)
@@ -1775,35 +1858,112 @@ def _render_a4_fig5(data: Dict[str, Any], out_path: Path) -> None:
     t1a_vals = f5["yr5_pscbd_incl_barnett_table1a_bn"]
     x2 = np.arange(len(vals))
     cols = [AF_PALETTE["turquoise"], AF_PALETTE["dark_blue"], AF_PALETTE["orange"]]
-    bars = ax2.bar(x2, vals, width=0.46, color=cols, zorder=3)
-    ax2.axhline(0.0, color=AF_PALETTE["text"], linewidth=1.2, zorder=4)
-    ax2.set_title("Panel B: Consolidated Year 5 Post-Tax PSCBD incl. UK RDEL Barnett (£bn)", fontsize=10.0, fontweight="bold", loc="left", pad=8)
-    ax2.set_ylim(-3.2, 2.3)
-    ax2.set_yticks([-3.0, -2.0, -1.0, 0.0, 1.0, 2.0])
-    ax2.set_yticklabels(["-£3.0bn", "-£2.0bn", "-£1.0bn", "£0.0bn", "+£1.0bn", "+£2.0bn"], fontsize=8.4)
+    bars = ax2.bar(x2, vals, width=0.44, color=cols, zorder=3)
+    ax2.axhline(0.0, color=AF_PALETTE["text"], linewidth=1.1, zorder=4)
+    ax2.set_title("Panel B: Consolidated Year 5 Post-Tax PSCBD incl. UK RDEL Barnett (£bn)", fontsize=9.4, fontweight="bold", loc="left", pad=5)
+    ax2.set_ylim(-3.3, 2.4)
+    ax2.set_yticks([-3.0, -1.5, 0.0, 1.5])
+    ax2.set_yticklabels(["-£3.0bn", "-£1.5bn", "£0.0bn", "+£1.5bn"], fontsize=8.1)
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(f5["portfolio_labels"], fontsize=8.6, fontweight="bold")
+    ax2.set_xticklabels(f5["portfolio_labels"], fontsize=8.2, fontweight="bold")
 
     for bar, val, t1a_v, col in zip(bars, vals, t1a_vals, cols):
         if val < 0:
             lbl = f"£{abs(t1a_v):.1f}bn surplus"
-            ax2.text(bar.get_x() + bar.get_width() / 2, val - 0.16, lbl, ha="center", va="top", fontsize=9.0, fontweight="bold", color=col)
+            ax2.text(bar.get_x() + bar.get_width() / 2, val - 0.22, lbl, ha="center", va="top", fontsize=8.5, fontweight="bold", color=col)
         else:
             lbl = f"£{t1a_v:.1f}bn gap"
-            ax2.text(bar.get_x() + bar.get_width() / 2, val + 0.16, lbl, ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=col)
+            ax2.text(bar.get_x() + bar.get_width() / 2, val + 0.18, lbl, ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=col)
 
     ax2.text(
         0.015, 0.94,
         "Sign convention: negative = current-budget surplus (Stability Rule met)",
-        transform=ax2.transAxes, fontsize=8.2, style="italic", color=AF_PALETTE["muted"], va="top",
+        transform=ax2.transAxes, fontsize=7.8, style="italic", color=AF_PALETTE["muted"], va="top",
     )
 
     fig.text(
         0.02, 0.008,
-        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Tables 4 and 1A). Constant 2026 prices; Panel B includes explicit UK RDEL Barnett.",
-        fontsize=7.3, style="italic", color=AF_PALETTE["muted"],
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({Path(data['source_file']).name}, Tables 4 and 1A). Constant 2026 prices; Panel B includes explicit UK RDEL Barnett.",
+        fontsize=7.0, style="italic", color=AF_PALETTE["muted"],
     )
-    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.915], h_pad=1.6)
+    fig.tight_layout(rect=[0.01, 0.035, 0.99, 0.89], h_pad=1.05)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def _render_a4_fig2(data: Dict[str, Any], out_path: Path) -> None:
+    """Vertically stacked A4 print variant of Figure 2 (9-Year SPTSA Ramp over Unplaced Queue)."""
+    d = data["fig2"]
+    yrs = d["years"]
+    x = np.arange(len(yrs))
+    t1a = np.array(d["tier1a_transfers_k"])
+    t1b = np.array(d["tier1b_turnkey_k"])
+    t2 = np.array(d["tier2_newbuild_k"])
+    cum = d["cumulative_active_k"]
+    unp = np.array(d["unplaced_queue_k"])
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.65), dpi=300)
+    fig.suptitle(
+        "A decoupled 9-year ramp delivers 1.02 million public student beds\n"
+        "while shrinking the unplaced living-away queue from 870,000 to zero",
+        fontsize=10.5, fontweight="bold", x=0.02, y=0.985, ha="left",
+    )
+
+    # Panel A (Top): Stacked Annual SPTSA Active Bed Additions
+    _style_axis(ax1, grid_axis="y")
+    ax1.bar(x, t1a, width=0.58, color=AF_PALETTE["dark_blue"], label="Tier 1A Transfers (180k)", zorder=3)
+    ax1.bar(x, t1b, bottom=t1a, width=0.58, color=AF_PALETTE["orange"], label="Tier 1B T3 Turnkey (40k)", zorder=3)
+    ax1.bar(x, t2, bottom=t1a + t1b, width=0.58, color=AF_PALETTE["turquoise"], label="Tier 2 New Build (800k)", zorder=3)
+    ax1.set_title("Panel A: Annual SPTSA Active Bed Additions (thousands)", fontsize=9.8, fontweight="bold", loc="left", pad=6)
+    ax1.set_ylim(0, 232)
+    ax1.set_yticks([0, 50, 100, 150, 200])
+    ax1.set_yticklabels(["0", "50k", "100k", "150k", "200k"], fontsize=8.3)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(yrs, fontsize=8.4, fontweight="bold")
+    ax1.legend(frameon=False, loc="upper right", fontsize=7.9, ncol=1)
+
+    totals = t1a + t1b + t2
+    for idx, tot in enumerate(totals):
+        ax1.text(x[idx], tot + 4.5, f"{int(tot)}k", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=AF_PALETTE["text"])
+
+    ax1.text(
+        0.015, 0.94,
+        f"Cumulative active beds:\nYr 1: {cum[0]}k | Yr 5: {cum[4]}k | Yr 9: 1.02m",
+        transform=ax1.transAxes, fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        va="top", linespacing=1.32,
+        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"], lw=0.8),
+    )
+
+    # Panel B (Bottom): Unplaced Living-Away Queue Covered by Option T1-B
+    _style_axis(ax2, grid_axis="y")
+    ax2.fill_between(x, unp, color=AF_PALETTE["tint_pink"], alpha=0.88, zorder=2)
+    ax2.plot(x, unp, color=AF_PALETTE["dark_pink"], linewidth=2.4, marker="o", markersize=5.8, zorder=3)
+    ax2.set_title("Panel B: Unplaced Living-Away Queue Covered by Option T1-B", fontsize=9.8, fontweight="bold", loc="left", pad=6)
+    ax2.set_ylim(0, 1050)
+    ax2.set_yticks([0, 250, 500, 750, 1000])
+    ax2.set_yticklabels(["0", "250k", "500k", "750k", "1,000k"], fontsize=8.3)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(yrs, fontsize=8.4, fontweight="bold")
+
+    for idx in (0, 2, 4, 6, 8):
+        lbl = f"{int(unp[idx])}k" if unp[idx] > 0 else "0 (Sunset)"
+        offset_y = 42 if unp[idx] > 0 else 58
+        ha = "right" if idx == 8 else "center"
+        ax2.text(x[idx], unp[idx] + offset_y, lbl, ha=ha, va="bottom", fontsize=8.3, fontweight="bold", color=AF_PALETTE["dark_pink"])
+
+    ax2.text(
+        0.985, 0.92,
+        "Total coverage: 3.8m student-years\n(3,792k exact; Years 1 to 9 sunset)",
+        transform=ax2.transAxes, ha="right", va="top", fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_pink"],
+        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"], lw=0.8),
+    )
+
+    fig.text(
+        0.02, 0.008,
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({Path(data['source_file']).name}, Table F0A-2). Immediate Yr 1 transfers (120k) and T3 turnkey buys (15k) decouple active operation.",
+        fontsize=7.0, style="italic", color=AF_PALETTE["muted"],
+    )
+    fig.tight_layout(rect=[0.01, 0.03, 0.99, 0.905], h_pad=1.35)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -1821,6 +1981,7 @@ def generate_a4_print_charts(
 
     _render_a4_fig0(data, out_dir / A4_CHART_FILENAMES["figure_0"])
     _render_a4_fig1(data, out_dir / A4_CHART_FILENAMES["figure_1"])
+    _render_a4_fig2(data, out_dir / A4_CHART_FILENAMES["figure_2"])
     _render_a4_fig3(data, out_dir / A4_CHART_FILENAMES["figure_3"])
     _render_a4_fig5(data, out_dir / A4_CHART_FILENAMES["figure_5"])
     _render_a4_pb2a_fig2(data, out_dir / A4_CHART_FILENAMES["pb2a_figure_2"])

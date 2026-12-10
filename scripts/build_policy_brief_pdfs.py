@@ -51,6 +51,7 @@ A4_CHART_OVERRIDES: Dict[str, str] = {
     "pp2_fig0_two_pockets.png": "a4_pp2_fig0_two_pockets.png",
     "pb2a_fig2_fairness_and_family_relief.png": "a4_pb2a_fig2_fairness_and_family_relief.png",
     "pp2_fig1_waterfall_debt_and_rab.png": "a4_pp2_fig1_waterfall_debt_and_rab.png",
+    "pp2_fig2_spts_ramp_and_queue.png": "a4_pp2_fig2_spts_ramp_and_queue.png",
     "pp2_fig3_choice_b_net_trac.png": "a4_pp2_fig3_choice_b_net_trac.png",
     "pp2_fig5_debt_and_fiscal.png": "a4_pp2_fig5_debt_and_fiscal.png",
 }
@@ -296,17 +297,17 @@ def build_html_document(title: str, footer_label: str, body_html: str) -> str:
 <style>
   @page {{
     size: A4 portrait;
-    margin: 11mm 13mm 13mm 13mm;
+    margin: 9.5mm 12mm 11.5mm 12mm;
     @bottom-left {{
       content: "{css_footer}";
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 7.4pt;
+      font-size: 7.2pt;
       color: #64748B;
     }}
     @bottom-right {{
       content: "Page " counter(page) " of " counter(pages);
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 7.4pt;
+      font-size: 7.2pt;
       font-weight: 600;
       color: #475569;
     }}
@@ -322,38 +323,38 @@ def build_html_document(title: str, footer_label: str, body_html: str) -> str:
     background: #FFFFFF;
     color: #0F172A;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
-    font-size: 8.65pt;
-    line-height: 1.36;
+    font-size: 8.2pt;
+    line-height: 1.31;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }}
 
   .doc-title {{
-    font-size: 15.0pt;
-    line-height: 1.15;
+    font-size: 14.2pt;
+    line-height: 1.14;
     font-weight: 800;
     color: #12436D;
-    margin: 0 0 4px 0;
+    margin: 0 0 3px 0;
     letter-spacing: -0.015em;
   }}
 
   .meta-block {{
-    font-size: 8.0pt;
-    line-height: 1.32;
+    font-size: 7.7pt;
+    line-height: 1.28;
     color: #334155;
-    margin: 0 0 6px 0;
+    margin: 0 0 5px 0;
   }}
 
   .header-rule {{
     border: none;
-    border-top: 2.0pt solid #12436D;
-    margin: 0 0 7px 0;
+    border-top: 1.8pt solid #12436D;
+    margin: 0 0 6px 0;
   }}
 
   .section-rule {{
     border: none;
-    border-top: 0.75pt solid #CBD5E1;
-    margin: 9px 0;
+    border-top: 0.7pt solid #CBD5E1;
+    margin: 6px 0;
   }}
 
   .page-break {{
@@ -362,12 +363,12 @@ def build_html_document(title: str, footer_label: str, body_html: str) -> str:
   }}
 
   h2.spine-heading, h2.sec-heading {{
-    font-size: 11.4pt;
+    font-size: 10.8pt;
     font-weight: 800;
     color: #12436D;
-    margin: 8px 0 5px 0;
-    padding-bottom: 2.5px;
-    border-bottom: 1.4pt solid #28A197;
+    margin: 6px 0 4px 0;
+    padding-bottom: 2px;
+    border-bottom: 1.3pt solid #28A197;
     page-break-after: avoid;
     break-after: avoid;
   }}
@@ -377,74 +378,74 @@ def build_html_document(title: str, footer_label: str, body_html: str) -> str:
   }}
 
   h3.sub-heading {{
-    font-size: 9.7pt;
+    font-size: 9.2pt;
     font-weight: 700;
     color: #12436D;
-    margin: 6px 0 3px 0;
+    margin: 4.5px 0 2.5px 0;
     page-break-after: avoid;
     break-after: avoid;
   }}
 
   p {{
-    margin: 0 0 5px 0;
+    margin: 0 0 4px 0;
     text-align: left;
   }}
 
   ul, ol {{
-    margin: 0 0 5.5px 0;
-    padding-left: 15px;
+    margin: 0 0 4.5px 0;
+    padding-left: 14px;
   }}
 
   li {{
-    margin: 0 0 3px 0;
+    margin: 0 0 2.2px 0;
   }}
 
   .commission-notice {{
-    margin: 4px 0 6px 0;
-    padding: 5.5px 9px;
+    margin: 3px 0 5px 0;
+    padding: 4.5px 8px;
     background: #F1F5F9;
-    border-left: 3pt solid #12436D;
-    font-size: 7.65pt;
-    line-height: 1.31;
+    border-left: 2.8pt solid #12436D;
+    font-size: 7.35pt;
+    line-height: 1.27;
     color: #1E293B;
     break-inside: avoid;
   }}
 
   .redlines-box {{
-    margin: 5px 0 5px 0;
-    padding: 5.5px 9px;
+    margin: 4px 0 4px 0;
+    padding: 4.5px 8px;
     background: #FEF2EB;
-    border-left: 3pt solid #F46A25;
-    font-size: 8.1pt;
-    line-height: 1.33;
+    border-left: 2.8pt solid #F46A25;
+    font-size: 7.8pt;
+    line-height: 1.29;
     color: #1E293B;
     break-inside: avoid;
   }}
 
   .routing-note {{
-    font-size: 7.5pt;
-    line-height: 1.30;
+    font-size: 7.25pt;
+    line-height: 1.26;
     font-style: italic;
     color: #475569;
-    margin: 4px 0 0 0;
-    padding-top: 4px;
+    margin: 3px 0 0 0;
+    padding-top: 3.5px;
     border-top: 0.6pt solid #CBD5E1;
   }}
 
   .sign-banner {{
-    font-size: 8.0pt;
+    font-size: 7.6pt;
     background: #EDF4FA;
     border-left: 2.5pt solid #12436D;
-    padding: 4px 8px;
-    margin: 4px 0 5px 0;
+    padding: 3.5px 7px;
+    margin: 3px 0 4px 0;
     color: #0F172A;
     page-break-after: avoid;
     break-after: avoid;
   }}
 
   .chart-figure {{
-    margin: 7px 0 8px 0;
-    padding: 6px 6px 5px 6px;
+    margin: 5px 0 6px 0;
+    padding: 5px 5px 4px 5px;
     background: #FFFFFF;
     border: 0.7pt solid #E2E8F0;
     border-radius: 3px;
@@ -456,21 +457,21 @@ def build_html_document(title: str, footer_label: str, body_html: str) -> str:
     display: block;
     width: 100%;
     height: auto;
-    max-height: 185mm;
+    max-height: 168mm;
     object-fit: contain;
     margin: 0 auto;
   }}
 
   .chart-figure figcaption {{
-    margin-top: 5px;
-    font-size: 7.8pt;
-    line-height: 1.34;
+    margin-top: 4px;
+    font-size: 7.4pt;
+    line-height: 1.28;
     font-style: italic;
     color: #334155;
   }}
 
   .table-wrap {{
-    margin: 6px 0 9px 0;
+    margin: 4px 0 6px 0;
     break-inside: avoid;
     page-break-inside: avoid;
   }}
@@ -478,33 +479,33 @@ def build_html_document(title: str, footer_label: str, body_html: str) -> str:
   table.data-table {{
     width: 100%;
     border-collapse: collapse;
-    font-size: 8.0pt;
-    line-height: 1.32;
+    font-size: 7.7pt;
+    line-height: 1.28;
   }}
 
   table.data-table.compact-table {{
-    font-size: 7.1pt;
-    line-height: 1.24;
+    font-size: 6.9pt;
+    line-height: 1.20;
   }}
 
   table.data-table thead th {{
     background: #12436D;
     color: #FFFFFF;
     font-weight: 700;
-    padding: 4.5px 5px;
+    padding: 3.5px 4.5px;
     border: 0.5pt solid #12436D;
     vertical-align: bottom;
   }}
 
   table.data-table tbody td {{
-    padding: 3.8px 5px;
+    padding: 2.8px 4.5px;
     border-bottom: 0.5pt solid #CBD5E1;
     vertical-align: top;
   }}
 
   table.data-table.compact-table thead th,
   table.data-table.compact-table tbody td {{
-    padding: 3.0px 3.5px;
+    padding: 2.3px 3.5px;
   }}
 
   table.data-table tbody tr:nth-child(even) {{
@@ -533,9 +534,9 @@ def build_html_document(title: str, footer_label: str, body_html: str) -> str:
   .align-center {{ text-align: center; }}
 
   .table-footnote {{
-    margin: 4px 0 0 0;
-    font-size: 7.3pt;
-    line-height: 1.33;
+    margin: 3.5px 0 0 0;
+    font-size: 6.95pt;
+    line-height: 1.26;
     font-style: italic;
     color: #475569;
   }}

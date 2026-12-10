@@ -304,6 +304,7 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert locked["pb2a_fig2"]["non_grat_core_tax_share_pct"] == pytest.approx(46.5, abs=1e-6)
     assert locked["pb2a_fig2"]["grad_self_funding_share_pct"] == pytest.approx(81.8, abs=1e-6)
     assert locked["pb2a_fig2"]["nursing_debt_cut_gbp"] == 45190 - 21507
+    assert locked["pb2a_fig2"]["away_housing_3yr_saving_gbp"] == 7500
     assert locked["pb2a_fig2"]["typical_student_debt_cut_gbp"] == 45190 - 38925
 
     # Verify PP-2.md embeds all 6 PP-2 PNGs cleanly and preserves zero-backtick / zero-shelter discipline
@@ -339,6 +340,7 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
         ],
         "policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md": [
             "pp2_fig1_waterfall_debt_and_rab.png",
+            "pp2_fig2_spts_ramp_and_queue.png",
             "pp2_fig5_debt_and_fiscal.png",
         ],
     }
