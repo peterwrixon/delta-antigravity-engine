@@ -1,6 +1,6 @@
-# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v0.3.2 Writing Freeze)
+# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v0.3.2 Release Edition v1.0)
 
-> **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£60.00/wk** | Active Tax Portfolio: `labour_fiscal_rules` | Active Student Arm: `REF-FREM-40` (Choice B, RPI threshold) | Active PBSA Pathway: `surplus_public_land_central` (£81,800/bed).
+> **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£60.00/wk** | Active Tax Portfolio: `portfolio_a` | Active Student Arm: `REF-FREM-40` (Choice B, RPI threshold) | Active PBSA Pathway: `surplus_public_land_central` (£81,800/bed).
 > All internal arithmetic runs at full float64 / `Decimal` precision. Display precision: nearest **£0.1bn** for macro aggregates (sub-£0.05bn flows shown in £m, never obscured as zero) and **2 significant figures** for uncertain micro quantities.
 > **Dual-Ledger Discipline:** Ledger 1 credits strictly **£0.00** unverified prevention offsets.
 
@@ -16,7 +16,7 @@
 | Yr 25 | +£24.6bn | -£1.3bn | -£27.5bn | -£2.9bn | -£4.2bn | £0.0bn | -£1.7bn |
 | Yr 50 | +£23.8bn | -£1.3bn | -£27.5bn | -£3.7bn | -£5.0bn | £0.0bn | -£1.7bn |
 
-*Active Tax Portfolio:* `labour_fiscal_rules` (Labour Fiscal-Rules Default (£27.5bn Mature; Zero IT/NICs/VAT, Drops RNRB & DST); Year 1 cash = £6.94bn, Mature = £27.50bn). *Track B Hard Sunset:* Year 4 (£0.0bn from Year 4+). *HMT Fiscal Rules:* Year 5 PSCBD = £-0.21bn; Incremental PSNFL/GDP: Yr5=+1.91% -> Yr10=+2.53%. *(Note: v0.3.2 propagates +£1.92bn Choice B Direct Uni Teaching Grants closing 100% of universities' -£1.67bn domestic TRAC deficit plus realistic £81,800/bed non-CPO PBSA PWLB financing.)*
+*Active Tax Portfolio:* `portfolio_a` (Portfolio A — Fiscal-Rules Lean Option (£27.5bn Mature; Zero IT/NICs/VAT, Drops RNRB & DST); Year 1 cash = £6.94bn, Mature = £27.50bn). *Track B Hard Sunset:* Year 4 (£0.0bn from Year 4+). *HMT Fiscal Rules:* Year 5 PSCBD = £-0.21bn; Incremental PSNFL/GDP: Yr5=+1.91% -> Yr10=+2.53%. *(Note: v0.3.2 propagates +£1.92bn Choice B Direct Uni Teaching Grants closing 100% of universities' -£1.67bn domestic TRAC deficit plus realistic £81,800/bed non-CPO PBSA PWLB financing.)*
 
 ## 2. RP-1 Universal Credit Components 1–7 (Steady-State Annual, Matched Counterfactual)
 

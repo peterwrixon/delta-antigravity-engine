@@ -1,0 +1,91 @@
+version: "1.3"
+
+fiscal_tables:
+  sign_convention: "borrowing_impact"        # + increases deficit/debt; - reduces deficit/debt (surplus/saving)
+  require_sign_banner_above_impact_tables: true
+  macro_currency_unit: "£ billion, constant 2026 prices"
+  macro_bn_decimal_places: 1                 # Uniform 1 d.p. in £bn tables (e.g. +1.6, -0.2, 0.0)
+  exact_zero_display: "0.0"                  # Structural zero (e.g. Yr 50 debt = 0.0, L1 prevention = 0.0)
+  ban_signed_zeros: true                     # Never emit +0.0, +0.00, -0.0, or -0.00
+  nonzero_negligible_threshold_abs_bn: 0.05  # Non-zero values with 0 < |x| < 0.05bn display as "neg"
+  nonzero_negligible_display: "neg"
+  strictly_one_datum_per_table_cell: true    # Never combine values in one cell
+  omit_repeated_units_in_numeric_cells: true # Put units once in table title or column header
+  right_align_numeric_columns: true          # Markdown "---:" on all numeric columns
+  use_indented_of_which_rows: true
+  of_which_row_prefix: "  of which: "
+  enforce_of_which_subset_only: true         # Reserve "of which:" strictly for additive subsets; use "Memo:" for excluded/sensitivity lines
+  explicit_plus_sign_on_impact_tables: true  # Impact/change tables (F1, F2): +1.6, -0.2, 0.0
+  explicit_plus_sign_on_level_tables: false  # Stock/level tables (F0, rents, closing debt): 37,932, 71.2, 0.0
+  cbg_control_standard: "CBG_2026_27"        # Use RDEL, CDEL, RAME (loan impairments/depreciation), CAME; ban legacy "RF RDEL"
+  banned_header_conjunctions: ["&"]          # Write "and" instead of "&"
+  ban_word_slashes_in_headers: true          # Write "or"/"and" instead of "Fee/Grant"; compound units ("£/bed", "kWh/m²/yr", "2026/27") exempt
+
+prose_contract:
+  max_distinct_numerical_figures_per_sentence: 3  # Counts separate statistics/values (e.g. "£13,100" = 1 figure, NOT 5 digits)
+  ban_leading_plus_minus_signs_in_prose: true     # Write plain directional words; ordinary hyphens ("40-week") allowed
+  numeric_range_connector_in_prose: "to"          # Write "80% to 84%" and "Years 1 to 9"
+  replace_ampersand_in_prose: "and"
+  complementary_shares_must_sum_to_100: true      # Never round complementary .5% pairs both up (retain 53.5% and 46.5%, not 54% and 47%)
+  ban_inline_monospace_in_policy_papers: true     # Zero backticks/inline code styling in PP prose, headings, callouts, Q&A, or tables
+  require_verbatim_independent_commission_notice: true
+  require_cross_basis_reconciliation_footnote: true # Explain DfE RAB vs ONS D.99 or pre-tax vs post-tax PSNW whenever both appear
+  require_explicit_obr_headroom_anchor: true        # State £15.0bn Stability Rule / £24.0bn Investment Rule (OBR Oct 2026) when referencing headroom
+  display_aliases:
+    portfolio_a_plus: "Portfolio A+"
+    portfolio_b: "Portfolio B"
+    portfolio_a: "Portfolio A"
+    split_spec_s11001_v040: "Split-Spec S.11001 SPTSA"
+  banned_terms_in_prose:
+    - "shelter"
+    - "RF RDEL"
+    - "Project DELTA fixes"
+    - "Project DELTA legislates"
+    - "PP-2 legislates"
+  banned_shorthand_in_policy_papers:
+    - "per yr"
+    - "/yr"
+    - "Yrs "
+  policy_paper_rounding:
+    macro_bn: "nearest £0.1 billion or £1 billion"
+    modelled_percentages: "whole numbers (except complementary .5% pairs)"
+    per_person_or_bed: "2 significant figures or nearest £100/£500"
+    keep_exact_statutory_anchors:
+      - "statutory tuition fee caps and thresholds (£9,790, £25,000, £4,500, £5,500)"
+      - "fixed SPTSA weekly rents (£127.50/week, £172.50/week)"
+      - "HM Treasury PES nominal rate (2.45%)"
+      - "official provider counts (136 deficit, 73 at-risk, 15 acute)"
+    tables_remain_exact_locked: true
+  authorial_voice:
+    mode: "independent_analyst"
+    preferred_framing: "this paper proposes / modelling indicates / is designed to"
+    avoid_framing: "Project DELTA fixes / PP-2 legislates / guarantees"
+  ban_political_party_attribution_tables: true    # Map scrutiny strictly to neutral analytical lenses
+  dual_ledger_firewall: "£0.0 billion unverified prevention or HMO-release credits in Ledger 1"
+
+charts:
+  dual_output_mode: true                     # Exact locked JSON spec for Astro/MDX Chart.js + 300 DPI static PNG/SVG for Markdown/PDF/DOCX
+  background_hex: "#FFFFFF"
+  dpi: 300
+  strictly_single_axis_per_panel: true       # Zero dual-axis charts
+  accessible_palette:
+    dark_blue: "#12436D"
+    turquoise: "#28A197"
+    dark_pink: "#801650"
+    orange: "#F46A25"
+    dark_grey: "#3D3D3D"
+    light_purple: "#A285D1"
+  underlying_data_source: "exact_locked_tables"
+  display_labels_policy_papers: "rounded_prose_standard_keeping_statutory_anchors_exact"
+
+policy_brief:
+  css_template: "templates/policy_brief.css"
+  target_pages: 4
+  body_font_pt_min: 10.0
+  body_font_pt_target: 10.5
+  table_font_pt_min: 8.0
+  page_1_shared_spine_words: [310, 380]
+  total_words: [1350, 1700]
+  max_charts_per_brief: 2
+  max_charts_pb2c_exception: 3
+  page_vertical_fill_pct: [65, 93]

@@ -9,4 +9,4 @@ Single Source of Truth codebase (v0.1.0) covering:
                  Dual-Ledger Fiscal Reconciler, and Locked Artifact Exporter.
 """
 
-__version__ = "0.3.2"
+__version__ = "0.4.1"

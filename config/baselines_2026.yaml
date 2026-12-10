@@ -4,8 +4,8 @@
 #            HMT CBG 2026-27, ONS ESA 2010 / MGDD 2022.
 
 metadata:
-  vintage: "2026-12-08"
-  release: "v0.3.2-writing-freeze"
+  vintage: "2026-12-09"
+  release: "v0.4.1"
   price_year: 2026
   currency: "GBP"
   geography_primary: "GB"
@@ -131,7 +131,39 @@ macro_and_rates:
     geography: "UK"
     source_url: "https://www.gov.uk/government/publications/statement-of-funding-policy"
     badge: "A"
-    notes: "Devolved Administration Barnett formula comparability share (19.86%) for England-only HE/PBSA outlays."
+    notes: "Devolved Administration Barnett formula comparability share (19.86%) for England-only HE RDEL grants."
+  obr_oct_2026_stability_headroom_bn:
+    value: 15.0
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://obr.uk/economic-and-fiscal-outlooks/"
+    badge: "A"
+    notes: "OBR October 2026 Stability Rule (current balance) headroom baseline (£15.0bn)."
+  obr_oct_2026_investment_headroom_bn:
+    value: 24.0
+    unit: "GBP_bn"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://obr.uk/economic-and-fiscal-outlooks/"
+    badge: "A"
+    notes: "OBR October 2026 Investment Rule (PSNFL) headroom baseline (£24.0bn)."
+  pwlb_hra_nlf_spread_bps:
+    value: 40.0
+    unit: "bps"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.dmo.gov.uk/responsibilities/local-authority-lending-pwlb/"
+    badge: "A"
+    notes: "PWLB HRA rate spread above external gilts (40 bps NLF consolidation margin; Certainty Rate memo = 80 bps)."
+  pwlb_certainty_nlf_spread_bps:
+    value: 80.0
+    unit: "bps"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.dmo.gov.uk/responsibilities/local-authority-lending-pwlb/"
+    badge: "A"
+    notes: "PWLB Certainty Rate spread above external gilts (80 bps memo consolidation margin)."
 
 universal_credit_baseline:
   paid_uc_households:

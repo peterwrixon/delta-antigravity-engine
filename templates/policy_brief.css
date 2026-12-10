@@ -1,0 +1,239 @@
+@page {
+  size: A4 portrait;
+  margin: 12mm 13mm 13.5mm 13mm;
+  @bottom-left {
+    content: string(doc-footer);
+    font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.0pt;
+    color: #505A5F;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.0pt;
+    color: #505A5F;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+  font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+  font-size: 10.0pt;
+  line-height: 1.30;
+  text-align: left;
+  color: #1A1F24;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-footer-source {
+  display: none;
+  string-set: doc-footer attr(data-footer);
+}
+
+h1 {
+  font-size: 14.5pt;
+  line-height: 1.18;
+  color: #12436D;
+  margin: 0 0 3pt 0;
+}
+
+h2 {
+  font-size: 11.4pt;
+  line-height: 1.22;
+  color: #12436D;
+  border-bottom: 1.5px solid #12436D;
+  padding-bottom: 1.5pt;
+  margin: 8pt 0 4.5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 10.3pt;
+  color: #12436D;
+  margin: 6pt 0 3pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 4.5pt 0;
+}
+
+ul, ol {
+  margin: 0 0 4.5pt 0;
+  padding-left: 15pt;
+}
+
+li {
+  margin-bottom: 2.2pt;
+}
+
+.meta-block {
+  font-size: 8.5pt;
+  line-height: 1.28;
+  color: #334155;
+  margin: 0 0 5pt 0;
+}
+
+blockquote {
+  background: #F4F7FA;
+  border-left: 3.5px solid #12436D;
+  padding: 4pt 8pt;
+  margin: 4pt 0 4.5pt 0;
+  font-size: 8.6pt;
+  line-height: 1.30;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.redlines-box {
+  background: #FEF2EB;
+  border-left: 3.5px solid #F46A25;
+  padding: 4.5pt 8pt;
+  margin: 4.5pt 0 4.5pt 0;
+  font-size: 8.8pt;
+  line-height: 1.30;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.routing-note {
+  font-size: 8.2pt;
+  line-height: 1.28;
+  font-style: italic;
+  color: #505A5F;
+  margin: 4pt 0 5pt 0;
+  padding-top: 3pt;
+  border-top: 0.75px solid #D5DCE0;
+}
+
+.sign-banner {
+  background: #F4F7FA;
+  border-left: 3px solid #12436D;
+  padding: 3.5pt 6.5pt;
+  margin: 3pt 0 4pt 0;
+  font-size: 8.4pt;
+  line-height: 1.26;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+  line-height: 1.24;
+  margin: 4pt 0 5pt 0;
+}
+
+th {
+  background: #12436D;
+  color: #FFFFFF;
+  text-align: left;
+  padding: 3.5pt 4.5pt;
+  font-weight: 700;
+}
+
+td {
+  padding: 3pt 4.5pt;
+  border-bottom: 0.75px solid #D5DCE0;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+
+tr.row-of-which td:first-child {
+  padding-left: 13pt;
+  font-style: italic;
+  color: #334155;
+}
+
+tr.row-subtotal td {
+  background: #EDF4FA !important;
+  border-top: 1px solid #12436D;
+  border-bottom: 1px solid #12436D;
+}
+
+tr.row-memo td {
+  background: #FEF2EB !important;
+  font-style: italic;
+}
+
+table.compact-table {
+  font-size: 8.0pt;
+  line-height: 1.20;
+}
+
+table.compact-table th {
+  padding: 2.8pt 3.5pt;
+}
+
+table.compact-table td {
+  padding: 2.0pt 3.5pt;
+}
+
+.align-left { text-align: left; }
+.align-right { text-align: right; font-variant-numeric: tabular-nums; }
+th.align-right { width: 8.8%; white-space: normal; }
+td.align-right { white-space: nowrap; }
+.align-center { text-align: center; }
+
+.table-wrap {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.table-footnote {
+  margin: 2.5pt 0 5pt 0;
+  font-size: 8.0pt;
+  line-height: 1.26;
+  font-style: italic;
+  color: #505A5F;
+}
+
+tr, figure, img {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure {
+  margin: 5pt 0 6pt 0;
+  padding: 4pt 4pt 3pt 4pt;
+  background: #FFFFFF;
+  border: 0.6pt solid #E2E8F0;
+  border-radius: 2.5pt;
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  max-height: 128mm;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 2pt auto;
+}
+
+figcaption {
+  margin-top: 3pt;
+  font-size: 8.1pt;
+  line-height: 1.28;
+  font-style: italic;
+  color: #505A5F;
+}
+
+hr {
+  border: none;
+  border-top: 0.75px solid #D5DCE0;
+  margin: 6pt 0;
+}

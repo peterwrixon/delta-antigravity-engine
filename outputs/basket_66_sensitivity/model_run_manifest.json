@@ -2,12 +2,12 @@
   "engine_version": "0.3.2",
   "input_sha256": {
     "config/baselines_2026.yaml": "0666f826c992541e7fb885a3c3aa636a7d5699858ab6462d32eefd0ebebd0fdd",
-    "config/policy_scenarios.yaml": "7e0dfb29d8e1f09039737ec18babe1b5a36424f071f2f4ee192e9f36ae4dd562",
-    "config/tax_packages_2026.yaml": "4d6faa52ee576abee60ef89791b6395dd6a1db3727a57e80226d22cd4528efdb",
+    "config/policy_scenarios.yaml": "ed9afb58de902c74a33e4262f3cfe524135a00ca3e409d8befdf50d1cbffc79e",
+    "config/tax_packages_2026.yaml": "694e2e4f87766142dd1e5bdb8111adcf0718c5d41cc9aa16db6503166c1b7ad8",
     "data/assumptions_register.csv": "2ecf40f80d9d558486079c8a01400532f081319f3db787967e24ed664162f230"
   },
   "output_sha256": {
-    "DELTA_v0.3.2_Locked_Tables.md": "796c0aa1935294d7b7fef66f548fb32c06b02c9e5b626f88517c1bd7fa54d931",
+    "DELTA_v0.3.2_Locked_Tables.md": "42776d8cc1d4f0435c1485ebe2b295aab9c7ad4b929e535203e129d94552c610",
     "cross_pillar_interactions.csv": "74ce5d70e84d666072ff2a6504c98f6e677ea1c1e9edb26a98332d6385d1c64a",
     "d041_time_streams.csv": "dc457be11274feac289d15cc412eb75a981cdf5c84872f5053fa4acb5e9d5fec",
     "ledger1_50yr_full.csv": "a834aef5a350aabf20fb860b6be3be4dade757ef59b669c2d319e53a1d7b024c",
@@ -23,27 +23,27 @@
     "student_finance_waterfall.csv": "d81d8e1326c4a2000f4cc9d5324b460ed5c72464971a2f1597d659428ae8692f",
     "t19_parity_report.csv": "bf8e2ac53d94ffe628d7122d9e3cba3928d94331cd7e64c1455b45935de68181",
     "tax_10yr_rollout.csv": "d4f12609aaaad4ead610097ea635c16f75d07e9594ad2e41a75797cd7eff9769",
-    "tax_portfolio_measures.csv": "7a92417d5cea7a686ce219497caf307fd2238da66b43772026ffa32499b741c4",
+    "tax_portfolio_measures.csv": "c261b2157f284e85dd056b1dd25671b1dc9b7172b626159241ecebdcaa0b7594",
     "uc_comp4_transport_audit.csv": "e0c926260fd681011e26fd9050421449584ca2414d550866e13fd66433243174",
     "uc_components_1_to_7.csv": "5ec3a74314ed045fa56d9bd3b51feec1255487038b4130c1f763a782e30b5b2f",
     "uc_dwp_perimeter_bridge.csv": "0d97603d88d203d849d708dbba921ff7079d9d12be63a62ea836205143276850",
     "uc_epc_physics_matrix.csv": "93fe3ab414ae7106a1c20fafd5136f7975861dcf1607d3fc8cb5801083f4cd4f",
     "uc_strata_36cell.csv": "9bfe2879786d716ae91bfe28167bc780d8462050da1436549ca3f06937611537",
     "website_horizons.json": "a0e122fbab398a5986f21d780efc190b95973e680860927cf5404472cdcfc344",
-    "website_summary.json": "00d8066f3c33aebc0c657be628710077ffbbe4fadc1fed8c3da83732301a0e68"
+    "website_summary.json": "4b2a7152a4cdc16cda069ebe84fd45ec777a3f110ae3d706bd810b93f7ff3462"
   },
   "rng_seed": 202601,
   "source_sha256": {
     "src/delta_engine/__init__.py": "230c12bbc812681590f9ea4d31481d53f76e8842b6be3a32eea51909a8d88f00",
     "src/delta_engine/accounting.py": "b1aab77ab65a76fd491597a56cf754c74da3e62856bd52222d81e6c1acb4c68f",
-    "src/delta_engine/exporter.py": "97ee85b8c211e25d886813c78393d244e6538ec4b38dfa3c3be3b8b103af1a5d",
+    "src/delta_engine/exporter.py": "65599990bc8020b3a45bc11440ad243c30a7ad84823c4a8c36f76065dced80e2",
     "src/delta_engine/fiscal_reconciler.py": "b8726e2c6e0811b9079920d8ddad9ae5edb03d7a70d26af74aa4120bbe641870",
     "src/delta_engine/icr_core.py": "f4b63ce42b4ce2ad43040434106febe95a0e9bca4971e252ea5d832d7e386ba8",
     "src/delta_engine/mortgage_arrears.py": "dbda47a057a29870473aad1b931426fd4c8358e21ef05e1fede2806ea8a58258",
     "src/delta_engine/pbsa_capital.py": "7fe8edd691cca78a3cba22d440cc3f521ee478277f3c6944412b295136481bfa",
-    "src/delta_engine/schemas.py": "660bab042c080474031320ffd2521cda277495f6b23797ec7fcfa07ded06422c",
+    "src/delta_engine/schemas.py": "088713304c71a8e9b1e9c74d1f1109d07a27531974b84997e33be1438d7abab3",
     "src/delta_engine/student_finance.py": "e7ad300adc909ca9303dfe3a4b87f658ded40edd96706e52a4e683c064cee3da",
-    "src/delta_engine/tax_funding.py": "df96367ebfe61d7c97a51f8cd39881a3d04708b4fda2f9e6ef691fce430d6d10",
+    "src/delta_engine/tax_funding.py": "f9a1bd5482966bc1c17a43d376ebaad03f3481010c892c6b59f4b72412cd5f0a",
     "src/delta_engine/uc_living_standards.py": "037d5ddd49bb6519650fcf5e0810860d825b452dab3f4b23dd02a45f9bdeb4e7"
   }
 }
