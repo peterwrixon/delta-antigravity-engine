@@ -9,9 +9,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from clean_manuscript_markdown import clean_markdown_text
 
 MANUSCRIPTS = {
     "RP-1": [
@@ -48,7 +53,7 @@ MANUSCRIPTS = {
 SEPARATOR = "\n\n---\n\n"
 
 
-def compile_all(only: list[str] | None = None) -> None:
+def compile_all(only: list[str] | None = None, clean: bool = True) -> None:
     targets = {k: v for k, v in MANUSCRIPTS.items() if only is None or k in only}
     for rp, batches in targets.items():
         folder = ROOT / "manuscripts" / rp
@@ -62,34 +67,43 @@ def compile_all(only: list[str] | None = None) -> None:
             parts.append(content)
             hashes.append(hashlib.sha256(content.encode("utf-8")).hexdigest())
 
-        compiled = SEPARATOR.join(parts) + "\n"
-        out_path.write_text(compiled, encoding="utf-8")
+        stitched = SEPARATOR.join(parts) + "\n"
 
-        # Lossless round-trip verification
-        written = out_path.read_text(encoding="utf-8")
-        assert written == compiled, f"Write verification failed for {out_path}"
+        # Lossless batch-stitch round-trip verification before post-stitch sanitisation
         pos = 0
         for idx, (part, expected_hash) in enumerate(zip(parts, hashes)):
-            chunk = written[pos : pos + len(part)]
+            chunk = stitched[pos : pos + len(part)]
             actual_hash = hashlib.sha256(chunk.encode("utf-8")).hexdigest()
             assert actual_hash == expected_hash, f"Chunk hash mismatch in {rp} batch {idx + 1}"
             pos += len(part)
             if idx < len(parts) - 1:
-                assert written[pos : pos + len(SEPARATOR)] == SEPARATOR
+                assert stitched[pos : pos + len(SEPARATOR)] == SEPARATOR
                 pos += len(SEPARATOR)
-        assert written[pos:] == "\n"
+        assert stitched[pos:] == "\n"
+
+        sanitised_fixes = 0
+        if clean:
+            compiled, sanitised_fixes = clean_markdown_text(stitched)
+        else:
+            compiled = stitched
+
+        out_path.write_text(compiled, encoding="utf-8")
+        written = out_path.read_text(encoding="utf-8")
+        assert written == compiled, f"Write verification failed for {out_path}"
 
         words = len(written.split())
         lines = len(written.splitlines())
+        clean_note = f", sanitiser_fixes={sanitised_fixes}" if clean else ""
         print(
             f"[COMPILED] {out_path.relative_to(ROOT)}: "
             f"{len(written.encode('utf-8')):,} bytes | {lines:,} lines | {words:,} words "
-            f"({len(batches)} batches verified 100% lossless)"
+            f"({len(batches)} batches verified 100% lossless{clean_note})"
         )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Deterministic Project DELTA manuscript compiler")
     parser.add_argument("--only", nargs="+", choices=list(MANUSCRIPTS.keys()), default=None)
+    parser.add_argument("--no-clean", action="store_true", help="Skip automatic post-stitch Markdown sanitisation.")
     args = parser.parse_args()
-    compile_all(only=args.only)
+    compile_all(only=args.only, clean=not args.no_clean)

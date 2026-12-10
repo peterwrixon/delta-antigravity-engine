@@ -20,7 +20,7 @@ Choice B targets taxpayer teaching grants strictly where public-service pipeline
 
 ### Table 2: Unified 14-Subject Choice B Net TRAC Matrix Under Layer 3 (Locked Model v0.4.0, Constant 2026 Prices)
 
-| Subject Group | Entrants | Study Years | Net TRAC (£ per yr) | Choice B Fee (£ per yr) | Direct Uni Grant (£ per yr) | Blended Mean Debt (£) | Unified RAB or D.99 (%) | Write-Off (%) | Cohort RAB and Uni Grant (£m) |
+| Subject Group | Entrants | Study Years | Net TRAC (£ per year) | Choice B Fee (£ per year) | Direct Uni Grant (£ per year) | Blended Mean Debt (£) | Unified RAB or D.99 (%) | Write-Off (%) | Cohort RAB and Uni Grant (£m) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1. Medicine and Dentistry | 11,700 | 5.0 | 21,285 | 13,750 | 7,535 | 70,469 | 19.0 | 29.1 | 597.5 |
 | 2A. Engineering and Tech — 3-Yr BEng or BSc | 19,012 | 3.0 | 15,440 | 12,000 | 3,440 | 38,071 | 17.8 | 30.0 | 324.7 |

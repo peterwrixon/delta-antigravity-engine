@@ -51,6 +51,17 @@
         "mature_tax_yield_bn": 29.599999999999998
       }
     },
+    "rp3_barnett_boundary": {
+      "devolved_mirror_opt_in_available": true,
+      "icr_d99_rame_bn": 0.028912776693390305,
+      "icr_f4_financial_asset_bn": 0.09683665600389545,
+      "icr_gross_lending_bn": 0.12574943269728575,
+      "icr_loan_rame_barnett_clawback_bn": 0.0,
+      "implied_england_only_total_admin_barnett_bn": 0.002257802296401086,
+      "implied_england_only_upfront_admin_barnett_bn": 0.000993,
+      "total_rdel_admin_and_servicing_bn": 0.011368591623369013,
+      "upfront_rdel_admin_bn": 0.005
+    },
     "yr10_rdel_barnett_total_bn": 0.9448867230832172,
     "yr10_s11001_nlf_40bps_margin_bn": 0.30610088768207744,
     "yr10_s11001_p51c_wedge_bn": 0.3897444000000003,

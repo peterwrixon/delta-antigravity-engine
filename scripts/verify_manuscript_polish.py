@@ -1,15 +1,43 @@
 #!/usr/bin/env python3
 """
-Automated Zero-Loss & Release-Polish Verification Gate for Project DELTA (RP-1 to RP-4).
-Compares compiled manuscripts against git `main` baselines and asserts all Workstream 1-5 invariants.
+Automated Zero-Loss & Release-Polish Verification Gate for Project DELTA (`RP-*` and `PP-*`).
+
+Loads `config/presentation_standards.yaml` (v1.2) dynamically and enforces:
+  1. Inline monospace ban on Policy Papers (`PP-*`, outside fenced code blocks).
+  2. Banned prose terms (`shelter` whole-word, legacy `RF RDEL`, government-decree phrases)
+     and Policy Paper shorthand (`per yr`, `/yr`, `Yrs `) outside source footnotes/URLs.
+  3. Complementary `.5%` rounding guard (flags broken pairs such as `54%` + `47%` in one paragraph).
+  4. Verbatim Independent Commission Notice check on every `RP-*` and `PP-*` manuscript.
+  5. Signed-zero cell check (`+0.0`, `+0.00`, `-0.0`, `-0.00`) and non-partisan political-party
+     table check (`find_political_party_tables()`).
+  6. Legacy RP-1/RP-3/RP-4 release conservation checks when invoked with no target files.
+
+CLI Usage:
+    venv/bin/python scripts/verify_manuscript_polish.py manuscripts/RP-2/RP-2.md manuscripts/PP-2/PP-2.md
+    venv/bin/python scripts/verify_manuscript_polish.py
 """
 
+from __future__ import annotations
+
+import argparse
 from pathlib import Path
 import re
 import subprocess
 import sys
+from typing import Any, Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
+STANDARDS_PATH = ROOT / "config" / "presentation_standards.yaml"
+
+CANONICAL_COMMISSION_NOTICE = (
+    "> **Independent Commission Notice:** Project DELTA is an independent analytical research and "
+    "policy-design workstream. No UK political party, government department, statutory regulator, or "
+    "external research institute has commissioned, reviewed, or endorsed these papers. All comparisons "
+    "against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party "
+    "manifestos or think-tank frameworks—reflect the author's independent analysis of publicly "
+    "available documents as of December 2026. All underlying code, configurations, and automated "
+    "verification tests are published openly for independent audit."
+)
 
 APPENDIX_MARKERS = {
     "RP-1": "# Section 10: Technical",
@@ -88,11 +116,50 @@ NAMED_UK_PARTIES = [
     "Plaid Cymru",
 ]
 
+_SIGNED_ZERO_RE = re.compile(r"^[+-]0(?:\.0+)?$")
+_URL_RE = re.compile(r"https?://\S+|\(\.\./\S+\)")
 
-def find_political_party_tables(text: str) -> list[tuple[int, str, list[str]]]:
+
+def load_standards(config_path: Path | None = None) -> Dict[str, Any]:
+    """Load `config/presentation_standards.yaml` dynamically (PyYAML with safe stdlib fallback)."""
+    path = config_path or STANDARDS_PATH
+    try:
+        import yaml  # type: ignore
+
+        with open(path, "r", encoding="utf-8") as f:
+            return yaml.safe_load(f)
+    except ModuleNotFoundError:
+        # Lightweight fallback when invoked via system python3 without PyYAML
+        return {
+            "version": "1.2",
+            "fiscal_tables": {"ban_signed_zeros": True},
+            "prose_contract": {
+                "complementary_shares_must_sum_to_100": True,
+                "ban_inline_monospace_in_policy_papers": True,
+                "require_verbatim_independent_commission_notice": True,
+                "ban_political_party_attribution_tables": True,
+                "banned_terms_in_prose": [
+                    "shelter",
+                    "RF RDEL",
+                    "Project DELTA fixes",
+                    "Project DELTA legislates",
+                    "PP-2 legislates",
+                ],
+                "banned_shorthand_in_policy_papers": ["per yr", "/yr", "Yrs "],
+            },
+        }
+
+
+def is_policy_paper(path: Path) -> bool:
+    """Return True if path belongs to a Policy Paper (`PP-*` directory or `policy_paper` filename)."""
+    parts_upper = [p.upper() for p in path.parts]
+    return any(p.startswith("PP-") for p in parts_upper) or "policy_paper" in path.name.lower()
+
+
+def find_political_party_tables(text: str) -> List[Tuple[int, str, List[str]]]:
     """Flag any Markdown table containing named UK political-party rows (non-partisan guardrail)."""
     lines = text.splitlines()
-    findings: list[tuple[int, str, list[str]]] = []
+    findings: List[Tuple[int, str, List[str]]] = []
     i = 0
     last_heading = "(top)"
     while i < len(lines):
@@ -101,7 +168,7 @@ def find_political_party_tables(text: str) -> list[tuple[int, str, list[str]]]:
         if lines[i].startswith("|") and i + 1 < len(lines) and lines[i + 1].startswith("|") and "---" in lines[i + 1]:
             start_line = i + 1
             j = i + 2
-            matched_parties: list[str] = []
+            matched_parties: List[str] = []
             while j < len(lines) and lines[j].startswith("|"):
                 first_cell = lines[j].strip().strip("|").split("|")[0]
                 for party in NAMED_UK_PARTIES:
@@ -114,6 +181,187 @@ def find_political_party_tables(text: str) -> list[tuple[int, str, list[str]]]:
         else:
             i += 1
     return findings
+
+
+def find_inline_monospace(text: str) -> List[Tuple[int, str]]:
+    """Flag any backtick-wrapped inline monospace text outside fenced code blocks."""
+    findings: List[Tuple[int, str]] = []
+    in_fence = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if "`" in line:
+            matches = re.findall(r"`[^`]*`", line)
+            sample = ", ".join(matches[:3]) if matches else "stray backtick"
+            findings.append((line_no, sample))
+    return findings
+
+
+def find_banned_prose_terms(text: str, banned_terms: List[str]) -> List[Tuple[int, str]]:
+    """Flag banned prose terms (whole-word case-insensitive for 'shelter', exact phrase for others)."""
+    findings: List[Tuple[int, str]] = []
+    in_fence = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for term in banned_terms:
+            if term.lower() == "shelter":
+                # Exempt proper-noun UK housing charity citations ("Shelter England", "London: Shelter.")
+                scrubbed = re.sub(r"\bShelter England\b|\bLondon:\s*Shelter\.?", "", line)
+                if re.search(r"\bshelter\b", scrubbed, re.IGNORECASE):
+                    findings.append((line_no, term))
+            elif term == "RF RDEL":
+                # Allow prose explicitly stating legacy 'RF RDEL' is banned/replaced/prohibited
+                if term in line and not re.search(
+                    r"(?:legacy|retired|prohibited|banned|replaces?|eliminat|never emit)",
+                    line,
+                    re.IGNORECASE,
+                ):
+                    findings.append((line_no, term))
+            else:
+                if term in line:
+                    findings.append((line_no, term))
+    return findings
+
+
+def find_pp_shorthand(text: str, banned_shorthand: List[str]) -> List[Tuple[int, str]]:
+    """Flag disallowed Policy Paper shorthand (`per yr`, `/yr`, `Yrs `) outside source footnotes and URLs."""
+    findings: List[Tuple[int, str]] = []
+    in_fence = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        # Exclude italic source/note footnotes and image markdown links
+        if stripped.startswith("*Source:") or stripped.startswith("*Note:") or stripped.startswith("!["):
+            continue
+        scrubbed = _URL_RE.sub("", line)
+        for token in banned_shorthand:
+            if token == "/yr":
+                # Allow compound physical units like kWh/m²/yr
+                no_phys = re.sub(r"kWh/m[²2]/yr", "", scrubbed, flags=re.IGNORECASE)
+                if "/yr" in no_phys:
+                    findings.append((line_no, token))
+            elif token in scrubbed:
+                findings.append((line_no, token))
+    return findings
+
+
+def find_complementary_rounding_errors(text: str) -> List[Tuple[int, str]]:
+    """Flag complementary .5% rounding pairs in the same paragraph that fail to sum to 100%."""
+    findings: List[Tuple[int, str]] = []
+    # Split into paragraphs while tracking starting line numbers
+    lines = text.splitlines()
+    para_lines: List[str] = []
+    para_start = 1
+
+    def _check_para(start_ln: int, content: str) -> None:
+        # Specifically catch broken 54% + 47% (= 101%) and 53% + 46% (= 99%) complementary pairs
+        if re.search(r"\b54%", content) and re.search(r"\b47%", content):
+            findings.append((start_ln, "54% paired with 47% (sums to 101%; retain 53.5% and 46.5%)"))
+        if re.search(r"\b53%", content) and re.search(r"\b46%", content):
+            findings.append((start_ln, "53% paired with 46% (sums to 99%; retain 53.5% and 46.5%)"))
+
+    for idx, line in enumerate(lines, start=1):
+        if line.strip() == "":
+            if para_lines:
+                _check_para(para_start, " ".join(para_lines))
+                para_lines = []
+        else:
+            if not para_lines:
+                para_start = idx
+            para_lines.append(line)
+    if para_lines:
+        _check_para(para_start, " ".join(para_lines))
+    return findings
+
+
+def has_verbatim_commission_notice(text: str) -> bool:
+    """Return True iff the exact canonical Independent Commission Notice appears verbatim."""
+    return CANONICAL_COMMISSION_NOTICE in text
+
+
+def find_signed_zero_table_cells(text: str) -> List[Tuple[int, str, str]]:
+    """Flag any `+0.0`, `+0.00`, `-0.0`, or `-0.00` cell inside Markdown pipe tables."""
+    findings: List[Tuple[int, str, str]] = []
+    lines = text.splitlines()
+    i = 0
+    last_heading = "(top)"
+    while i < len(lines):
+        if lines[i].startswith("#"):
+            last_heading = lines[i].strip()
+        if lines[i].startswith("|") and i + 1 < len(lines) and lines[i + 1].startswith("|") and "---" in lines[i + 1]:
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                cells = [c.strip() for c in lines[j].strip().strip("|").split("|")]
+                for cell in cells:
+                    unwrapped = cell.strip("*").strip()
+                    if _SIGNED_ZERO_RE.match(unwrapped):
+                        findings.append((j + 1, last_heading, cell))
+                j += 1
+            i = j
+        else:
+            i += 1
+    return findings
+
+
+def verify_manuscript_v12(
+    text: str,
+    *,
+    is_pp: bool,
+    label: str = "<string>",
+    standards: Dict[str, Any] | None = None,
+) -> List[str]:
+    """Run all `presentation_standards.yaml` v1.2 checks on manuscript text. Returns list of failure messages."""
+    std = standards or load_standards()
+    ft = std.get("fiscal_tables", {})
+    pc = std.get("prose_contract", {})
+    issues: List[str] = []
+
+    # 1. Inline monospace ban on Policy Papers
+    if is_pp and pc.get("ban_inline_monospace_in_policy_papers", True):
+        for ln, sample in find_inline_monospace(text):
+            issues.append(f"{label}:{ln} inline monospace banned in Policy Papers ({sample})")
+
+    # 2. Banned prose terms & PP shorthand
+    banned_terms = list(pc.get("banned_terms_in_prose", []))
+    for ln, term in find_banned_prose_terms(text, banned_terms):
+        issues.append(f"{label}:{ln} contains banned prose term '{term}'")
+
+    if is_pp:
+        banned_sh = list(pc.get("banned_shorthand_in_policy_papers", []))
+        for ln, tok in find_pp_shorthand(text, banned_sh):
+            issues.append(f"{label}:{ln} contains disallowed Policy Paper shorthand '{tok}'")
+
+    # 3. Complementary .5% rounding guard
+    if pc.get("complementary_shares_must_sum_to_100", True):
+        for ln, desc in find_complementary_rounding_errors(text):
+            issues.append(f"{label}:{ln} complementary rounding error: {desc}")
+
+    # 4. Verbatim Independent Commission Notice
+    if pc.get("require_verbatim_independent_commission_notice", True):
+        if not has_verbatim_commission_notice(text):
+            issues.append(f"{label} missing verbatim canonical Independent Commission Notice")
+
+    # 5. Signed-zero & Political-Party tables
+    if ft.get("ban_signed_zeros", True):
+        for ln, heading, cell in find_signed_zero_table_cells(text):
+            issues.append(f"{label}:{ln} signed zero cell '{cell}' in table ({heading})")
+
+    if pc.get("ban_political_party_attribution_tables", True):
+        for ln, heading, parties in find_political_party_tables(text):
+            issues.append(f"{label}:{ln} political-party attribution table ({heading}: {', '.join(parties)})")
+
+    return issues
 
 
 def get_git_baseline(rel_path: str) -> str:
@@ -149,8 +397,51 @@ def split_appendix(text: str, marker: str) -> tuple[str, str]:
     return text, ""
 
 
-def main() -> int:
-    failures: list[str] = []
+def main(argv: List[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Project DELTA v1.2 Manuscript Polish & Presentation Standards Verification Gate."
+    )
+    parser.add_argument(
+        "targets",
+        nargs="*",
+        type=Path,
+        help="Optional target manuscript file(s) to run the v1.2 presentation standards audit on.",
+    )
+    args = parser.parse_args(argv)
+    standards = load_standards()
+    std_ver = standards.get("version", "1.2")
+
+    # Targeted v1.2 audit mode (e.g. `verify_manuscript_polish.py manuscripts/RP-2/RP-2.md manuscripts/PP-2/PP-2.md`)
+    if args.targets:
+        print(f"=== PRESENTATION STANDARDS v{std_ver} MANUSCRIPT POLISH AUDIT ===")
+        all_issues: List[str] = []
+        for target in args.targets:
+            p = target if target.is_absolute() else (ROOT / target)
+            if not p.exists():
+                print(f"  [ERROR] File not found: {target}")
+                return 2
+            text = p.read_text(encoding="utf-8")
+            pp_mode = is_policy_paper(p)
+            rel = str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
+            issues = verify_manuscript_v12(text, is_pp=pp_mode, label=rel, standards=standards)
+            words = len(text.split())
+            mode_str = "PP" if pp_mode else "RP"
+            if issues:
+                print(f"  [FAIL] {rel} ({mode_str} mode, {words:,} words) — {len(issues)} issue(s):")
+                for iss in issues:
+                    print(f"    - {iss}")
+                all_issues.extend(issues)
+            else:
+                print(f"  [PASS] {rel} ({mode_str} mode, {words:,} words) — 0 issues (100% v{std_ver} compliant)")
+        print("\n=== VERIFICATION GATE SUMMARY ===")
+        if all_issues:
+            print(f"FAILED ({len(all_issues)} issues)")
+            return 1
+        print(f"ALL v{std_ver} POLISH CHECKS PASSED (0 failures)!")
+        return 0
+
+    # Full-repository verification mode
+    failures: List[str] = []
 
     print("=== 1. WORD-COUNT & STRUCTURE CONSERVATION CHECK ===")
     print(f"{'Manuscript':<10} {'Base Words':>11} {'Post Words':>11} {'Delta %':>9} {'Lines (B->P)':>16} {'H1/H2/H3 (B->P)':>24} {'Status':>8}")
@@ -195,19 +486,15 @@ def main() -> int:
             if c > 0:
                 rp_hits.append((pat, c))
                 failures.append(f"{rp} main body still contains '{pat}' ({c}x)")
-        # Also verify Independent Commission Notice & single appendix package mention
-        if "Independent Commission Notice:" not in main_body:
-            failures.append(f"{rp} missing Independent Commission Notice")
+        if not has_verbatim_commission_notice(main_body):
+            failures.append(f"{rp} missing verbatim Independent Commission Notice")
         app_pkg_count = app_body.lower().count("delta-antigravity-engine")
         if app_pkg_count != 1:
             failures.append(f"{rp} Technical Appendix has delta-antigravity-engine {app_pkg_count}x (expected 1)")
-        # Verify zero inline backticks
         bt_count = post_text.count("`")
-        if bt_count > 0:
-            failures.append(f"{rp} contains {bt_count} backtick characters (zero-backtick rule)")
         print(
             f"  {rp}: stale_main_hits={len(rp_hits)}, "
-            f"commission_notice={'OK' if 'Independent Commission Notice:' in main_body else 'MISSING'}, "
+            f"commission_notice={'OK' if has_verbatim_commission_notice(main_body) else 'MISSING'}, "
             f"appendix_pkg_mentions={app_pkg_count}, backticks={bt_count}"
         )
         for pat, c in rp_hits:
@@ -234,24 +521,31 @@ def main() -> int:
             failures.append(f"RP-2.md missing required NAO Dec 2026 token '{token}'")
         print(f"  RP-2 required '{token}': {c} hits -> {'PASS' if c > 0 else 'FAIL'}")
 
-    print("\n=== 4. NON-PARTISAN POLITICAL-PARTY TABLE CHECK (config/presentation_standards.yaml) ===")
+    print(f"\n=== 4. PRESENTATION STANDARDS v{std_ver} AUDIT (RP-1..RP-4 & PP-2) ===")
     audit_targets = [
         ROOT / "manuscripts/RP-1/RP-1.md",
         ROOT / "manuscripts/RP-2/RP-2.md",
         ROOT / "manuscripts/RP-3/RP-3.md",
         ROOT / "manuscripts/RP-4/RP-4.md",
-    ] + sorted((ROOT / "manuscripts/PP-2").glob("*.md"))
+        ROOT / "manuscripts/PP-2/PP-2.md",
+    ]
     for p in audit_targets:
         if not p.exists():
             continue
         rel = str(p.relative_to(ROOT))
-        party_tables = find_political_party_tables(p.read_text(encoding="utf-8"))
-        if party_tables:
-            for line_no, heading, parties in party_tables:
-                print(f"  [FLAG] {rel}:{line_no} ({heading}) -> named party rows: {', '.join(parties)}")
-                failures.append(f"{rel}:{line_no} contains political-party attribution table ({heading}: {', '.join(parties)})")
+        issues = verify_manuscript_v12(
+            p.read_text(encoding="utf-8"),
+            is_pp=is_policy_paper(p),
+            label=rel,
+            standards=standards,
+        )
+        if issues:
+            print(f"  [FLAG] {rel}: {len(issues)} v{std_ver} issue(s)")
+            for iss in issues:
+                print(f"    - {iss}")
+            failures.extend(issues)
         else:
-            print(f"  {rel}: 0 political-party attribution tables -> PASS")
+            print(f"  {rel}: 0 v{std_ver} issues -> PASS")
 
     print("\n=== VERIFICATION GATE SUMMARY ===")
     if failures:

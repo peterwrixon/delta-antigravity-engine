@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -30,7 +31,15 @@ from delta_engine.table_formatter import (
     format_signed_cell,
     load_presentation_standards,
     render_markdown_table,
+    render_prose_contract_header,
 )
+
+_SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from clean_manuscript_markdown import clean_markdown_text
+from verify_manuscript_polish import CANONICAL_COMMISSION_NOTICE, verify_manuscript_v12
 
 
 def _extract_markdown_tables(md_text: str) -> List[Dict[str, object]]:
@@ -285,3 +294,102 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert "> **Figure " not in pp2_text, "Unreplaced Figure placeholder blockquote left in manuscripts/PP-2/PP-2.md"
     assert "`" not in pp2_text, "Inline monospace backtick found in manuscripts/PP-2/PP-2.md"
     assert "shelter" not in pp2_text.lower(), "Disallowed term 'shelter' found in manuscripts/PP-2/PP-2.md"
+
+
+def test_presentation_standards_v12_schema_and_contract_header() -> None:
+    std = load_presentation_standards()
+    assert str(std["version"]) == "1.2"
+    ft = std["fiscal_tables"]
+    pc = std["prose_contract"]
+    ch = std["charts"]
+
+    assert ft["ban_signed_zeros"] is True
+    assert ft["enforce_of_which_subset_only"] is True
+    assert pc["complementary_shares_must_sum_to_100"] is True
+    assert pc["ban_inline_monospace_in_policy_papers"] is True
+    assert pc["require_verbatim_independent_commission_notice"] is True
+    assert pc["require_cross_basis_reconciliation_footnote"] is True
+    assert pc["require_explicit_obr_headroom_anchor"] is True
+    assert pc["display_aliases"]["portfolio_a_plus"] == "Portfolio A+"
+    assert "shelter" in pc["banned_terms_in_prose"]
+    assert "per yr" in pc["banned_shorthand_in_policy_papers"]
+    assert ch["dual_output_mode"] is True
+    assert ch["background_hex"] == "#FFFFFF"
+    assert ch["dpi"] == 300
+    assert ch["strictly_single_axis_per_panel"] is True
+
+    header = render_prose_contract_header()
+    assert "config/presentation_standards.yaml` v1.2" in header
+    assert "Memo:" in header
+    assert "53.5% and 46.5%" in header
+    assert "£15.0 billion" in header
+    assert "ppX_charts_spec.json" in header
+
+
+def test_clean_manuscript_markdown_strips_escapes_and_restores_alignment() -> None:
+    dirty = (
+        "Evidence badge \\[A\\] cites Statutory Instrument \\[2026\\].\n\n"
+        "| Policy Line | Year 1 (£bn) | Year 5 (£bn) | Status |\n"
+        "| ----- | ----- | ----- | ----- |\n"
+        "| Plan5\\_Baseline | \\-0.57 | +1.2 | Active |\n"
+        "|   of which: Sub\\_Line | \\-0.20 | neg | Active |\n"
+    )
+    cleaned, fixes = clean_markdown_text(dirty)
+    assert fixes > 0
+    assert r"\[" not in cleaned and r"\]" not in cleaned
+    assert r"\-" not in cleaned and r"\_" not in cleaned
+    assert "[A]" in cleaned and "[2026]" in cleaned
+    assert "| Plan5_Baseline | -0.57 | +1.2 | Active |" in cleaned
+    assert "|   of which: Sub_Line | -0.20 | neg | Active |" in cleaned
+    assert "|---|---:|---:|---|" in cleaned
+    # Idempotence check: second pass produces 0 changes
+    cleaned2, fixes2 = clean_markdown_text(cleaned)
+    assert cleaned2 == cleaned and fixes2 == 0
+
+
+def test_verify_manuscript_polish_catches_v12_violations() -> None:
+    dirty_pp = (
+        "# Test Policy Paper\n\n"
+        "This paper uses `portfolio_a_plus` and offers emergency shelter at £100 per yr.\n\n"
+        "Graduates pay 54% of taxes, leaving 47% to non-graduates.\n\n"
+        "| Metric | Delta |\n"
+        "|---|---:|\n"
+        "| Zero Row | +0.00 |\n"
+    )
+    issues = verify_manuscript_v12(dirty_pp, is_pp=True, label="PP-TEST.md")
+    joined = "\n".join(issues)
+    assert "inline monospace banned" in joined
+    assert "banned prose term 'shelter'" in joined
+    assert "Policy Paper shorthand 'per yr'" in joined
+    assert "54% paired with 47%" in joined
+    assert "missing verbatim canonical Independent Commission Notice" in joined
+    assert "signed zero cell '+0.00'" in joined
+
+    clean_pp = (
+        "# Clean Policy Paper\n\n"
+        f"{CANONICAL_COMMISSION_NOTICE}\n\n"
+        "Portfolio A+ funds 100% of audited costs. Graduates pay 53.5% of taxes, leaving 46.5%.\n\n"
+        "| Metric | Delta |\n"
+        "|---|---:|\n"
+        "| Zero Row | 0.0 |\n"
+    )
+    assert verify_manuscript_v12(clean_pp, is_pp=True, label="PP-CLEAN.md") == []
+
+
+def test_rp3_barnett_boundary_negligible_admin_and_rame_outside_barnett() -> None:
+    cfg = load_config_bundle()
+    res = run_full_delta_pipeline(cfg, fast_mode=True)
+    rp3 = res.barnett_reconciliation_audit["rp3_barnett_boundary"]
+
+    # Upfront RDEL admin (£5.0m/yr) -> ~£1.0m/yr implied Barnett (< £0.05bn -> "neg")
+    assert rp3["upfront_rdel_admin_bn"] == pytest.approx(0.005, abs=1e-6)
+    assert 0.0 < rp3["implied_england_only_upfront_admin_barnett_bn"] < 0.05
+    assert 0.0 < rp3["implied_england_only_total_admin_barnett_bn"] < 0.05
+    assert format_bn_cell(rp3["implied_england_only_upfront_admin_barnett_bn"], is_impact=True) == "neg"
+    assert format_bn_cell(rp3["implied_england_only_total_admin_barnett_bn"], is_impact=True) == "neg"
+
+    # ICR loan outlays (~£0.1bn/yr F.4 + D.99 RAME) sit strictly outside Barnett (£0.00 clawback)
+    assert rp3["icr_gross_lending_bn"] > 0.05
+    assert rp3["icr_d99_rame_bn"] > 0.0
+    assert rp3["icr_loan_rame_barnett_clawback_bn"] == 0.0
+    assert rp3["devolved_mirror_opt_in_available"] is True

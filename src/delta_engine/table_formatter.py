@@ -1,6 +1,6 @@
 """Permanent Presentation Standards & Markdown Table Formatter (`config/presentation_standards.yaml`).
 
-Enforces hardened v1.1 formatting across all F0-F3 and locked analytical Markdown tables:
+Enforces hardened v1.2 formatting across all F0-F3 and locked analytical Markdown tables:
   - Borrowing-impact sign convention (+ increases deficit/debt; - reduces deficit/debt)
     with a mandatory bold 1-line Sign convention banner above every impact table.
   - Exact structural zero ("0.0") vs non-zero negligible ("neg" when 0 < |x| < 0.05bn).
@@ -238,13 +238,17 @@ def render_markdown_table(
 
 
 def render_prose_contract_header(config_path: Path | str | None = None) -> str:
-    """Generate the auto-prepended PROSE & TABLE DRAFTING CONTRACT block from YAML."""
+    """Generate the auto-prepended PROSE & TABLE DRAFTING CONTRACT block from YAML (v1.2+)."""
     std = load_presentation_standards(config_path)
     ft = std["fiscal_tables"]
     pc = std["prose_contract"]
     ppr = pc["policy_paper_rounding"]
     voice = pc["authorial_voice"]
+    charts = std.get("charts", {})
     anchors = "; ".join(ppr["keep_exact_statutory_anchors"])
+    aliases = pc.get("display_aliases", {})
+    alias_summary = ", ".join(f"{k} -> {v}" for k, v in aliases.items()) if aliases else "Portfolio A+, Portfolio B, Portfolio A"
+    banned_shorthand = ", ".join(f'"{s}"' for s in pc.get("banned_shorthand_in_policy_papers", ["per yr", "/yr", "Yrs "]))
 
     lines = [
         "## PROSE AND TABLE DRAFTING CONTRACT (Auto-Generated from `config/presentation_standards.yaml` v"
@@ -253,11 +257,12 @@ def render_prose_contract_header(config_path: Path | str | None = None) -> str:
         "",
         "> **Mandatory Drafting and Verification Rules for All Downstream Research Papers (RP) and Policy Papers (PP):**",
         f"> 1. **Fiscal Table Sign Convention (`{ft['sign_convention']}`):** Positive (`+`) increases public sector borrowing or debt; negative (`-`) reduces borrowing or debt (surplus or saving). Every borrowing-impact table (`F1`, `F2`) carries an explicit bold **Sign convention** banner. Units ({ft['macro_currency_unit']}) appear once in titles or column headers, never repeated inside numeric cells.",
-        f"> 2. **Zero vs. Negligible and Cell Discipline:** Exact structural zeros display as `{ft['exact_zero_display']}`; non-zero flows with `0 < |x| < {ft['nonzero_negligible_threshold_abs_bn']}bn` display as `{ft['nonzero_negligible_display']}`. Strictly one datum per cell; all numeric columns right-aligned (`---:`); indented `{ft['of_which_row_prefix'].strip()}` sub-rows; zero `&` or word slashes in headers.",
+        f"> 2. **Zero vs. Negligible, Subset Discipline and Cell Hygiene:** Exact structural zeros display as `{ft['exact_zero_display']}` (signed zeros `+0.0`, `+0.00`, `-0.0`, `-0.00` are banned); non-zero flows with `0 < |x| < {ft['nonzero_negligible_threshold_abs_bn']}bn` display as `{ft['nonzero_negligible_display']}`. Strictly one datum per cell; all numeric columns right-aligned (`---:`); reserve indented `{ft['of_which_row_prefix'].strip()}` strictly for additive subsets and use `Memo:` for excluded or sensitivity lines; zero `&` or word slashes in headers.",
         f"> 3. **CBG 2026-27 Budgeting Standard (`{ft['cbg_control_standard']}`):** Classify departmental budgets strictly under `RDEL`, `CDEL`, `RAME` (student-loan impairments and depreciation), and `CAME`. Legacy `RF RDEL` terminology is prohibited.",
-        f"> 4. **Prose Numeracy (RP Mode vs. PP Mode):** Maximum **{pc['max_distinct_numerical_figures_per_sentence']} distinct numerical figures per sentence** across prose. Leading `+` or `-` signs are banned in prose (write \"reduces borrowing by £1.6 billion\" or \"surplus of £0.2 billion\"). Use `{pc['numeric_range_connector_in_prose']}` for numeric ranges and `{pc['replace_ampersand_in_prose']}` instead of `&`. In **RP mode**, cite exact locked model figures; in **PP mode**, round prose macro £bn to {ppr['macro_bn']}, modelled percentages to {ppr['modelled_percentages']}, and per-person or per-bed figures to {ppr['per_person_or_bed']}, while preserving exact statutory anchors ({anchors}) and keeping all PP tables at exact locked model values for 1:1 CTRL-F reconciliation into RPs.",
-        f"> 5. **Authorial Voice and Non-Partisan Guardrail (`{voice['mode']}`):** Prefer \"{voice['preferred_framing']}\"; avoid \"{voice['avoid_framing']}\". Political-party attribution tables are prohibited (`ban_political_party_attribution_tables: true`); map scrutiny strictly to neutral analytical lenses.",
-        f"> 6. **Dual-Ledger Firewall:** Enforce **{pc['dual_ledger_firewall']}** across all primary funding scorecards.",
+        f"> 4. **Prose Numeracy, Complementary Rounding and Zero Inline Monospace (RP Mode vs. PP Mode):** Maximum **{pc['max_distinct_numerical_figures_per_sentence']} distinct numerical figures per sentence** across prose. Leading `+` or `-` signs are banned in prose (write \"reduces borrowing by £1.6 billion\" or \"surplus of £0.2 billion\"). Use `{pc['numeric_range_connector_in_prose']}` for numeric ranges and `{pc['replace_ampersand_in_prose']}` instead of `&`. Complementary `.5%` shares must sum cleanly to 100% (retain 1 d.p., e.g. 53.5% and 46.5%, never 54% and 47%). In **Policy Papers (`PP-*`)**, inline monospace backticks are banned (use plain-English display aliases: {alias_summary}) and shorthand ({banned_shorthand}) is prohibited; round prose macro £bn to {ppr['macro_bn']}, modelled percentages to {ppr['modelled_percentages']}, and per-person or per-bed figures to {ppr['per_person_or_bed']}, while preserving exact statutory anchors ({anchors}) and keeping all PP tables at exact locked model values for 1:1 CTRL-F reconciliation into RPs.",
+        f"> 5. **Mandatory Cross-Basis Footnotes, OBR Headroom Anchors and Verbatim Notice:** Whenever both DfE FReM RAB and ONS D.99 capital transfer appear, or pre-tax standalone PSNW and consolidated post-tax PSNW appear, add an explicit reconciliation footnote. Whenever fiscal-rule headroom is cited, anchor explicitly to the OBR October 2026 £15.0 billion Stability Rule headroom and £24.0 billion Investment Rule headroom. Every RP and PP must include the verbatim Independent Commission Notice.",
+        f"> 6. **Authorial Voice, Non-Partisan Guardrail and Dual-Ledger Firewall (`{voice['mode']}`):** Prefer \"{voice['preferred_framing']}\"; avoid \"{voice['avoid_framing']}\". Political-party attribution tables are prohibited (`ban_political_party_attribution_tables: true`); map scrutiny strictly to neutral analytical lenses. Enforce **{pc['dual_ledger_firewall']}** across all primary funding scorecards.",
+        f"> 7. **Dual-Output Visuals Standard:** Produce every chart in dual mode—exact locked JSON specs (`ppX_charts_spec.json` for Astro/MDX Chart.js) plus {charts.get('dpi', 300)} DPI static PNGs on plain `{charts.get('background_hex', '#FFFFFF')}` backgrounds with strictly single-axis panels (zero dual-axis charts) using the UK Government Analysis Function accessible palette.",
         "",
     ]
     return "\n".join(lines)

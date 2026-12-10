@@ -192,7 +192,14 @@ def run_full_delta_pipeline(
         pbsa_psni = float(pbsa_df.iloc[idx]["pbsa_psni_bn"])
         pbsa_add = float(pbsa_df.iloc[idx]["gross_capex_bn"])
 
-        # RP-3 Mortgage Arrears (GB perimeter)
+        # RP-3 Mortgage Arrears ICR (GB statutory DWP SMI-equivalent perimeter)
+        # Barnett boundary verification:
+        #   - Upfront RDEL origination admin (£5.0m/yr; £0.005bn/yr) would generate only a
+        #     negligible ~£1.0m/yr (0.001bn, strictly < £0.05bn -> "neg") Barnett consequential
+        #     even if scored England-only (and total admin+servicing ~£0.009bn -> ~£1.8m/yr, still "neg").
+        #   - Annual ICR loan outlays (~£0.12bn/yr gross, partitioned into F.4 financial assets
+        #     and D.99 RAME capital transfer) sit strictly outside Barnett (£0.00 negative clawback;
+        #     Scotland, Wales and Northern Ireland receive devolved statutory mirror opt-in).
         mort_pscbd = mort_res.pscbd_admin_and_servicing_bn * mort_phase[idx]
         mort_psni = mort_res.d99_psni_transfer_bn * mort_phase[idx]
         mort_f4 = mort_res.f4_financial_asset_bn * mort_phase[idx]
@@ -523,6 +530,17 @@ def run_full_delta_pipeline(
         "yr5_s11001_nlf_40bps_margin_bn": float(pbsa_df.iloc[yr5_idx]["nlf_40bps_margin_bn"]),
         "yr10_s11001_p51c_wedge_bn": float(pbsa_df.iloc[yr10_idx]["p51c_pscbd_wedge_bn"]),
         "yr10_s11001_nlf_40bps_margin_bn": float(pbsa_df.iloc[yr10_idx]["nlf_40bps_margin_bn"]),
+        "rp3_barnett_boundary": {
+            "upfront_rdel_admin_bn": float(mort_res.upfront_admin_cost_bn),
+            "total_rdel_admin_and_servicing_bn": float(mort_res.pscbd_admin_and_servicing_bn),
+            "implied_england_only_upfront_admin_barnett_bn": float(mort_res.upfront_admin_cost_bn * barnett_mult),
+            "implied_england_only_total_admin_barnett_bn": float(mort_res.pscbd_admin_and_servicing_bn * barnett_mult),
+            "icr_gross_lending_bn": float(mort_res.gross_annual_lending_bn),
+            "icr_f4_financial_asset_bn": float(mort_res.f4_financial_asset_bn),
+            "icr_d99_rame_bn": float(mort_res.d99_psni_transfer_bn),
+            "icr_loan_rame_barnett_clawback_bn": 0.0,
+            "devolved_mirror_opt_in_available": True,
+        },
         "portfolios": portfolio_comparison,
     }
 
