@@ -814,7 +814,7 @@
         "Table 4",
         "Table 1A"
       ],
-      "alt_text": "Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, alongside Year 5 consolidated current-budget surpluses of £2.3 billion under Portfolio A+ and £1.2 billion under Portfolio B.",
+      "alt_text": "Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, alongside Year 5 consolidated current-budget surpluses of £2.1 billion under Portfolio A+ and £0.9 billion under Portfolio B.",
       "exact_data": {
         "years": [
           1,
@@ -933,6 +933,147 @@
               "y": {
                 "min": -3.0,
                 "max": 2.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "pb2a_figure_2": {
+      "id": "pb2a_figure_2",
+      "title": "Graduates self-fund 81.8% of core higher education costs while local families see concrete cashflow and debt relief",
+      "type": "two_panel_horizontal_bar",
+      "png_path": "outputs/locked_tables/charts/pb2a_fig2_fairness_and_family_relief.png",
+      "source_tables": [
+        "Table 3",
+        "Table 3B",
+        "Table 3C"
+      ],
+      "alt_text": "Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, 46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B. Panel B titled Concrete Relief for Local Families compares four horizontal bars: £23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, £13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, £6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900, and £590 Annual Clinical Laundry Saving in Public Student Housing.",
+      "exact_data": {
+        "non_grat_adult_headcount_pct": 67.1,
+        "grat_core_tax_share_pct": 53.5,
+        "non_grat_core_tax_share_pct": 46.5,
+        "grad_self_funding_share_pct": 81.8,
+        "non_grat_per_adult_gbp": 101,
+        "non_grat_delta_vs_plan5_gbp": 6,
+        "plan5_mean_debt_gbp": 45190,
+        "layer3_mean_debt_gbp": 38925,
+        "nursing_mean_debt_gbp": 21507,
+        "nursing_debt_cut_gbp": 23683,
+        "parents_3yr_cashflow_saving_gbp": 13500,
+        "typical_student_debt_cut_gbp": 6265,
+        "clinical_laundry_annual_saving_gbp": 590
+      },
+      "rounded_display_labels": {
+        "panel_a": {
+          "non_grat_headcount": "67%",
+          "grat_tax_share": "53.5%",
+          "non_grat_tax_share": "46.5%",
+          "grad_self_funding": "81.8%"
+        },
+        "panel_b": {
+          "nursing_debt_cut": "£23,700",
+          "parents_3yr_saving": "£13,500",
+          "typical_student_debt_cut": "£6,300",
+          "clinical_laundry_saving": "£590 per year"
+        }
+      },
+      "chartjs_panels": {
+        "panel_a": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Non-Graduate Adult Headcount",
+              "Core Household Tax Share",
+              "Graduate Self-Funding of Core HE Costs"
+            ],
+            "datasets": [
+              {
+                "label": "Non-Graduate Headcount (%)",
+                "data": [
+                  67.1,
+                  0,
+                  0
+                ],
+                "backgroundColor": "#3D3D3D"
+              },
+              {
+                "label": "Graduate Share (%)",
+                "data": [
+                  0,
+                  53.5,
+                  0
+                ],
+                "backgroundColor": "#12436D"
+              },
+              {
+                "label": "Non-Graduate Tax Share (%)",
+                "data": [
+                  0,
+                  46.5,
+                  0
+                ],
+                "backgroundColor": "#F46A25"
+              },
+              {
+                "label": "Graduate Self-Funding Share (%)",
+                "data": [
+                  0,
+                  0,
+                  81.8
+                ],
+                "backgroundColor": "#28A197"
+              }
+            ]
+          },
+          "options": {
+            "indexAxis": "y",
+            "scales": {
+              "x": {
+                "stacked": true,
+                "min": 0,
+                "max": 100
+              },
+              "y": {
+                "stacked": true
+              }
+            }
+          }
+        },
+        "panel_b": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Clinical Nursing Graduation Debt Cut",
+              "Squeezed-Middle Parents (£55,000; 3-Year Saving)",
+              "Typical Student Graduation Debt Cut",
+              "Clinical Laundry Saving (Public Student Housing)"
+            ],
+            "datasets": [
+              {
+                "label": "Household Cashflow or Debt Relief (£)",
+                "data": [
+                  23683,
+                  13500,
+                  6265,
+                  590
+                ],
+                "backgroundColor": [
+                  "#801650",
+                  "#12436D",
+                  "#28A197",
+                  "#F46A25"
+                ]
+              }
+            ]
+          },
+          "options": {
+            "indexAxis": "y",
+            "scales": {
+              "x": {
+                "min": 0,
+                "max": 26000
               }
             }
           }

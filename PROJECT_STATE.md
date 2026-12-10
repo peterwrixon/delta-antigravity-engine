@@ -36,7 +36,7 @@
 | **RP-2** (v0.4.1, 39,025 words) | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; 43/43 pytest & `v0.4.1` Rail 1/Rail 2 synced across all 5 canonical batches; 100% v1.2 compliant). |
 | **PP-2** (v0.4.1, 9,562 words) + 6 Charts | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; Single-H1 verified; all 6 PNG charts & `pp2_charts_spec.json` regenerated from `v0.4.1` locked tables). |
 | **RP-1, RP-3, RP-4** (v0.4.1 Synced) | **LOCKED** | All 3 canonical batch sets synced to `DELTA_v0.4.1_Locked_Tables.md` (`Portfolio A+` `-£2.05bn` UK lead, `Portfolio B` `-£0.95bn` co-lead, `Portfolio A` `+£1.34bn` benchmark, verbatim `Table 1` & `Table 1A`, Rail 1 + Rail 2 + `S.11001` SPTSA), recompiled via `compile_manuscripts.py`, passing `verify_manuscript_polish.py` (0 issues). |
-| **PB-2A, PB-2B, PB-2C** (v0.4.1 Briefs) | **LOCKED** | All 3 functional 2–3 page briefs drafted in `manuscripts/PB-2/` with identical Page 1 Shared Spine, reusing `PP-2` 300 DPI charts, passing strict `v1.2` PP verification (0 issues; ready to tag `v0.4.1-pillar2-complete`). |
+| **PB-2A, PB-2B, PB-2C** (v0.4.1 Briefs) | **LOCKED** | All 3 functional 2–3 page briefs (`policy_brief_2a_*`, `policy_brief_2b_*`, `policy_brief_2c_*`) in `manuscripts/PB-2/` with identical Page 1 Shared Spine, linking existing `PP-2` 300 DPI charts plus newly rendered `pb2a_fig2_fairness_and_family_relief.png` (7 total 300 DPI PNGs + Chart.js spec), passing strict `v1.2` PP verification (0 issues; ready to tag `v0.4.1-pillar2-complete`). |
 | **PP-3 + PB-3**, **PP-1 + PB-1**, **PP-4 + PB-4** | **QUEUED** | Follow proven 2-batch causal PP template (Mechanism-First + 4-Group Walkthrough + 4 Flagship Personas + dual-output Chart.js/300 DPI PNG charts) (Steps 5–7). |
 
 ---
@@ -50,7 +50,7 @@
 - Synced `RP-1`, `RP-3` (+ Devolved Barnett Boundary verification), and `RP-4` to `Portfolio A+` active UK lead, `Portfolio B` co-lead, and Zero-CPO `S.11001` Split-Spec SPTSA.
 
 ### Step 3: Model `v0.4.1` Living-Essentials Upgrade & Pillar 2 Functional Policy Briefs (`PB-2B`, `PB-2A`, `PB-2C`) (**COMPLETED**)
-- Upgraded engine, configs, exporter, `chart_generator.py`, and tests to `v0.4.1` (`43/43` pytest passing), regenerated both `DELTA_v0.4.1_Locked_Tables.md` packs and all 6 `PP-2` charts, synced `RP-1`–`RP-4` and `PP-2` canonical batches, and drafted `manuscripts/PB-2/PB-2B.md` (OfS 2026.63 consultation priority), `PB-2A.md` (Parliamentary & Constituency), and `PB-2C.md` (Fiscal, Accounting & Capital Delivery) with identical Page 1 Shared Spine and 0 `v1.2` issues across all 8 documents. Ready to commit and tag `v0.4.1-pillar2-complete`.
+- Upgraded engine, configs, exporter, `chart_generator.py`, and tests to `v0.4.1` (`43/43` pytest passing), regenerated both `DELTA_v0.4.1_Locked_Tables.md` packs and all 7 `PP-2` / `PB-2A` 300 DPI charts (including `pb2a_fig2_fairness_and_family_relief.png`), synced `RP-1`–`RP-4` and `PP-2` canonical batches, and locked all three functional briefs in `manuscripts/PB-2/` (`policy_brief_2a_*`, `policy_brief_2b_*`, `policy_brief_2c_*`) with identical Page 1 Shared Spine and 0 `v1.2` issues across all 8 documents. Ready to commit and tag `v0.4.1-pillar2-complete`.
 
 ### Step 4 (NEXT ACTION): Communications & Calendar Gates (Live December 2026 – April 2027)
 * **Wave 0 (10–18 Dec 2026):** Quiet technical pre-check with 5–10 high-trust readers (HEPI, Wonkhe, IFS HE team, House of Commons Library); pitch Jan Wonkhe/HEPI piece. No pre-Christmas Westminster blasts.

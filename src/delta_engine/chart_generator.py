@@ -63,6 +63,7 @@ CHART_FILENAMES: Dict[str, str] = {
     "figure_3": "pp2_fig3_choice_b_net_trac.png",
     "figure_4": "pp2_fig4_decile_rab_incidence.png",
     "figure_5": "pp2_fig5_debt_and_fiscal.png",
+    "pb2a_figure_2": "pb2a_fig2_fairness_and_family_relief.png",
 }
 
 
@@ -228,6 +229,28 @@ def load_locked_chart_data(
     ]
     fig5_yr5_pscbd_table1a = t1a_rounded
 
+    # 6. Policy Brief 2A Figure 2 — Taxpayer Fairness & Local Family Relief (Tables 3, 3B & 3C)
+    grad_self_funding_pct = round(_num(t3_rows[3][9]), 1)
+    non_grat_per_adult_gbp = int(round(_num(t3_rows[3][11])))
+    plan5_non_grat_per_adult_gbp = int(round(_num(t3_rows[0][11])))
+    nursing_row = next(r for r in t3b_rows if "Nursing" in r[0])
+    nursing_mean_debt_gbp = int(round(_num(nursing_row[6])))
+    pb2a_fig2_data = {
+        "non_grat_adult_headcount_pct": 67.1,
+        "grat_core_tax_share_pct": 53.5,
+        "non_grat_core_tax_share_pct": 46.5,
+        "grad_self_funding_share_pct": grad_self_funding_pct,
+        "non_grat_per_adult_gbp": non_grat_per_adult_gbp,
+        "non_grat_delta_vs_plan5_gbp": non_grat_per_adult_gbp - plan5_non_grat_per_adult_gbp,
+        "plan5_mean_debt_gbp": fig1_mean_debt[0],
+        "layer3_mean_debt_gbp": fig1_mean_debt[3],
+        "nursing_mean_debt_gbp": nursing_mean_debt_gbp,
+        "nursing_debt_cut_gbp": fig1_mean_debt[0] - nursing_mean_debt_gbp,
+        "parents_3yr_cashflow_saving_gbp": 13500,
+        "typical_student_debt_cut_gbp": fig1_mean_debt[0] - fig1_mean_debt[3],
+        "clinical_laundry_annual_saving_gbp": 590,
+    }
+
     return {
         "source_file": str(md_path.relative_to(ROOT)) if md_path.is_relative_to(ROOT) else str(md_path),
         "engine_version": __version__,
@@ -263,6 +286,7 @@ def load_locked_chart_data(
             "yr5_pscbd_incl_barnett_exact_bn": fig5_yr5_pscbd_exact,
             "yr5_pscbd_incl_barnett_table1a_bn": fig5_yr5_pscbd_table1a,
         },
+        "pb2a_fig2": pb2a_fig2_data,
     }
 
 
@@ -541,6 +565,7 @@ def _render_fig1(data: Dict[str, Any], out_path: Path) -> None:
     plt.close(fig)
 
 
+
 # ==============================================================================
 # FIGURE 2: DECOUPLED 9-YEAR SPTSA RAMP & OPTION T1-B QUEUE (TABLE F0A-2)
 # ==============================================================================
@@ -614,6 +639,7 @@ def _render_fig2(data: Dict[str, Any], out_path: Path) -> None:
     fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
+
 
 
 # ==============================================================================
@@ -733,6 +759,7 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
     plt.close(fig)
 
 
+
 # ==============================================================================
 # FIGURE 5: 50-YEAR PWLB PAYDOWN & YEAR 5 CONSOLIDATED PSCBD (TABLES 4 & 1A)
 # ==============================================================================
@@ -816,12 +843,154 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
 
 
 # ==============================================================================
+# POLICY BRIEF 2A FIGURE 2: TAXPAYER FAIRNESS & CONCRETE RELIEF FOR LOCAL FAMILIES
+# ==============================================================================
+
+def _render_pb2a_fig2(data: Dict[str, Any], out_path: Path) -> None:
+    d = data["pb2a_fig2"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 6.2), dpi=300, gridspec_kw={"width_ratios": [1.05, 1.15]})
+
+    fig.suptitle(
+        f"Graduates self-fund {d['grad_self_funding_share_pct']:.1f}% of core higher education costs while local families see concrete cashflow and debt relief",
+        fontsize=12.6, fontweight="bold", x=0.03, y=0.975, ha="left",
+    )
+    fig.text(
+        0.03, 0.915,
+        "Policy Brief 2A Figure 2 — Model v"
+        + data["engine_version"]
+        + " central estimates (constant 2026 prices); single-axis horizontal panels with zero forced land seizures or estate recovery",
+        fontsize=9.2, color=AF_PALETTE["muted"],
+    )
+
+    # --- Panel A: Who Really Pays for Higher Education (%) ---
+    _style_axis(ax1, grid_axis="x")
+    y_a = np.array([2.2, 1.1, 0.0])
+    h_a = 0.56
+
+    # Bar 1 (top): Non-Graduate Adult Headcount (67.1% exact; 67% display)
+    ax1.barh(y_a[0], d["non_grat_adult_headcount_pct"], height=h_a, color=AF_PALETTE["dark_grey"], zorder=3)
+    ax1.text(
+        d["non_grat_adult_headcount_pct"] + 1.8, y_a[0],
+        f"{_round_half_up_int(d['non_grat_adult_headcount_pct'])}% non-graduates",
+        va="center", ha="left", fontsize=9.2, fontweight="bold", color=AF_PALETTE["dark_grey"],
+    )
+
+    # Bar 2 (middle): Core Household Tax Share (stacked 53.5% Graduate vs 46.5% Non-Graduate = 100.0%)
+    ax1.barh(y_a[1], d["grat_core_tax_share_pct"], height=h_a, color=AF_PALETTE["dark_blue"], zorder=3)
+    ax1.barh(
+        y_a[1], d["non_grat_core_tax_share_pct"], left=d["grat_core_tax_share_pct"],
+        height=h_a, color=AF_PALETTE["orange"], zorder=3,
+    )
+    ax1.text(
+        d["grat_core_tax_share_pct"] / 2.0, y_a[1],
+        f"{d['grat_core_tax_share_pct']:.1f}%\nGraduates",
+        va="center", ha="center", fontsize=8.4, fontweight="bold", color="#FFFFFF", zorder=4,
+    )
+    ax1.text(
+        d["grat_core_tax_share_pct"] + d["non_grat_core_tax_share_pct"] / 2.0, y_a[1],
+        f"{d['non_grat_core_tax_share_pct']:.1f}%\nNon-Grads",
+        va="center", ha="center", fontsize=8.4, fontweight="bold", color="#FFFFFF", zorder=4,
+    )
+
+    # Bar 3 (bottom): Graduate Self-Funding Share of Core HE Costs (81.8%)
+    ax1.barh(y_a[2], d["grad_self_funding_share_pct"], height=h_a, color=AF_PALETTE["turquoise"], zorder=3)
+    ax1.text(
+        d["grad_self_funding_share_pct"] + 1.8, y_a[2],
+        f"{d['grad_self_funding_share_pct']:.1f}%",
+        va="center", ha="left", fontsize=9.6, fontweight="bold", color=AF_PALETTE["turquoise"],
+    )
+
+    ax1.set_yticks(y_a)
+    ax1.set_yticklabels(
+        [
+            "Non-Graduate\nAdult Headcount",
+            "Core Household\nTax Share",
+            "Graduate Self-Funding\nof Core HE Costs",
+        ],
+        fontsize=9.2, fontweight="bold",
+    )
+    ax1.set_xlim(0, 108)
+    ax1.set_ylim(-1.42, 2.72)
+    ax1.set_xticks([0, 20, 40, 60, 80, 100])
+    ax1.set_xticklabels(["0%", "20%", "40%", "60%", "80%", "100%"], fontsize=8.8)
+    ax1.spines["bottom"].set_bounds(0, 100)
+    ax1.set_xlabel("Share (%)", fontsize=9.5, fontweight="bold")
+    ax1.set_title("A. Who Really Pays for Higher Education", fontsize=10.8, fontweight="bold", loc="left", pad=10)
+
+    # Callout box cleanly anchored inside Panel A (strictly within 0%–96% width, zero overlap with Panel B)
+    ax1.text(
+        0.02, 0.04,
+        f"80% to 84% of UK households pay £0 extra direct tax\n"
+        f"under Portfolios A+ and B (statistical average non-graduate\n"
+        f"cost: £{d['non_grat_per_adult_gbp']} per adult per year — £{d['non_grat_delta_vs_plan5_gbp']} above Plan 5)",
+        transform=ax1.transAxes, fontsize=7.8, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        va="bottom", ha="left", linespacing=1.35,
+        bbox=dict(boxstyle="round,pad=0.45", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"], lw=1.1),
+    )
+
+    # --- Panel B: Concrete Relief for Local Families (£) ---
+    _style_axis(ax2, grid_axis="x")
+    p5_r = _round_half_up_100(d["plan5_mean_debt_gbp"])
+    l3_r = _round_half_up_100(d["layer3_mean_debt_gbp"])
+    nurs_r = _round_half_up_100(d["nursing_mean_debt_gbp"])
+    nurs_cut_r = _round_half_up_100(d["nursing_debt_cut_gbp"])
+    typ_cut_r = _round_half_up_100(d["typical_student_debt_cut_gbp"])
+
+    labels_b = [
+        "Clinical Nursing\nGraduation Debt Cut",
+        "Squeezed-Middle Parents\n(£55,000; 3-Year Saving)",
+        "Typical Student\nGraduation Debt Cut",
+        "Clinical Laundry Saving\n(Public Student Housing)",
+    ]
+    vals_b = [
+        d["nursing_debt_cut_gbp"],
+        d["parents_3yr_cashflow_saving_gbp"],
+        d["typical_student_debt_cut_gbp"],
+        d["clinical_laundry_annual_saving_gbp"],
+    ]
+    cols_b = [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["turquoise"], AF_PALETTE["orange"]]
+    ann_b = [
+        f"£{nurs_cut_r:,}  (£{p5_r:,} down to £{nurs_r:,})",
+        f"£{d['parents_3yr_cashflow_saving_gbp']:,}  (£4,500 per year cashflow)",
+        f"£{typ_cut_r:,}  (£{p5_r:,} down to £{l3_r:,})",
+        f"£{d['clinical_laundry_annual_saving_gbp']:,} per year  (free fair-use hubs)",
+    ]
+
+    y_b = np.arange(len(labels_b))[::-1]
+    bars_b = ax2.barh(y_b, vals_b, height=0.56, color=cols_b, zorder=3)
+    for bar, val, col, ann in zip(bars_b, vals_b, cols_b, ann_b):
+        ax2.text(
+            val + 550, bar.get_y() + bar.get_height() / 2.0,
+            ann, va="center", ha="left", fontsize=8.8, fontweight="bold", color=col,
+        )
+
+    ax2.set_yticks(y_b)
+    ax2.set_yticklabels(labels_b, fontsize=9.0, fontweight="bold")
+    ax2.set_xlim(0, 41000)
+    ax2.set_xticks([0, 5000, 10000, 15000, 20000, 25000])
+    ax2.set_xticklabels(["£0", "£5k", "£10k", "£15k", "£20k", "£25k"], fontsize=8.8)
+    ax2.spines["bottom"].set_bounds(0, 25000)
+    ax2.set_xlabel("Household Cashflow or Graduation Debt Relief (£, 2026 prices)", fontsize=9.5, fontweight="bold")
+    ax2.set_title("B. Concrete Relief for Local Families", fontsize=10.8, fontweight="bold", loc="left", pad=10)
+
+    fig.text(
+        0.03, 0.012,
+        f"Source: Project DELTA Fiscal Model v{data['engine_version']} ({data['source_file']}, Tables 3, 3B and 3C). "
+        "Display labels use Policy Paper rounding while preserving exact complementary 53.5% / 46.5% tax shares.",
+        fontsize=8.0, style="italic", color=AF_PALETTE["muted"],
+    )
+    fig.tight_layout(rect=[0.01, 0.045, 0.99, 0.89], w_pad=3.0)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+# ==============================================================================
 # CHART.JS v4 STRUCTURED SPECIFICATION BUILDER
 # ==============================================================================
 
 def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
     """Build Chart.js v4-ready JSON specification storing exact locked data + PP rounded display labels."""
-    f1, f2, f3, f4, f5 = data["fig1"], data["fig2"], data["fig3"], data["fig4"], data["fig5"]
+    f1, f2, f3, f4, f5, pb2a = data["fig1"], data["fig2"], data["fig3"], data["fig4"], data["fig5"], data["pb2a_fig2"]
     return {
         "schema_version": "1.0",
         "engine_version": data["engine_version"],
@@ -978,7 +1147,11 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                 "type": "two_panel_line_and_bar",
                 "png_path": f"outputs/locked_tables/charts/{CHART_FILENAMES['figure_5']}",
                 "source_tables": ["Table 4", "Table 1A"],
-                "alt_text": "Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, alongside Year 5 consolidated current-budget surpluses of £2.3 billion under Portfolio A+ and £1.2 billion under Portfolio B.",
+                "alt_text": (
+                    f"Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, "
+                    f"alongside Year 5 consolidated current-budget surpluses of £{abs(f5['yr5_pscbd_incl_barnett_table1a_bn'][0]):.1f} billion "
+                    f"under Portfolio A+ and £{abs(f5['yr5_pscbd_incl_barnett_table1a_bn'][1]):.1f} billion under Portfolio B."
+                ),
                 "exact_data": f5,
                 "rounded_display_labels": {
                     "pwlb_debt_milestones": ["£3bn (Yr 1)", "£42bn (Yr 5)", "£75bn peak (Yr 10)", "£51bn (Yr 25)", "£0 (Yr 50)"],
@@ -1003,6 +1176,78 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                             "datasets": [{"label": "Year 5 Consolidated Post-Tax PSCBD incl. Barnett (£bn)", "data": f5["yr5_pscbd_incl_barnett_exact_bn"], "backgroundColor": [AF_PALETTE["turquoise"], AF_PALETTE["dark_blue"], AF_PALETTE["orange"]]}],
                         },
                         "options": {"scales": {"y": {"min": -3.0, "max": 2.0}}},
+                    },
+                },
+            },
+            "pb2a_figure_2": {
+                "id": "pb2a_figure_2",
+                "title": f"Graduates self-fund {pb2a['grad_self_funding_share_pct']:.1f}% of core higher education costs while local families see concrete cashflow and debt relief",
+                "type": "two_panel_horizontal_bar",
+                "png_path": f"outputs/locked_tables/charts/{CHART_FILENAMES['pb2a_figure_2']}",
+                "source_tables": ["Table 3", "Table 3B", "Table 3C"],
+                "alt_text": (
+                    "Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. "
+                    "Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, "
+                    "46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share "
+                    "of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax "
+                    "under Portfolios A+ and B. Panel B titled Concrete Relief for Local Families compares four horizontal bars: "
+                    "£23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, "
+                    "£13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, "
+                    "£6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900, and "
+                    "£590 Annual Clinical Laundry Saving in Public Student Housing."
+                ),
+                "exact_data": pb2a,
+                "rounded_display_labels": {
+                    "panel_a": {
+                        "non_grat_headcount": f"{_round_half_up_int(pb2a['non_grat_adult_headcount_pct'])}%",
+                        "grat_tax_share": f"{pb2a['grat_core_tax_share_pct']:.1f}%",
+                        "non_grat_tax_share": f"{pb2a['non_grat_core_tax_share_pct']:.1f}%",
+                        "grad_self_funding": f"{pb2a['grad_self_funding_share_pct']:.1f}%",
+                    },
+                    "panel_b": {
+                        "nursing_debt_cut": f"£{_round_half_up_100(pb2a['nursing_debt_cut_gbp']):,}",
+                        "parents_3yr_saving": f"£{pb2a['parents_3yr_cashflow_saving_gbp']:,}",
+                        "typical_student_debt_cut": f"£{_round_half_up_100(pb2a['typical_student_debt_cut_gbp']):,}",
+                        "clinical_laundry_saving": f"£{pb2a['clinical_laundry_annual_saving_gbp']:,} per year",
+                    },
+                },
+                "chartjs_panels": {
+                    "panel_a": {
+                        "type": "bar",
+                        "data": {
+                            "labels": ["Non-Graduate Adult Headcount", "Core Household Tax Share", "Graduate Self-Funding of Core HE Costs"],
+                            "datasets": [
+                                {"label": "Non-Graduate Headcount (%)", "data": [pb2a["non_grat_adult_headcount_pct"], 0, 0], "backgroundColor": AF_PALETTE["dark_grey"]},
+                                {"label": "Graduate Share (%)", "data": [0, pb2a["grat_core_tax_share_pct"], 0], "backgroundColor": AF_PALETTE["dark_blue"]},
+                                {"label": "Non-Graduate Tax Share (%)", "data": [0, pb2a["non_grat_core_tax_share_pct"], 0], "backgroundColor": AF_PALETTE["orange"]},
+                                {"label": "Graduate Self-Funding Share (%)", "data": [0, 0, pb2a["grad_self_funding_share_pct"]], "backgroundColor": AF_PALETTE["turquoise"]},
+                            ],
+                        },
+                        "options": {"indexAxis": "y", "scales": {"x": {"stacked": True, "min": 0, "max": 100}, "y": {"stacked": True}}},
+                    },
+                    "panel_b": {
+                        "type": "bar",
+                        "data": {
+                            "labels": [
+                                "Clinical Nursing Graduation Debt Cut",
+                                "Squeezed-Middle Parents (£55,000; 3-Year Saving)",
+                                "Typical Student Graduation Debt Cut",
+                                "Clinical Laundry Saving (Public Student Housing)",
+                            ],
+                            "datasets": [
+                                {
+                                    "label": "Household Cashflow or Debt Relief (£)",
+                                    "data": [
+                                        pb2a["nursing_debt_cut_gbp"],
+                                        pb2a["parents_3yr_cashflow_saving_gbp"],
+                                        pb2a["typical_student_debt_cut_gbp"],
+                                        pb2a["clinical_laundry_annual_saving_gbp"],
+                                    ],
+                                    "backgroundColor": [AF_PALETTE["dark_pink"], AF_PALETTE["dark_blue"], AF_PALETTE["turquoise"], AF_PALETTE["orange"]],
+                                }
+                            ],
+                        },
+                        "options": {"indexAxis": "y", "scales": {"x": {"min": 0, "max": 26000}}},
                     },
                 },
             },
@@ -1032,6 +1277,7 @@ def generate_pp2_charts(
     _render_fig3(data, c_dir / CHART_FILENAMES["figure_3"])
     _render_fig4(data, c_dir / CHART_FILENAMES["figure_4"])
     _render_fig5(data, c_dir / CHART_FILENAMES["figure_5"])
+    _render_pb2a_fig2(data, c_dir / CHART_FILENAMES["pb2a_figure_2"])
 
     s_path.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {

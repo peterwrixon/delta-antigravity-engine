@@ -298,9 +298,19 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][0] == pytest.approx(-2.05, abs=1e-2)
     assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][1] == pytest.approx(-0.95, abs=1e-2)
 
-    # Verify PP-2.md embeds all 6 PNGs cleanly and preserves zero-backtick / zero-shelter discipline
+    # Reconcile PB-2A Figure 2 exact data against live parse of DELTA_v{__version__}_Locked_Tables.md
+    assert figs["pb2a_figure_2"]["exact_data"] == locked["pb2a_fig2"]
+    assert locked["pb2a_fig2"]["grat_core_tax_share_pct"] == pytest.approx(53.5, abs=1e-6)
+    assert locked["pb2a_fig2"]["non_grat_core_tax_share_pct"] == pytest.approx(46.5, abs=1e-6)
+    assert locked["pb2a_fig2"]["grad_self_funding_share_pct"] == pytest.approx(81.8, abs=1e-6)
+    assert locked["pb2a_fig2"]["nursing_debt_cut_gbp"] == 45190 - 21507
+    assert locked["pb2a_fig2"]["typical_student_debt_cut_gbp"] == 45190 - 38925
+
+    # Verify PP-2.md embeds all 6 PP-2 PNGs cleanly and preserves zero-backtick / zero-shelter discipline
     pp2_text = pp2_path.read_text(encoding="utf-8")
-    for filename in CHART_FILENAMES.values():
+    for fig_key, filename in CHART_FILENAMES.items():
+        if not fig_key.startswith("figure_"):
+            continue
         expected_rel = f"../../outputs/locked_tables/charts/{filename}"
         assert expected_rel in pp2_text, f"Missing image link {expected_rel} in manuscripts/PP-2/PP-2.md"
     assert "> **Figure " not in pp2_text, "Unreplaced Figure placeholder blockquote left in manuscripts/PP-2/PP-2.md"
@@ -309,8 +319,8 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     h1_lines = [ln for ln in pp2_text.splitlines() if re.match(r"^# [^#]", ln)]
     assert len(h1_lines) == 1, f"Expected strictly 1 H1 document title in PP-2.md, found {len(h1_lines)}: {h1_lines}"
 
-    # Verify Step 3 functional Policy Briefs (PB-2A, PB-2B, PB-2C) exist, pass strict v1.2 PP checks,
-    # and carry an identical Page 1 Shared Spine (Whole-Package Summary + Honest Trade-Offs + Commission Notice)
+    # Verify Step 3 functional Policy Briefs (2A, 2B, 2C) exist, pass strict v1.2 PP checks,
+    # carry an identical Page 1 Shared Spine, and resolve every embedded chart PNG on disk
     import importlib.util
 
     vmp_spec = importlib.util.spec_from_file_location("verify_manuscript_polish", root / "scripts" / "verify_manuscript_polish.py")
@@ -319,18 +329,38 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     vmp_spec.loader.exec_module(vmp)
 
     pb_dir = root / "manuscripts" / "PB-2"
+    pb_expected_charts = {
+        "policy_brief_2a_parliamentary_and_constituency_briefing.md": [
+            "pp2_fig0_two_pockets.png",
+            "pb2a_fig2_fairness_and_family_relief.png",
+        ],
+        "policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md": [
+            "pp2_fig3_choice_b_net_trac.png",
+        ],
+        "policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md": [
+            "pp2_fig1_waterfall_debt_and_rab.png",
+            "pp2_fig5_debt_and_fiscal.png",
+        ],
+    }
     spines = []
-    for pb_name in ("PB-2A.md", "PB-2B.md", "PB-2C.md"):
+    for pb_name, expected_pngs in pb_expected_charts.items():
         pb_path = pb_dir / pb_name
         assert pb_path.exists(), f"Missing Policy Brief: {pb_path}"
         pb_text = pb_path.read_text(encoding="utf-8")
         assert vmp.is_policy_paper(pb_path), f"is_policy_paper() must return True for {pb_path}"
         issues = vmp.verify_manuscript_v12(pb_text, is_pp=True, label=pb_name)
         assert issues == [], f"{pb_name} failed v1.2 verification: {issues}"
+        for png_name in expected_pngs:
+            rel_link = f"../../outputs/locked_tables/charts/{png_name}"
+            assert rel_link in pb_text, f"Missing chart link {rel_link} in {pb_name}"
+            assert (pb_path.parent / rel_link).resolve().exists(), f"Broken chart link {rel_link} in {pb_name}"
+        # Ensure zero broken markdown image links anywhere in the brief
+        for img_rel in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", pb_text):
+            assert (pb_path.parent / img_rel).resolve().exists(), f"Broken image link {img_rel} in {pb_name}"
         start_idx = pb_text.index("## Page 1 Shared Spine:")
         end_idx = pb_text.index("\n---\n", start_idx)
         spines.append(pb_text[start_idx:end_idx])
-    assert spines[0] == spines[1] == spines[2], "PB-2A, PB-2B, and PB-2C must carry an identical Page 1 Shared Spine"
+    assert spines[0] == spines[1] == spines[2], "Policy Briefs 2A, 2B, and 2C must carry an identical Page 1 Shared Spine"
 
 
 def test_presentation_standards_v12_schema_and_contract_header() -> None:

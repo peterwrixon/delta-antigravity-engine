@@ -572,9 +572,9 @@ def main(argv: List[str] | None = None) -> int:
         ROOT / "manuscripts/RP-3/RP-3.md",
         ROOT / "manuscripts/RP-4/RP-4.md",
         ROOT / "manuscripts/PP-2/PP-2.md",
-        ROOT / "manuscripts/PB-2/PB-2A.md",
-        ROOT / "manuscripts/PB-2/PB-2B.md",
-        ROOT / "manuscripts/PB-2/PB-2C.md",
+        ROOT / "manuscripts/PB-2/policy_brief_2a_parliamentary_and_constituency_briefing.md",
+        ROOT / "manuscripts/PB-2/policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md",
+        ROOT / "manuscripts/PB-2/policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md",
     ]
     for p in audit_targets:
         if not p.exists():
