@@ -30,9 +30,9 @@
 |---|---|---|
 | Engine v0.4.0 & Locked Tables | **LOCKED** | `42/42` pytest passing; `v1.2` Drafting Contract auto-stamped in both locked Markdown packs. |
 | Standards & QA Harness (`v1.2`) | **LOCKED** | `presentation_standards.yaml` v1.2, `clean_manuscript_markdown.py` (wired into `compile_manuscripts.py`), expanded `verify_manuscript_polish.py`, `chart_generator.py`, updated `AGENTS.md`. |
-| **RP-2** (v0.4.0, 38,499 words) | **DONE** | Passes `verify_manuscript_polish.py` (0 issues). Update `37 of 37` -> final pytest count in provenance line during Step 1. |
-| **PP-2** (v0.4.0, 9,179 words) + 6 Charts | **99% DONE** | Passes `verify_manuscript_polish.py` (0 issues). Needs 1 tiny 2-min patch (Step 1 below) before tagging `v0.4.0-rp2-pp2`. |
-| **RP-1, RP-3, RP-4** | **PENDING SYNC** | Still on `v0.3.2` consolidated `Table 1` (`portfolio_a`). Need `v0.4.0` `Table 1` & `Table 1A` (`Portfolio A+`/`B` + Barnett) sync (Step 2). |
+| **RP-2** (v0.4.0, 38,499 words) | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; 42/42 pytest & `v1.2` provenance synced across all sections; 100% v1.2 compliant). |
+| **PP-2** (v0.4.0, 9,179 words) + 6 Charts | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; Single-H1 verified; Figure 3 12-bar / Figure 0 / Figure 4 patched; ready to tag `v0.4.0-rp2-pp2`). |
+| **RP-1, RP-3, RP-4** (v0.4.0 Synced) | **LOCKED** | All 3 synced to `DELTA_v0.4.0_Locked_Tables.md` (`Portfolio A+` UK lead, `Portfolio B` co-lead, `Portfolio A` England-only benchmark, verbatim `Table 1` & `Table 1A`, Zero-CPO `S.11001` Split-Spec SPTSA, explicit UK `RDEL` Barnett + `RP-3` Barnett boundary, zero residual `v0.3.2` prose), recompiled via `compile_manuscripts.py`, and passing `verify_manuscript_polish.py` (0 issues across all 4 RPs + `PP-2`). |
 | **PB-2A, PB-2B, PB-2C** (2–3p Briefs) | **QUEUED** | 3 functional briefs (Parliamentary, Sector/`OfS 2026.63`, Fiscal/Capital) with identical Page 1 Shared Spine (Step 3). |
 | **PP-3 + PB-3**, **PP-1 + PB-1**, **PP-4 + PB-4** | **QUEUED** | Follow proven 2-batch causal PP template (Mechanism-First + 4-Group Walkthrough + 4 Flagship Personas + dual-output Chart.js/300 DPI PNG charts) (Steps 5–7). |
 
@@ -40,17 +40,13 @@
 
 ## 3. Active Order of Play (Execute Strictly in Sequence)
 
-### Step 1: Final 2-Minute `PP-2` Chart & Heading Micro-Patch -> Git Tag `v0.4.0-rp2-pp2`
-1. `chart_generator.py` & `pp2_charts_spec.json`: Restore missing **Social Sciences and Psychology** bar (£11,660 exact; `£11,700 (100% fee, £0 grant)`) in **Figure 3** so all 12 bars cover all 14 subject groups (+ add pytest assertion).
-2. `chart_generator.py`: In **Figure 0**, add `/wk` to `£127.50/wk Nat / £172.50/wk Lon`, align `£7,200` -> `£7,300` (exact £7,258) and `£2.4 billion` -> `£2.5 billion` (exact £2.45bn); in **Figure 4**, nudge Decile 1 arrow up to the `92%` bar shoulder. Regenerate PNGs.
-3. `PP-2` Batch 2 & `verify_manuscript_polish.py`: Demote Batch 2 headings (`#` -> `##`) so `PP-2.md` has strictly one H1 title; add single-H1 guard to `verify_manuscript_polish.py`; align `£7,300` / `£2.5 billion` in `PP-2` prose; update `37 of 37` provenance lines in `RP-2` & `PP-2` to final passing `pytest` count. Recompile, verify, commit, and tag `v0.4.0-rp2-pp2`.
+### Step 1: Final 2-Minute `PP-2` Chart & Heading Micro-Patch -> Ready for Git Tag `v0.4.0-rp2-pp2` (**COMPLETED**)
+- Restored **Social Sciences and Psychology** bar in Figure 3 (12 bars covering all 14 subjects), polished Figure 0 (`/wk`, `£7,300`, `£2.5 billion`) and Figure 4 arrow, demoted `PP-2` Batch 2 headings for Single-H1 compliance, added Single-H1 guard, synced `42 of 42` provenance, and verified `42/42` pytest passing.
 
-### Step 2: Sync Consolidated `Table 1` & `Table 1A` Across `RP-1`, `RP-3`, and `RP-4`
-1. Run read-only audit of `RP-1.md`, `RP-3.md`, and `RP-4.md` flagging every reference to `portfolio_a` as active lead, stale `v0.3.2` PBSA figures (£81.8k/£83.4bn/£71.2bn), or missing UK RDEL Barnett.
-2. Sync `RP-1` and `RP-3` (including `RP-3`'s pre-verified Barnett note: `neg` on RDEL admin, £0.00 clawback on ICR RAME) cleanly to `DELTA_v0.4.0_Locked_Tables.md`.
-3. Update `RP-4` fiscal-envelope narrative and tables so `Portfolio A+` (lead), `Portfolio B` (co-lead), and `Portfolio A` (England-only benchmark) reconcile end-to-end. Run `verify_manuscript_polish.py` across all four RPs.
+### Step 2: Sync Consolidated `Table 1` & `Table 1A` Across `RP-1`, `RP-3`, and `RP-4` (**COMPLETED**)
+- Synced `RP-1` (4 batches), `RP-3` (3 batches + Devolved Barnett Boundary verification), and `RP-4` (4 batches) to `DELTA_v0.4.0_Locked_Tables.md` (`Portfolio A+` active UK lead, `Portfolio B` co-lead, `Portfolio A` England-only benchmark, verbatim `Table 1` & `Table 1A`, Zero-CPO `S.11001` Split-Spec SPTSA), recompiled deterministically via `scripts/compile_manuscripts.py`, and passed `verify_manuscript_polish.py` (0 issues across `RP-1`, `RP-2`, `RP-3`, `RP-4`, and `PP-2`) + `42/42` pytest.
 
-### Step 3: Draft & Render Pillar 2 Functional Policy Briefs (`PB-2A`, `PB-2B`, `PB-2C`)
+### Step 3 (NEXT ACTION): Draft & Render Pillar 2 Functional Policy Briefs (`PB-2A`, `PB-2B`, `PB-2C`)
 * **No party-specific briefs.** Build exactly 3 functional 2–3 page briefs (zero inline monospace; WeasyPrint-ready) sharing an identical **Page 1 Shared Spine** (same 4-bullet whole-package summary, honest trade-offs, Independent Commission Notice, and transparency routing line) and reusing `PP-2` charts:
   * **PB-2A (Parliamentary & Constituency):** MPs, Peers, SpAds, Devolved legislators, journalists (`Fig 0`, `Fig 4`, 4 Personas, £4,500 parental relief, rents/laundry, T1-B, Non-GraT £98/adult + FE Levy, positive Barnett).
   * **PB-2B (Sector & `OfS 2026.63` Consultation — PRIORITY FOR DEADLINE):** OfS portal, DfE, VCs, UUK, Russell Group, RCN/NHS, UCU, NUS (`Fig 3`, Table 2, Dec 2026 OfS/NAO crisis, £13,110 Net TRAC, Nursing £4,500 / AHP £5,500, 5 Guardrails + Credit Portability, Jan 2027 LLE modular pricing, 180k hall transfers, 1-page `OfS 2026.63` response map).

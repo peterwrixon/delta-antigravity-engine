@@ -323,7 +323,7 @@ Finally, RP-2 enforces an absolute **Four-Ledger Zero-Double-Counting Separation
 ### Table 2.4: Four-Ledger Zero-Double-Counting Public Funding Separation — Core HE Subsidy versus Constant NHS Clinical Ledgers (Locked v0.4.0 Parameters, Constant 2026 Prices)
 
 | Public Funding Ledger | Direct Recipient and Economic Function | Locked v0.4.0 Annual Cohort Outlay (£bn) | Governing Statutory Rates and Perimeter Rule | Badge |
-|---|---|---:|---|:---:|
+|---|---|---:|---|---|
 | **Ledger 1: Unified Cohort Loan RAB / ONS D.99 Outlay** (Layer 3 REF-FREM-40) | Exchequer Credit Insurance (DfE RAME and ONS PSNI D.99): Covers expected income-contingent loan write-offs on £37,932 mean principal (29.04% unified RAB/D.99; 0.00pp gap). | 4.96 | Floating 2.45% nominal PES (2025) 09 rate; 40-yr term; £25,000 RPI threshold; 9.0% rate; £0 estate recovery at death; 0.00% RAB for surviving full repayers. | [B] |
 | **Ledger 2: Choice B Direct University Teaching Grants** (Layer 3 Priority/Clinical/STEM) | English Universities (Campus TRAC fEC): Bridges Choice B fees (£11,240/yr weighted) to 100% audited Net TRAC (£13,110/yr weighted; £0.00 domestic deficit). | 2.77 | Weighted £1,870/yr (£1.92bn above £0.85bn status-quo OfS SPG); funds Med/Dent (£7,535), Eng (£3,440), Sci (£2,950), Comp (£780), Nursing (£8,970), AHP (£8,185). | [B, C] |
 | **Subtotal: Total Core HE Public Subsidy (Ledgers 1 and 2)** | Reconciled Headline Metric in Table 3: Evaluated cleanly against 53.5% GraT and 46.5% Non-GraT household tax incidence. | 7.73 | 81.9% Graduate-Funded Share; Static Non-GraT Bill = £3.59bn (£98/adult), just £3/adult above Plan 5 to end university insolvency completely. | [B, C] |
@@ -540,7 +540,7 @@ Entitlements differentiate cleanly across England's three residential student te
 ### Table 4.1: 3-Way Tenure EPC 19°C Thermal Demand, Net Utility Grants (0.90 CCS Multiplier) and PRS Landlord Thermal Penalty Matrix (Constant 2026 Prices)
 
 | EPC Band and SAP Thermal Demand | T1 PRS HMO Useful Thermal (kWh/yr) | T1 PRS Blended Gross Cost (£/yr) | T1 PRS Blended Net Grant (£/yr) | PRS Landlord Thermal Penalty above Band C (£/yr) | T2 Parental Home Net Grant (£/yr) | T3 Public Trust PBSA Net Grant (£/yr) | Badge |
-|---|---:|---:|---:|---:|---:|---:|:---:|
+|---|---:|---:|---:|---:|---:|---:|---|
 | Band A+ (15.0 kWh/m²/yr — Passivhaus Sens.) | 351 | 591 | 532 | 0 | 321 | 398 | [B] |
 | Band A and B Blended (47.6 kWh/m²/yr — PBSA Lead) | — | — | — | — | — | 446 | [B, C] |
 | Band A (42.0 kWh/m²/yr) | 983 | 660 | 594 | 0 | 339 | — | [B] |
@@ -1063,17 +1063,17 @@ To support rigorous cross-bench scrutiny across Westminster Select Committees, t
 | **5. Intergenerational Autonomy and Transition Fairness** | Restores adult legal independence at age 18 (abolishing the frozen £25,000 parental means-test and saving squeezed-middle parents £4,500/yr); cuts mean graduation debt by £7,258 (16.1% vs Plan 5) and nominal interest to 2.45%; delivers Years 1 to 9 debt parity via Hybrid `Option T1-B`; preserves horizontal fairness across 50 years via CPIH-indexed sinking fund and Generation-2 rent cuts. | Retains Plan 5's 40-year term and RPI-linked £25,000 threshold as default rather than AWE indexation (+£1.76bn/cohort); legacy Plan 2 borrowers remain grandfathered prospectively pending separate Parliamentary redress. | Mean debt £37,932; Decile 5 RAB cut 8.7pp to 14.3%; 3.792m unplaced student-years covered by £5.19bn 9-yr T1-B D.99 credit; Generation-2 Pathway 50A cuts rents 28% to 35% post-Year 50. |
 | **6. Devolved Fiscal Autonomy** | Explicitly scores 19.86% positive `RDEL` Barnett consequentials (£0.98bn in Year 5; £4.5bn over 5 years) inside UK consolidated budgets; guarantees £0.00 negative Barnett clawback from England's `RAME` loan savings; extends opt-in Schedule 4 PWLB access for non-CPO SPTSA delivery in Scotland, Wales, and Northern Ireland. | Requires Legislative Consent Motions (LCMs) or parallel devolved statutes to align the Four-Limb Summer Planning Clause with Scottish short-term let licensing and the Welsh Visitor Accommodation Act 2025. | £0.98bn Year 5 RDEL Barnett (£0.382bn Choice B Uni Grants + £0.598bn student grants + £0.003bn T1-B admin); £0.00 clawback on £1.20bn ONS / £1.61bn DfE loan savings. |
 
-*Source: Author's independent analytical synthesis reconciled to Project DELTA Fiscal Model v0.4.0 (`DELTA_v0.4.0_Locked_Tables.md`). Zero named UK political parties are attributed in compliance with `config/presentation_standards.yaml` v1.1.*
+*Source: Author's independent analytical synthesis reconciled to Project DELTA Fiscal Model v0.4.0 (`DELTA_v0.4.0_Locked_Tables.md`). Zero named UK political parties are attributed in compliance with `config/presentation_standards.yaml` v1.2.*
 
-# Section 8: Technical Appendix — Duck Book and AQuA Book Compliance, `37/37` Automated Pytest Verification Matrix, Locked v0.4.0 Parameter Registry and Complete Unabridged Master Harvard Bibliography
+# Section 8: Technical Appendix — Duck Book and AQuA Book Compliance, `42/42` Automated Pytest Verification Matrix, Locked v0.4.0 Parameter Registry and Complete Unabridged Master Harvard Bibliography
 
 Every headline percentage, currency aggregate, decile RAB, 14-subject Net TRAC line, GraT and Non-GraT tax bill, Hybrid `Option T1-B` transition flow, `S.11001` PIM `P.51c` depreciation line, and 50-year SPTSA debt milestone reported across RP-2 is generated programmatically—with zero manual spreadsheet overrides—from `delta-antigravity-engine` tag `v0.4.0` and reconciled directly to `DELTA_v0.4.0_Locked_Tables.md`.
 
-## 8.1 Compliance with UK Government Analysis Function "Duck Book", HM Treasury AQuA Book and `37/37` Pytest Verification Matrix
+## 8.1 Compliance with UK Government Analysis Function "Duck Book", HM Treasury AQuA Book and `42/42` Pytest Verification Matrix
 
-The Project DELTA Fiscal Model `v0.4.0` repository complies strictly with the UK Government Analysis Function *Quality Assurance of Code for Analysis and Research ("The Duck Book")* (Version 2026.1), the Reproducible Analytical Pipelines (RAP) gold standard, and the HM Treasury *AQuA Book*. In `v0.4.0`, the verification suite expands from 29 to **37 automated pytest invariants** (`37/37` passing), adding explicit programmatic governance via `config/presentation_standards.yaml` (v1.1) and `table_formatter.py` to enforce the `borrowing_impact` sign convention, `CBG 2026-27` controls (`RDEL`, `CDEL`, `RAME`, `CAME`, `S.11001`), structural `0.0` versus `neg` formatting, Dual-Ledger firewall enforcement, and the ban on political-party attribution tables.
+The Project DELTA Fiscal Model `v0.4.0` repository complies strictly with the UK Government Analysis Function *Quality Assurance of Code for Analysis and Research ("The Duck Book")* (Version 2026.1), the Reproducible Analytical Pipelines (RAP) gold standard, and the HM Treasury *AQuA Book*. In `v0.4.0`, the verification suite expands from 29 to **42 automated pytest invariants** (`42/42` passing), adding explicit programmatic governance via `config/presentation_standards.yaml` (v1.2) and `table_formatter.py` to enforce the `borrowing_impact` sign convention, `CBG 2026-27` controls (`RDEL`, `CDEL`, `RAME`, `CAME`, `S.11001`), structural `0.0` versus `neg` formatting, Dual-Ledger firewall enforcement, and the ban on political-party attribution tables.
 
-### Table 8.1: Automated Verification and Analytical Assurance Matrix — Project DELTA Fiscal Model v0.4.0 (`37/37` Pytest Checks Passing)
+### Table 8.1: Automated Verification and Analytical Assurance Matrix — Project DELTA Fiscal Model v0.4.0 (`42/42` Pytest Checks Passing)
 
 | Verification Domain | Specific Mathematical, Statutory or Presentation Invariant Verified | Target Tolerance or Exact Constraint | Locked v0.4.0 Verified Outturn | Status |
 |---|---|---|---|---|
@@ -1084,9 +1084,9 @@ The Project DELTA Fiscal Model `v0.4.0` repository complies strictly with the UK
 | **5. Hybrid Option T1-B and `S.11001` P.51c Consolidation** | T1-B D.99 (£136.8m/100k; £5.19bn 9-yr) and RDEL admin (£3.4m/100k); PIM P.51c strictly PSNB-neutral; 40 bps NLF margin and summer cover. | P.51c PSCBD + P.51c PSNI == 0.0; T1-B sunsets at Year 10. | P.51c exact PSNB-neutral; T1-B Yr 10 == 0.0; consolidated cover £1.429bn/yr at 40 bps NLF + £0.209bn summer. | PASS |
 | **6. CBG 2026-27 Scorecards (`F1`, `F2`) and Explicit Barnett** | Exact identity `PSCBD ex + PSNI ex == PSNB ex` every year; 19.86% RDEL Barnett applied strictly to RDEL grants; CBG 2026–27 `RAME` enforced. | Exact additive identity; zero legacy ring-fenced departmental labels. | Verified every year Years 1 to 50; Yr 5 RDEL Barnett == £0.98bn; 100% CBG 2026–27 `RAME` compliance across codebase. | PASS |
 | **7. Consolidated Stability Rule and Dual-Ledger Firewall** | Consolidated Yr 5 PSCBD meets Stability Rule under `portfolio_a_plus` and `portfolio_b` with £0.0bn L1 prevention credit; L2 High TA <= £2.93bn. | Yr 5 PSCBD <= 0.0; L1 credit == 0.0; L2 High TA <= £2.93bn. | `portfolio_a_plus`: -£2.26bn; `portfolio_b`: -£1.16bn; L1 credit == 0.0; L2 High TA £0.44bn to £2.87bn. | PASS |
-| **8. Presentation Standards (`v1.1`) and Exclusion Guardrails** | `config/presentation_standards.yaml` v1.1 and `table_formatter.py` enforce sign banners, `0.0` vs `neg`, zero Probate/CPO, and non-partisan rules. | 100% formatter schema pass; Probate == 0.0%; CPO == £0. | 42 of 42 pytest checks passing; `DELTA_v0.4.0_Locked_Tables.md` auto-generated with zero hand edits. | PASS |
+| **8. Presentation Standards (`v1.2`) and Exclusion Guardrails** | `config/presentation_standards.yaml` v1.2 and `table_formatter.py` enforce sign banners, `0.0` vs `neg`, zero Probate/CPO, and non-partisan rules. | 100% formatter schema pass; Probate == 0.0%; CPO == £0. | 42 of 42 pytest checks passing; `DELTA_v0.4.0_Locked_Tables.md` auto-generated with zero hand edits. | PASS |
 
-*Source: Project DELTA Fiscal Model v0.4.0 automated pytest suite (37/37 checks passing).*
+*Source: Project DELTA Fiscal Model v0.4.0 automated pytest suite (42/42 checks passing).*
 
 ## 8.2 Locked v0.4.0 Parameter Registry
 
