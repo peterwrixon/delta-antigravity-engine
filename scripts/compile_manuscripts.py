@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic manuscript compiler for Project DELTA Research & Policy Papers (RP-1 to RP-4, PP-2).
+Deterministic manuscript compiler for Project DELTA Research & Policy Papers (RP-1 to RP-4, PP-2, PP-3).
 Stitches sibling batch files (Single Source of Truth) in exact numerical order
 into manuscripts/<DOC>/<DOC>.md with lossless SHA-256 verification.
 """
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import sys
 from pathlib import Path
 
@@ -47,10 +48,18 @@ MANUSCRIPTS = {
         "project_delta_policy_paper_2_batch_1.md",
         "project_delta_policy_paper_2_batch_2.md",
     ],
+    "PP-3": [
+        "project_delta_policy_paper_3_batch_1_executive_brief_and_sections_1_to_3.md",
+        "project_delta_policy_paper_3_batch_2_sections_4_to_6_and_annex.md",
+    ],
 }
 
-# Match internal top-level section boundary across all four manuscripts
+# Match internal top-level section boundary across all manuscripts
 SEPARATOR = "\n\n---\n\n"
+_CHART_SPEC_COMMENT_RE = re.compile(
+    r"\n*<!--\s*ANTIGRAVITY CHART DATA SPECS:.*?-->\s*",
+    re.DOTALL,
+)
 
 
 def compile_all(only: list[str] | None = None, clean: bool = True) -> None:
@@ -81,6 +90,12 @@ def compile_all(only: list[str] | None = None, clean: bool = True) -> None:
                 pos += len(SEPARATOR)
         assert stitched[pos:] == "\n"
 
+        # Strip embedded chart-spec HTML comment blocks cleanly after SHA-256 verification
+        stripped_comments = 0
+        if "<!-- ANTIGRAVITY CHART DATA SPECS:" in stitched:
+            stitched, stripped_comments = _CHART_SPEC_COMMENT_RE.subn("\n\n", stitched)
+            stitched = re.sub(r"\n{3,}", "\n\n", stitched).rstrip("\n") + "\n"
+
         sanitised_fixes = 0
         if clean:
             compiled, sanitised_fixes = clean_markdown_text(stitched)
@@ -93,11 +108,16 @@ def compile_all(only: list[str] | None = None, clean: bool = True) -> None:
 
         words = len(written.split())
         lines = len(written.splitlines())
-        clean_note = f", sanitiser_fixes={sanitised_fixes}" if clean else ""
+        notes: list[str] = []
+        if clean:
+            notes.append(f"sanitiser_fixes={sanitised_fixes}")
+        if stripped_comments:
+            notes.append(f"stripped_spec_comments={stripped_comments}")
+        extra_note = f", {', '.join(notes)}" if notes else ""
         print(
             f"[COMPILED] {out_path.relative_to(ROOT)}: "
             f"{len(written.encode('utf-8')):,} bytes | {lines:,} lines | {words:,} words "
-            f"({len(batches)} batches verified 100% lossless{clean_note})"
+            f"({len(batches)} batches verified 100% lossless{extra_note})"
         )
 
 

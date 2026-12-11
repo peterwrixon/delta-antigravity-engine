@@ -23,6 +23,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+
 import pytest
 
 from delta_engine.mortgage_arrears import (
@@ -184,8 +186,12 @@ def test_rp3_v050_determinism_and_locked_table_hygiene(rp3_v050_suite):
         "### Table 5B:",
         "### Table 5C:",
         "### Table 5D:",
+        "### Table 5E:",
+        "### Table 5F:",
         "30-Month Mortgage Charter Stacking",
         "Capacity Stress Test: Option 2B at 100% Eligible Take-Up",
+        "Rejected Sensitivity: Mandatory M7-18 IO Switch (LTV > 85% Only)",
+        "Rejected Sensitivity: Blanket M7-18 IO Switch (All Claimants, SMI-Style)",
         "Memo: Live SMI Structural Comparator (3m UC Wait, 4.50%, 0% RTI)",
         "2,609.0",
     ):
@@ -199,3 +205,191 @@ def test_rp3_v050_determinism_and_locked_table_hygiene(rp3_v050_suite):
             cells = [c.strip() for c in line.strip("|").split("|")]
             for cell in cells:
                 assert not re.match(r"^[+-]0(?:\.0+)?$", cell), f"Signed zero found in cell: {cell!r}"
+
+
+def test_option_2b_full_ci_primary_lead_and_rejected_io_sensitivities(rp3_v050_suite):
+    """Test 9: Option 2B enforces uninterrupted M1-18 full_ci; rejected IO sensitivities show tiny savings."""
+    opt_2b = rp3_v050_suite["option_2b"]
+    ob_2b = rp3_v050_suite["ob_2b"]
+    rej_gt85 = rp3_v050_suite["rejected_io_gt85"]
+    ob_gt85 = rp3_v050_suite["ob_rejected_io_gt85"]
+    rej_all = rp3_v050_suite["rejected_io_blanket"]
+    ob_all = rp3_v050_suite["ob_rejected_io_blanket"]
+
+    assert opt_2b.m7_18_repayment_mode == "full_ci"
+    assert rej_gt85.m7_18_repayment_mode == "mandatory_io_gt85_ltv"
+    assert rej_all.m7_18_repayment_mode == "blanket_io_all"
+
+    # Managed OBC annual Exchequer saving from Mandatory >85% LTV IO is minimal (< £5.0m/yr)
+    saving_gt85_m = ob_2b.all_in_managed_m - ob_gt85.all_in_managed_m
+    assert 0.0 <= saving_gt85_m < 5.0, f"Unexpected >85% LTV IO saving: £{saving_gt85_m:.2f}m"
+
+    # Blanket M7-18 IO saves a modest share of net fiscal cost while sharply cutting borrower equity paydown
+    saving_all_m = ob_2b.all_in_managed_m - ob_all.all_in_managed_m
+    assert 0.0 < saving_all_m < 15.0, f"Unexpected blanket IO saving: £{saving_all_m:.2f}m"
+    assert rej_all.gross_outlay_m < rej_gt85.gross_outlay_m < opt_2b.gross_outlay_m
+
+
+def test_ftb_95pct_ltv_io_vs_ci_borrower_amortisation_audit(rp3_v050_suite):
+    """Test 10: Exact UK (£280k) and London (£466k) 95% LTV FTB C&I vs Forced M7-18 IO invariants."""
+    ftb = rp3_v050_suite["ftb_audit"]
+    uk = ftb["uk_ftb"]
+    lon = ftb["london_ftb"]
+
+    # UK 95% LTV FTB (£280k home, £266k loan, 5.88%, 30y)
+    assert uk.initial_loan_gbp == pytest.approx(266000.0, abs=0.01)
+    assert uk.m19_monthly_payment_hike_gbp == pytest.approx(20.76, abs=0.02)
+    assert uk.extra_m19_360_bank_payments_gbp > 7000.0
+    assert uk.total_extra_lifetime_bank_interest_gbp > 3700.0
+    # Exact additive identities: 342m extra payments == deferred M7-18 principal + extra M19-360 interest
+    assert uk.extra_m19_360_bank_payments_gbp == pytest.approx(
+        uk.m7_18_principal_ci_gbp + uk.extra_m19_360_bank_interest_gbp, abs=0.02
+    )
+    # Combined Month-18 debt under C&I equals IO minus the extra M7-18 bank interest on the frozen balance
+    assert (uk.combined_m18_debt_io_gbp - uk.combined_m18_debt_ci_gbp) == pytest.approx(
+        uk.extra_bank_interest_during_m7_18_gbp, abs=0.02
+    )
+    assert uk.m1_18_total_principal_clawback_gbp == pytest.approx(5085.46, abs=0.50)
+
+    # London 95% LTV FTB (£466k home, £442.7k loan, 5.88%, 30y)
+    assert lon.initial_loan_gbp == pytest.approx(442700.0, abs=0.01)
+    assert lon.m19_monthly_payment_hike_gbp == pytest.approx(34.54, abs=0.02)
+    assert lon.extra_m19_360_bank_payments_gbp > 11500.0
+    assert lon.total_extra_lifetime_bank_interest_gbp > 6200.0
+    assert lon.m1_18_total_principal_clawback_gbp == pytest.approx(8463.66, abs=0.50)
+
+
+def test_transitional_legacy_arrears_q3_2026_calibration_and_identities(rp3_v050_suite):
+    """Test 11: UK Finance Q3 2026 bands sum to 76,080; Central & Upper Stress reconcile to £0.1m."""
+    trans = rp3_v050_suite["transitional_legacy"]
+    tc = trans.central
+    tu = trans.upper_stress
+
+    # 1. Exact UK Finance Q3 2026 arrears band sum
+    band_sum = (
+        trans.arrears_band_2_5_to_5_0
+        + trans.arrears_band_5_0_to_7_5
+        + trans.arrears_band_7_5_to_10_0
+        + trans.arrears_band_gt_10_0
+    )
+    assert band_sum == 76080
+    assert trans.total_arrears_stock == 76080
+
+    # 2. Central Transitional Stock exact reconciliation
+    assert tc.total_rescued_households == 36196
+    assert round(tc.gross_outlay_m, 1) == 426.8
+    assert round(tc.f4_recoverable_asset_m, 1) == 392.7
+    assert round(tc.d99_rame_rab_m, 1) == 34.1
+    assert round(tc.admin_managed_obc_m, 1) == 19.1
+    assert round(tc.total_one_off_net_fiscal_cost_m, 1) == 53.3
+    assert tc.ledger_1_ta_credit_m == 0.0
+    assert tc.gross_outlay_m == pytest.approx(tc.f4_recoverable_asset_m + tc.d99_rame_rab_m, abs=1e-6)
+    assert tc.total_one_off_net_fiscal_cost_m == pytest.approx(
+        tc.d99_rame_rab_m + tc.admin_managed_obc_m, abs=1e-6
+    )
+
+    # 3. Upper Stress Transitional Stock exact reconciliation
+    assert tu.total_rescued_households == 47608
+    assert round(tu.gross_outlay_m, 1) == 567.1
+    assert round(tu.f4_recoverable_asset_m, 1) == 521.8
+    assert round(tu.d99_rame_rab_m, 1) == 45.4
+    assert round(tu.admin_managed_obc_m, 1) == 25.1
+    assert round(tu.total_one_off_net_fiscal_cost_m, 1) == 70.5
+    assert tu.ledger_1_ta_credit_m == 0.0
+    assert tu.gross_outlay_m == pytest.approx(tu.f4_recoverable_asset_m + tu.d99_rame_rab_m, abs=1e-6)
+    assert tu.total_one_off_net_fiscal_cost_m == pytest.approx(
+        tu.d99_rame_rab_m + tu.admin_managed_obc_m, abs=1e-6
+    )
+
+
+def test_steady_state_tables_5_to_5e_strictly_preserved(rp3_v050_suite):
+    """Test 12: Adding Table 5F causes zero drift in steady-state Tables 5 to 5E locked outputs."""
+    opt_2b = rp3_v050_suite["option_2b"]
+    ob_2b = rp3_v050_suite["ob_2b"]
+    assert round(opt_2b.annual_claims) == 116797
+    assert round(opt_2b.gross_outlay_m, 1) == 599.8
+    assert round(opt_2b.frem_rab_pct, 2) == 5.57
+    assert round(ob_2b.all_in_managed_m, 1) == 90.7
+    assert round(ob_2b.all_in_managed_m + ob_2b.gate2_all_in_managed_m, 1) == 95.3
+
+
+def test_pp3_dual_output_charts_and_json_spec_parity(rp3_v050_suite):
+    """Test 13: All 8 PP-3 300-DPI PNGs and pp3_charts_spec.json exist and reconcile 1:1 with locked outputs."""
+    import json
+    from delta_engine.pp3_chart_generator import DEFAULT_CHARTS_DIR, DEFAULT_SPEC_JSON, PP3_CHART_FILENAMES
+
+    assert DEFAULT_SPEC_JSON.exists(), f"Missing PP-3 Chart.js spec: {DEFAULT_SPEC_JSON}"
+    spec = json.loads(DEFAULT_SPEC_JSON.read_text(encoding="utf-8"))
+    assert spec["presentation_standards_version"] == "1.3"
+    assert spec["palette"]["dark_blue"] == "#12436D"
+    assert spec["palette"]["bg"] == "#FFFFFF"
+
+    figures = spec["figures"]
+    assert len(figures) == 8
+    for fig_id, fname in PP3_CHART_FILENAMES.items():
+        assert fig_id in figures, f"Missing {fig_id} in pp3_charts_spec.json"
+        png_path = DEFAULT_CHARTS_DIR / fname
+        assert png_path.exists(), f"Missing PNG chart: {png_path}"
+        raw = png_path.read_bytes()
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG header: {png_path}"
+        assert len(raw) > 50_000, f"Unexpectedly small PNG chart: {png_path}"
+
+    # Verify exact locked value parity against live model suite
+    opt_2b = rp3_v050_suite["option_2b"]
+    ob_2b = rp3_v050_suite["ob_2b"]
+    trans = rp3_v050_suite["transitional_legacy"]
+
+    assert figures["figure_0"]["exact_metrics"]["gross_outlay_m"] == round(opt_2b.gross_outlay_m, 1)
+    assert figures["figure_0"]["exact_metrics"]["net_obc_m"] == round(ob_2b.all_in_managed_m, 1)
+    assert len(figures["figure_3"]["memo_profiles"]) == 3
+    assert figures["figure_4"]["exact_data"]["ex_admin_rab_pct"][-1] == round(opt_2b.frem_rab_pct, 2)
+    assert figures["figure_5"]["exact_data"]["primary_lead_m"] == round(ob_2b.all_in_managed_m, 1)
+    assert figures["figure_6"]["exact_data"]["panel_a"]["total_per_hh_gbp"] == 776
+    assert figures["figure_7"]["exact_data"]["stock_accounts"][0] == trans.total_arrears_stock
+    assert figures["figure_7"]["exact_data"]["central_rescued"][0] == trans.central.total_rescued_households
+    assert figures["figure_7"]["exact_data"]["upper_rescued"][0] == trans.upper_stress.total_rescued_households
+    assert figures["figure_7"]["exact_data"]["central_net_m"] == round(trans.central.total_one_off_net_fiscal_cost_m, 1)
+    assert figures["figure_7"]["exact_data"]["upper_net_m"] == round(trans.upper_stress.total_one_off_net_fiscal_cost_m, 1)
+
+
+def test_pp3_and_rp3_compiled_manuscript_hygiene_and_parity():
+    """Test 14: Compiled PP-3.md & RP-3.md have zero leaked HTML specs, valid chart links, and locked parity."""
+    import re
+
+    pp3_path = ROOT / "manuscripts" / "PP-3" / "PP-3.md"
+    rp3_path = ROOT / "manuscripts" / "RP-3" / "RP-3.md"
+    locked_path = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.0_RP3_Tables.md"
+
+    pp3_text = pp3_path.read_text(encoding="utf-8")
+    rp3_text = rp3_path.read_text(encoding="utf-8")
+    locked_text = locked_path.read_text(encoding="utf-8")
+
+    # PP-3 hygiene: zero HTML comments, zero backticks, strictly 1 H1, all 8 chart links valid
+    assert "<!--" not in pp3_text and "-->" not in pp3_text
+    assert "`" not in pp3_text
+    h1s = [l for l in pp3_text.splitlines() if re.match(r"^#\s+", l)]
+    assert len(h1s) == 1
+    img_links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", pp3_text)
+    assert len(img_links) == 8
+    for rel in img_links:
+        assert (pp3_path.parent / rel).resolve().exists(), f"Broken PP-3 image link: {rel}"
+
+    # RP-3 parity: 114/114 locked table rows + £69.1m sync
+    assert "saves £69.1 million annually in ex-administration RAME impairment" in rp3_text
+    assert "saves £68.6 million annually in ex-administration RAME impairment" not in rp3_text
+    locked_rows = [l.strip() for l in locked_text.splitlines() if l.strip().startswith("|") and "---" not in l]
+    rp3_rows = {l.strip() for l in rp3_text.splitlines() if l.strip().startswith("|")}
+    assert all(r in rp3_rows for r in locked_rows), "RP-3.md missing verbatim locked table row(s)"
+
+
+def test_pillar3_release_pdfs_exist_and_valid():
+    """Test 15: Both Pillar 3 release PDFs exist, are valid PDF documents, and exceed 500 KB."""
+    for fname in (
+        "PP-3_Mortgage_Protection_Policy_Paper.pdf",
+        "RP-3_Mortgage_Protection_Research_Paper.pdf",
+    ):
+        pdf_path = ROOT / "outputs" / "release_pdfs" / fname
+        assert pdf_path.exists(), f"Missing Pillar 3 release PDF: {pdf_path}"
+        raw = pdf_path.read_bytes()
+        assert raw[:5] == b"%PDF-", f"Invalid PDF header: {pdf_path}"
+        assert len(raw) > 500_000, f"Unexpectedly small PDF: {pdf_path}"

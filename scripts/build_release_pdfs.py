@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
 PP2_MD = ROOT / "manuscripts" / "PP-2" / "PP-2.md"
 RP2_MD = ROOT / "manuscripts" / "RP-2" / "RP-2.md"
+PP3_MD = ROOT / "manuscripts" / "PP-3" / "PP-3.md"
+RP3_MD = ROOT / "manuscripts" / "RP-3" / "RP-3.md"
 RELEASE_DIR = ROOT / "outputs" / "release_pdfs"
 CHROME_BIN = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
@@ -308,6 +310,7 @@ def markdown_to_html_body(md_path: Path) -> str:
                 j += 1
             if j < n and (
                 lines[j].strip().startswith("*Source:")
+                or lines[j].strip().startswith("*Sources:")
                 or lines[j].strip().startswith("*Note:")
                 or lines[j].strip().startswith("*Barnett")
             ) and lines[j].strip().endswith("*"):
@@ -683,38 +686,69 @@ def build_paper_pdf(md_path: Path, pdf_path: Path, title: str, footer_label: str
 
 
 def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compile PP-2 & RP-2 Release PDFs and stage all 5 Pillar 2 PDFs.")
+    parser = argparse.ArgumentParser(description="Compile Project DELTA Release PDFs (Pillar 2 and Pillar 3).")
     parser.add_argument("--output-dir", default=str(RELEASE_DIR), help="Target release PDF directory.")
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        choices=["PB-2", "PP-2", "RP-2", "PP-3", "RP-3"],
+        default=["PB-2", "PP-2", "RP-2"],
+        help="Targets to build/stage (default: Pillar 2 PB-2, PP-2, RP-2).",
+    )
     args = parser.parse_args(argv)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    targets = set(args.only)
 
-    # 1. Copy verified 4-page PB-2A, PB-2B, PB-2C PDFs
-    for pb_name in PB_FILES:
-        src = PB2_DIR / pb_name
-        if not src.exists():
-            raise FileNotFoundError(f"Missing Policy Brief PDF: {src}. Run scripts/build_policy_brief_pdfs.py first.")
-        dst = out_dir / pb_name
-        shutil.copy2(src, dst)
-        print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes)")
+    # 1. Pillar 2: Copy verified 4-page PB-2A, PB-2B, PB-2C PDFs
+    if "PB-2" in targets:
+        for pb_name in PB_FILES:
+            src = PB2_DIR / pb_name
+            if not src.exists():
+                raise FileNotFoundError(f"Missing Policy Brief PDF: {src}. Run scripts/build_policy_brief_pdfs.py first.")
+            dst = out_dir / pb_name
+            shutil.copy2(src, dst)
+            print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes)")
 
-    # 2. Build PP-2 Policy Paper PDF
-    build_paper_pdf(
-        PP2_MD,
-        out_dir / "PP-2_Higher_Education_Policy_Paper.pdf",
-        title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.4.1)",
-        footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.4.1)",
-        body_pt=10.2,
-    )
+    # 2. Pillar 2: Build PP-2 Policy Paper PDF
+    if "PP-2" in targets:
+        build_paper_pdf(
+            PP2_MD,
+            out_dir / "PP-2_Higher_Education_Policy_Paper.pdf",
+            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.4.1)",
+            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.4.1)",
+            body_pt=10.2,
+        )
 
-    # 3. Build RP-2 Research Paper PDF
-    build_paper_pdf(
-        RP2_MD,
-        out_dir / "RP-2_Higher_Education_Research_Paper.pdf",
-        title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.4.1)",
-        footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.4.1)",
-        body_pt=9.6,
-    )
+    # 3. Pillar 2: Build RP-2 Research Paper PDF
+    if "RP-2" in targets:
+        build_paper_pdf(
+            RP2_MD,
+            out_dir / "RP-2_Higher_Education_Research_Paper.pdf",
+            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.4.1)",
+            footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.4.1)",
+            body_pt=9.6,
+        )
+
+    # 4. Pillar 3: Build PP-3 Policy Paper PDF
+    if "PP-3" in targets:
+        build_paper_pdf(
+            PP3_MD,
+            out_dir / "PP-3_Mortgage_Protection_Policy_Paper.pdf",
+            title="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Model v0.5.0-dev)",
+            footer_label="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Release v3.0; Model v0.5.0-dev)",
+            body_pt=10.2,
+        )
+
+    # 5. Pillar 3: Build RP-3 Research Paper PDF
+    if "RP-3" in targets:
+        build_paper_pdf(
+            RP3_MD,
+            out_dir / "RP-3_Mortgage_Protection_Research_Paper.pdf",
+            title="Project DELTA Research Paper 3 — Preventative Two-Tier Mortgage Protection Technical Paper (Model v0.5.0-dev)",
+            footer_label="Project DELTA Research Paper 3 — Technical Specification (Release v3.0; Model v0.5.0-dev)",
+            body_pt=9.6,
+        )
     return 0
 
 

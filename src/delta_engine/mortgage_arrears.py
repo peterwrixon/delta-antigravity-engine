@@ -663,6 +663,7 @@ class RP3PolicySimResult:
     label: str
     wait_months: int
     takeup_rate: float
+    m7_18_repayment_mode: str
     interest_core_rate: float
     interest_upper_rate: float
     mean_effective_core_rate: float
@@ -749,6 +750,7 @@ def simulate_rp3_v050_policy(
     eq_cov_ratio = float(pol["tier2_equity_coverage_ratio"])
     p85_mult = float(pol["tier2_p85_mult_of_p75"])
     io_ltv_thr = float(pol["tier2_io_ltv_threshold"])
+    m7_18_mode = str(pol.get("m7_18_repayment_mode", "full_ci"))
     r_b1 = float(pol["rti_rate_band1"])
     r_b2 = float(pol["rti_rate_band2"])
     r_b3 = float(pol["rti_rate_band3"])
@@ -767,8 +769,8 @@ def simulate_rp3_v050_policy(
 
     sale_cost = float(ga["property_sale_cost_frac"])
     eq_floor = float(ga["borrower_equity_floor_gbp"])
-    prin_share = float(ga["principal_amort_share_of_ci_payment"])
-    io_ratio = float(ga["io_payment_ratio_of_ci"])
+    stock_base_rate = float(ga.get("stock_mortgage_base_rate", 0.0385))
+    stock_high_ltv_spread = float(ga.get("stock_mortgage_high_ltv_spread", 0.0203))
     thr1_0 = float(ga["rti_base_threshold_gbp"])
     thr2_0 = float(ga["rti_higher_threshold_gbp"])
     thr3_0 = float(ga["rti_top_threshold_gbp"])
@@ -798,6 +800,12 @@ def simulate_rp3_v050_policy(
     p75 = draws.p75_cap
     p85 = p75 * p85_mult
 
+    # Path-level contractual interest & principal split derived from remaining senior balance & LTV-graded rate
+    ltv_spread_weight = np.clip((draws.ltv_0 - 0.60) / 0.35, 0.0, 1.0)
+    path_mortgage_rate = stock_base_rate + stock_high_ltv_spread * ltv_spread_weight
+    monthly_interest_path = np.clip(draws.senior_bal_0 * (path_mortgage_rate / 12.0), 0.30 * pmt, 0.92 * pmt)
+    monthly_prin_share_path = np.clip(1.0 - (monthly_interest_path / pmt), 0.08, 0.70)
+
     # ------------------------------------------------------------------
     # Stage 1: Monthly Shock Spell, Waiting Period & Architecture C Gate
     # ------------------------------------------------------------------
@@ -811,6 +819,7 @@ def simulate_rp3_v050_policy(
     total_adv = np.zeros(n, dtype=np.float64)
     paid_months = np.zeros(n, dtype=np.float64)
     rp3_principal_paid = np.zeros(n, dtype=np.float64)
+    unpaid_m7_18_principal = np.zeros(n, dtype=np.float64)
 
     # Under strict_6000, eligibility is tested at entry (after wait_m self-funding)
     strict_elig = sav_rem < sav_floor_min
@@ -826,9 +835,17 @@ def simulate_rp3_v050_policy(
             need_m = pmt
             is_io = np.zeros(n, dtype=bool)
         else:
-            # Months 7-18 (or 7-12): automatic IO if current LTV > 85%
-            is_io = draws.ltv_0 > io_ltv_thr
-            base_m = np.where(is_io, pmt * io_ratio, pmt)
+            # Months 7-18 (or 7-12): uninterrupted full C&I in primary lead; IO strictly in rejected sensitivities
+            if m7_18_mode == "full_ci":
+                is_io = np.zeros(n, dtype=bool)
+            elif m7_18_mode == "mandatory_io_gt85_ltv":
+                is_io = draws.ltv_0 > io_ltv_thr
+            elif m7_18_mode == "blanket_io_all":
+                is_io = np.ones(n, dtype=bool)
+            else:
+                raise ValueError(f"Unsupported m7_18_repayment_mode: {m7_18_mode!r}")
+
+            base_m = np.where(is_io, monthly_interest_path, pmt)
             if cap_mode == "regional_p75":
                 need_m = np.minimum(base_m, p75)
             elif cap_mode == "equity_backed_p85":
@@ -855,8 +872,10 @@ def simulate_rp3_v050_policy(
         upper_adv += upper_m
         total_adv += adv_m
         paid_months += (adv_m > 0.0).astype(np.float64)
-        # Principal amortisation share funded by RP-3 (0% during IO months)
-        rp3_principal_paid += np.where(is_io, 0.0, adv_m * prin_share)
+        # RP-3-funded senior principal amortisation across Months 1-18 (0% during IO months)
+        rp3_principal_paid += np.where(is_io, 0.0, adv_m * monthly_prin_share_path)
+        # Under an IO switch, senior mortgage balance fails to amortise by (pmt - monthly_interest_path)
+        unpaid_m7_18_principal += np.where(in_shock & is_io & (adv_m > 0.0), np.maximum(0.0, pmt - monthly_interest_path), 0.0)
 
     is_claimant = total_adv > 0.0
 
@@ -866,7 +885,8 @@ def simulate_rp3_v050_policy(
     bal_core = core_adv.copy()
     bal_upper = upper_adv.copy()
     prop_val = draws.prop_val_0.copy()
-    senior_bal = draws.senior_bal_0.copy()
+    # Under C&I, senior mortgage amortises during Months 1-18; under IO, unpaid M7-18 principal stays on the senior balance
+    senior_bal = np.maximum(0.0, draws.senior_bal_0 - rp3_principal_paid + unpaid_m7_18_principal)
     earn = draws.earn_y1.copy()
 
     sold = np.zeros(n, dtype=bool)
@@ -1103,6 +1123,7 @@ def simulate_rp3_v050_policy(
         label=custom_label or str(pol["label"]),
         wait_months=wait_m,
         takeup_rate=takeup_rate,
+        m7_18_repayment_mode=m7_18_mode,
         interest_core_rate=r_core_cap,
         interest_upper_rate=r_upper_cap,
         mean_effective_core_rate=mean_eff_core,
@@ -1422,6 +1443,291 @@ def compute_subsidy_incidence(
     )
 
 
+@dataclass(frozen=True)
+class RP3FTBAmortisationCase:
+    """Exact penny-accurate Months 1-360 FTB amortisation audit (Uninterrupted C&I vs Forced M7-18 IO)."""
+
+    label: str
+    property_value_gbp: float
+    initial_loan_gbp: float
+    ltv: float
+    bank_rate: float
+    term_years: int
+    contractual_monthly_ci_gbp: float
+    monthly_io_m7_18_gbp: float
+    m1_6_advance_gbp: float
+    m1_6_principal_gbp: float
+    m1_6_interest_gbp: float
+    bal_m6_gbp: float
+    m7_18_advance_ci_gbp: float
+    m7_18_interest_ci_gbp: float
+    m7_18_principal_ci_gbp: float
+    bal_m18_ci_gbp: float
+    m7_18_advance_io_gbp: float
+    m7_18_interest_io_gbp: float
+    bal_m18_io_gbp: float
+    m1_18_total_principal_clawback_gbp: float
+    extra_bank_interest_during_m7_18_gbp: float
+    combined_m18_debt_ci_gbp: float
+    combined_m18_debt_io_gbp: float
+    m19_post_io_monthly_payment_gbp: float
+    m19_monthly_payment_hike_gbp: float
+    extra_m19_360_bank_payments_gbp: float
+    extra_m19_360_bank_interest_gbp: float
+    total_extra_lifetime_bank_interest_gbp: float
+    total_extra_lifetime_bank_cash_gbp: float
+
+
+def compute_io_vs_ci_borrower_audit(
+    cfg: Optional[Dict[str, Any]] = None,
+) -> Dict[str, RP3FTBAmortisationCase]:
+    """Compute exact penny-accurate UK (£280k) and London (£466k) 95% LTV FTB C&I vs Forced IO audits."""
+    if cfg is None:
+        cfg = load_rp3_v050_config()
+    ga = cfg["global_anchors"]
+    ltv = float(ga.get("ftb_audit_ltv", 0.95))
+    bank_rate = float(ga.get("ftb_audit_bank_rate", 0.0588))
+    term_years = int(ga.get("ftb_audit_term_years", 30))
+
+    def _run_case(label: str, prop_val: float) -> RP3FTBAmortisationCase:
+        p0 = prop_val * ltv
+        r_m = bank_rate / 12.0
+        n_m = term_years * 12
+        pmt_ci = p0 * (r_m * ((1.0 + r_m) ** n_m)) / (((1.0 + r_m) ** n_m) - 1.0)
+
+        bal = p0
+        p1_6 = 0.0
+        i1_6 = 0.0
+        for _ in range(6):
+            im = bal * r_m
+            pm = pmt_ci - im
+            bal -= pm
+            p1_6 += pm
+            i1_6 += im
+        bal_m6 = bal
+
+        p7_18_ci = 0.0
+        i7_18_ci = 0.0
+        for _ in range(12):
+            im = bal * r_m
+            pm = pmt_ci - im
+            bal -= pm
+            p7_18_ci += pm
+            i7_18_ci += im
+        bal_m18_ci = bal
+
+        io_m = bal_m6 * r_m
+        i7_18_io = 12.0 * io_m
+        bal_m18_io = bal_m6
+        extra_int_m7_18 = i7_18_io - i7_18_ci
+
+        n_rem = n_m - 18
+        pmt_post_io = bal_m18_io * (r_m * ((1.0 + r_m) ** n_rem)) / (((1.0 + r_m) ** n_rem) - 1.0)
+        hike_mo = pmt_post_io - pmt_ci
+
+        extra_m19_360_pmts = n_rem * hike_mo
+        tot_int_m19_360_ci = n_rem * pmt_ci - bal_m18_ci
+        tot_int_m19_360_io = n_rem * pmt_post_io - bal_m18_io
+        extra_m19_360_int = tot_int_m19_360_io - tot_int_m19_360_ci
+        tot_extra_int = extra_int_m7_18 + extra_m19_360_int
+        tot_extra_cash = extra_int_m7_18 + extra_m19_360_pmts
+
+        return RP3FTBAmortisationCase(
+            label=label,
+            property_value_gbp=prop_val,
+            initial_loan_gbp=p0,
+            ltv=ltv,
+            bank_rate=bank_rate,
+            term_years=term_years,
+            contractual_monthly_ci_gbp=pmt_ci,
+            monthly_io_m7_18_gbp=io_m,
+            m1_6_advance_gbp=6.0 * pmt_ci,
+            m1_6_principal_gbp=p1_6,
+            m1_6_interest_gbp=i1_6,
+            bal_m6_gbp=bal_m6,
+            m7_18_advance_ci_gbp=12.0 * pmt_ci,
+            m7_18_interest_ci_gbp=i7_18_ci,
+            m7_18_principal_ci_gbp=p7_18_ci,
+            bal_m18_ci_gbp=bal_m18_ci,
+            m7_18_advance_io_gbp=i7_18_io,
+            m7_18_interest_io_gbp=i7_18_io,
+            bal_m18_io_gbp=bal_m18_io,
+            m1_18_total_principal_clawback_gbp=p1_6 + p7_18_ci,
+            extra_bank_interest_during_m7_18_gbp=extra_int_m7_18,
+            combined_m18_debt_ci_gbp=bal_m18_ci + 18.0 * pmt_ci,
+            combined_m18_debt_io_gbp=bal_m18_io + 6.0 * pmt_ci + i7_18_io,
+            m19_post_io_monthly_payment_gbp=pmt_post_io,
+            m19_monthly_payment_hike_gbp=hike_mo,
+            extra_m19_360_bank_payments_gbp=extra_m19_360_pmts,
+            extra_m19_360_bank_interest_gbp=extra_m19_360_int,
+            total_extra_lifetime_bank_interest_gbp=tot_extra_int,
+            total_extra_lifetime_bank_cash_gbp=tot_extra_cash,
+        )
+
+    return {
+        "uk_ftb": _run_case(
+            "UK 95% LTV FTB (£280k Home, £266k Loan, 5.88%, 30y)",
+            float(ga.get("ftb_audit_uk_property_value_gbp", 280000.0)),
+        ),
+        "london_ftb": _run_case(
+            "London 95% LTV FTB (£466k Home, £442.7k Loan, 5.88%, 30y)",
+            float(ga.get("ftb_audit_london_property_value_gbp", 466000.0)),
+        ),
+    }
+
+
+@dataclass(frozen=True)
+class RP3TransitionalScenarioResult:
+    """Deterministic fiscal and Ledger 2 outputs for one transitional legacy arrears scenario."""
+
+    label: str
+    rescued_band_2_5_to_10_0: int
+    rescued_band_gt_10_0: int
+    total_rescued_households: int
+    share_of_q3_2026_stock_pct: float
+    mean_advance_gbp: float
+    gross_outlay_m: float
+    f4_recoverable_asset_m: float
+    d99_rame_rab_m: float
+    stressed_rab_pct: float
+    admin_base_m: float
+    admin_managed_obc_m: float
+    ledger_1_ta_credit_m: float
+    total_one_off_net_fiscal_cost_m: float
+    net_cost_per_household_gbp: float
+    breakeven_1yr_ta_cases: float
+    breakeven_1yr_ta_pct: float
+    breakeven_2yr_modal_ta_cases: float
+    breakeven_2yr_modal_ta_pct: float
+    share_of_yr2_hmrc_tax_gap_pct: float
+    share_of_obr_stability_headroom_pct: float
+
+
+@dataclass(frozen=True)
+class RP3TransitionalLegacyResult:
+    """Complete Q3 2026 legacy arrears baseline, Central & Upper Stress scenarios, and Day-1 Bridge memo."""
+
+    uk_homeowner_stock: int
+    arrears_band_2_5_to_5_0: int
+    arrears_band_5_0_to_7_5: int
+    arrears_band_7_5_to_10_0: int
+    arrears_band_2_5_to_10_0: int
+    arrears_band_gt_10_0: int
+    total_arrears_stock: int
+    arrears_share_of_stock_pct: float
+    uk_possessions_quarterly: int
+    uk_possessions_annualised: int
+    moj_ew_claims_q3: int
+    moj_ew_orders_q3: int
+    moj_ew_warrants_q3: int
+    moj_ew_repossessions_q3: int
+    moj_median_weeks: float
+    admin_per_claim_base_gbp: float
+    admin_per_claim_obc_gbp: float
+    central: RP3TransitionalScenarioResult
+    upper_stress: RP3TransitionalScenarioResult
+
+
+def compute_transitional_legacy_arrears_cohort(
+    cfg: Optional[Dict[str, Any]] = None,
+) -> RP3TransitionalLegacyResult:
+    """Compute exact deterministic One-Off Transitional Legacy Arrears Cure Window & Day-1 Bridge outputs."""
+    if cfg is None:
+        cfg = load_rp3_v050_config()
+    tla = cfg["transitional_legacy_arrears"]
+    gb = cfg["green_book_costs"]
+
+    stock = int(tla["uk_finance_q3_2026_homeowner_stock"])
+    b1 = int(tla["arrears_band_2_5_to_5_0"])
+    b2 = int(tla["arrears_band_5_0_to_7_5"])
+    b3 = int(tla["arrears_band_7_5_to_10_0"])
+    b_mod = b1 + b2 + b3
+    b_sev = int(tla["arrears_band_gt_10_0"])
+    tot_arr = b_mod + b_sev
+    arr_pct = 100.0 * tot_arr / float(stock)
+
+    adv_mod = float(tla["mean_advance_band_2_5_to_10_0_gbp"])
+    adv_sev = float(tla["mean_advance_band_gt_10_0_gbp"])
+    rab_rate = float(tla["legacy_stressed_ex_admin_rab"])
+    admin_base_unit = float(tla["legacy_origination_admin_gbp"]) + float(tla["legacy_pv_servicing_admin_gbp"])
+    admin_obc_unit = admin_base_unit * float(tla["legacy_admin_obc_uplift"])
+    l1_ta_credit = float(tla["ledger_1_unverified_ta_credit_gbp_m"])
+    hmrc_yr2_m = float(tla["hmrc_tax_gap_yr2_capacity_gbp_m"])
+    obr_stab_m = float(tla["obr_oct_2026_stability_headroom_gbp_m"])
+    ta_1yr = float(gb["ta_1yr_whole_of_gov_gbp"])
+    ta_2yr = float(gb["ta_2yr_modal_family_gbp"])
+
+    def _eval(label: str, takeup_mod: float, takeup_sev: float) -> RP3TransitionalScenarioResult:
+        n_mod = int(round(b_mod * takeup_mod))
+        n_sev = int(round(b_sev * takeup_sev))
+        n_tot = n_mod + n_sev
+        gross_gbp = n_mod * adv_mod + n_sev * adv_sev
+        gross_m = gross_gbp / 1e6
+        mean_adv = gross_gbp / float(n_tot)
+        f4_m = gross_m * (1.0 - rab_rate)
+        d99_m = gross_m * rab_rate
+        adm_base_m = (n_tot * admin_base_unit) / 1e6
+        adm_obc_m = (n_tot * admin_obc_unit) / 1e6
+        net_m = d99_m + adm_obc_m - l1_ta_credit
+        unit_net = (net_m * 1e6) / float(n_tot)
+        be_1yr = (net_m * 1e6) / ta_1yr
+        be_2yr = (net_m * 1e6) / ta_2yr
+        return RP3TransitionalScenarioResult(
+            label=label,
+            rescued_band_2_5_to_10_0=n_mod,
+            rescued_band_gt_10_0=n_sev,
+            total_rescued_households=n_tot,
+            share_of_q3_2026_stock_pct=100.0 * n_tot / float(tot_arr),
+            mean_advance_gbp=mean_adv,
+            gross_outlay_m=gross_m,
+            f4_recoverable_asset_m=f4_m,
+            d99_rame_rab_m=d99_m,
+            stressed_rab_pct=100.0 * rab_rate,
+            admin_base_m=adm_base_m,
+            admin_managed_obc_m=adm_obc_m,
+            ledger_1_ta_credit_m=l1_ta_credit,
+            total_one_off_net_fiscal_cost_m=net_m,
+            net_cost_per_household_gbp=unit_net,
+            breakeven_1yr_ta_cases=be_1yr,
+            breakeven_1yr_ta_pct=100.0 * be_1yr / float(n_tot),
+            breakeven_2yr_modal_ta_cases=be_2yr,
+            breakeven_2yr_modal_ta_pct=100.0 * be_2yr / float(n_tot),
+            share_of_yr2_hmrc_tax_gap_pct=100.0 * net_m / hmrc_yr2_m,
+            share_of_obr_stability_headroom_pct=100.0 * net_m / obr_stab_m,
+        )
+
+    poss_q = int(tla["uk_finance_q3_2026_homeowner_possessions_quarterly"])
+    return RP3TransitionalLegacyResult(
+        uk_homeowner_stock=stock,
+        arrears_band_2_5_to_5_0=b1,
+        arrears_band_5_0_to_7_5=b2,
+        arrears_band_7_5_to_10_0=b3,
+        arrears_band_2_5_to_10_0=b_mod,
+        arrears_band_gt_10_0=b_sev,
+        total_arrears_stock=tot_arr,
+        arrears_share_of_stock_pct=arr_pct,
+        uk_possessions_quarterly=poss_q,
+        uk_possessions_annualised=poss_q * 4,
+        moj_ew_claims_q3=int(tla["moj_q3_2026_ew_claims"]),
+        moj_ew_orders_q3=int(tla["moj_q3_2026_ew_orders"]),
+        moj_ew_warrants_q3=int(tla["moj_q3_2026_ew_warrants"]),
+        moj_ew_repossessions_q3=int(tla["moj_q3_2026_ew_repossessions"]),
+        moj_median_weeks=float(tla["moj_q3_2026_median_weeks"]),
+        admin_per_claim_base_gbp=admin_base_unit,
+        admin_per_claim_obc_gbp=admin_obc_unit,
+        central=_eval(
+            "Central Transitional Stock (55% / 35% Take-Up)",
+            float(tla["central_takeup_band_2_5_to_10_0"]),
+            float(tla["central_takeup_band_gt_10_0"]),
+        ),
+        upper_stress=_eval(
+            "Upper Stress Transitional Stock (70% / 50% Take-Up)",
+            float(tla["upper_takeup_band_2_5_to_10_0"]),
+            float(tla["upper_takeup_band_gt_10_0"]),
+        ),
+    )
+
+
 def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
     """Run the complete RP-3 v0.5.0 primary lead, policy variants, sensitivities & incidence suite."""
     cfg = load_rp3_v050_config(config_path)
@@ -1455,6 +1761,18 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         draws=draws,
         takeup_override=1.0,
         custom_label="Capacity Stress Test: Option 2B at 100% Eligible Take-Up",
+    )
+
+    # Rejected Month 7-18 Interest-Only Switch Sensitivities (exact CRN comparison)
+    rejected_io_gt85 = simulate_rp3_v050_policy(
+        cfg,
+        "sensitivity_rejected_io_gt85_ltv",
+        draws=draws,
+    )
+    rejected_io_blanket = simulate_rp3_v050_policy(
+        cfg,
+        "sensitivity_rejected_io_blanket_all",
+        draws=draws,
     )
 
     # Self-financing interest spread solver
@@ -1525,6 +1843,8 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
     ob_2b_0d = compute_green_book_ob_schedule(opt_2b_0d, cfg)
     ob_2b_3m = compute_green_book_ob_schedule(opt_2b_3m, cfg)
     ob_2b_100pct = compute_green_book_ob_schedule(opt_2b_100pct, cfg)
+    ob_rejected_io_gt85 = compute_green_book_ob_schedule(rejected_io_gt85, cfg)
+    ob_rejected_io_blanket = compute_green_book_ob_schedule(rejected_io_blanket, cfg)
     ob_2b_crash_cb = compute_green_book_ob_schedule(opt_2b_crash_cb, cfg)
     ob_2b_crash_nocb = compute_green_book_ob_schedule(opt_2b_crash_nocb, cfg)
     ob_2b_prov_st = compute_green_book_ob_schedule(opt_2b_prov_st, cfg)
@@ -1533,6 +1853,8 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
 
     incidence_2b = compute_subsidy_incidence(opt_2b, ob_2b, cfg)
     incidence_2a = compute_subsidy_incidence(opt_2a, ob_2a, cfg)
+    ftb_audit = compute_io_vs_ci_borrower_audit(cfg)
+    transitional_legacy = compute_transitional_legacy_arrears_cohort(cfg)
 
     return {
         "config": cfg,
@@ -1543,6 +1865,8 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         "option_2b_0d": opt_2b_0d,
         "option_2b_3m": opt_2b_3m,
         "option_2b_100pct": opt_2b_100pct,
+        "rejected_io_gt85": rejected_io_gt85,
+        "rejected_io_blanket": rejected_io_blanket,
         "self_financing": self_fin,
         "smi_comparator": smi_sim,
         "option_2b_crash_cb": opt_2b_crash_cb,
@@ -1557,6 +1881,8 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         "ob_2b_0d": ob_2b_0d,
         "ob_2b_3m": ob_2b_3m,
         "ob_2b_100pct": ob_2b_100pct,
+        "ob_rejected_io_gt85": ob_rejected_io_gt85,
+        "ob_rejected_io_blanket": ob_rejected_io_blanket,
         "ob_2b_crash_cb": ob_2b_crash_cb,
         "ob_2b_crash_nocb": ob_2b_crash_nocb,
         "ob_2b_prov_st": ob_2b_prov_st,
@@ -1564,6 +1890,8 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         "ob_2b_stpr": ob_2b_stpr,
         "incidence_2b": incidence_2b,
         "incidence_2a": incidence_2a,
+        "ftb_audit": ftb_audit,
+        "transitional_legacy": transitional_legacy,
     }
 
 
@@ -1606,6 +1934,8 @@ def export_rp3_v050_locked_tables(
     opt_2b_0d: RP3PolicySimResult = suite["option_2b_0d"]
     opt_2b_3m: RP3PolicySimResult = suite["option_2b_3m"]
     opt_2b_100pct: RP3PolicySimResult = suite["option_2b_100pct"]
+    rej_io_gt85: RP3PolicySimResult = suite["rejected_io_gt85"]
+    rej_io_all: RP3PolicySimResult = suite["rejected_io_blanket"]
     sf: RP3SelfFinancingSolution = suite["self_financing"]
     smi_sim: RP3PolicySimResult = suite["smi_comparator"]
     c_cb: RP3PolicySimResult = suite["option_2b_crash_cb"]
@@ -1621,6 +1951,8 @@ def export_rp3_v050_locked_tables(
     ob_0d: RP3GreenBookOBSchedule = suite["ob_2b_0d"]
     ob_3m: RP3GreenBookOBSchedule = suite["ob_2b_3m"]
     ob_100pct: RP3GreenBookOBSchedule = suite["ob_2b_100pct"]
+    ob_rej_gt85: RP3GreenBookOBSchedule = suite["ob_rejected_io_gt85"]
+    ob_rej_all: RP3GreenBookOBSchedule = suite["ob_rejected_io_blanket"]
     ob_c_cb: RP3GreenBookOBSchedule = suite["ob_2b_crash_cb"]
     ob_c_nocb: RP3GreenBookOBSchedule = suite["ob_2b_crash_nocb"]
     ob_p_st: RP3GreenBookOBSchedule = suite["ob_2b_prov_st"]
@@ -1630,6 +1962,10 @@ def export_rp3_v050_locked_tables(
 
     inc_2b: RP3SubsidyIncidenceSummary = suite["incidence_2b"]
     inc_2a: RP3SubsidyIncidenceSummary = suite["incidence_2a"]
+    ftb_audit: Dict[str, RP3FTBAmortisationCase] = suite["ftb_audit"]
+    uk_ftb = ftb_audit["uk_ftb"]
+    lon_ftb = ftb_audit["london_ftb"]
+    trans: RP3TransitionalLegacyResult = suite["transitional_legacy"]
 
     sections: List[str] = []
     sections.append("# Project DELTA Model v0.5.0-dev — Locked RP-3 Mortgage Protection Tables")
@@ -1764,9 +2100,9 @@ def export_rp3_v050_locked_tables(
                 f"Option 2B applies a 1-month waiting period ({100.0 * opt_2b.takeup_rate:.0f}% voluntary opt-in take-up; "
                 f"100% eligible ceiling = {format_int_cell(opt_2b_100pct.annual_claims)} claims / £{opt_2b_100pct.gross_outlay_m:.1f}m), "
                 "cliff-free Architecture C savings gate, Months 1 to 6 full contractual C&I support, Months 7 to 18 equity-backed "
-                f"support (auto-IO if LTV > 85%), full floating 2.45% PES interest capped stochastically at UK CPI "
+                f"full C&I support with voluntary borrower-elected IO at Month 6, full floating 2.45% PES interest capped stochastically at UK CPI "
                 f"(BoE/OBR 2.00% mean, 1.00pp SD, floored at 0.00%; mean effective rate {100.0 * opt_2b.mean_effective_core_rate:.2f}%), "
-                "11% combined UG-ICR stacking cap, £10,000 borrower equity floor, and 36-month bank principal clawback. "
+                "11% combined UG-ICR stacking cap, £10,000 borrower equity floor, and 36-month bank principal clawback covering Months 1 to 18 principal. "
                 "Property sale costs retained at 3.0% for T19 parity (2.5% conveyancing sensitivity logged in config).*"
             ),
         )
@@ -2009,6 +2345,8 @@ def export_rp3_v050_locked_tables(
         _t5c_row("CBA Memo: Option 2B at Green Book STPR (3.0% Real, 5.06% Nom)", p_stpr, ob_stpr, f"{100.0 * p_stpr.mean_effective_core_rate:.2f}"),
         _t5c_row("Stress Test: -15% Year-1 HPI Crash (With 36m Bank Clawback)", c_cb, ob_c_cb, f"{100.0 * c_cb.mean_effective_core_rate:.2f}"),
         _t5c_row("Stress Test: -15% Year-1 HPI Crash (Without Bank Clawback)", c_nocb, ob_c_nocb, f"{100.0 * c_nocb.mean_effective_core_rate:.2f}"),
+        _t5c_row("Rejected Sensitivity: Mandatory M7-18 IO Switch (LTV > 85% Only)", rej_io_gt85, ob_rej_gt85, f"{100.0 * rej_io_gt85.mean_effective_core_rate:.2f}"),
+        _t5c_row("Rejected Sensitivity: Blanket M7-18 IO Switch (All Claimants, SMI-Style)", rej_io_all, ob_rej_all, f"{100.0 * rej_io_all.mean_effective_core_rate:.2f}"),
         _t5c_row("Memo: Live SMI Structural Comparator (3m UC Wait, 4.50%, 0% RTI)", smi_sim, ob_smi, "4.50"),
     ]
     sections.append(
@@ -2027,7 +2365,7 @@ def export_rp3_v050_locked_tables(
                 f"62% (1-month wait lead), and 70% (3-month wait), with the 100% Capacity Stress Test showing full statutory eligibility "
                 f"({format_int_cell(opt_2b_100pct.annual_claims)} claims, £{opt_2b_100pct.gross_outlay_m:.1f}m gross outlay). "
                 f"The Self-Financing Spread solver converges at {100.0 * sf.nominal_interest_rate:.2f}% nominal "
-                f"(+{sf.spread_above_pes_bps:.0f} bps above 2.45% PES; Managed All-In Cost = {sf.admin_inclusive_net_cost_m:+.2f}m), "
+                f"(+{sf.spread_above_pes_bps:.0f} bps above 2.45% PES; Managed All-In Cost = £{sf.admin_inclusive_net_cost_m:+.2f}m), "
                 f"breaching the 2.00% BoE/OBR CPI target and confirming why Option 2B funds lean RDEL civic infrastructure directly. "
                 f"Under the -15% Year-1 HPI crash, the 36-month bank principal clawback recovers £{c_cb.pv_clawback_saved_m:.1f}m "
                 f"of PV write-offs (cutting ex-admin RAB from {c_nocb.frem_rab_pct:.2f}% to {c_cb.frem_rab_pct:.2f}%).*"
@@ -2120,6 +2458,276 @@ def export_rp3_v050_locked_tables(
                 "English TA whole-of-government net spend (£2,609.0m, matching £19,500 per household-year across ~133,800 average TA households) "
                 "reflects £2,930m gross expenditure (of which £1,780m nightly-paid and B&B) and £1,470m council General Fund net, with 0.0% recovered. "
                 "Component shares are rounded independently to 1 d.p.*"
+            ),
+        )
+    )
+    sections.append("")
+
+    # ------------------------------------------------------------------
+    # TABLE 5E: Rejected Interest-Only Switch Audit (Borrower & Macro Trade-Off)
+    # ------------------------------------------------------------------
+    delta_gt85_m = ob_rej_gt85.all_in_managed_m - ob_2b.all_in_managed_m
+    delta_all_m = ob_rej_all.all_in_managed_m - ob_2b.all_in_managed_m
+    delta_outlay_gt85_m = rej_io_gt85.gross_outlay_m - opt_2b.gross_outlay_m
+    delta_outlay_all_m = rej_io_all.gross_outlay_m - opt_2b.gross_outlay_m
+
+    t5e_headers = [
+        "Borrower Amortisation Audit or Macro Fiscal Metric",
+        "UK 95% LTV FTB (£280k Home)",
+        "London 95% LTV FTB (£466k Home)",
+        "Analytical Interpretation",
+    ]
+    t5e_rows = [
+        [
+            "Initial Senior Mortgage Loan at 5.88% over 30 Years (£)",
+            format_int_cell(uk_ftb.initial_loan_gbp),
+            format_int_cell(lon_ftb.initial_loan_gbp),
+            "95% LTV late-2026 2-year fixed FTB benchmark",
+        ],
+        [
+            "Contractual Monthly C&I Payment vs M7 to 18 IO Payment (£)",
+            f"{uk_ftb.contractual_monthly_ci_gbp:,.2f}",
+            f"{lon_ftb.contractual_monthly_ci_gbp:,.2f}",
+            f"Forced IO drops monthly flow to £{uk_ftb.monthly_io_m7_18_gbp:,.2f} UK and £{lon_ftb.monthly_io_m7_18_gbp:,.2f} London",
+        ],
+        [
+            "Months 7 to 18 RP-3 Advance: Uninterrupted Full C&I (£)",
+            format_int_cell(uk_ftb.m7_18_advance_ci_gbp),
+            format_int_cell(lon_ftb.m7_18_advance_ci_gbp),
+            "100% contractual servicing; zero contract modification",
+        ],
+        [
+            "Months 7 to 18 RP-3 Advance: Forced Interest-Only Switch (£)",
+            format_int_cell(uk_ftb.m7_18_advance_io_gbp),
+            format_int_cell(lon_ftb.m7_18_advance_io_gbp),
+            "Halts equity paydown completely across Months 7 to 18",
+        ],
+        [
+            "Months 7 to 18 Senior Principal Swapped Under Full C&I (£)",
+            format_int_cell(uk_ftb.m7_18_principal_ci_gbp),
+            format_int_cell(lon_ftb.m7_18_principal_ci_gbp),
+            "1-for-1 swap from 5.88% bank debt into 1.79%-mean ICR debt",
+        ],
+        [
+            "Extra Commercial Bank Interest Paid During Months 7 to 18 (£)",
+            format_int_cell(uk_ftb.extra_bank_interest_during_m7_18_gbp),
+            format_int_cell(lon_ftb.extra_bank_interest_during_m7_18_gbp),
+            "Immediate deadweight interest from frozen Month-6 balance",
+        ],
+        [
+            "Combined Month-18 Household Debt Under Full C&I (£)",
+            format_int_cell(uk_ftb.combined_m18_debt_ci_gbp),
+            format_int_cell(lon_ftb.combined_m18_debt_ci_gbp),
+            "Senior bank plus RP-3 principal; lower than IO by extra M7-18 interest",
+        ],
+        [
+            "Combined Month-18 Household Debt Under Forced M7 to 18 IO (£)",
+            format_int_cell(uk_ftb.combined_m18_debt_io_gbp),
+            format_int_cell(lon_ftb.combined_m18_debt_io_gbp),
+            "Identical principal burden plus frozen-balance bank interest",
+        ],
+        [
+            "Permanent Month 19 to 360 Monthly Bank Payment Hike (£)",
+            f"+{uk_ftb.m19_monthly_payment_hike_gbp:.2f}",
+            f"+{lon_ftb.m19_monthly_payment_hike_gbp:.2f}",
+            "Re-amortised across remaining 342 months at 5.88%",
+        ],
+        [
+            "Total Extra Month 19 to 360 Commercial Bank Payments (£)",
+            format_int_cell(uk_ftb.extra_m19_360_bank_payments_gbp),
+            format_int_cell(lon_ftb.extra_m19_360_bank_payments_gbp),
+            "342-month payment hike transferred to commercial lender",
+        ],
+        [
+            "  of which: Deferred M7 to 18 Senior Principal Repaid Late (£)",
+            format_int_cell(uk_ftb.m7_18_principal_ci_gbp),
+            format_int_cell(lon_ftb.m7_18_principal_ci_gbp),
+            "Principal left on 5.88% senior loan instead of swapped",
+        ],
+        [
+            "  of which: Pure Extra M19 to 360 Commercial Bank Interest (£)",
+            format_int_cell(uk_ftb.extra_m19_360_bank_interest_gbp),
+            format_int_cell(lon_ftb.extra_m19_360_bank_interest_gbp),
+            "Compounded commercial interest surcharge on frozen balance",
+        ],
+        [
+            "Total Pure Extra Lifetime Commercial Bank Interest M7 to 360 (£)",
+            format_int_cell(uk_ftb.total_extra_lifetime_bank_interest_gbp),
+            format_int_cell(lon_ftb.total_extra_lifetime_bank_interest_gbp),
+            "Pure extra interest paid to bank (M7-18 plus M19-360)",
+        ],
+        [
+            "Total Extra Lifetime Cash Paid to Commercial Bank M7 to 360 (£)",
+            format_int_cell(uk_ftb.total_extra_lifetime_bank_cash_gbp),
+            format_int_cell(lon_ftb.total_extra_lifetime_bank_cash_gbp),
+            "Combined M7-18 extra interest plus M19-360 payment hike",
+        ],
+        [
+            "Months 1 to 18 RP-3-Funded Principal Clawback Base (£)",
+            format_int_cell(uk_ftb.m1_18_total_principal_clawback_gbp),
+            format_int_cell(lon_ftb.m1_18_total_principal_clawback_gbp),
+            "100% rebated by bank on negative-equity write-off within 36m",
+        ],
+        [
+            "Memo: Macro Managed OBC Delta — Mandatory M7 to 18 IO Above 85% LTV (£m)",
+            _fmt_m_impact(delta_gt85_m),
+            "—",
+            f"Outlay delta £{delta_outlay_gt85_m:+.1f}m; negligible Exchequer saving vs FTB penalty",
+        ],
+        [
+            "Memo: Macro Managed OBC Delta — Blanket M7 to 18 IO All Claimants (£m)",
+            _fmt_m_impact(delta_all_m),
+            "—",
+            f"Outlay delta £{delta_outlay_all_m:+.1f}m; halts equity paydown and forces contract modification",
+        ],
+    ]
+    sections.append(
+        render_markdown_table(
+            headers=t5e_headers,
+            rows=t5e_rows,
+            numeric_cols=[1, 2],
+            is_impact_table=False,
+            title="### Table 5E: Rejected Interest-Only Switch Audit — Borrower Lifetime Bank-Interest Penalty and Macro Fiscal Trade-Off",
+            footnote=(
+                "*Source: Project DELTA Model v0.5.0-dev (`compute_io_vs_ci_borrower_audit()` and Table 5C Common Random Numbers, "
+                "`N = 40,000`, seed `20261211`). Compares Option 2B Primary Lead (uninterrupted full C&I across Months 1 to 18) against "
+                "a 12-month forced Interest-Only switch in Months 7 to 18 on 95% LTV First-Time Buyer mortgages at 5.88% over 30 years. "
+                "Row 2 reports exact contractual monthly C&I payments (£1,574.34 UK / £2,620.15 London). Under forced IO, the borrower "
+                "incurs £7,098 UK (£11,814 London) in extra Month 19 to 360 bank payments (£3,440 UK / £5,725 London deferred principal "
+                "plus £3,659 UK / £6,089 London extra M19 to 360 bank interest) and £92 UK (£153 London) in extra M7 to 18 bank interest, "
+                "equalling £3,750 UK (£6,242 London) in pure extra lifetime interest transferred to commercial banks for a macro Managed OBC "
+                f"Exchequer difference of just £{delta_gt85_m:+.1f}m per year (Mandatory >85% LTV IO) or £{delta_all_m:+.1f}m "
+                "per year (Blanket SMI-style IO).*"
+            ),
+        )
+    )
+    sections.append("")
+
+    # ------------------------------------------------------------------
+    # TABLE 5F: One-Off Transitional Legacy Arrears Rescue Window & Day-1 Bridge
+    # ------------------------------------------------------------------
+    tc = trans.central
+    tu = trans.upper_stress
+    t5f_headers = [
+        "Transitional Legacy Rescue Line Item (CBG 2026-27 Control)",
+        "Central Transitional Stock (£m)",
+        "Upper Stress Stock (£m)",
+        "Stock Count, Rate or Governance Memo",
+    ]
+    t5f_rows = [
+        [
+            "Q3 2026 UK Homeowner Arrears Stock (2.5% or More of Balance)",
+            "—",
+            "—",
+            f"{format_int_cell(trans.total_arrears_stock)} mortgages ({trans.arrears_share_of_stock_pct:.2f}% of {trans.uk_homeowner_stock / 1e6:.2f}m stock)",
+        ],
+        [
+            "  of which: Moderate to High Arrears Band (2.5% to 10.0%)",
+            "—",
+            "—",
+            f"{format_int_cell(trans.arrears_band_2_5_to_10_0)} accounts (26,560 in 2.5-5%; 13,220 in 5-7.5%; 8,060 in 7.5-10%)",
+        ],
+        [
+            "  of which: Severe Legacy Arrears Band (Over 10.0%)",
+            "—",
+            "—",
+            f"{format_int_cell(trans.arrears_band_gt_10_0)} accounts (690 quarterly BTL possessions excluded)",
+        ],
+        [
+            "Rescued Legacy Households in One-Off 12-Month Cure Window",
+            "—",
+            "—",
+            f"{format_int_cell(tc.total_rescued_households)} Central ({tc.share_of_q3_2026_stock_pct:.1f}%) to {format_int_cell(tu.total_rescued_households)} Upper ({tu.share_of_q3_2026_stock_pct:.1f}%)",
+        ],
+        [
+            "Mean Cure plus Ongoing Bridge Advance (Within 18-Month Cap)",
+            "—",
+            "—",
+            f"£{format_int_cell(tc.mean_advance_gbp)} Central to £{format_int_cell(tu.mean_advance_gbp)} Upper (£10,400 mod; £15,500 severe)",
+        ],
+        [
+            "Gross One-Off Transitional Loan Outlay (F.4 Asset plus D.99)",
+            _fmt_m_level(tc.gross_outlay_m),
+            _fmt_m_level(tu.gross_outlay_m),
+            "100.0% of one-off legacy cure and bridge outlay",
+        ],
+        [
+            "  of which: Recoverable F.4 Financial Asset (92.00% Stressed PV)",
+            _fmt_m_level(tc.f4_recoverable_asset_m),
+            _fmt_m_level(tu.f4_recoverable_asset_m),
+            "Secured via subordinated charge; £0.0m PSNB impact",
+        ],
+        [
+            "  of which: Stressed Ex-Admin Loan RAB Impairment (RAME D.99 PSNI)",
+            _fmt_m_impact(tc.d99_rame_rab_m),
+            _fmt_m_impact(tu.d99_rame_rab_m),
+            f"{tc.stressed_rab_pct:.2f}% stressed FReM RAB (vs 5.57% steady-state)",
+        ],
+        [
+            "Assisted-Digital Origination and PV Servicing Admin (RDEL Managed OBC)",
+            _fmt_m_impact(tc.admin_managed_obc_m),
+            _fmt_m_impact(tu.admin_managed_obc_m),
+            f"£{trans.admin_per_claim_obc_gbp:.2f} per claim (+20% OBC on £120 orig plus £320 PV serv)",
+        ],
+        [
+            "Unverified Temporary Accommodation Savings Credit (Ledger 1)",
+            _fmt_m_impact(tc.ledger_1_ta_credit_m, is_structural_zero=True),
+            _fmt_m_impact(tu.ledger_1_ta_credit_m, is_structural_zero=True),
+            "Hard Dual-Ledger Firewall",
+        ],
+        [
+            "Total One-Off Transitional Net Fiscal Cost (PSNB Impact, Managed OBC)",
+            _fmt_m_impact(tc.total_one_off_net_fiscal_cost_m),
+            _fmt_m_impact(tu.total_one_off_net_fiscal_cost_m),
+            f"£{format_int_cell(tc.net_cost_per_household_gbp)} Central to £{format_int_cell(tu.net_cost_per_household_gbp)} Upper per rescued household",
+        ],
+        [
+            "Memo: Share of Year 2 Incremental HMRC Tax-Gap Compliance (£600.0m)",
+            "—",
+            "—",
+            f"{tc.share_of_yr2_hmrc_tax_gap_pct:.1f}% Central to {tu.share_of_yr2_hmrc_tax_gap_pct:.1f}% Upper (zero PP-2 overlap)",
+        ],
+        [
+            "Memo: Share of OBR October 2026 Stability Rule Headroom (£15.0bn)",
+            "—",
+            "—",
+            f"{tc.share_of_obr_stability_headroom_pct:.2f}% Central to {tu.share_of_obr_stability_headroom_pct:.2f}% Upper (Investment headroom £24.0bn)",
+        ],
+        [
+            "Memo: Ledger 2 Break-Even vs 1-Year Whole-of-Gov TA (£19,500)",
+            "—",
+            "—",
+            f"{format_int_cell(tc.breakeven_1yr_ta_cases)} cases ({tc.breakeven_1yr_ta_pct:.2f}%) Central; {format_int_cell(tu.breakeven_1yr_ta_cases)} cases ({tu.breakeven_1yr_ta_pct:.2f}%) Upper",
+        ],
+        [
+            "Memo: Ledger 2 Break-Even vs 2-Year Modal Family TA (£39,000)",
+            "—",
+            "—",
+            f"{format_int_cell(tc.breakeven_2yr_modal_ta_cases)} cases ({tc.breakeven_2yr_modal_ta_pct:.2f}%) Central; {format_int_cell(tu.breakeven_2yr_modal_ta_cases)} cases ({tu.breakeven_2yr_modal_ta_pct:.2f}%) Upper",
+        ],
+        [
+            "Memo: Day-1 Urgent Interim Bridge Scope (Months 1 to 27)",
+            "—",
+            "—",
+            f"{format_int_cell(trans.moj_ew_claims_q3)} quarterly E&W claims; ~{format_int_cell(trans.uk_possessions_annualised)} annual UK possessions via manual tokens",
+        ],
+    ]
+    sections.append(
+        render_markdown_table(
+            headers=t5f_headers,
+            rows=t5f_rows,
+            numeric_cols=[1, 2],
+            is_impact_table=True,
+            title="### Table 5F: One-Off Transitional Legacy Arrears Rescue Window and Day-1 Interim Bridge (Q3 2026 Stock Calibration)",
+            unit_note="£ million one-off cohort cost, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal)",
+            footnote=(
+                "*Source: Project DELTA Model v0.5.0-dev (`compute_transitional_legacy_arrears_cohort()`), calibrated to "
+                "UK Finance Mortgage Arrears and Possessions Update Q3 2026 (12 November 2026: 76,080 homeowner mortgages in 2.5% or "
+                "more arrears across 8.71m stock; 1,150 quarterly homeowner possessions; 690 BTL possessions excluded) and MoJ Mortgage "
+                "and Landlord Possession Statistics Q3 2026 (5,637 E&W claims, 4,096 orders, 3,459 warrants, 1,122 bailiff repossessions, "
+                "52.0 weeks median). Central scenario assumes 55% take-up in 2.5% to 10.0% arrears (26,312 HHs) and 35% in over-10% "
+                "arrears (9,884 HHs); Upper Stress assumes 70% (33,488 HHs) and 50% (14,120 HHs). All steady-state Tables 5 to 5E "
+                "remain strictly isolated and unchanged.*"
             ),
         )
     )
