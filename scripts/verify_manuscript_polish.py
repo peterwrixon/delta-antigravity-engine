@@ -846,16 +846,21 @@ def main(argv: List[str] | None = None) -> int:
             failures.append(f"RP-2.md missing required NAO Dec 2026 token '{token}'")
         print(f"  RP-2 required '{token}': {c} hits -> {'PASS' if c > 0 else 'FAIL'}")
 
-    print(f"\n=== 4. PRESENTATION STANDARDS v{std_ver} AUDIT (RP-1..RP-4, PP-2 & PB-2A..C) ===")
+    print(f"\n=== 4. PRESENTATION STANDARDS v{std_ver} AUDIT (RP-1..RP-4, PP-2/PP-3 & PB-2/PB-3) ===")
     audit_targets = [
         ROOT / "manuscripts/RP-1/RP-1.md",
         ROOT / "manuscripts/RP-2/RP-2.md",
         ROOT / "manuscripts/RP-3/RP-3.md",
         ROOT / "manuscripts/RP-4/RP-4.md",
         ROOT / "manuscripts/PP-2/PP-2.md",
+        ROOT / "manuscripts/PP-3/PP-3.md",
         ROOT / "manuscripts/PB-2/policy_brief_2a_parliamentary_and_constituency_briefing.md",
         ROOT / "manuscripts/PB-2/policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md",
         ROOT / "manuscripts/PB-2/policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3a_parliamentary_constituency_and_local_government_briefing.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3b_prudential_lending_and_regulatory_clearance_briefing.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3c_hm_treasury_obr_and_ons_fiscal_actuarial_and_budgeting_briefing.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3d_a_better_mortgage_safety_net.md",
     ]
     for p in audit_targets:
         if not p.exists():

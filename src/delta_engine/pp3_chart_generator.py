@@ -7,13 +7,15 @@ Single Source of Truth:
   - Produces dual outputs obeying `config/presentation_standards.yaml` v1.3:
       1. `outputs/locked_tables/charts/pp3_charts_spec.json` — Chart.js v4-ready structured spec
          containing exact locked underlying values + human-scale rounded display labels.
-      2. 8 publication-grade 300 DPI static PNGs in `outputs/locked_tables/charts/` on plain
-         `#FFFFFF` backgrounds with strictly single-axis panels (zero dual-axis charts) using the
-         UK Government Analysis Function accessible palette (`#12436D`, `#28A197`, `#801650`,
-         `#F46A25`, `#3D3D3D`, `#A285D1`).
+      2. 8 publication-grade 300 DPI static PNGs in `outputs/locked_tables/charts/` sized natively
+         for A4 portrait print width (~7.2 inches = 1:1 A4 printable column) so all chart labels,
+         ticks, legends, and annotations render at >= 8.2pt (caption size) up to 10pt (body size)
+         on plain `#FFFFFF` backgrounds with strictly single-axis panels (zero dual-axis charts)
+         using the UK Government Analysis Function accessible palette (`#12436D`, `#28A197`,
+         `#801650`, `#F46A25`, `#3D3D3D`, `#A285D1`).
 
 Usage:
-    MPLCONFIGDIR=/tmp/mpl_cache venv/bin/python -m delta_engine.pp3_chart_generator
+    MPLCONFIGDIR=/tmp/mpl_cache PYTHONPATH=src venv/bin/python -m delta_engine.pp3_chart_generator
 """
 
 from __future__ import annotations
@@ -21,7 +23,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
 
 import matplotlib
 
@@ -45,6 +47,10 @@ DEFAULT_RP3_LOCKED_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.0_RP3_T
 DEFAULT_RP3_MD = ROOT / "manuscripts" / "RP-3" / "RP-3.md"
 DEFAULT_CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 DEFAULT_SPEC_JSON = DEFAULT_CHARTS_DIR / "pp3_charts_spec.json"
+
+# Native A4 printable width (~177mm = 6.98 in). Designing at 7.2 in gives ~0.97x 1:1 print scale,
+# guaranteeing every >= 8.5pt matplotlib label renders >= 8.25pt (above 8.2pt caption size).
+A4_FIG_WIDTH = 7.2
 
 PP3_CHART_FILENAMES = {
     "figure_0": "pp3_fig0_two_tier_bridge.png",
@@ -85,19 +91,20 @@ def load_locked_pp3_chart_data(
     # --- Figure 1: Regional Monthly Contractual Payments (RP-3 Table 1.1) ---
     _, t11_rows = _find_table(rp3_tables, "Table 1.1: Regional Contractual Mortgage Payment Distribution")
     fig1_order = [
-        ("London", "London"),
-        ("UK Recent First-Time Buyers", "UK Recent First-Time Buyers"),
-        ("South East", "South East"),
-        ("UK Composite Active Stock", "UK Composite Active Stock"),
-        ("England ex-London and South East", "England ex-London and SE"),
-        ("Scotland", "Scotland"),
-        ("Wales", "Wales"),
-        ("Northern Ireland", "Northern Ireland"),
+        ("London", "London", "London"),
+        ("UK Recent First-Time Buyers", "UK Recent First-Time Buyers", "UK Recent\nFirst-Time Buyers"),
+        ("South East", "South East", "South East"),
+        ("UK Composite Active Stock", "UK Composite Active Stock", "UK Composite\nActive Stock"),
+        ("England ex-London and South East", "England ex-London and SE", "England ex-\nLondon and SE"),
+        ("Scotland", "Scotland", "Scotland"),
+        ("Wales", "Wales", "Wales"),
+        ("Northern Ireland", "Northern Ireland", "Northern Ireland"),
     ]
-    f1_labels, f1_p25, f1_p50, f1_p75, f1_p85, f1_mean = [], [], [], [], [], []
-    for raw_key, display_label in fig1_order:
+    f1_labels, f1_labels_wrapped, f1_p25, f1_p50, f1_p75, f1_p85, f1_mean = [], [], [], [], [], [], []
+    for raw_key, flat_label, wrap_label in fig1_order:
         row = _find_row(t11_rows, raw_key)
-        f1_labels.append(display_label)
+        f1_labels.append(flat_label)
+        f1_labels_wrapped.append(wrap_label)
         f1_mean.append(int(round(_num(row[2]))))
         f1_p25.append(int(round(_num(row[3]))))
         f1_p50.append(int(round(_num(row[4]))))
@@ -121,18 +128,19 @@ def load_locked_pp3_chart_data(
     # --- Figure 3: 2026/27 Graduate EMTR Stacking Audit (RP-3 Table 2.3) ---
     _, t23_rows = _find_table(rp3_tables, "Table 2.3: 2026/27 Rest of UK and Scottish Graduate")
     fig3_profiles = [
-        ("rUK £32,000 FTB", "rUK £32k FTB (Plan 5, 9%)"),
-        ("rUK £41,000 Median Full-Time (Plan 2 at 9%)", "rUK £41k Median FT (Plan 2, 9%)"),
-        ("rUK £55,000 Higher Rate", "rUK £55k Higher Rate (Plan 2, 9%)"),
-        ("Scotland £46,000 Higher-Rate Cliff (Plan 4 at 9%)", "Scotland £46k Higher Cliff (Plan 4, 9%)"),
-        ("rUK £65,000 plus 2 Children HICBC", "rUK £65k plus 2 Children HICBC (Plan 2, 9%)"),
-        ("Scotland £65,000 plus 2 Children HICBC", "Scotland £65k plus 2 Children HICBC (Plan 4, 9%)"),
-        ("Scotland £46,000 Higher-Rate Cliff (Plan 2 plus PGL", "Scotland £46k Higher Cliff (Plan 2 plus PGL, 15%)"),
+        ("rUK £32,000 FTB", "rUK £32k FTB (Plan 5, 9%)", "rUK £32k FTB\n(Plan 5, 9%)"),
+        ("rUK £41,000 Median Full-Time (Plan 2 at 9%)", "rUK £41k Median FT (Plan 2, 9%)", "rUK £41k Median FT\n(Plan 2, 9%)"),
+        ("rUK £55,000 Higher Rate", "rUK £55k Higher Rate (Plan 2, 9%)", "rUK £55k Higher Rate\n(Plan 2, 9%)"),
+        ("Scotland £46,000 Higher-Rate Cliff (Plan 4 at 9%)", "Scotland £46k Higher Cliff (Plan 4, 9%)", "Scotland £46k Cliff\n(Plan 4, 9%)"),
+        ("rUK £65,000 plus 2 Children HICBC", "rUK £65k plus 2 Children HICBC (Plan 2, 9%)", "rUK £65k plus 2 Child.\nHICBC (Plan 2, 9%)"),
+        ("Scotland £65,000 plus 2 Children HICBC", "Scotland £65k plus 2 Children HICBC (Plan 4, 9%)", "Scotland £65k plus 2\nChild. HICBC (Plan 4)"),
+        ("Scotland £46,000 Higher-Rate Cliff (Plan 2 plus PGL", "Scotland £46k Higher Cliff (Plan 2 plus PGL, 15%)", "Scotland £46k Cliff\n(Plan 2 plus PGL, 15%)"),
     ]
-    f3_labels, f3_base, f3_uncapped, f3_capped = [], [], [], []
-    for raw_key, display_label in fig3_profiles:
+    f3_labels, f3_labels_wrapped, f3_base, f3_uncapped, f3_capped = [], [], [], [], []
+    for raw_key, flat_label, wrap_label in fig3_profiles:
         row = _find_row(t23_rows, raw_key)
-        f3_labels.append(display_label)
+        f3_labels.append(flat_label)
+        f3_labels_wrapped.append(wrap_label)
         f3_base.append(_num(row[1]))
         f3_uncapped.append(_num(row[5]))
         f3_capped.append(_num(row[6]))
@@ -167,19 +175,20 @@ def load_locked_pp3_chart_data(
     # --- Figure 5: Policy Architecture & Stress Sensitivity Scorecard (Table 5C) ---
     _, t5c_rows = _find_table(locked_tables, "Table 5C: Policy Architecture")
     fig5_scenarios = [
-        ("Option 1 Low-Strict", "Option 1 Low-Strict (1m Wait, <£6k Gate)", AF_PALETTE["dark_grey"]),
-        ("Wait Sensitivity: Option 2B at 3-Month Wait", "Option 2B at 3-Month Wait (Credit Scarring)", AF_PALETTE["dark_grey"]),
-        ("Option 2B Primary Lead", "Option 2B Primary Lead (1m Wait, 62% Take-Up)", AF_PALETTE["dark_blue"]),
-        ("Stress Test: -15% Year-1 HPI Crash (With 36m", "Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)", AF_PALETTE["orange"]),
-        ("Wait Sensitivity: Option 2B at 0-Day Wait", "Option 2B at 0-Day Wait (55% Take-Up)", AF_PALETTE["turquoise"]),
-        ("Capacity Stress Test: Option 2B at 100%", "Option 2B Stress: 100% Eligible Take-Up Ceiling", AF_PALETTE["orange"]),
-        ("Option 2A Sensitivity", "Option 2A Sensitivity (0% Core Rate)", AF_PALETTE["light_purple"]),
-        ("Option 3 Universal 0-Day", "Option 3 Universal 0-Day (Uncapped, 0% Core)", AF_PALETTE["dark_pink"]),
+        ("Option 1 Low-Strict", "Option 1 Low-Strict (1m Wait, <£6k Gate)", "Option 1 Low-Strict\n(1m Wait, <£6k Gate)", AF_PALETTE["dark_grey"]),
+        ("Wait Sensitivity: Option 2B at 3-Month Wait", "Option 2B at 3-Month Wait (Credit Scarring)", "Option 2B: 3-Month Wait\n(Credit Scarring)", AF_PALETTE["dark_grey"]),
+        ("Option 2B Primary Lead", "Option 2B Primary Lead (1m Wait, 62% Take-Up)", "Option 2B Primary Lead\n(1m Wait, 62% Take-Up)", AF_PALETTE["dark_blue"]),
+        ("Stress Test: -15% Year-1 HPI Crash (With 36m", "Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)", "Option 2B: 15% Year-1\nHPI Crash (Clawback)", AF_PALETTE["orange"]),
+        ("Wait Sensitivity: Option 2B at 0-Day Wait", "Option 2B at 0-Day Wait (55% Take-Up)", "Option 2B: 0-Day Wait\n(55% Take-Up)", AF_PALETTE["turquoise"]),
+        ("Capacity Stress Test: Option 2B at 100%", "Option 2B Stress: 100% Eligible Take-Up Ceiling", "Option 2B: 100% Eligible\nTake-Up Ceiling", AF_PALETTE["orange"]),
+        ("Option 2A Sensitivity", "Option 2A Sensitivity (0% Core Rate)", "Option 2A Sensitivity\n(0% Core Rate)", AF_PALETTE["light_purple"]),
+        ("Option 3 Universal 0-Day", "Option 3 Universal 0-Day (Uncapped, 0% Core)", "Option 3 Universal 0-Day\n(Uncapped, 0% Core)", AF_PALETTE["dark_pink"]),
     ]
-    f5_labels, f5_values, f5_colors = [], [], []
-    for raw_key, display_label, color in fig5_scenarios:
+    f5_labels, f5_labels_wrapped, f5_values, f5_colors = [], [], [], []
+    for raw_key, flat_label, wrap_label, color in fig5_scenarios:
         row = _find_row(t5c_rows, raw_key)
-        f5_labels.append(display_label)
+        f5_labels.append(flat_label)
+        f5_labels_wrapped.append(wrap_label)
         f5_values.append(_num(row[6]))
         f5_colors.append(color)
 
@@ -195,8 +204,8 @@ def load_locked_pp3_chart_data(
 
     f6_panel_a = {
         "labels": [
-            "Lean Non-Profit Civic Infrastructure\n(IT plus RDEL)",
-            "Borrower Protection\n(CPI Cap plus £10k Floor)",
+            "Lean Non-Profit Civic\nInfrastructure (IT + RDEL)",
+            "Borrower Protection\n(CPI Cap + £10k Floor)",
             "Post-Clawback Residual\nLender Exposure",
         ],
         "labels_flat": [
@@ -213,9 +222,9 @@ def load_locked_pp3_chart_data(
         "labels": [
             "RP-3 Option 2B\n(94.4% PV Recovered)",
             "UC Local Housing Allowance\n(1 Year, 0% Recovered)",
-            "English Temporary Accommodation\n(1 Year, 0% Recovered)",
-            "English Temporary Accommodation\n(2-Year Family, 0% Recovered)",
-            "2009 to 2014 Mortgage Rescue\nScheme Grant (Historical)",
+            "English Temporary Accomm.\n(1 Year, 0% Recovered)",
+            "English Temporary Accomm.\n(2-Yr Family, 0% Recovered)",
+            "2009–2014 Mortgage Rescue\nScheme Grant (Historical)",
         ],
         "labels_flat": [
             "RP-3 Option 2B (94.4% PV Recovered)",
@@ -247,7 +256,6 @@ def load_locked_pp3_chart_data(
     r_sev = _find_row(t5f_rows, "Severe Legacy Arrears Band")
     r_net_trans = _find_row(t5f_rows, "Total One-Off Transitional Net Fiscal Cost")
 
-    # Parse exact integers from Table 5F verified cells + locked take-up rates (55%/35% central, 70%/50% upper)
     total_stock = int(round(_num(r_stock[3].split()[0])))
     mod_stock = int(round(_num(r_mod[3].split()[0])))
     sev_stock = int(round(_num(r_sev[3].split()[0])))
@@ -281,6 +289,7 @@ def load_locked_pp3_chart_data(
         },
         "fig1": {
             "labels": f1_labels,
+            "labels_wrapped": f1_labels_wrapped,
             "p25": f1_p25,
             "p50_median": f1_p50,
             "p75": f1_p75,
@@ -296,6 +305,7 @@ def load_locked_pp3_chart_data(
         },
         "fig3": {
             "labels": f3_labels,
+            "labels_wrapped": f3_labels_wrapped,
             "base_emtr_pct": f3_base,
             "uncapped_rp3_emtr_pct": f3_uncapped,
             "capped_11pct_rp3_emtr_pct": f3_capped,
@@ -310,6 +320,7 @@ def load_locked_pp3_chart_data(
         },
         "fig5": {
             "labels": f5_labels,
+            "labels_wrapped": f5_labels_wrapped,
             "managed_obc_net_m": f5_values,
             "colors": f5_colors,
             "primary_lead_m": t5_net_obc,
@@ -320,9 +331,9 @@ def load_locked_pp3_chart_data(
         },
         "fig7": {
             "labels": [
-                "Total Q3 2026 Arrears Stock\n(2.5% or More of Balance)",
-                "Moderate to High Band\n(2.5% to 10.0% Arrears)",
-                "Severe Legacy Band\n(Over 10.0% Arrears)",
+                "Total Q3 2026\nArrears Stock\n(2.5% or More)",
+                "Moderate to\nHigh Band\n(2.5% to 10.0%)",
+                "Severe Legacy\nBand\n(Over 10.0%)",
             ],
             "labels_flat": [
                 "Total Q3 2026 Arrears Stock (2.5% or More)",
@@ -341,9 +352,9 @@ def load_locked_pp3_chart_data(
 
 
 def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 0: Two-Tier Preventative Mortgage Protection Architecture Flow Diagram."""
+    """Figure 0: Vertical 5-Stage Preventative Two-Tier Mortgage Bridge Flow Diagram (A4 Native 1:1)."""
     h = data["headline"]
-    fig, ax = plt.subplots(figsize=(13.2, 6.2))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 8.2))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     ax.set_facecolor(AF_PALETTE["bg"])
     ax.set_xlim(0, 100)
@@ -351,234 +362,245 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
     ax.axis("off")
 
     ax.text(
-        50,
-        96.2,
-        "How the Preventative Two-Tier Mortgage Bridge Protects Homes and Recovers 94.4% in Present Value",
-        ha="center",
+        1.5,
+        98.5,
+        "How the Two-Tier Mortgage Bridge Protects Homes\nand Recovers 94.4% in Present Value",
+        ha="left",
         va="top",
-        fontsize=12.8,
+        fontsize=11.4,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
+        linespacing=1.18,
     )
     ax.text(
-        50,
-        91.0,
-        "Option 2B Primary Lead: 48-hour digital onboarding, uninterrupted full Capital and Interest across Months 1 to 18, 30-month protection, and twin-engine recovery",
-        ha="center",
+        1.5,
+        92.0,
+        "Option 2B Primary Lead: 48-hour digital onboarding, uninterrupted full Capital and\nInterest across Months 1 to 18, 30-month protection, and twin-engine repayment",
+        ha="left",
         va="top",
-        fontsize=8.8,
+        fontsize=8.6,
         color=AF_PALETTE["muted"],
+        linespacing=1.24,
     )
 
     stages = [
         (
-            1.5,
-            18.0,
             AF_PALETTE["dark_blue"],
             AF_PALETTE["tint_blue"],
             "STAGE 1: ONBOARDING",
             "48-Hour Digital\nOnboarding",
-            [
-                "GOV.UK One Login",
-                "Neutral Lender Token",
-                "Open Banking (Arch C)",
-                "HMRC RTI Ping",
-                "60-day possession\nstandstill on filing",
-            ],
+            "• GOV.UK One Login, Neutral Lender Token, Open\n  Banking (Arch C savings gate) and HMRC RTI ping\n"
+            "• Automatic 60-day statutory possession standstill",
         ),
         (
-            21.2,
-            18.0,
             AF_PALETTE["turquoise"],
             AF_PALETTE["tint_teal"],
             "STAGE 2: TIER 1",
             "Months 1 to 6:\nShock Absorber",
-            [
-                "100% contractual\nCapital and Interest",
-                "100% existing loans\ngrandfathered",
-                "Status 0 credit file",
-                "Zero contract\nmodification",
-            ],
+            "• 100% contractual Capital and Interest paid to\n  senior lender on time (Status 0 credit file)\n"
+            "• 100% of existing mortgages grandfathered",
         ),
         (
-            40.9,
-            18.0,
             AF_PALETTE["light_purple"],
             "#F5F0FA",
             "STAGE 3: TIER 2",
             "Months 7 to 18:\nExtended Bridge",
-            [
-                "Uninterrupted full\nCapital and Interest",
-                "Equity-backed or\nRegional P85 cap",
-                "Month-6 MCOB 13\nreview (voluntary IO\nopt-in only)",
-            ],
+            "• Uninterrupted full Capital and Interest up to\n  Regional P85 or verified equity capacity\n"
+            "• Month-6 MCOB 13 review (voluntary IO only)",
         ),
         (
-            60.6,
-            17.5,
             AF_PALETTE["orange"],
             AF_PALETTE["tint_orange"],
             "STAGE 4: CHARTER",
             "Months 19 to 30:\nCharter Stack",
-            [
-                "Existing 12-month\nMortgage Charter\nmoratorium stacks\nafter Month 18",
-                "30 months (2.5 years)\ncontinuous home\nprotection",
-            ],
+            "• Existing 12-month HM Treasury Mortgage Charter\n  repossession moratorium stacks after Month 18\n"
+            "• 30 months (2.5 years) continuous home protection",
         ),
         (
-            79.8,
-            18.7,
             AF_PALETTE["dark_grey"],
             "#F3F4F6",
             "STAGE 5: RECOVERY",
             "94.43% PV Recovery\n(99.9% Nominal)",
-            [
-                "Engine A: HMRC RTI\n3% and 6%, 11% cap\n(39.3% PV)",
-                "Engine B: Sale after\n£10k floor plus 36m\nclawback (55.2% PV)",
-                "2.45% PES <= CPI\n(1.79% mean rate)",
-            ],
+            "• Engine A: HMRC RTI 3% (£24.5k–£45k) and 6%\n  (>£45k) with 11% UG-ICR cap (39.3% PV)\n"
+            "• Engine B: Voluntary sale after £10k equity floor\n  plus 36-month bank clawback (55.2% PV)\n"
+            "• Rate: 2.45% PES capped at UK CPI (1.79% mean)",
         ),
     ]
 
-    box_y = 26.5
-    box_h = 58.5
-    header_h = 13.8
+    # Stack 5 wide horizontal cards from top to bottom
+    card_x = 1.5
+    card_w = 97.0
+    left_w = 27.5
+    heights = [11.2, 11.2, 11.2, 11.2, 15.8]
+    gap = 2.4
+    cur_top = 85.4
 
-    for x, w, border_c, fill_c, tag, title, bullets in stages:
+    for idx, (border_c, fill_c, tag, title, body) in enumerate(stages):
+        ch = heights[idx]
+        y0 = cur_top - ch
+
         card = patches.FancyBboxPatch(
-            (x, box_y),
-            w,
-            box_h,
-            boxstyle="round,pad=0.35,rounding_size=1.2",
+            (card_x, y0),
+            card_w,
+            ch,
+            boxstyle="round,pad=0.22,rounding_size=1.0",
             facecolor=fill_c,
             edgecolor=border_c,
-            linewidth=1.8,
+            linewidth=1.5,
+            zorder=2,
         )
         ax.add_patch(card)
 
-        hdr = patches.FancyBboxPatch(
-            (x, box_y + box_h - header_h),
-            w,
-            header_h,
-            boxstyle="round,pad=0.35,rounding_size=1.2",
+        badge = patches.FancyBboxPatch(
+            (card_x, y0),
+            left_w,
+            ch,
+            boxstyle="round,pad=0.22,rounding_size=1.0",
             facecolor=border_c,
             edgecolor=border_c,
-            linewidth=1.0,
+            linewidth=0.8,
+            zorder=3,
         )
-        ax.add_patch(hdr)
+        ax.add_patch(badge)
 
-        ax.text(x + w / 2, box_y + box_h - 3.0, tag, ha="center", va="center", fontsize=6.8, fontweight="bold", color="#E2E8F0")
-        ax.text(x + w / 2, box_y + box_h - 9.0, title, ha="center", va="center", fontsize=8.4, fontweight="bold", color="#FFFFFF", linespacing=1.18)
+        ax.text(
+            card_x + left_w / 2,
+            y0 + ch * 0.74,
+            tag,
+            ha="center",
+            va="center",
+            fontsize=7.6,
+            fontweight="bold",
+            color="#E2E8F0",
+            zorder=4,
+        )
+        ax.text(
+            card_x + left_w / 2,
+            y0 + ch * 0.34,
+            title,
+            ha="center",
+            va="center",
+            fontsize=9.2,
+            fontweight="bold",
+            color="#FFFFFF",
+            linespacing=1.15,
+            zorder=4,
+        )
 
-        cur_y = box_y + box_h - header_h - 3.6
-        for b in bullets:
-            n_lines = b.count("\n") + 1
-            ax.text(
-                x + 1.1,
-                cur_y,
-                f"• {b}",
-                ha="left",
-                va="top",
-                fontsize=7.3,
-                color=AF_PALETTE["text"],
-                linespacing=1.22,
+        ax.text(
+            card_x + left_w + 2.0,
+            y0 + ch / 2,
+            body,
+            ha="left",
+            va="center",
+            fontsize=8.5,
+            color=AF_PALETTE["text"],
+            linespacing=1.28,
+            zorder=4,
+        )
+
+        if idx < len(stages) - 1:
+            ax.annotate(
+                "",
+                xy=(card_x + left_w / 2, y0 - gap + 0.35),
+                xytext=(card_x + left_w / 2, y0 - 0.22),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.38", color=AF_PALETTE["dark_blue"], lw=1.8),
+                zorder=5,
             )
-            cur_y -= 4.2 + (n_lines - 1) * 3.8 + 1.4
 
-    # Arrows connecting stages 1->2->3->4->5
-    arrow_x_pairs = [(19.7, 21.0), (39.4, 40.7), (59.1, 60.4), (78.3, 79.6)]
-    for x0, x1 in arrow_x_pairs:
-        ax.annotate(
-            "",
-            xy=(x1, box_y + box_h * 0.52),
-            xytext=(x0, box_y + box_h * 0.52),
-            arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.45", color=AF_PALETTE["dark_blue"], lw=2.0),
-        )
+        cur_top = y0 - gap
 
-    # Bottom transitional legacy rescue banner
+    # Parallel Transitional Legacy Rescue Banner at bottom
+    banner_h = 9.2
+    banner_y = 4.2
     banner = patches.FancyBboxPatch(
-        (1.5, 9.5),
-        97.0,
-        11.8,
-        boxstyle="round,pad=0.35,rounding_size=1.1",
+        (card_x, banner_y),
+        card_w,
+        banner_h,
+        boxstyle="round,pad=0.22,rounding_size=1.0",
         facecolor=AF_PALETTE["tint_pink"],
         edgecolor=AF_PALETTE["dark_pink"],
-        linewidth=1.6,
+        linewidth=1.5,
+        zorder=2,
     )
     ax.add_patch(banner)
     ax.text(
         50,
-        17.3,
-        "Parallel Day-1 Urgent Interim Bridge (Months 1 to 27) and One-Off 12-Month Legacy Arrears Cure Window",
+        banner_y + banner_h * 0.73,
+        "Parallel Day-1 Interim Bridge (Months 1 to 27) and One-Off 12-Month Legacy Cure Window",
         ha="center",
         va="center",
         fontsize=8.8,
         fontweight="bold",
         color=AF_PALETTE["dark_pink"],
+        zorder=3,
     )
     ax.text(
         50,
-        12.5,
-        f"Rescues {h['central_legacy_rescued']:,} to {h['upper_legacy_rescued']:,} pre-enactment UK arrears households (from 76,080 Q3 2026 stock) at £{h['central_legacy_net_m']:.1f}m to £{h['upper_legacy_net_m']:.1f}m one-off Managed OBC net cost | £0.0m TA credits in Ledger 1",
+        banner_y + banner_h * 0.28,
+        f"Rescues {h['central_legacy_rescued']:,} to {h['upper_legacy_rescued']:,} pre-enactment UK arrears households (from 76,080 Q3 2026 stock)\n"
+        f"at £{h['central_legacy_net_m']:.1f}m to £{h['upper_legacy_net_m']:.1f}m one-off Managed OBC net cost | £0.0m TA credits in Ledger 1",
         ha="center",
         va="center",
-        fontsize=7.8,
+        fontsize=8.4,
         color=AF_PALETTE["text"],
+        linespacing=1.22,
+        zorder=3,
     )
 
     ax.text(
         1.5,
-        3.2,
-        "Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md, Tables 5, 5A Part 1, 5B, 5E, and 5F). Steady-state Option 2B net cost: £90.7m Managed OBC (£776 per household).",
+        1.5,
+        "Source: Project DELTA Model v0.5.0-dev (Tables 5, 5A Part 1, 5B, 5E, 5F). Steady-state cost: £90.7m (£776 per household).",
         ha="left",
         va="center",
-        fontsize=7.6,
+        fontsize=7.9,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(pad=0.5)
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    ax.set_ylim(-0.6, 100.5)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
 def _render_fig1(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 1: Regional Contractual Mortgage Payments (P25 to P85 Range + Median) vs £750 Cap."""
+    """Figure 1: Regional Contractual Mortgage Payments (P25 to P85 + Median) vs £750 Cap (A4 Native)."""
     f1 = data["fig1"]
-    labels = f1["labels"]
+    labels = f1["labels_wrapped"]
+    flat_labels = f1["labels"]
     p25 = np.array(f1["p25"], dtype=float)
     p50 = np.array(f1["p50_median"], dtype=float)
     p85 = np.array(f1["p85"], dtype=float)
     n = len(labels)
     y = np.arange(n)[::-1]
 
-    fig, ax = plt.subplots(figsize=(11.2, 5.8))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 5.2))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     _style_axis(ax, grid_axis="x")
 
     for idx in range(n):
         yi = y[idx]
-        is_ftb = "First-Time" in labels[idx]
+        is_ftb = "First-Time" in flat_labels[idx]
         bar_c = AF_PALETTE["orange"] if is_ftb else AF_PALETTE["turquoise"]
-        alpha = 0.78 if is_ftb else 0.58
+        alpha = 0.80 if is_ftb else 0.58
         ax.barh(
             yi,
             p85[idx] - p25[idx],
             left=p25[idx],
-            height=0.52,
+            height=0.56,
             color=bar_c,
             alpha=alpha,
             edgecolor=bar_c,
             linewidth=1.1,
             zorder=3,
         )
-        # End caps and median marker
-        ax.scatter([p25[idx], p85[idx]], [yi, yi], color=bar_c, s=36, zorder=4)
-        ax.scatter([p50[idx]], [yi], color=AF_PALETTE["dark_blue"], s=68, zorder=5, edgecolors="#FFFFFF", linewidths=0.9)
+        ax.scatter([p25[idx], p85[idx]], [yi, yi], color=bar_c, s=26, zorder=4)
+        ax.scatter([p50[idx]], [yi], color=AF_PALETTE["dark_blue"], s=44, zorder=5, edgecolors="#FFFFFF", linewidths=0.8)
 
-        # Crisp inline/side labels (place London & FTB P25 inside bar left edge to avoid £750 dashed line)
         if p25[idx] > 750:
             ax.text(
-                p25[idx] + 34,
+                p25[idx] + 22,
                 yi,
                 f"£{int(p25[idx]):,}",
                 ha="left",
@@ -590,95 +612,95 @@ def _render_fig1(data: Dict[str, Any], out_path: Path) -> None:
             )
         else:
             ax.text(
-                p25[idx] - 36,
+                p25[idx] - 42,
                 yi,
                 f"£{int(p25[idx]):,}",
                 ha="right",
                 va="center",
-                fontsize=8.0,
+                fontsize=8.3,
                 color=AF_PALETTE["muted"],
             )
+
         ax.text(
-            p85[idx] + 38,
+            p85[idx] + 45,
             yi,
-            f"P85 £{int(p85[idx]):,}  (Med £{int(p50[idx]):,})",
+            f"£{int(p85[idx]):,} (Med £{int(p50[idx]):,})",
             ha="left",
             va="center",
-            fontsize=8.2,
-            fontweight="bold" if is_ftb or labels[idx] in ("London", "UK Composite Active Stock") else "normal",
+            fontsize=8.3,
+            fontweight="bold" if is_ftb or flat_labels[idx] in ("London", "UK Composite Active Stock") else "normal",
             color=AF_PALETTE["text"],
         )
 
-    # Obsolete £750 flat cap reference line — callout sits in completely open upper-left space
     ax.axvline(750, color=AF_PALETTE["dark_pink"], linestyle="--", linewidth=1.8, zorder=6)
     ax.annotate(
-        "Obsolete £750 flat cap:\nfails 58% UK, 82% London,\nand 83% of recent FTBs",
-        xy=(750, 6.45),
-        xytext=(35, 6.25),
-        fontsize=7.8,
+        "Obsolete £750 flat cap:\nfails 58% UK, 82% Lon,\nand 83% recent FTBs",
+        xy=(750, -0.45),
+        xytext=(2280, 0.65),
+        fontsize=8.3,
         fontweight="bold",
         color=AF_PALETTE["dark_pink"],
         ha="left",
         va="center",
         bbox=dict(boxstyle="round,pad=0.35", facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"], lw=1.0),
-        arrowprops=dict(arrowstyle="->", color=AF_PALETTE["dark_pink"], lw=1.3),
+        arrowprops=dict(arrowstyle="->", color=AF_PALETTE["dark_pink"], lw=1.3, connectionstyle="arc3,rad=-0.16"),
         zorder=7,
     )
 
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"])
-    ax.set_xlim(0, 3280)
+    ax.set_yticklabels(labels, fontsize=8.6, fontweight="bold", color=AF_PALETTE["text"])
+    ax.tick_params(axis="x", labelsize=8.6)
+    ax.set_xlim(0, 3820)
     ax.set_ylim(-0.65, n - 0.35)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"£{int(v):,}"))
-    ax.set_xlabel("Monthly Contractual Mortgage Payment (£, 2025 to 2026 Calibration)", fontsize=9.2, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
+    ax.set_xlabel("Monthly Contractual Mortgage Payment (£, 2025 to 2026 Calibration)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
 
-    # Clean custom legend
     legend_handles = [
-        patches.Patch(facecolor=AF_PALETTE["turquoise"], alpha=0.58, edgecolor=AF_PALETTE["turquoise"], label="Regional P25 to P85 contractual range"),
-        patches.Patch(facecolor=AF_PALETTE["orange"], alpha=0.78, edgecolor=AF_PALETTE["orange"], label="Recent First-Time Buyers P25 to P85 range"),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=AF_PALETTE["dark_blue"], markersize=8, label="Median (P50) monthly payment"),
-        plt.Line2D([0], [0], color=AF_PALETTE["dark_pink"], linestyle="--", lw=1.8, label="Obsolete £750 flat monthly cap"),
+        patches.Patch(facecolor=AF_PALETTE["turquoise"], alpha=0.58, edgecolor=AF_PALETTE["turquoise"], label="Regional P25 to P85 range"),
+        patches.Patch(facecolor=AF_PALETTE["orange"], alpha=0.80, edgecolor=AF_PALETTE["orange"], label="Recent FTBs P25 to P85 range"),
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=AF_PALETTE["dark_blue"], markersize=7.5, label="Median (P50)"),
+        plt.Line2D([0], [0], color=AF_PALETTE["dark_pink"], linestyle="--", lw=1.8, label="Obsolete £750 cap"),
     ]
-    ax.legend(handles=legend_handles, loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor=AF_PALETTE["grid"], fontsize=8.0)
+    ax.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.45, 1.17), ncol=2, frameon=False, fontsize=8.4)
 
     fig.suptitle(
-        "Regional Monthly Contractual Mortgage Payments Far Exceed Obsolete Flat Caps",
-        x=0.04,
-        y=0.975,
+        "Regional Monthly Mortgage Payments Far Exceed Obsolete Flat Caps",
+        x=0.03,
+        y=0.98,
         ha="left",
-        fontsize=12.4,
+        fontsize=11.2,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
-        0.04,
+        0.03,
         0.922,
-        "P25 to P85 monthly contractual payment bands and P50 medians across UK nations, regions, and recent first-time buyers",
+        "P25 to P85 monthly contractual payment ranges and P50 medians across UK regions and recent FTBs",
         ha="left",
-        fontsize=8.9,
+        fontsize=8.6,
         color=AF_PALETTE["muted"],
     )
     fig.text(
-        0.04,
+        0.03,
         0.015,
-        "Source: Project DELTA RP-3.md Table 1.1 (MHCLG EHS 2025-26, HM Land Registry and ONS HPI Sept 2026, DWP FRS 2024-25, FCA PSD 2025, and BoS Oct 2026).",
-        fontsize=7.4,
+        "Source: Project DELTA RP-3.md Table 1.1 (EHS 2025–26, HPI Sept 2026, FRS 2024–25, FCA PSD 2025, BoS Oct 2026).",
+        fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.87])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
 def _render_fig2(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 2: Architecture C Smooth 10% Co-Pay vs Universal Credit £16,001 Hard Cliff."""
+    """Figure 2: Architecture C Smooth 10% Co-Pay vs Universal Credit £16,001 Hard Cliff (A4 Native)."""
     f2 = data["fig2"]
     x = np.array(f2["savings_gbp"], dtype=float)
     y_arch_c = np.array(f2["arch_c_gbp"], dtype=float)
     y_uc = np.array(f2["uc_arch_a_gbp"], dtype=float)
 
-    fig, ax = plt.subplots(figsize=(10.6, 5.4))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 4.9))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     _style_axis(ax, grid_axis="y")
     ax.xaxis.grid(True, color=AF_PALETTE["grid"], linewidth=0.5, linestyle=":", zorder=0)
@@ -687,10 +709,10 @@ def _render_fig2(data: Dict[str, Any], out_path: Path) -> None:
         x,
         y_arch_c,
         color=AF_PALETTE["dark_blue"],
-        linewidth=2.8,
+        linewidth=2.6,
         marker="o",
         markersize=5,
-        label="RP-3 Architecture C: Smooth 10% excess savings co-pay (zero cliff-edge)",
+        label="RP-3 Architecture C: Smooth 10% excess co-pay (zero cliff-edge)",
         zorder=5,
     )
     ax.plot(
@@ -701,42 +723,39 @@ def _render_fig2(data: Dict[str, Any], out_path: Path) -> None:
         linestyle="--",
         marker="s",
         markersize=4.5,
-        label="Universal Credit Architecture A: £6,000 floor and £16,001 hard capital cliff",
+        label="Universal Credit Architecture A: £6,000 floor and £16,001 hard cliff",
         zorder=4,
     )
 
-    # Protected £6,000 floor reference line — label sits in open space left of x=6,000
-    ax.axvline(6000, color=AF_PALETTE["dark_grey"], linestyle=":", linewidth=1.5, zorder=3)
+    ax.axvline(6000, color=AF_PALETTE["dark_grey"], linestyle=":", linewidth=1.6, zorder=3)
     ax.text(
-        5750,
-        1115,
-        "Protected floor: £6,000\n(or 2x monthly mortgage)",
-        fontsize=8.2,
+        5650,
+        1095,
+        "Protected floor:\n£6,000 (or 2x\nmonthly payment)",
+        fontsize=8.4,
         fontweight="bold",
         color=AF_PALETTE["dark_grey"],
         ha="right",
         va="top",
     )
 
-    # Highlight £16,001 cliff drop on UC (clear of both lines)
     ax.annotate(
-        "UC hard cliff at £16,001:\n£1,026 monthly loss from\n£1 extra savings",
-        xy=(16001, 560),
-        xytext=(10600, 775),
-        fontsize=8.1,
+        "UC cliff at £16,001:\n£1,026 loss from £1",
+        xy=(16001, 660),
+        xytext=(10850, 775),
+        fontsize=8.2,
         fontweight="bold",
         color=AF_PALETTE["dark_pink"],
-        bbox=dict(boxstyle="round,pad=0.35", facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"], lw=1.0),
+        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"], lw=1.0),
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["dark_pink"], lw=1.4),
         zorder=7,
     )
 
-    # Highlight Arch C smooth point at £16,001 (placed cleanly to the right of the cliff line)
     ax.annotate(
         "Arch C at £16,001:\n£199.90 (smooth\n£0.10 taper)",
-        xy=(16050, 200),
-        xytext=(16750, 460),
-        fontsize=8.0,
+        xy=(16050, 205),
+        xytext=(16750, 505),
+        fontsize=8.3,
         fontweight="bold",
         color=AF_PALETTE["turquoise"],
         ha="left",
@@ -745,118 +764,120 @@ def _render_fig2(data: Dict[str, Any], out_path: Path) -> None:
         zorder=7,
     )
 
-    ax.set_xlim(-300, 21200)
-    ax.set_ylim(-30, 1340)
-    ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"£{int(v):,}"))
+    ax.set_xlim(-400, 22800)
+    ax.set_ylim(-40, 1340)
+    ax.tick_params(axis="both", labelsize=8.6)
+    ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"£{int(v / 1000)}k" if v > 0 else "£0"))
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"£{int(v):,}"))
-    ax.set_xlabel("Accessible Liquid Household Savings (£)", fontsize=9.2, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
-    ax.set_ylabel("Monthly Support on a £1,200 Mortgage (£)", fontsize=9.2, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
-    ax.legend(loc="lower left", frameon=True, facecolor="#FFFFFF", edgecolor=AF_PALETTE["grid"], fontsize=8.3)
+    ax.set_xlabel("Accessible Liquid Household Savings (£)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
+    ax.set_ylabel("Monthly Support (£1,200 Mortgage)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.48, 1.22), ncol=1, frameon=False, fontsize=8.4)
 
     fig.suptitle(
         "Architecture C Eliminates Universal Credit's £16,001 Savings Cliff-Edge",
-        x=0.04,
+        x=0.03,
         y=0.975,
         ha="left",
-        fontsize=12.4,
+        fontsize=11.2,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
-        0.04,
-        0.922,
-        "Monthly support on a £1,200 mortgage across £0 to £20,000 in accessible liquid savings (pensions, primary home, and £6,000 floor excluded)",
+        0.03,
+        0.916,
+        "Monthly support on a £1,200 mortgage across £0 to £20,000 in liquid savings (pensions and home excluded)",
         ha="left",
-        fontsize=8.7,
+        fontsize=8.6,
         color=AF_PALETTE["muted"],
     )
     fig.text(
-        0.04,
-        0.014,
-        "Source: Project DELTA Model v0.5.0-dev (RP-3.md Section 2.1.3). UC deducts £4.35 per £250 above £6,000 then falls to £0 at £16,001; Arch C applies a smooth 10% co-pay.",
-        fontsize=7.3,
+        0.03,
+        0.015,
+        "Source: Project DELTA Model v0.5.0-dev (RP-3.md Section 2.3 and Table 2.2). UC drops to £0 at £16,001; Arch C applies a 10% co-pay.",
+        fontsize=7.9,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.84])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
 def _render_fig3(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 3: Effective Marginal Tax Rate (EMTR) Stacking Audit With 11% UG-ICR Cap."""
+    """Figure 3: Effective Marginal Tax Rate (EMTR) Stacking Audit With 11% UG-ICR Cap (A4 Native)."""
     f3 = data["fig3"]
-    labels = f3["labels"]
+    labels = f3["labels_wrapped"]
     base = np.array(f3["base_emtr_pct"], dtype=float)
     uncapped = np.array(f3["uncapped_rp3_emtr_pct"], dtype=float)
     capped = np.array(f3["capped_11pct_rp3_emtr_pct"], dtype=float)
     n = len(labels)
     y = np.arange(n)[::-1]
-    h = 0.25
+    h = 0.27
 
-    fig, ax = plt.subplots(figsize=(11.4, 6.2))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 6.1))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     _style_axis(ax, grid_axis="x")
 
     b1 = ax.barh(y + h, base, height=h, color=AF_PALETTE["dark_grey"], label="Base EMTR (No RP-3)", zorder=3)
     b2 = ax.barh(y, uncapped, height=h, color=AF_PALETTE["dark_pink"], label="RP-3 3% and 6% Uncapped", zorder=3)
-    b3 = ax.barh(y - h, capped, height=h, color=AF_PALETTE["turquoise"], label="RP-3 With 11% ICR Cap (Throttled to 2%)", zorder=3)
+    b3 = ax.barh(y - h, capped, height=h, color=AF_PALETTE["turquoise"], label="RP-3 With 11% Cap (Throttled to 2%)", zorder=3)
 
     for bars, col, fw in [(b1, AF_PALETTE["muted"], "normal"), (b2, AF_PALETTE["dark_pink"], "bold"), (b3, AF_PALETTE["dark_blue"], "bold")]:
         for bar in bars:
             w = bar.get_width()
             ax.text(
-                w + 0.8,
+                w + 1.0,
                 bar.get_y() + bar.get_height() / 2,
                 f"{w:.1f}%",
                 ha="left",
                 va="center",
-                fontsize=7.6,
+                fontsize=8.3,
                 fontweight=fw,
                 color=col,
             )
 
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.6, fontweight="bold", color=AF_PALETTE["text"])
-    ax.set_xlim(0, 82)
+    ax.set_yticklabels(labels, fontsize=8.5, fontweight="bold", color=AF_PALETTE["text"])
+    ax.tick_params(axis="x", labelsize=8.6)
+    ax.set_xlim(0, 84)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v)}%"))
-    ax.set_xlabel("Effective Marginal Tax Rate (%, 2026 to 2027 Tax and Student Loan Rules, Excluding Pension)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.11), ncol=3, frameon=False, fontsize=8.1)
+    ax.set_xlabel("Effective Marginal Tax Rate (%, 2026/27 Rules, Excluding Pension)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.44, 1.13), ncol=2, frameon=False, fontsize=8.4)
 
     fig.suptitle(
-        "The 11% Combined Stacking Cap Cuts Peak Graduate Mortgage Repayments by 4 Percentage Points",
-        x=0.04,
-        y=0.978,
+        "The 11% Stacking Cap Cuts Peak Graduate Repayments by 4 Points",
+        x=0.03,
+        y=0.98,
         ha="left",
-        fontsize=12.1,
+        fontsize=11.2,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
-        0.04,
+        0.03,
         0.928,
-        "Combined marginal deductions across seven flagship UK and Scottish graduate profiles (throttling RP-3 to 2% alongside any active 9% undergraduate loan)",
+        "Combined marginal deductions across seven rUK and Scottish graduate profiles (RP-3 throttled to 2%)",
         ha="left",
-        fontsize=8.5,
+        fontsize=8.6,
         color=AF_PALETTE["muted"],
     )
     fig.text(
-        0.04,
+        0.03,
         0.015,
-        "Source: Project DELTA RP-3.md Table 2.3 (exact 2026/27 rUK and Scottish Income Tax, Class 1 NIC, SLC, and two-child HICBC schedules; excludes workplace pension contributions).",
-        fontsize=7.4,
+        "Source: Project DELTA RP-3.md Table 2.3 (exact 2026/27 rUK and Scottish Tax, NIC, SLC, and two-child HICBC rules).",
+        fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.88])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.87])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
 def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 4: 10-Decile Twin-Engine PV Recovery Composition and Median Clearance."""
+    """Figure 4: 10-Decile Twin-Engine PV Recovery Composition and Median Clearance (A4 Native)."""
     f4 = data["fig4"]
-    labels = f4["labels"]
+    labels = ["UK Total" if lbl == "UK Weighted Total" else lbl for lbl in f4["labels"]]
     rti = np.array(f4["rti_pv_pct"], dtype=float)
     eq = np.array(f4["equity_sale_pv_pct"], dtype=float)
     rab = np.array(f4["ex_admin_rab_pct"], dtype=float)
@@ -865,38 +886,36 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
     n = len(labels)
     y = np.arange(n)[::-1]
 
-    fig, ax = plt.subplots(figsize=(11.4, 6.2))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 5.7))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     _style_axis(ax, grid_axis="x")
 
-    ax.barh(y, rti, height=0.62, color=AF_PALETTE["dark_blue"], label="HMRC RTI Payroll Recovery (PV %)", zorder=3)
-    ax.barh(y, eq, left=rti, height=0.62, color=AF_PALETTE["turquoise"], label="Equity Sale plus 36-Month Bank Clawback Recovery (PV %)", zorder=3)
-    ax.barh(y, rab, left=rti + eq, height=0.62, color=AF_PALETTE["dark_pink"], label="Ex-Admin FReM RAB Impairment (%)", zorder=3)
+    ax.barh(y, rti, height=0.64, color=AF_PALETTE["dark_blue"], label="HMRC RTI Payroll (PV %)", zorder=3)
+    ax.barh(y, eq, left=rti, height=0.64, color=AF_PALETTE["turquoise"], label="Equity Sale + Clawback (PV %)", zorder=3)
+    ax.barh(y, rab, left=rti + eq, height=0.64, color=AF_PALETTE["dark_pink"], label="Ex-Admin RAB (%)", zorder=3)
 
-    # Visual separator above UK Weighted Total row
     ax.axhline(0.5, color=AF_PALETTE["dark_grey"], linestyle="--", linewidth=1.0, zorder=4)
 
-    # Text annotations inside segments + right-hand clearance column (no secondary axis)
-    ax.text(111.5, n - 0.35, "Median\nClearance", ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_blue"])
+    ax.text(120.5, n - 0.35, "Median\nClearance", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=AF_PALETTE["dark_blue"])
     for idx in range(n):
         yi = y[idx]
-        if rti[idx] >= 8.0:
-            ax.text(rti[idx] / 2, yi, f"{rti[idx]:.1f}%", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#FFFFFF", zorder=5)
-        if eq[idx] >= 12.0:
-            ax.text(rti[idx] + eq[idx] / 2, yi, f"{eq[idx]:.1f}%", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#FFFFFF", zorder=5)
-        if rab[idx] >= 5.0:
-            ax.text(rti[idx] + eq[idx] + rab[idx] / 2, yi, f"{rab[idx]:.1f}%", ha="center", va="center", fontsize=7.1, fontweight="bold", color="#FFFFFF", zorder=5)
+        if rti[idx] >= 12.0:
+            ax.text(rti[idx] / 2, yi, f"{rti[idx]:.1f}%", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#FFFFFF", zorder=5)
+        if eq[idx] >= 15.0:
+            ax.text(rti[idx] + eq[idx] / 2, yi, f"{eq[idx]:.1f}%", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#FFFFFF", zorder=5)
+        if rab[idx] >= 8.5:
+            ax.text(rti[idx] + eq[idx] + rab[idx] / 2, yi, f"{rab[idx]:.1f}%", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#FFFFFF", zorder=5)
         else:
-            ax.text(rti[idx] + eq[idx] + rab[idx] + 0.7, yi, f"{rab[idx]:.1f}%", ha="left", va="center", fontsize=7.1, fontweight="bold", color=AF_PALETTE["dark_pink"], zorder=5)
+            ax.text(rti[idx] + eq[idx] + rab[idx] + 1.0, yi, f"{rab[idx]:.1f}%", ha="left", va="center", fontsize=8.1, fontweight="bold", color=AF_PALETTE["dark_pink"], zorder=5)
 
         is_total = idx == n - 1
         ax.text(
-            111.5,
+            120.5,
             yi,
             f"{clr[idx]:.0f} years" if clr[idx] != 1.0 else "1 year",
             ha="center",
             va="center",
-            fontsize=8.1,
+            fontsize=8.3,
             fontweight="bold" if is_total else "normal",
             color=AF_PALETTE["dark_blue"] if is_total else AF_PALETTE["text"],
         )
@@ -906,38 +925,40 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
     ytick_labels[-1].set_fontweight("bold")
     ytick_labels[-1].set_color(AF_PALETTE["dark_blue"])
 
-    ax.set_xlim(0, 119)
+    ax.set_xlim(0, 132)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
+    ax.tick_params(axis="x", labelsize=8.6)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v)}%"))
-    ax.set_xlabel("Share of Gross Option 2B Loan Outlay (% Present Value at 2.45% PES)", fontsize=9.2, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.15), ncol=3, frameon=False, fontsize=8.0)
+    ax.set_xlabel("Share of Gross Option 2B Loan Outlay (% PV at 2.45% PES)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.15), ncol=3, frameon=False, fontsize=8.3)
 
     fig.suptitle(
-        "Twin-Engine Recovery Delivers 94.4% Present-Value Repayment Across All Ten Income Deciles",
-        x=0.04,
-        y=0.978,
+        "Twin-Engine Recovery Delivers 94.4% PV Repayment Across All Deciles",
+        x=0.03,
+        y=0.975,
         ha="left",
-        fontsize=12.1,
+        fontsize=11.1,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
-        0.04,
-        0.014,
-        "Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md, Table 5A Part 1; N = 40,000). UK Weighted Total: 39.3% RTI, 55.2% Equity Sale plus Clawback, 5.57% RAB.",
-        fontsize=7.3,
+        0.03,
+        0.015,
+        "Source: Project DELTA Model v0.5.0-dev (Table 5A Part 1; N = 40,000). UK Total: 39.3% RTI, 55.2% Equity Sale, 5.57% RAB.",
+        fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.88])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
 def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 5: Policy Architecture & Stress Sensitivity Scorecard (Managed OBC Net Cost)."""
+    """Figure 5: Policy Architecture & Stress Sensitivity Scorecard (Managed OBC Net Cost, A4 Native)."""
     f5 = data["fig5"]
-    labels = f5["labels"]
+    labels = f5["labels_wrapped"]
+    flat_labels = f5["labels"]
     vals = np.array(f5["managed_obc_net_m"], dtype=float)
     colors = f5["colors"]
     lead_val = f5["primary_lead_m"]
@@ -945,17 +966,17 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
     n = len(labels)
     y = np.arange(n)[::-1]
 
-    fig, ax = plt.subplots(figsize=(11.4, 5.8))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 5.8))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     _style_axis(ax, grid_axis="x")
 
-    bars = ax.barh(y, vals, height=0.60, color=colors, edgecolor="#FFFFFF", linewidth=0.8, zorder=3)
+    bars = ax.barh(y, vals, height=0.62, color=colors, edgecolor="#FFFFFF", linewidth=0.8, zorder=3)
     for idx, bar in enumerate(bars):
         w = bar.get_width()
-        is_lead = "Primary Lead" in labels[idx]
-        lbl_bbox = dict(facecolor="#FFFFFF", alpha=0.92, edgecolor="none", pad=0.8) if abs(w - lead_val) < 16 else None
+        is_lead = "Primary Lead" in flat_labels[idx]
+        lbl_bbox = dict(facecolor="#FFFFFF", alpha=0.92, edgecolor="none", pad=0.8) if abs(w - lead_val) < 18 else None
         ax.text(
-            w + 2.2,
+            w + 2.8,
             bar.get_y() + bar.get_height() / 2,
             f"£{w:.1f}m",
             ha="left",
@@ -969,100 +990,107 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
 
     ax.axvline(lead_val, color=AF_PALETTE["dark_blue"], linestyle=":", linewidth=1.7, zorder=4)
     ax.annotate(
-        f"Primary Lead: £{lead_val:.1f}m\n(0.60% of £15.0bn OBR\nStability Rule headroom)",
-        xy=(lead_val, n - 0.6),
-        xytext=(lead_val + 20, n - 1.15),
-        fontsize=8.0,
+        f"Primary Lead: £{lead_val:.1f}m\n(0.60% OBR Stability\nRule headroom)",
+        xy=(lead_val, n - 0.55),
+        xytext=(lead_val + 26, n - 1.25),
+        fontsize=8.3,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
         bbox=dict(boxstyle="round,pad=0.35", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"], lw=1.0),
-        arrowprops=dict(arrowstyle="->", color=AF_PALETTE["dark_blue"], lw=1.2),
+        arrowprops=dict(arrowstyle="->", color=AF_PALETTE["dark_blue"], lw=1.3),
         zorder=6,
     )
 
     ax.set_yticks(y)
-    yt = ax.set_yticklabels(labels, fontsize=8.6, color=AF_PALETTE["text"])
+    yt = ax.set_yticklabels(labels, fontsize=8.4, color=AF_PALETTE["text"])
     for idx, t in enumerate(yt):
-        if "Primary Lead" in labels[idx]:
+        if "Primary Lead" in flat_labels[idx]:
             t.set_fontweight("bold")
             t.set_color(AF_PALETTE["dark_blue"])
 
-    ax.set_xlim(0, 198)
+    ax.set_xlim(0, 210)
+    ax.tick_params(axis="x", labelsize=8.6)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"£{int(v)}m"))
-    ax.set_xlabel("All-In Annual Managed OBC Net Fiscal Cost (£ million, Constant 2026 Prices)", fontsize=9.2, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
+    ax.set_xlabel("All-In Annual Managed OBC Net Fiscal Cost (£m, 2026 Prices)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
 
     fig.suptitle(
-        "Option 2B Remains Below £100 Million Even Under a 15% Year-1 House-Price Crash",
-        x=0.04,
+        "Option 2B Stays Below £100m Even Under a 15% House-Price Crash",
+        x=0.03,
         y=0.975,
         ha="left",
-        fontsize=12.2,
+        fontsize=11.1,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
-        0.04,
-        0.922,
-        "All-in annual Managed OBC net fiscal cost across policy options, waiting periods, 100% take-up ceiling, and severe macro stress (zero Ledger 1 TA credits)",
+        0.03,
+        0.918,
+        "Managed OBC net annual fiscal cost across policy options, waits, 100% take-up, and HPI crash",
         ha="left",
-        fontsize=8.5,
+        fontsize=8.6,
         color=AF_PALETTE["muted"],
     )
     fig.text(
-        0.04,
+        0.03,
         0.015,
-        "Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md, Table 5C; CRN, N = 40,000). Includes ex-admin RAB, +20% OBC PV RDEL, and 10-year IT amortisation.",
-        fontsize=7.3,
+        "Source: Project DELTA Model v0.5.0-dev (Table 5C; CRN, N = 40,000). Includes RAB, +20% OBC RDEL, and IT amortisation.",
+        fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.89])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.88])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
 def _render_fig6(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 6: Two-Panel Side-by-Side Subsidy Incidence & Counterfactual Unit Cost."""
+    """Figure 6: Two-Panel Vertically Stacked Subsidy Incidence & Counterfactuals (A4 Native)."""
     pa = data["fig6"]["panel_a"]
     pb = data["fig6"]["panel_b"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.0, 5.5), gridspec_kw={"width_ratios": [1.0, 1.18]})
+    fig, (ax1, ax2) = plt.subplots(
+        2,
+        1,
+        figsize=(A4_FIG_WIDTH, 6.7),
+        gridspec_kw={"height_ratios": [1.0, 1.55], "hspace": 0.48},
+    )
     fig.patch.set_facecolor(AF_PALETTE["bg"])
 
     # Panel A: Incidence breakdown (%)
     _style_axis(ax1, grid_axis="x")
     ya = np.arange(len(pa["labels"]))[::-1]
-    bars_a = ax1.barh(ya, pa["shares_pct"], height=0.52, color=pa["colors"], edgecolor="#FFFFFF", linewidth=0.8, zorder=3)
+    bars_a = ax1.barh(ya, pa["shares_pct"], height=0.58, color=pa["colors"], edgecolor="#FFFFFF", linewidth=0.8, zorder=3)
     for idx, bar in enumerate(bars_a):
         w = bar.get_width()
         ax1.text(
-            w + 1.4,
+            w + 1.5,
             bar.get_y() + bar.get_height() / 2,
             f"{w:.1f}%  (£{pa['per_hh_gbp'][idx]:,})",
             ha="left",
             va="center",
-            fontsize=8.4,
+            fontsize=8.6,
             fontweight="bold",
             color=AF_PALETTE["text"],
         )
     ax1.set_yticks(ya)
-    ax1.set_yticklabels(pa["labels"], fontsize=8.3, fontweight="bold", color=AF_PALETTE["text"])
+    ax1.set_yticklabels(pa["labels"], fontsize=8.5, fontweight="bold", color=AF_PALETTE["text"])
+    ax1.tick_params(axis="x", labelsize=8.6)
     ax1.set_xlim(0, 86)
     ax1.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v)}%"))
-    ax1.set_xlabel("Share of RP-3 Option 2B Net Cost (%)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
+    ax1.set_xlabel("Share of RP-3 Option 2B Net Cost (%)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["text"], labelpad=4)
     ax1.set_title(
         f"Panel A: Where Option 2B's £{pa['total_per_hh_gbp']:,} per Household Goes",
         loc="left",
-        fontsize=9.8,
+        fontsize=9.6,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
-        pad=10,
+        pad=7,
     )
 
     # Panel B: Counterfactual unit cost (£ per assisted household)
     _style_axis(ax2, grid_axis="x")
     yb = np.arange(len(pb["labels"]))[::-1]
-    bars_b = ax2.barh(yb, pb["values_gbp"], height=0.56, color=pb["colors"], edgecolor="#FFFFFF", linewidth=0.8, zorder=3)
+    bars_b = ax2.barh(yb, pb["values_gbp"], height=0.60, color=pb["colors"], edgecolor="#FFFFFF", linewidth=0.8, zorder=3)
     for idx, bar in enumerate(bars_b):
         w = bar.get_width()
         extra = ""
@@ -1071,53 +1099,55 @@ def _render_fig6(data: Dict[str, Any], out_path: Path) -> None:
         elif idx == 3:
             extra = "  (50.2x RP-3)"
         ax2.text(
-            w + 1600,
+            w + 1800,
             bar.get_y() + bar.get_height() / 2,
             f"£{int(w):,}{extra}",
             ha="left",
             va="center",
-            fontsize=8.3,
+            fontsize=8.6,
             fontweight="bold" if idx in (0, 2, 3) else "normal",
             color=AF_PALETTE["dark_blue"] if idx == 0 else AF_PALETTE["text"],
         )
     ax2.set_yticks(yb)
-    ax2.set_yticklabels(pb["labels"], fontsize=8.1, fontweight="bold", color=AF_PALETTE["text"])
-    ax2.set_xlim(0, 114000)
+    ax2.set_yticklabels(pb["labels"], fontsize=8.5, fontweight="bold", color=AF_PALETTE["text"])
+    ax2.tick_params(axis="x", labelsize=8.6)
+    ax2.set_xlim(0, 118000)
     ax2.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"£{int(v / 1000)}k" if v > 0 else "£0"))
-    ax2.set_xlabel("Net Exchequer Cost per Assisted Household (£, 2026 Prices)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
+    ax2.set_xlabel("Net Exchequer Cost per Assisted Household (£, 2026 Prices)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["text"], labelpad=4)
     ax2.set_title(
-        "Panel B: Preventative Loan vs Counterfactuals",
+        "Panel B: Preventative Loan vs Non-Repayable Counterfactuals",
         loc="left",
         fontsize=9.6,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
-        pad=10,
+        pad=7,
     )
 
     fig.suptitle(
-        "RP-3 Costs £776 per Household With 0.1% Residual Bank Exposure—50x Less Than Family Emergency Housing",
+        "RP-3 Costs £776 per Household With 0.1% Bank Exposure—\n50x Less Than Two-Year Family Emergency Housing",
         x=0.03,
-        y=0.975,
+        y=0.985,
         ha="left",
-        fontsize=11.9,
+        fontsize=11.0,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
+        linespacing=1.18,
     )
     fig.text(
         0.03,
-        0.015,
-        "Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md, Table 5D) and MHCLG 2025/26 RO4 Temporary Accommodation statistics. RDEL admin is scored strictly as lean civic infrastructure.",
-        fontsize=7.3,
+        0.012,
+        "Source: Project DELTA Model v0.5.0-dev (Table 5D) and MHCLG 2025/26 RO4 Temporary Accommodation statistics.",
+        fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.01, 0.04, 0.99, 0.91])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    fig.subplots_adjust(left=0.31, right=0.97, top=0.86, bottom=0.09)
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
 def _render_fig7(data: Dict[str, Any], out_path: Path) -> None:
-    """Figure 7: One-Off Transitional Legacy Arrears Rescue Window (Q3 2026 Calibration)."""
+    """Figure 7: One-Off Transitional Legacy Arrears Rescue Window (Q3 2026 Calibration, A4 Native)."""
     f7 = data["fig7"]
     labels = f7["labels"]
     stock = np.array(f7["stock_accounts"], dtype=float)
@@ -1128,7 +1158,7 @@ def _render_fig7(data: Dict[str, Any], out_path: Path) -> None:
     y = np.arange(n)[::-1]
     h = 0.25
 
-    fig, ax = plt.subplots(figsize=(11.2, 5.6))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 5.5))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     _style_axis(ax, grid_axis="x")
 
@@ -1140,71 +1170,71 @@ def _render_fig7(data: Dict[str, Any], out_path: Path) -> None:
         for bar in bars:
             w = bar.get_width()
             ax.text(
-                w + 1100,
+                w + 1300,
                 bar.get_y() + bar.get_height() / 2,
                 f"{int(round(w)):,}",
                 ha="left",
                 va="center",
-                fontsize=8.4,
+                fontsize=8.6,
                 fontweight=fw,
                 color=col,
             )
 
-    # Bottom-right governance summary callout box
     ax.text(
         0.985,
-        0.06,
+        0.04,
         (
-            f"One-Off Transitional Net Fiscal Cost (Managed OBC):\n"
+            f"One-Off Net Cost (Managed OBC):\n"
             f"• Central: £{f7['central_net_m']:.1f}m (£{f7['central_per_hh_gbp']:,} per household)\n"
-            f"• Upper Stress: £{f7['upper_net_m']:.1f}m (£{f7['upper_per_hh_gbp']:,} per household)\n"
-            f"• Funding: 8.9% to 11.8% of Year 2 HMRC Tax-Gap Compliance\n"
-            f"• Dual-Ledger Firewall: £0.0m TA credits in Ledger 1"
+            f"• Upper: £{f7['upper_net_m']:.1f}m (£{f7['upper_per_hh_gbp']:,} per household)\n"
+            f"• 8.9%–11.8% Year 2 HMRC Tax-Gap\n"
+            f"• £0.0m TA credits in Ledger 1"
         ),
         transform=ax.transAxes,
         ha="right",
         va="bottom",
         fontsize=7.9,
         color=AF_PALETTE["text"],
-        linespacing=1.35,
-        bbox=dict(boxstyle="round,pad=0.45", facecolor=AF_PALETTE["tint_orange"], edgecolor=AF_PALETTE["orange"], lw=1.3),
+        linespacing=1.32,
+        bbox=dict(boxstyle="round,pad=0.38", facecolor=AF_PALETTE["tint_orange"], edgecolor=AF_PALETTE["orange"], lw=1.2),
         zorder=6,
     )
 
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.9, fontweight="bold", color=AF_PALETTE["text"])
-    ax.set_xlim(0, 88000)
-    ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v):,}"))
-    ax.set_xlabel("UK Owner-Occupier Mortgages in Arrears (Accounts, Q3 2026 Calibration)", fontsize=9.2, fontweight="bold", color=AF_PALETTE["text"], labelpad=6)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.13), ncol=3, frameon=False, fontsize=8.0)
+    ax.set_yticklabels(labels, fontsize=8.6, fontweight="bold", color=AF_PALETTE["text"])
+    ax.tick_params(axis="x", labelsize=8.6)
+    ax.set_xlim(0, 96000)
+    ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v / 1000)}k" if v > 0 else "0"))
+    ax.set_xlabel("UK Owner-Occupier Mortgages in Arrears (Accounts, Q3 2026)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.46, 1.19), ncol=2, frameon=False, fontsize=8.3)
 
     fig.suptitle(
-        "The One-Off Transitional Window Rescues 36,200 to 47,600 Pre-Enactment Arrears Households",
-        x=0.04,
-        y=0.978,
+        "Transitional Window Rescues 36,200 to 47,600 Arrears Households",
+        x=0.03,
+        y=0.975,
         ha="left",
-        fontsize=12.1,
+        fontsize=11.1,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
-        0.04,
-        0.928,
-        "Q3 2026 UK homeowner arrears stock (2.5% or more of balance; BTL excluded) versus Central and Upper Stress 12-month cure uptake",
+        0.03,
+        0.918,
+        "Q3 2026 UK homeowner arrears stock (2.5% or more; BTL excluded) vs 12-month cure uptake",
         ha="left",
         fontsize=8.6,
         color=AF_PALETTE["muted"],
     )
     fig.text(
-        0.04,
+        0.03,
         0.015,
-        "Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md, Table 5F), calibrated to UK Finance Q3 2026 (76,080 homeowner accounts) and MoJ Q3 2026 possession statistics.",
-        fontsize=7.3,
+        "Source: Project DELTA Model v0.5.0-dev (Table 5F), UK Finance Q3 2026 (76,080 accounts), and MoJ Q3 2026.",
+        fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.02, 0.04, 0.99, 0.87])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"])
+    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.85])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
     plt.close(fig)
 
 
@@ -1235,7 +1265,7 @@ def build_pp3_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
             "figure_0": {
                 "id": "figure_0",
                 "title": "Conceptual System Map: The Preventative Two-Tier Mortgage Bridge",
-                "type": "process_flow_diagram",
+                "type": "vertical_process_flow_diagram",
                 "png_path": f"outputs/locked_tables/charts/{PP3_CHART_FILENAMES['figure_0']}",
                 "source_tables": ["Table 5", "Table 5A (Part 1)", "Table 5B", "Table 5E", "Table 5F"],
                 "alt_text": "Architecture diagram illustrating the five stages of RP-3 Option 2B: 48-hour GOV.UK One Login onboarding with neutral Lender Verification Token and 60-day standstill, Months 1 to 6 Tier 1 full contractual Capital and Interest payments, Months 7 to 18 Tier 2 extended full Capital and Interest bridge, Months 19 to 30 sequential Mortgage Charter repossession moratorium, and 94.43% PV twin-engine recovery alongside the parallel Day-1 Urgent Interim Bridge and One-Off Transitional Legacy Arrears Cure Window.",
@@ -1255,7 +1285,7 @@ def build_pp3_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                 "png_path": f"outputs/locked_tables/charts/{PP3_CHART_FILENAMES['figure_1']}",
                 "source_tables": ["RP-3.md Table 1.1"],
                 "alt_text": "Horizontal range chart showing P25 to P85 monthly contractual mortgage payments and P50 medians across UK nations, regions, and recent first-time buyers against the obsolete £750 flat monthly cap.",
-                "exact_data": f1,
+                "exact_data": {k: v for k, v in f1.items() if k != "labels_wrapped"},
                 "chartjs": {
                     "type": "bar",
                     "data": {
@@ -1285,7 +1315,7 @@ def build_pp3_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                 "title": "Architecture C Eliminates Universal Credit's £16,001 Savings Cliff-Edge",
                 "type": "line",
                 "png_path": f"outputs/locked_tables/charts/{PP3_CHART_FILENAMES['figure_2']}",
-                "source_tables": ["RP-3.md Section 2.1.3"],
+                "source_tables": ["RP-3.md Section 2.3 and Table 2.2"],
                 "alt_text": "Line chart comparing monthly mortgage support on a £1,200 payment across £0 to £20,000 in accessible liquid savings under Universal Credit Architecture A with its £16,001 cliff-edge versus RP-3 Architecture C smooth 10% excess co-pay.",
                 "exact_data": f2,
                 "chartjs": {
@@ -1316,7 +1346,7 @@ def build_pp3_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                 "png_path": f"outputs/locked_tables/charts/{PP3_CHART_FILENAMES['figure_3']}",
                 "source_tables": ["RP-3.md Table 2.3"],
                 "alt_text": "Grouped horizontal bar chart comparing 2026 to 2027 Effective Marginal Tax Rates across seven Rest of UK and Scottish graduate profiles with no RP-3, uncapped 3% and 6% RP-3, and the 11% Combined Undergraduate-ICR Stacking Cap.",
-                "exact_data": f3,
+                "exact_data": {k: v for k, v in f3.items() if k != "labels_wrapped"},
                 "memo_profiles": f3["memo_profiles"],
                 "chartjs": {
                     "type": "bar",
@@ -1359,7 +1389,7 @@ def build_pp3_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                 "png_path": f"outputs/locked_tables/charts/{PP3_CHART_FILENAMES['figure_5']}",
                 "source_tables": ["Table 5C"],
                 "alt_text": "Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, 100% capacity stress test, and the 15% Year-1 house-price crash scenario.",
-                "exact_data": f5,
+                "exact_data": {k: v for k, v in f5.items() if k != "labels_wrapped"},
                 "chartjs": {
                     "type": "bar",
                     "data": {

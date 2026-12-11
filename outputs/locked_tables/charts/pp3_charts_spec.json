@@ -17,7 +17,7 @@
     "figure_0": {
       "id": "figure_0",
       "title": "Conceptual System Map: The Preventative Two-Tier Mortgage Bridge",
-      "type": "process_flow_diagram",
+      "type": "vertical_process_flow_diagram",
       "png_path": "outputs/locked_tables/charts/pp3_fig0_two_tier_bridge.png",
       "source_tables": [
         "Table 5",
@@ -257,7 +257,7 @@
       "type": "line",
       "png_path": "outputs/locked_tables/charts/pp3_fig2_savings_gate_cliff.png",
       "source_tables": [
-        "RP-3.md Section 2.1.3"
+        "RP-3.md Section 2.3 and Table 2.2"
       ],
       "alt_text": "Line chart comparing monthly mortgage support on a £1,200 payment across £0 to £20,000 in accessible liquid savings under Universal Credit Architecture A with its £16,001 cliff-edge versus RP-3 Architecture C smooth 10% excess co-pay.",
       "exact_data": {
@@ -786,8 +786,8 @@
       "exact_data": {
         "panel_a": {
           "labels": [
-            "Lean Non-Profit Civic Infrastructure\n(IT plus RDEL)",
-            "Borrower Protection\n(CPI Cap plus £10k Floor)",
+            "Lean Non-Profit Civic\nInfrastructure (IT + RDEL)",
+            "Borrower Protection\n(CPI Cap + £10k Floor)",
             "Post-Clawback Residual\nLender Exposure"
           ],
           "labels_flat": [
@@ -816,9 +816,9 @@
           "labels": [
             "RP-3 Option 2B\n(94.4% PV Recovered)",
             "UC Local Housing Allowance\n(1 Year, 0% Recovered)",
-            "English Temporary Accommodation\n(1 Year, 0% Recovered)",
-            "English Temporary Accommodation\n(2-Year Family, 0% Recovered)",
-            "2009 to 2014 Mortgage Rescue\nScheme Grant (Historical)"
+            "English Temporary Accomm.\n(1 Year, 0% Recovered)",
+            "English Temporary Accomm.\n(2-Yr Family, 0% Recovered)",
+            "2009–2014 Mortgage Rescue\nScheme Grant (Historical)"
           ],
           "labels_flat": [
             "RP-3 Option 2B (94.4% PV Recovered)",
@@ -931,9 +931,9 @@
       "alt_text": "Grouped horizontal bar chart comparing Q3 2026 UK homeowner arrears stock (76,080 accounts split into 47,840 moderate-to-high and 28,240 severe) against rescued households under the Central (£53.3m) and Upper Stress (£70.5m) One-Off Transitional Cure Window scenarios.",
       "exact_data": {
         "labels": [
-          "Total Q3 2026 Arrears Stock\n(2.5% or More of Balance)",
-          "Moderate to High Band\n(2.5% to 10.0% Arrears)",
-          "Severe Legacy Band\n(Over 10.0% Arrears)"
+          "Total Q3 2026\nArrears Stock\n(2.5% or More)",
+          "Moderate to\nHigh Band\n(2.5% to 10.0%)",
+          "Severe Legacy\nBand\n(Over 10.0%)"
         ],
         "labels_flat": [
           "Total Q3 2026 Arrears Stock (2.5% or More)",

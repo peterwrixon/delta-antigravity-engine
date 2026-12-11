@@ -393,3 +393,77 @@ def test_pillar3_release_pdfs_exist_and_valid():
         raw = pdf_path.read_bytes()
         assert raw[:5] == b"%PDF-", f"Invalid PDF header: {pdf_path}"
         assert len(raw) > 500_000, f"Unexpectedly small PDF: {pdf_path}"
+
+
+def test_pb3_four_briefs_markdown_and_pdf_layout_gates():
+    """Test 16: All four PB-3A..3D Markdowns and 4-page PDFs pass v1.3 standards, spine parity, and layout gates."""
+    import sys
+
+    if str(ROOT / "scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT / "scripts"))
+    from verify_manuscript_polish import load_standards, verify_manuscript_v12, verify_pb_pdf_layout
+
+    standards = load_standards()
+    pb3_dir = ROOT / "manuscripts" / "PB-3"
+    brief_pairs = [
+        (
+            "policy_brief_3a_parliamentary_constituency_and_local_government_briefing.md",
+            "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
+        ),
+        (
+            "policy_brief_3b_prudential_lending_and_regulatory_clearance_briefing.md",
+            "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf",
+        ),
+        (
+            "policy_brief_3c_hm_treasury_obr_and_ons_fiscal_actuarial_and_budgeting_briefing.md",
+            "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf",
+        ),
+        (
+            "policy_brief_3d_a_better_mortgage_safety_net.md",
+            "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf",
+        ),
+    ]
+
+    spines = []
+    whitehall_jargon = [
+        "PSNB", "PSNFL", "FReM", "PES (2025) 09", "ESA 2010", "F.4", "D.99",
+        "RDEL", "CDEL", "RAME", "MCOB 13", "PS1/26", "SDDT", "SICR", "RAO",
+    ]
+    for md_name, pdf_name in brief_pairs:
+        md_path = pb3_dir / md_name
+        pdf_path = pb3_dir / pdf_name
+        text = md_path.read_text(encoding="utf-8")
+
+        # Markdown v1.3 polish gate + word/chart bounds
+        md_issues = verify_manuscript_v12(text, is_pp=True, label=md_name, standards=standards)
+        assert md_issues == [], f"{md_name} failed v1.3 polish: {md_issues}"
+        words = len(text.split())
+        assert 1350 <= words <= 1700, f"{md_name} word count {words} outside [1350, 1700]"
+        charts = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+        assert len(charts) <= 2, f"{md_name} has {len(charts)} charts (>2)"
+
+        # Extract Shared Executive Spine (paragraphs between Commission Notice and Transparency Routing)
+        m = re.search(
+            r"> \*\*Independent Commission Notice:.*?\n\n(.*?)\n\n\*Transparency Routing:",
+            text,
+            re.DOTALL,
+        )
+        assert m is not None, f"{md_name} missing canonical Page 1 Shared Spine structure"
+        spine = m.group(1).strip()
+        assert 310 <= len(spine.split()) <= 380, f"{md_name} spine words {len(spine.split())} outside [310, 380]"
+        spines.append(spine)
+
+        # PB-3D zero Whitehall jargon guardrail
+        if md_name.startswith("policy_brief_3d_"):
+            for term in whitehall_jargon:
+                assert not re.search(r"\b" + re.escape(term) + r"\b", text), f"PB-3D contains banned jargon '{term}'"
+
+        # Compiled PDF 4-page layout gate
+        metrics, pdf_issues = verify_pb_pdf_layout(pdf_path, standards=standards)
+        assert pdf_issues == [], f"{pdf_name} failed PDF layout gate ({metrics}): {pdf_issues}"
+        assert metrics["page_count"] == 4
+        assert metrics["modal_body_font_pt"] >= 10.0
+        assert metrics["min_font_pt"] >= 8.0
+
+    # All four PB-3 briefs share a byte-identical Page 1 Executive Spine
+    assert all(s == spines[0] for s in spines), "PB-3A..3D Page 1 Shared Spines diverge"

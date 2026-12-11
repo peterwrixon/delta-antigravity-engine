@@ -121,7 +121,7 @@ Because roughly 29% of shocked prime-age claimants remain out of work past Month
 
 ### Table 1: RP-3 Option 2B Headline Dual-Ledger Scorecard (Locked Model v0.5.0, Constant 2026 Prices)
 
-**Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ million per year, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal) unless stated.
+**Sign convention:** Positive (+) increases public sector borrowing (PSNB) or net financial liabilities (PSNFL); negative (-) reduces borrowing or net financial liabilities (surplus or saving); unsigned figures (no plus or minus sign) denote gross lending or recoverable financial-asset flows with zero net impact on PSNB or PSNFL, affecting gross cash debt (PSND) only. All figures in £ million per year, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal) unless stated.
 
 | Scorecard Line Item (CBG 2026-27 Control) | Ledger 1 Base (£m) | Ledger 1 Managed OBC (£m) | Memo or Rate |
 |---|---:|---:|---|

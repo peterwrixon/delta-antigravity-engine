@@ -1,7 +1,7 @@
 # Project DELTA — Master Project State & Active Order of Play
 
 **Last Updated:** 11 December 2026  
-**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.4.1** (`main`) / **v0.5.0-dev** (`feat/rp3-v0.5.0-overhaul`) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **59/59 passing** (44 legacy `v0.4.1` + 15 Pillar 3 `v0.5.0-dev`)  
+**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.4.1** (`main`) / **v0.5.0-dev** (`feat/rp3-v0.5.0-overhaul`) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **60/60 passing** (44 legacy `v0.4.1` + 16 Pillar 3 `v0.5.0-dev`)  
 **Single Source of Numeric Truth:** `outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md` (active UK lead `portfolio_a_plus`) and `outputs/portfolio_b/DELTA_v0.4.1_Locked_Tables.md` (co-lead `portfolio_b`). Both files auto-prepend the full **v1.2 PROSE AND TABLE DRAFTING CONTRACT**.
 
 ---
@@ -37,8 +37,8 @@
 | **PP-2** (v0.4.1, 9,562 words) + 6 Charts | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; Single-H1 verified; all 6 PNG charts & `pp2_charts_spec.json` regenerated from `v0.4.1` locked tables). |
 | **RP-1, RP-3, RP-4** (v0.4.1 Synced) | **LOCKED** | All 3 canonical batch sets synced to `DELTA_v0.4.1_Locked_Tables.md` (`Portfolio A+` `-£2.05bn` UK lead, `Portfolio B` `-£0.95bn` co-lead, `Portfolio A` `+£1.34bn` benchmark, verbatim `Table 1` & `Table 1A`, Rail 1 + Rail 2 + `S.11001` SPTSA), recompiled via `compile_manuscripts.py`, passing `verify_manuscript_polish.py` (0 issues). |
 | **PB-2A, PB-2B, PB-2C** (v0.4.1 Briefs & 4-Page 10.0pt PDFs) | **LOCKED** | All 3 briefs pass `v1.3` Markdown polish (0 issues), embed all updated full-width A4 charts (incl. `pb2a_fig2` £7,500 bar & `pb2_fig_course_funding_split.png`), and render cleanly to **exact 4-page A4 portrait PDFs** via continuous flow (`templates/policy_brief.css`: `10.0pt` Arial body, `8.0–8.2pt` tables, `12mm/13mm/13.5mm/13mm` margins, printed chart labels `~7.5–9.0pt`). All 12/12 pages visually verified with zero overlaps or truncation. |
-| **RP-3 v3.0 & PP-3 Pillar 3 Suite** (`feat/rp3-v0.5.0-overhaul`) | **LOCKED (DEV BRANCH)** | 10-decile preventative Two-Tier ICR Mortgage Protection engine (`config/rp3_mortgage_v050.yaml`, `src/delta_engine/mortgage_arrears.py`, `outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md` Tables 5–5F), `RP-3.md` (32,924 words, 114/114 locked table parity, 0 `v1.3` issues), `PP-3.md` (13,766 words, 0 HTML comments, Single-H1, 0 `v1.3` issues), 8 dual-output 300-DPI PNGs + `outputs/locked_tables/charts/pp3_charts_spec.json` (`src/delta_engine/pp3_chart_generator.py`), and publication-ready PDFs (`RP-3_Mortgage_Protection_Research_Paper.pdf` and `PP-3_Mortgage_Protection_Policy_Paper.pdf`). Passing **59/59** pytest checks (44 legacy `v0.4.1` + 15 Pillar 3 `v0.5.0-dev`) with `RP-1`/`RP-2`/`PP-2`/`PB-2*`/`RP-4`/`v0.4.1` strictly isolated. |
-| **PB-3**, **PP-1 + PB-1**, **PP-4 + PB-4** | **QUEUED** | Draft Pillar 3 Policy Briefs (`PB-3*`), then Pillar 1 (`PP-1` + `PB-1`) and Pillar 4 (`PP-4` + `PB-4`). |
+| **RP-3 v3.0, PP-3 & PB-3A..3D Pillar 3 Suite** (`feat/rp3-v0.5.0-overhaul`) | **LOCKED (DEV BRANCH)** | Complete Pillar 3 suite: 10-decile preventative Two-Tier ICR Mortgage Protection engine (`config/rp3_mortgage_v050.yaml`, `src/delta_engine/mortgage_arrears.py`, `outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md` Tables 5–5F), `RP-3.md` (32,924 words, 114/114 locked table parity, 0 `v1.3` issues), `PP-3.md` (13,872 words, 3-way sign conventions, Single-H1, 0 `v1.3` issues), 8 native-A4 dual-output 300-DPI PNGs + `outputs/locked_tables/charts/pp3_charts_spec.json`, release PDFs (`RP-3` & `PP-3`), plus all four 4-page 10.5pt Policy Briefs (`PB-3A`, `PB-3B`, `PB-3C`, `PB-3D` — byte-identical 324-word Shared Spine, 0 Markdown issues, 0 PDF layout issues across all 16 pages). Passing **60/60** pytest checks (44 legacy `v0.4.1` + 16 Pillar 3 `v0.5.0-dev`) with `RP-1`/`RP-2`/`PP-2`/`PB-2*`/`RP-4`/`v0.4.1` strictly isolated. |
+| **PP-1 + PB-1**, **PP-4 + PB-4** | **QUEUED** | Merge/release Pillar 3 `v0.5.0`, then draft Pillar 1 (`PP-1` + `PB-1`) and Pillar 4 (`PP-4` + `PB-4`). |
 
 ---
 
@@ -60,6 +60,6 @@
 * **Wave 3 (Mar–Apr 2027):** Integrate full 4-pillar suite ahead of Spring Forecast and **24 Mar 2027 Future Homes Standard**.
 
 ### Steps 5 to 7: Remaining Policy Papers & Briefs
-* **Step 5:** `RP-3` v3.0 + `PP-3` + 8 dual-output charts + release PDFs **COMPLETED** on `feat/rp3-v0.5.0-overhaul`; next draft `PB-3` 4-page Policy Briefs and merge/release `v0.5.0`.
+* **Step 5:** Complete Pillar 3 suite (`RP-3` v3.0 + `PP-3` + 8 dual-output charts + `PB-3A..3D` 4-page 10.5pt PDFs + release PDFs) **COMPLETED** on `feat/rp3-v0.5.0-overhaul`; ready to commit, PR into `main`, and tag `v0.5.0`.
 * **Step 6:** Draft `PP-1` & `PB-1`.
 * **Step 7:** Draft `PP-4` & `PB-4`.

@@ -121,7 +121,7 @@ Because roughly 29% of shocked prime-age claimants remain out of work past Month
 
 ### Table 1: RP-3 Option 2B Headline Dual-Ledger Scorecard (Locked Model v0.5.0, Constant 2026 Prices)
 
-**Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ million per year, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal) unless stated.
+**Sign convention:** Positive (+) increases public sector borrowing (PSNB) or net financial liabilities (PSNFL); negative (-) reduces borrowing or net financial liabilities (surplus or saving); unsigned figures (no plus or minus sign) denote gross lending or recoverable financial-asset flows with zero net impact on PSNB or PSNFL, affecting gross cash debt (PSND) only. All figures in £ million per year, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal) unless stated.
 
 | Scorecard Line Item (CBG 2026-27 Control) | Ledger 1 Base (£m) | Ledger 1 Managed OBC (£m) | Memo or Rate |
 |---|---:|---:|---|
@@ -284,7 +284,7 @@ Every policy lever in Option 2B has been tested under identical simulated econom
 
 ### Table 4: Policy Architecture, Waiting-Period, Interest-Rate and Stress-Test Sensitivity Matrix (Locked Model v0.5.0)
 
-**Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ million per year, constant 2026 prices (Common Random Numbers, N = 40,000) unless stated.
+**Sign convention:** Positive (+) increases public sector borrowing (PSNB) or net financial liabilities (PSNFL); negative (-) reduces borrowing or net financial liabilities (surplus or saving); unsigned figures (no plus or minus sign) denote gross lending outlays, claim counts, or ratios with zero direct net impact on PSNB or PSNFL (gross outlays affect cash debt, PSND, only). All figures in £ million per year, constant 2026 prices (Common Random Numbers, N = 40,000) unless stated.
 
 | Scenario or Sensitivity | Annual Claims | Gross Outlay (£m) | Nominal Rate (%) | Ex-Admin RAB (%) | Ex-Admin RAB (£m) | Managed All-In Cost (£m) | Full Repay (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -368,7 +368,7 @@ Compare that £776 repayable unit cost against what taxpayers currently spend wh
 
 *Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5D) and MHCLG 2025 to 2026 RO4 Temporary Accommodation statistics. Reconciles 1:1 with RP-3.md. RDEL administration is scored strictly as lean non-profit public civic infrastructure, never as job creation. Component shares are rounded independently to 1 d.p.*
 
-![Two-panel horizontal bar comparison showing (Panel A) the percentage split of RP-3 Option 2B's £776 net cost per household across civic infrastructure, borrower protection, and residual lender exposure, and (Panel B) per-household annual net Exchequer cost against UC Local Housing Allowance, 1-year and 2-year English Temporary Accommodation, and the 2009 Mortgage Rescue Scheme.](../../outputs/locked_tables/charts/pp3_fig6_incidence_vs_counterfactuals.png)
+![Two-panel stacked horizontal bar comparison showing (Panel A) the percentage split of RP-3 Option 2B's £776 net cost per household across civic infrastructure, borrower protection, and residual lender exposure, and (Panel B) per-household annual net Exchequer cost against UC Local Housing Allowance, 1-year and 2-year English Temporary Accommodation, and the 2009 Mortgage Rescue Scheme.](../../outputs/locked_tables/charts/pp3_fig6_incidence_vs_counterfactuals.png)
 
 *Figure 6: Economic incidence of RP-3 Option 2B's £776 net cost per assisted household (Panel A) contrasted against per-household taxpayer costs for permanent private-landlord rent grants, English Temporary Accommodation, and the 2009 Mortgage Rescue Scheme (Panel B). Source: DELTA_v0.5.0_RP3_Tables.md Table 5D and RP-3.md Section 5.2.*
 
@@ -456,7 +456,7 @@ Modelling prices this one-off transitional cohort conservatively at a stressed 8
 
 ### Table 8: One-Off Transitional Legacy Arrears Rescue Window and Day-1 Interim Bridge (Locked Model v0.5.0, Q3 2026 Stock Calibration)
 
-**Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ million one-off cohort cost, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal) unless stated.
+**Sign convention:** Positive (+) increases public sector borrowing (PSNB) or net financial liabilities (PSNFL); negative (-) reduces borrowing or net financial liabilities (surplus or saving); unsigned figures (no plus or minus sign) denote gross lending or recoverable financial-asset flows with zero net impact on PSNB or PSNFL, affecting gross cash debt (PSND) only. All figures in £ million one-off cohort cost, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal) unless stated.
 
 | Transitional Legacy Rescue Line Item (CBG 2026-27 Control) | Central Transitional Stock (£m) | Upper Stress Stock (£m) | Stock Count, Rate or Governance Memo |
 |---|---:|---:|---|

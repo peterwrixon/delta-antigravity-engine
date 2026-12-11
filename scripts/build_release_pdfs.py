@@ -318,8 +318,28 @@ def markdown_to_html_body(md_path: Path) -> str:
                 i = j + 1
 
             ncols = len(headers)
-            dense_cls = " ultra-compact-table" if ncols >= 9 else (" compact-table" if ncols >= 6 else "")
-            tbl = [f'<div class="table-wrap"><table class="data-table{dense_cls}"><thead><tr>']
+            max_cell_len = max((len(c) for row_t in body_rows for c in row_t[0]), default=0)
+            if ncols >= 9 and max_cell_len <= 22:
+                dense_cls = " numeric-matrix-table"
+            elif ncols >= 9:
+                dense_cls = " ultra-compact-table"
+            elif ncols >= 6:
+                dense_cls = " compact-table"
+            else:
+                dense_cls = ""
+
+            keep_cls = " keep-together" if len(body_rows) <= 17 else ""
+            # Group short tables cleanly with their immediately preceding Table heading (+ optional sign banner)
+            prefix_nodes: List[str] = []
+            if keep_cls and out:
+                if out[-1].startswith('<p class="sign-banner">'):
+                    prefix_nodes.insert(0, out.pop())
+                if out and re.match(r'^<h[34] class="sub(?:sub)?-heading">Table\s+', out[-1]):
+                    prefix_nodes.insert(0, out.pop())
+
+            tbl = [f'<div class="table-wrap{keep_cls}">']
+            tbl.extend(prefix_nodes)
+            tbl.append(f'<table class="data-table{dense_cls}"><thead><tr>')
             for h_idx, h_cell in enumerate(headers):
                 al = aligns[h_idx] if h_idx < len(aligns) else "left"
                 tbl.append(f'<th class="align-{al}">{_inline_md(h_cell)}</th>')
@@ -543,10 +563,17 @@ pre.code-block {{
   padding: 4pt 7pt;
   margin: 4pt 0 4pt 0;
   font-size: 8.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
   break-after: avoid;
+  page-break-after: avoid;
 }}
 .table-wrap {{
   margin: 5pt 0 8pt 0;
+}}
+.table-wrap.keep-together {{
+  break-inside: avoid;
+  page-break-inside: avoid;
 }}
 table.data-table {{
   width: 100%;
@@ -556,8 +583,18 @@ table.data-table {{
   table-layout: auto;
 }}
 table.data-table.compact-table {{
-  font-size: 7.7pt;
-  line-height: 1.20;
+  font-size: 7.9pt;
+  line-height: 1.22;
+}}
+table.data-table.numeric-matrix-table {{
+  font-size: 8.3pt;
+  line-height: 1.32;
+}}
+table.data-table.numeric-matrix-table th {{
+  padding: 4.5pt 4pt;
+}}
+table.data-table.numeric-matrix-table td {{
+  padding: 4.2pt 4pt;
 }}
 table.data-table.ultra-compact-table {{
   font-size: 7.0pt;
@@ -622,7 +659,7 @@ figure.chart-figure {{
 figure.chart-figure img {{
   display: block;
   width: 100%;
-  max-height: 155mm;
+  max-height: 220mm;
   height: auto;
   margin: 0 auto;
   object-fit: contain;

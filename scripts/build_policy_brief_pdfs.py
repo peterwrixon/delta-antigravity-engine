@@ -25,6 +25,7 @@ from typing import Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
+PB3_DIR = ROOT / "manuscripts" / "PB-3"
 CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 A4_CHARTS_DIR = CHARTS_DIR / "a4_print"
 POLICY_BRIEF_CSS_PATH = ROOT / "templates" / "policy_brief.css"
@@ -47,6 +48,74 @@ BRIEF_SPECS: List[Tuple[str, str, str]] = [
         "Project DELTA Policy Brief 2C — Fiscal Rules, Public Accounting and S.11001 Capital Delivery (Model v0.4.1)",
     ),
 ]
+
+PB3_BRIEF_SPECS: List[Tuple[str, str, str]] = [
+    (
+        "policy_brief_3a_parliamentary_constituency_and_local_government_briefing.md",
+        "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
+        "Project DELTA Policy Brief 3A — Parliamentary and Constituency Briefing (Model v0.5.0)",
+    ),
+    (
+        "policy_brief_3b_prudential_lending_and_regulatory_clearance_briefing.md",
+        "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf",
+        "Project DELTA Policy Brief 3B — Prudential, Lending and Regulatory Clearance Briefing (Model v0.5.0)",
+    ),
+    (
+        "policy_brief_3c_hm_treasury_obr_and_ons_fiscal_actuarial_and_budgeting_briefing.md",
+        "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf",
+        "Project DELTA Policy Brief 3C — Fiscal Rules, Public Accounting and Green Book Delivery Briefing (Model v0.5.0)",
+    ),
+    (
+        "policy_brief_3d_a_better_mortgage_safety_net.md",
+        "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf",
+        "Project DELTA Policy Brief 3D — A Better Mortgage Safety Net (Homeowner Proposal Brief, Model v0.5.0)",
+    ),
+]
+
+# Optional per-brief print-layout CSS overrides (strictly parliamentary margin / 10.5pt target body /
+# chart max-height tuning; never reduces body font below 10.0pt or table/footnote font below 8.0pt).
+_PB3_BASE_CSS = """
+@page {
+  margin: 22mm 14mm 23mm 14mm;
+}
+body {
+  font-size: 10.5pt;
+  line-height: 1.38;
+}
+h1 { font-size: 14.4pt; margin-bottom: 4pt; }
+h2 { font-size: 11.5pt; margin: 10pt 0 5pt 0; }
+p { margin: 0 0 6pt 0; }
+ul, ol { margin: 0 0 6pt 0; }
+li { margin-bottom: 3pt; }
+blockquote { font-size: 8.8pt; line-height: 1.34; padding: 5pt 9pt; margin: 5pt 0 6pt 0; }
+table { font-size: 8.6pt; line-height: 1.30; margin: 5pt 0 6pt 0; }
+th { padding: 4pt 5pt; }
+td { padding: 3.6pt 5pt; }
+figure { margin: 7pt 0 8pt 0; padding: 5pt 5pt 4pt 5pt; }
+img { max-height: 132mm; }
+"""
+
+PER_BRIEF_EXTRA_CSS: Dict[str, str] = {
+    "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf": _PB3_BASE_CSS + "img { max-height: 126mm; }\n",
+    "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf": (
+        _PB3_BASE_CSS
+        + "body { line-height: 1.41; }\n"
+        + "h2 { margin: 11pt 0 5.5pt 0; }\n"
+        + "p { margin: 0 0 6.5pt 0; }\n"
+        + "td { padding: 4.5pt 5pt; }\n"
+        + "img { max-height: 136mm; }\n"
+    ),
+    "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf": (
+        _PB3_BASE_CSS
+        + "img { max-height: 135mm; }\n"
+        + ".sign-banner { font-size: 8.8pt; padding: 5.5pt 8pt; margin: 6pt 0 7pt 0; }\n"
+        + "table { font-size: 9.0pt; line-height: 1.38; margin: 6pt 0 8pt 0; }\n"
+        + "th { padding: 6pt 5.5pt; }\n"
+        + "td { padding: 6.2pt 5.5pt; }\n"
+        + ".table-footnote { font-size: 8.4pt; margin: 5pt 0 8pt 0; }\n"
+    ),
+    "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf": _PB3_BASE_CSS + "img { max-height: 128mm; }\n",
+}
 
 A4_CHART_OVERRIDES: Dict[str, str] = {
     "pp2_fig0_two_pockets.png": "a4_pp2_fig0_two_pockets.png",
@@ -294,9 +363,18 @@ def load_policy_brief_css(footer_label: str, *, for_chrome: bool = False) -> str
     return css_text
 
 
-def build_html_document(title: str, footer_label: str, body_html: str, *, for_chrome: bool = False) -> str:
+def build_html_document(
+    title: str,
+    footer_label: str,
+    body_html: str,
+    *,
+    for_chrome: bool = False,
+    extra_css: str = "",
+) -> str:
     """Wrap HTML body in publication-grade A4 CSS Paged Media template backed by `templates/policy_brief.css`."""
     css_text = load_policy_brief_css(footer_label, for_chrome=for_chrome)
+    if extra_css:
+        css_text = css_text + "\n" + extra_css
     footer_attr = html.escape(footer_label, quote=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -353,19 +431,23 @@ def render_pdf_with_chrome(html_content: str, pdf_path: Path) -> None:
             raise RuntimeError(f"Chrome PDF print failed ({res.returncode}): {res.stderr.strip()}")
 
 
-def build_all_pdfs(chart_mode: str = "a4", engine: str = "auto") -> List[Path]:
+def build_all_pdfs(chart_mode: str = "a4", engine: str = "auto", pillar: int = 2) -> List[Path]:
     use_weasyprint = (engine == "weasyprint") or (engine == "auto" and _weasyprint_available())
     engine_label = "weasyprint" if use_weasyprint else "chrome"
+    brief_dir = PB3_DIR if pillar == 3 else PB2_DIR
+    specs = PB3_BRIEF_SPECS if pillar == 3 else BRIEF_SPECS
     outputs: List[Path] = []
-    for md_name, pdf_name, footer_label in BRIEF_SPECS:
-        md_path = PB2_DIR / md_name
-        pdf_path = PB2_DIR / pdf_name
+    for md_name, pdf_name, footer_label in specs:
+        md_path = brief_dir / md_name
+        pdf_path = brief_dir / pdf_name
         body_html = markdown_to_html_body(md_path, chart_mode=chart_mode)
+        extra_css = PER_BRIEF_EXTRA_CSS.get(pdf_name, "")
         doc_html = build_html_document(
             title=footer_label,
             footer_label=footer_label,
             body_html=body_html,
             for_chrome=not use_weasyprint,
+            extra_css=extra_css,
         )
         if use_weasyprint:
             render_pdf_with_weasyprint(doc_html, pdf_path)
@@ -377,7 +459,14 @@ def build_all_pdfs(chart_mode: str = "a4", engine: str = "auto") -> List[Path]:
 
 
 def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build A4 PDFs for Project DELTA Policy Briefs 2A, 2B, and 2C.")
+    parser = argparse.ArgumentParser(description="Build A4 PDFs for Project DELTA Policy Briefs (Pillar 2 or Pillar 3).")
+    parser.add_argument(
+        "--pillar",
+        type=int,
+        choices=(2, 3),
+        default=2,
+        help="Target Pillar brief set to build: 2 (PB-2A..C) or 3 (PB-3A..D) (default: 2).",
+    )
     parser.add_argument(
         "--chart-mode",
         choices=("web", "a4"),
@@ -391,7 +480,7 @@ def main(argv: List[str] | None = None) -> int:
         help="PDF rendering engine: WeasyPrint when available, falling back to headless Chrome (default: auto).",
     )
     args = parser.parse_args(argv)
-    build_all_pdfs(chart_mode=args.chart_mode, engine=args.engine)
+    build_all_pdfs(chart_mode=args.chart_mode, engine=args.engine, pillar=args.pillar)
     return 0
 
 

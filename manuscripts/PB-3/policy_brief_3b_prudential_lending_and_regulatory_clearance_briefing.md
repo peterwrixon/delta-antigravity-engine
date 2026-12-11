@@ -1,0 +1,59 @@
+# Project DELTA Policy Brief 3B: Prudential, Lending and Regulatory Clearance Briefing — Basel 3.1, Statutory Subordination and Credit-File Integrity
+
+**Functional Brief 3B of 4 (PRA, FCA, UK Finance, Building Societies Association, Retail Mortgage Lenders, RMBS and Covered Bond Investors, and UK Conveyancers)**  
+**Release Edition v3.0 | Open-Source Analytical Model v0.5.0 (56 of 56 Automated Verification Checks Passing)**
+
+## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
+
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
+
+Across the United Kingdom, 8.7 million mortgaged households face the steepest refinancing adjustment in a generation without a functioning safety net. With Bank Rate at 4.00%, quoted two-year fixed mortgage rates sit between 5.3% and 6.0%. Between 2026 and 2029, 6.5 million UK households must refinance onto higher monthly repayments, while 76,080 homeowner mortgages are already in serious arrears. Yet existing protections have broken down: Support for Mortgage Interest (SMI) stalled at just 14,234 Great Britain households in May 2026, commercial mortgage payment insurance collapsed after the payment protection scandal, and English councils now spend £2.9 billion gross each year on emergency Temporary Accommodation.
+
+Project DELTA Research Paper 3 proposes **RP-3 Option 2B**, a preventative two-tier income-contingent mortgage liquidity bridge for working homeowners hit by sudden redundancy, acute sickness, or partner bereavement. After a one-month waiting period, a 48-hour digital workflow using GOV.UK One Login and a neutral Lender Verification Token would pay 100% of scheduled contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files, avoids forced contract modifications, and allows the existing 12-month Mortgage Charter repossession moratorium to stack sequentially from Month 19 for 30 months of continuous housing stability.
+
+Repayment would operate through progressive HMRC Real Time Information earnings deductions above £24,500—automatically capped at 2% while undergraduate student loans run—alongside voluntary property sales after a protected £10,000 borrower equity floor. Under this twin-engine design, modelling indicates 94.43% of gross advances are recovered in present value and 99.9% in nominal terms. Including full HM Treasury Green Book Outline Business Case contingency, steady-state net fiscal cost is £90.7 million per year (£776 per assisted family) across 116,797 Gate 1 claims. That unit cost is 25 times lower than one year in English Temporary Accommodation, and the proposed Act pairs steady-state cover with a Day-1 Urgent Interim Bridge plus a £53.3 million one-off transitional rescue for pre-enactment arrears households.
+
+*Transparency Routing: Briefs 3A, 3B, 3C, and 3D share this identical Page 1 spine and reconcile to Policy Paper 3, Research Paper 3, and Model v0.5.0 technical tables (DELTA_v0.5.0_RP3_Tables.md; 56 of 56 automated verification checks passing).*
+
+## Capital Neutrality Under Basel 3.1 (PS1/26), SDDT (PS4/26) and Securitisation Pools
+
+A statutory mortgage bridge works at scale only if banks, building societies, and bond investors treat enrolment as capital-neutral. Under the Prudential Regulation Authority's Basel 3.1 rules (PS1/26) and Small Domestic Deposit Takers regime (PS4/26), effective 1 January 2027, owner-occupied mortgages move to continuous loan-splitting under PRA Rulebook Articles 124A and 124F. The loan slice up to 55% loan-to-value attracts a 20% risk weight, while any excess attracts the 75% retail counterparty risk weight. Smaller UK building societies under PS4/26 apply the exact same formula without Standardised Approach due-diligence burdens. Major Internal Ratings Based banks also benefit as the output floor rises from 60% to 72.5% by 2030.
+
+Under Article 124A(2) and Supervisory Statement SS10/13, a senior lender's 55% low-risk-weight bucket is eroded strictly by prior-ranking or equal-ranking external charges. Because the proposed Bill would register RP-3 exclusively as a strictly subordinated junior charge—and expressly exclude Land Registration Act 2002 section 50 statutory super-priority—first-charge lenders suffer zero erosion of their 55% low-risk-weight bucket. Primary law would also preserve senior priority for accrued interest, enforcement costs, and permitted section 49 further advances.
+
+To safeguard wholesale funding, this paper proposes a statutory negative-pledge override confirming that RP-3 registration neither breaches mortgage covenants nor triggers an Event of Default or Mortgage Sale Agreement warranty breach. This protects UK Regulated Covered Bonds under SI 2008/346 and Article 129 CRR, where subsisting first-charge status is mandatory. Market precedent—including Fitch's May 2025 UK RMBS criteria and Charter Mortgage Funding 2023-1 PLC—confirms subordinated government second charges neither disqualify prime loans nor haircut senior recoveries. Pre-enactment engagement with Fitch, Moody's, and Standard and Poor's would confirm zero combined stressed-LTV foreclosure-frequency haircuts on zero-mandatory-payment income-contingent charges.
+
+![End-to-end architecture of RP-3 Option 2B linking 48-hour onboarding, Months 1 to 18 servicing, 30-month stability, and twin-engine recovery](../../outputs/locked_tables/charts/pp3_fig0_two_tier_bridge.png)
+
+*Figure 0: End-to-end architecture of proposed RP-3 Option 2B, linking neutral Lender Verification Token onboarding, uninterrupted Months 1 to 18 servicing, 30-month stability, and twin-engine recovery. Source: RP-3 Sections 2 and 3 and Model v0.5.0 Table 5.*
+
+## IFRS 9 Staging, Status 0 Reporting, Remortgage Portability and Subsidy Control
+
+**IFRS 9 and Status 0 Integrity:** Paying 100% of scheduled contractual capital and interest across Months 1 to 18—with interest-only strictly a voluntary borrower choice at Month 6—means the senior lender grants zero concession. With zero days past due and zero net present value diminution, enrolment triggers zero CRR Article 47b forbearance and zero IFRS 9 Stage 3 default. Reporting **Status 0 (Up to Date)** to credit bureaus is therefore factually accurate. A co-ordinated pre-launch PRA Supervisory Statement mirroring March 2020 pandemic guidance would confirm zero automatic IFRS 9 Stage 2 (SICR) migration across Months 1 to 6.
+
+**Three-Nation £0 Automatic Statutory Postponement:** To end Help to Buy manual Deed of Postponement delays and Standard Variable Rate lock-in, the proposed Bill would legislate £0 automatic floating subordination UK-wide. For like-for-like rival remortgages—including up to £2,500 in verified switching fees—priority would transfer automatically in England and Wales via a Land Registration Act 2002 sections 48 to 50 e-DRS digital certificate. Sewel Legislative Consent Motions would deliver identical subordination via a section 13 Statutory Postponed Standard Security under Scotland's 1970 Act, and amended Statutory Charges Register rules under Northern Ireland's 2022 Act (c. 28) and 1970 Act Part X. A matching FCA MCOB 11.6 rule would limit affordability checks solely to marginal HMRC RTI payroll deductions.
+
+**48-Hour Token SLA, RAO Safe Harbour and 36-Month Clawback:** Amended FCA MCOB 13 would mandate 48-hour issuance of a neutrally named Lender Verification Token—never an Arrears Code—paired with an RAO Article 53A advice safe harbour and an Open Banking Direct Debit anti-veto fallback. Express RAO Article 61A(1) and FSMA 2000 Exemption Order listings would lock the delivery body outside commercial credit regulation. To satisfy the Subsidy Control Act 2022, a **36-month full negative-equity principal clawback** would recapture 100% of RP-3-funded senior principal across Months 1 to 18. On a 95% LTV First-Time Buyer claim, that clawback base equals £5,085 across the UK or £8,464 in London. Modelling indicates this guardrail cuts residual lender exposure to £0.1 million nationwide, or £1 per claim.
+
+## Compact Legal and Prudential Clearance Matrix
+
+| Domain | Primary Statutory or Regulatory Anchor | RP-3 Clearance Mechanism | Residual Lender Impact |
+|---|---|---|---|
+| Basel 3.1 PS1/26 and SDDT PS4/26 | PRA Arts. 124A and 124F; LRA 2002 s. 50 | Subordinated charge; s. 50 exclusion | Zero 55% bucket or floor erosion |
+| Covered Bonds and UK RMBS Pools | SI 2008/346; Art. 129 CRR; Fitch 2025 | Statutory negative-pledge override | Agency check on zero sLTV haircut |
+| UK-Wide Remortgage Portability | LRA 2002; Scot 1970 Act; NI 2022 c. 28; MCOB 11.6 | £0 automatic postponement; RTI check | Zero manual deeds or SVR lock-in |
+| IFRS 9 Stage 2 and CRA Status 0 | CRR Arts. 47b and 178; FCA PS24/2 | Full contractual cover; PRA Statement | Factual Status 0; zero auto Stage 2 |
+| Subsidy Control and 36-Month Principal Clawback | Subsidy Control Act 2022; UK-EU TCA | 36-month 100% M1 to 18 rebate | Exposure cut to £0.1m (£1 per claim) |
+| Operational Token SLA and RAO Perimeter | MCOB 13; RAO Arts. 53A and 61A(1); SI 2001/1201 | 48-hour token duty; safe harbour; fallback | Clear perimeter; zero advice liability |
+
+*Source: RP-3 Table 3.1 and Model v0.5.0 Tables 5D and 5E.*
+
+## Transitional Legacy Arrears Interface and Pre-Enactment Engagement
+
+Protecting distressed borrowers immediately without rushing unverified IT systems into production requires a sequenced transitional interface. UK Finance Q3 2026 returns record 76,080 homeowner mortgages in arrears of 2.5% or more. Upon Royal Assent, the proposed **Day-1 Urgent Interim Bridge** would activate an immediate statutory possession standstill for active court claims across Months 1 to 27, operated via manual Lender Verification Tokens.
+
+At national launch, the **One-Off 12-Month Transitional Legacy Arrears Cure Window** would cure qualifying pre-enactment arrears directly to £0 and restore current monthly reporting to Status 0. Modelling indicates this window would rescue 36,196 to 47,608 existing arrears households. An express **Transitional Statutory Clock-Reset Clause** would confirm any post-cure missed payment starts a fresh 12-month Mortgage Charter moratorium. Under FCA data-integrity rules, genuine pre-enactment missed payments remain accurately recorded under six-year credit bureau retention rather than being deleted retroactively. Pre-enactment Phase 0 engagement would finalise the PRA Supervisory Statement, rating-agency sLTV confirmations, FCA MCOB amendments, and digital land-registry schemas before Second Reading.
+
+![Q3 2026 UK homeowner arrears stock compared against rescued legacy households under Central and Upper Stress cure scenarios](../../outputs/locked_tables/charts/pp3_fig7_transitional_legacy_rescue.png)
+
+*Figure 7: Q3 2026 UK homeowner arrears stock (76,080 accounts) alongside rescued legacy households under Central (36,196) and Upper Stress (47,608) one-off 12-month cure scenarios. Source: Model v0.5.0 Table 5F and UK Finance Q3 2026.*
