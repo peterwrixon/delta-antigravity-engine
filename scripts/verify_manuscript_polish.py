@@ -201,7 +201,11 @@ def find_political_party_tables(text: str) -> List[Tuple[int, str, List[str]]]:
 
 
 def find_inline_monospace(text: str) -> List[Tuple[int, str]]:
-    """Flag any backtick-wrapped inline monospace text outside fenced code blocks."""
+    """Flag any backtick-wrapped inline monospace text outside fenced code blocks.
+
+    Scans every line with zero blind spots — including body prose, headings,
+    tables, blockquotes (`>`), and `*Source:*` / `*Note:*` table footnotes.
+    """
     findings: List[Tuple[int, str]] = []
     in_fence = False
     for line_no, line in enumerate(text.splitlines(), start=1):
@@ -214,6 +218,48 @@ def find_inline_monospace(text: str) -> List[Tuple[int, str]]:
             matches = re.findall(r"`[^`]*`", line)
             sample = ", ".join(matches[:3]) if matches else "stray backtick"
             findings.append((line_no, sample))
+    return findings
+
+
+_RP_BADGE_SPAN_RE = re.compile(r"^\[[A-E]\](?:/\[[A-E]\])*$")
+_RP_REPO_PATH_SPAN_RE = re.compile(r"^[A-Za-z0-9_./-]+\.(?:py|ya?ml|md|json|css)$")
+_RP_LEGACY_FOOTNOTE_CODE_RE = re.compile(
+    r"(?:\w+\(\)|^(?:min|max)\(|^N\s*=|^\d[\d,.\s%]*$|^Status\s+0$|^RP-\d+$|^PP-\d+$)"
+)
+
+
+def find_rp_footnote_monospace(text: str, *, strict_v050: bool = False) -> List[Tuple[int, str]]:
+    """Flag non-badge, non-repo-path inline backticks inside RP `*Source:*` / `*Note:*` footnotes.
+
+    Across all Research Papers, flags raw code calls (`fn()`), formulas (`min(...)`),
+    simulation parameter literals (`N = 40,000`, seeds), `Status 0`, and paper labels in table
+    footnotes. When `strict_v050=True` (Model v0.5.0+ RPs such as `RP-3`), flags ANY backtick
+    in table footnotes other than evidence badges (`[A]`..`[E]`).
+    """
+    findings: List[Tuple[int, str]] = []
+    in_fence = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if not stripped.startswith(("*Source", "*Note", "*Sources")):
+            continue
+        if "`" not in line:
+            continue
+        spans = re.findall(r"`([^`]+)`", line)
+        bad: List[str] = []
+        for sp in spans:
+            if _RP_BADGE_SPAN_RE.match(sp):
+                continue
+            if strict_v050:
+                bad.append(f"`{sp}`")
+            elif not _RP_REPO_PATH_SPAN_RE.match(sp) and _RP_LEGACY_FOOTNOTE_CODE_RE.search(sp):
+                bad.append(f"`{sp}`")
+        if bad:
+            findings.append((line_no, ", ".join(bad[:4])))
     return findings
 
 
@@ -364,10 +410,16 @@ def verify_manuscript_v12(
     pc = std.get("prose_contract", {})
     issues: List[str] = []
 
-    # 1. Inline monospace ban on Policy Papers
+    # 1. Inline monospace ban on Policy Papers (incl. table *Source:* footnotes & blockquotes)
     if is_pp and pc.get("ban_inline_monospace_in_policy_papers", True):
         for ln, sample in find_inline_monospace(text):
             issues.append(f"{label}:{ln} inline monospace banned in Policy Papers ({sample})")
+
+    # 1a. Table footnote backtick hygiene on Research Papers (`RP-*`)
+    if not is_pp:
+        strict_rp_fn = ("rp-3" in label.lower()) or ("v0.5.0" in text[:800].lower())
+        for ln, sample in find_rp_footnote_monospace(text, strict_v050=strict_rp_fn):
+            issues.append(f"{label}:{ln} disallowed backtick in RP table footnote ({sample})")
 
     # 1b. Single-H1 document title guard for compiled Policy Papers (`PP-*`)
     if is_pp and "batch_" not in label.lower():

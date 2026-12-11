@@ -33,7 +33,7 @@ If Parliament enacts this Bill, working homeowners hit by redundancy, serious il
 
 > **What If a Family Is Already Behind on Payments When the Law Passes?** This proposal avoids leaving Britain's 76,080 existing arrears households waiting during a two-year IT build. Upon Royal Assent, a proposed **Day-1 Urgent Interim Bridge** would pause court action—including Suspended Possession Orders hit by a fresh shock—and handle urgent cases manually. At launch, a **One-Off 12-Month Transitional Rescue Window** would clear historic arrears to £0, reset a fresh 12-month repossession clock, and restore current monthly status to up-to-date (Status 0), while genuine prior missed payments would remain accurately recorded under six-year credit-file rules.
 
-Three everyday snapshots show how this proposal would work in practice:
+Three illustrative modelled scenarios show how this proposal would work in practice:
 
 * **Solo Croydon First-Time Buyer:** Facing five months of redundancy on an £890 mortgage with £8,500 in savings, the smooth savings rule would protect their £6,000 buffer and top up monthly bills immediately. Returning to a £38,000 salary with a Plan 5 student loan, the automatic cap would hold monthly repayments to £22.50.
 * **Midlands family in serious illness:** With a 90% loan-to-value mortgage and ten months off work for surgery, the proposed repay-as-you-earn mortgage bridge would cover full instalments throughout recovery, with £0 automatic switching to a cheaper lender at renewal.
