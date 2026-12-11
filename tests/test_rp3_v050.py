@@ -442,9 +442,9 @@ def test_pb3_four_briefs_markdown_and_pdf_layout_gates():
         charts = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
         assert len(charts) <= 2, f"{md_name} has {len(charts)} charts (>2)"
 
-        # Extract Shared Executive Spine (paragraphs between Commission Notice and Transparency Routing)
+        # Extract Shared Executive Spine (paragraphs between Commission Notice and Section 2 H2)
         m = re.search(
-            r"> \*\*Independent Commission Notice:.*?\n\n(.*?)\n\n\*Transparency Routing:",
+            r"> \*\*Independent Commission Notice:.*?\n\n(.*?)\n\n## ",
             text,
             re.DOTALL,
         )

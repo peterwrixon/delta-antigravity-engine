@@ -96,20 +96,28 @@ img { max-height: 132mm; }
 """
 
 PER_BRIEF_EXTRA_CSS: Dict[str, str] = {
-    "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf": _PB3_BASE_CSS + "img { max-height: 126mm; }\n",
+    "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf": (
+        _PB3_BASE_CSS
+        + "body { line-height: 1.35; }\n"
+        + "p { margin: 0 0 5.4pt 0; }\n"
+        + "img { max-height: 118mm; }\n"
+    ),
     "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf": (
         _PB3_BASE_CSS
-        + "body { line-height: 1.41; }\n"
-        + "h2 { margin: 11pt 0 5.5pt 0; }\n"
-        + "p { margin: 0 0 6.5pt 0; }\n"
-        + "td { padding: 4.5pt 5pt; }\n"
-        + "img { max-height: 136mm; }\n"
+        + "body { line-height: 1.37; }\n"
+        + "h2 { margin: 10pt 0 5pt 0; }\n"
+        + "p { margin: 0 0 5.8pt 0; }\n"
+        + "td { padding: 4.6pt 4.8pt; }\n"
+        + "figure { margin: 9pt 0 9pt 0; }\n"
+        + "img { max-height: 132mm; }\n"
     ),
     "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf": (
         _PB3_BASE_CSS
-        + "img { max-height: 135mm; }\n"
+        + "body { line-height: 1.35; }\n"
+        + "p { margin: 0 0 5.4pt 0; }\n"
+        + "img { max-height: 123mm; }\n"
         + ".sign-banner { font-size: 8.8pt; padding: 5.5pt 8pt; margin: 6pt 0 7pt 0; }\n"
-        + "table { font-size: 9.0pt; line-height: 1.38; margin: 6pt 0 8pt 0; }\n"
+        + "table { font-size: 9.0pt; line-height: 1.38; margin: 7pt 0 8pt 0; }\n"
         + "th { padding: 6pt 5.5pt; }\n"
         + "td { padding: 6.2pt 5.5pt; }\n"
         + ".table-footnote { font-size: 8.4pt; margin: 5pt 0 8pt 0; }\n"
