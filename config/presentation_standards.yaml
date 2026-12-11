@@ -88,4 +88,5 @@ policy_brief:
   total_words: [1350, 1700]
   max_charts_per_brief: 2
   max_charts_pb2c_exception: 3
+  max_charts_pb3c_exception: 3
   page_vertical_fill_pct: [65, 93]

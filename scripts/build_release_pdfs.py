@@ -28,8 +28,11 @@ from typing import List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
+PB3_DIR = ROOT / "manuscripts" / "PB-3"
 PP2_MD = ROOT / "manuscripts" / "PP-2" / "PP-2.md"
 RP2_MD = ROOT / "manuscripts" / "RP-2" / "RP-2.md"
+PP3_MD = ROOT / "manuscripts" / "PP-3" / "PP-3.md"
+RP3_MD = ROOT / "manuscripts" / "RP-3" / "RP-3.md"
 RELEASE_DIR = ROOT / "outputs" / "release_pdfs"
 CHROME_BIN = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
@@ -38,12 +41,24 @@ PB_FILES = [
     "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf",
     "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf",
 ]
+PB3_FILES = [
+    "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
+    "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf",
+    "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf",
+    "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf",
+]
 
 
 def _latex_to_html(expr: str) -> str:
     """Convert common inline/display LaTeX expressions into clean, readable HTML+Unicode math."""
     s = expr.strip()
-    # Replace \frac{a}{b} iteratively (handles non-nested fractions cleanly)
+    # Strip \text{...}, \mathrm{...}, \mathbf{...}, \mathcal{...} BEFORE \frac so nested braces never break \frac
+    for cmd in (r"\\text", r"\\mathrm", r"\\mathbf", r"\\mathcal", r"\\operatorname"):
+        s = re.sub(cmd + r"\{([^{}]+)\}", r"\1", s)
+    s = re.sub(r"\\tilde\{([^{}]+)\}", lambda m: m.group(1) + "\u0303", s)
+    s = re.sub(r"\\bar\{([^{}]+)\}", lambda m: m.group(1) + "\u0304", s)
+
+    # Replace \frac{a}{b} iteratively (handles nested fractions cleanly after \text stripping)
     for _ in range(6):
         m = re.search(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", s)
         if not m:
@@ -59,12 +74,6 @@ def _latex_to_html(expr: str) -> str:
         return "{ " + formatted + " }"
 
     s = re.sub(r"\\begin\{cases\}(.*?)\\end\{cases\}", _cases_repl, s, flags=re.DOTALL)
-
-    # Strip \text{...}, \mathrm{...}, \mathbf{...}, \mathcal{...}, accents
-    for cmd in (r"\\text", r"\\mathrm", r"\\mathbf", r"\\mathcal", r"\\operatorname"):
-        s = re.sub(cmd + r"\{([^{}]+)\}", r"\1", s)
-    s = re.sub(r"\\tilde\{([^{}]+)\}", lambda m: m.group(1) + "\u0303", s)
-    s = re.sub(r"\\bar\{([^{}]+)\}", lambda m: m.group(1) + "\u0304", s)
 
     # Common LaTeX symbols -> crisp Unicode
     replacements = [
@@ -161,6 +170,14 @@ def _inline_md(text: str) -> str:
         return _stash(f'<a href="{href}">{lbl}</a>')
 
     work = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", _link_repl, work)
+
+    # 3b. Stash safe inline <sub>...</sub> and <sup>...</sup> tags
+    def _sub_sup_repl(m: re.Match[str]) -> str:
+        tag = m.group(1).lower()
+        inner = html.escape(m.group(2), quote=False)
+        return _stash(f"<{tag}>{inner}</{tag}>")
+
+    work = re.sub(r"<(sub|sup)>([^<]+)</\1>", _sub_sup_repl, work, flags=re.I)
 
     # 4. Escape remaining HTML and apply bold / italic
     escaped = html.escape(work, quote=False)
@@ -308,6 +325,7 @@ def markdown_to_html_body(md_path: Path) -> str:
                 j += 1
             if j < n and (
                 lines[j].strip().startswith("*Source:")
+                or lines[j].strip().startswith("*Sources:")
                 or lines[j].strip().startswith("*Note:")
                 or lines[j].strip().startswith("*Barnett")
             ) and lines[j].strip().endswith("*"):
@@ -315,8 +333,28 @@ def markdown_to_html_body(md_path: Path) -> str:
                 i = j + 1
 
             ncols = len(headers)
-            dense_cls = " ultra-compact-table" if ncols >= 9 else (" compact-table" if ncols >= 6 else "")
-            tbl = [f'<div class="table-wrap"><table class="data-table{dense_cls}"><thead><tr>']
+            max_cell_len = max((len(c) for row_t in body_rows for c in row_t[0]), default=0)
+            if ncols >= 9 and max_cell_len <= 22:
+                dense_cls = " numeric-matrix-table"
+            elif ncols >= 9:
+                dense_cls = " ultra-compact-table"
+            elif ncols >= 6:
+                dense_cls = " compact-table"
+            else:
+                dense_cls = ""
+
+            keep_cls = " keep-together" if len(body_rows) <= 17 else ""
+            # Group short tables cleanly with their immediately preceding Table heading (+ optional sign banner)
+            prefix_nodes: List[str] = []
+            if keep_cls and out:
+                if out[-1].startswith('<p class="sign-banner">'):
+                    prefix_nodes.insert(0, out.pop())
+                if out and re.match(r'^<h[34] class="sub(?:sub)?-heading">Table\s+', out[-1]):
+                    prefix_nodes.insert(0, out.pop())
+
+            tbl = [f'<div class="table-wrap{keep_cls}">']
+            tbl.extend(prefix_nodes)
+            tbl.append(f'<table class="data-table{dense_cls}"><thead><tr>')
             for h_idx, h_cell in enumerate(headers):
                 al = aligns[h_idx] if h_idx < len(aligns) else "left"
                 tbl.append(f'<th class="align-{al}">{_inline_md(h_cell)}</th>')
@@ -540,10 +578,17 @@ pre.code-block {{
   padding: 4pt 7pt;
   margin: 4pt 0 4pt 0;
   font-size: 8.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
   break-after: avoid;
+  page-break-after: avoid;
 }}
 .table-wrap {{
   margin: 5pt 0 8pt 0;
+}}
+.table-wrap.keep-together {{
+  break-inside: avoid;
+  page-break-inside: avoid;
 }}
 table.data-table {{
   width: 100%;
@@ -553,8 +598,18 @@ table.data-table {{
   table-layout: auto;
 }}
 table.data-table.compact-table {{
-  font-size: 7.7pt;
-  line-height: 1.20;
+  font-size: 7.9pt;
+  line-height: 1.22;
+}}
+table.data-table.numeric-matrix-table {{
+  font-size: 8.3pt;
+  line-height: 1.32;
+}}
+table.data-table.numeric-matrix-table th {{
+  padding: 4.5pt 4pt;
+}}
+table.data-table.numeric-matrix-table td {{
+  padding: 4.2pt 4pt;
 }}
 table.data-table.ultra-compact-table {{
   font-size: 7.0pt;
@@ -569,6 +624,8 @@ table.data-table th {{
   padding: 3.5pt 4pt;
   border-bottom: 1.2px solid #0B2E4D;
   vertical-align: bottom;
+  hyphens: none;
+  -webkit-hyphens: none;
 }}
 table.data-table th code {{
   background: rgba(255, 255, 255, 0.18);
@@ -579,6 +636,8 @@ table.data-table td {{
   border-bottom: 0.5px solid #D5DCE0;
   vertical-align: top;
   overflow-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
 }}
 table.data-table tbody tr:nth-child(even) {{ background: #F8FAFC; }}
 table.data-table tr.row-subtotal td {{
@@ -619,7 +678,7 @@ figure.chart-figure {{
 figure.chart-figure img {{
   display: block;
   width: 100%;
-  max-height: 155mm;
+  max-height: 220mm;
   height: auto;
   margin: 0 auto;
   object-fit: contain;
@@ -683,38 +742,81 @@ def build_paper_pdf(md_path: Path, pdf_path: Path, title: str, footer_label: str
 
 
 def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compile PP-2 & RP-2 Release PDFs and stage all 5 Pillar 2 PDFs.")
+    parser = argparse.ArgumentParser(description="Compile Project DELTA Release PDFs (Pillar 2 and Pillar 3).")
     parser.add_argument("--output-dir", default=str(RELEASE_DIR), help="Target release PDF directory.")
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        choices=["PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3"],
+        default=["PB-2", "PP-2", "RP-2"],
+        help="Targets to build/stage (default: Pillar 2 PB-2, PP-2, RP-2).",
+    )
     args = parser.parse_args(argv)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    targets = set(args.only)
 
-    # 1. Copy verified 4-page PB-2A, PB-2B, PB-2C PDFs
-    for pb_name in PB_FILES:
-        src = PB2_DIR / pb_name
-        if not src.exists():
-            raise FileNotFoundError(f"Missing Policy Brief PDF: {src}. Run scripts/build_policy_brief_pdfs.py first.")
-        dst = out_dir / pb_name
-        shutil.copy2(src, dst)
-        print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes)")
+    # 1. Pillar 2: Copy verified 4-page PB-2A, PB-2B, PB-2C PDFs
+    if "PB-2" in targets:
+        for pb_name in PB_FILES:
+            src = PB2_DIR / pb_name
+            if not src.exists():
+                raise FileNotFoundError(f"Missing Policy Brief PDF: {src}. Run scripts/build_policy_brief_pdfs.py first.")
+            dst = out_dir / pb_name
+            shutil.copy2(src, dst)
+            print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes)")
 
-    # 2. Build PP-2 Policy Paper PDF
-    build_paper_pdf(
-        PP2_MD,
-        out_dir / "PP-2_Higher_Education_Policy_Paper.pdf",
-        title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.4.1)",
-        footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.4.1)",
-        body_pt=10.2,
-    )
+    # 2. Pillar 2: Build PP-2 Policy Paper PDF
+    if "PP-2" in targets:
+        build_paper_pdf(
+            PP2_MD,
+            out_dir / "PP-2_Higher_Education_Policy_Paper.pdf",
+            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.4.1)",
+            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.4.1)",
+            body_pt=10.2,
+        )
 
-    # 3. Build RP-2 Research Paper PDF
-    build_paper_pdf(
-        RP2_MD,
-        out_dir / "RP-2_Higher_Education_Research_Paper.pdf",
-        title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.4.1)",
-        footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.4.1)",
-        body_pt=9.6,
-    )
+    # 3. Pillar 2: Build RP-2 Research Paper PDF
+    if "RP-2" in targets:
+        build_paper_pdf(
+            RP2_MD,
+            out_dir / "RP-2_Higher_Education_Research_Paper.pdf",
+            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.4.1)",
+            footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.4.1)",
+            body_pt=9.6,
+        )
+
+    # 4. Pillar 3: Copy verified 4-page PB-3A, PB-3B, PB-3C, PB-3D PDFs
+    if "PB-3" in targets:
+        for pb_name in PB3_FILES:
+            src = PB3_DIR / pb_name
+            if not src.exists():
+                raise FileNotFoundError(
+                    f"Missing Policy Brief PDF: {src}. Run scripts/build_policy_brief_pdfs.py --pillar 3 first."
+                )
+            dst = out_dir / pb_name
+            shutil.copy2(src, dst)
+            print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes)")
+
+    # 5. Pillar 3: Build PP-3 Policy Paper PDF
+    if "PP-3" in targets:
+        build_paper_pdf(
+            PP3_MD,
+            out_dir / "PP-3_Mortgage_Protection_Policy_Paper.pdf",
+            title="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Model v0.5.0)",
+            footer_label="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Release v3.0; Model v0.5.0)",
+            body_pt=10.2,
+        )
+
+    # 5. Pillar 3: Build RP-3 Research Paper PDF
+    if "RP-3" in targets:
+        build_paper_pdf(
+            RP3_MD,
+            out_dir / "RP-3_Mortgage_Protection_Research_Paper.pdf",
+            title="Project DELTA Research Paper 3 — Preventative Two-Tier Mortgage Protection Technical Paper (Model v0.5.0)",
+            footer_label="Project DELTA Research Paper 3 — Technical Specification (Release v3.0; Model v0.5.0)",
+            body_pt=9.6,
+        )
     return 0
 
 

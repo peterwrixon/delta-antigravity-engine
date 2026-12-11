@@ -1,0 +1,317 @@
+# ==============================================================================
+# Project DELTA Model v0.5.0-dev — RP-3 Mortgage Protection Parameter Registry
+# ==============================================================================
+# Single Source of Truth for the 10-Decile Preventative Two-Tier ICR Mortgage
+# Protection Engine (Option 2B Primary Lead: Full Floating 2.45% PES Capped at CPI).
+# Calibrated to December 2026 UK empirical, actuarial, legal, and HM Treasury
+# Green Book (October 2026) / PES (2025) 09 FReM benchmarks.
+
+schema_version: "0.5.0-dev"
+model_tag: "v0.5.0-dev"
+release_date: "2026-12-11"
+primary_lead_policy: "option_2b_full_pes"
+
+# ------------------------------------------------------------------------------
+# 1. Global Actuarial, Macroeconomic & Valuation Anchors
+# ------------------------------------------------------------------------------
+global_anchors:
+  uk_mortgaged_households: 8700000          # EHS 2025-26 7.4m England + UK Finance Q2/Q3 2026 UK total
+  rng_seed: 20261211                        # Immutable deterministic NumPy seed (Duck Book RAP)
+  n_sim_total: 40000                        # Stratified across D1-D10 (4,000 paths per decile)
+
+  # Discounting & Valuation Separation
+  pes_2025_09_nominal_discount_rate: 0.0245 # Primary FReM financial-instrument rate (nominal)
+  pes_2025_09_provisions_st_rate: 0.0364    # Years 0-5 general provisions sensitivity (nominal)
+  pes_2025_09_provisions_mt_rate: 0.0422    # Years 6-10 general provisions sensitivity (nominal)
+  green_book_stpr_yr1_30_real: 0.030        # Economic/Social CBA Memo ONLY (Years 1-30 real)
+  green_book_stpr_yr31_plus_real: 0.025     # Economic/Social CBA Memo ONLY (Years 31+ real)
+  cpi_interest_cap: 0.020                   # BoE / OBR 2.00% long-run CPI target anchor
+  cpi_target_mean: 0.020                    # Stochastic annual UK CPI mean (BoE / OBR target)
+  cpi_annual_sd: 0.010                      # Stochastic annual UK CPI volatility (1.00pp SD)
+  cpi_floor: 0.000                          # Zero deflation floor on borrower interest accrual
+  cpi_inflation_long_run: 0.020             # Steady-state CPI inflation used to express real STPR in nominal
+
+  # Voluntary Opt-In Take-Up Multipliers (Calibrated to Dec 2026 Audit Table 1.2)
+  takeup_wait_0m: 0.55                      # 0-day wait voluntary opt-in (dual-earner self-absorption)
+  takeup_wait_1m: 0.62                      # 1-month wait central lead opt-in (~116k-117k claims/yr)
+  takeup_wait_3m: 0.70                      # 3-month wait higher distress selection opt-in
+
+  # Shock Survival & Liquidity Calibration
+  weibull_shape_k: 0.65                     # Calibrated to ONS UNEM01 SA, LFS Oct 2026 & DWP UC survival
+  savings_lognorm_sigma: 1.25               # Positive liquid savings dispersion (WAS R8 / FCA Financial Lives)
+  borrower_equity_floor_gbp: 10000.0        # Inviolable statutory borrower equity protection floor
+  property_sale_cost_frac: 0.030            # Retained at 3.0% for exact T19 voluntary-sale parity
+  property_sale_cost_sensitivity_frac: 0.025 # Logged 2.5% modern conveyancing sensitivity memo
+
+  # Progressive HMRC RTI Recovery & Undergraduate ICR Stacking Cap
+  rti_base_threshold_gbp: 24500.0
+  rti_higher_threshold_gbp: 45000.0
+  rti_top_threshold_gbp: 60000.0
+  icr_combined_ug_stacking_cap: 0.11        # Combined UG SL (9%) + RP-3 cap = 11% -> RP-3 throttled to 2%
+  ug_student_loan_rate: 0.09
+  rp3_throttled_rate_with_sl: 0.02
+
+  # Nominal Earnings, Threshold Uprating & Property Evolution
+  nominal_wage_growth_yr1_4: 0.050
+  nominal_wage_growth_yr5_plus: 0.035
+  threshold_uprating_rate: 0.025
+  hpi_drift_mean: 0.030
+  hpi_idiosyncratic_sd: 0.065
+  first_charge_annual_amort_factor: 0.955
+  max_repayment_horizon_years: 30
+
+  # Negative-Equity Bank Principal Clawback, Prevailing Stock Rate & FTB Audit Anchors
+  clawback_window_months: 36                # Senior lender rebates up to 100% of RP-3 principal amortisation (M1-18)
+  principal_amort_share_of_ci_payment: 0.185 # Midpoint of ~17%-20% principal share in early C&I instalments
+  io_payment_ratio_of_ci: 0.815             # Reference IO share for legacy comparison
+  stock_mortgage_base_rate: 0.0385          # BoE late-2026 effective stock mortgage rate (<=60% LTV)
+  stock_mortgage_high_ltv_spread: 0.0203    # Spread rising linearly to 5.88% at 95% LTV
+  ftb_audit_uk_property_value_gbp: 280000.0 # UK 95% LTV FTB audit benchmark (£266,000 initial loan)
+  ftb_audit_london_property_value_gbp: 466000.0 # London 95% LTV FTB audit benchmark (£442,700 initial loan)
+  ftb_audit_ltv: 0.95                       # 95% LTV FTB stress benchmark
+  ftb_audit_bank_rate: 0.0588               # Late-2026 95% LTV 2-year fixed commercial bank rate
+  ftb_audit_term_years: 30                  # Standard 30-year UK FTB repayment mortgage term
+
+  # Statutory Intake, Mortgage Charter Stacking & Gate 2 Backstop Memo
+  lender_token_issuance_sla_hours: 48       # Mandatory statutory duty under amended MCOB 13 + RAO Art. 53A
+  mortgage_charter_moratorium_months: 12    # Voluntary HMT Mortgage Charter (~97% UK market; stacks after M18 -> 30m)
+  mortgage_charter_market_coverage_pct: 97.0
+  gate2_refinancing_backstop_gross_households: 12000  # Active possession claims / >=10% arrears refinancing shock (MoJ/UKF)
+  gate2_refinancing_backstop_takeup_share: 0.55       # Net eligible after Architecture C savings gate & MCOB 13 review
+  smi_loan_compounding_rate: 0.0450         # Post-April 2023 SMI loan rate (SI 2023/226)
+
+# ------------------------------------------------------------------------------
+# 2. Policy Design Variants (Primary Lead + Structured Sensitivities)
+# ------------------------------------------------------------------------------
+policies:
+  option_2b_full_pes:
+    label: "Option 2B (Primary Lead): 1-Month Wait, Arch C Gate, M1-18 Uninterrupted Full C&I, Full 2.45% PES <= CPI"
+    wait_months: 1
+    savings_gate_mode: "architecture_c"
+    savings_floor_min_gbp: 6000.0
+    savings_floor_mortgage_mult: 2.0
+    savings_copay_monthly_frac: 0.10
+    redundancy_disregard_gbp: 6000.0
+    redundancy_disregard_months: 3
+    tier1_months: 6
+    tier2_max_months: 18
+    tier2_cap_mode: "equity_backed_p85"     # Soft Regional P85 / uncapped where net equity >= 110% above £10k floor
+    tier2_equity_coverage_ratio: 1.10
+    tier2_p85_mult_of_p75: 1.15
+    m7_18_repayment_mode: "full_ci"         # Uninterrupted full contractual C&I across M1-18 (zero mandatory IO)
+    m7_18_voluntary_io_opt_in: true         # Voluntary borrower-elected IO available at Month-6 MCOB 13 review
+    tier2_io_ltv_threshold: 1.01            # Non-binding under full_ci primary lead
+    clawback_covers_months_1_to_18_principal: true
+    rti_rate_band1: 0.03                    # £24,500 - £45,000
+    rti_rate_band2: 0.06                    # £45,000 - £60,000
+    rti_rate_band3: 0.06                    # > £60,000
+    interest_mode: "full_pes_cpi_capped"    # min(2.45% PES, CPI_t) stochastically anchored to BoE/OBR 2.00%
+    interest_core_rate: 0.0245
+    interest_upper_rate: 0.0245
+    clawback_enabled: true
+
+  option_2a_tiered:
+    label: "Option 2A (Sensitivity): 1-Month Wait, Arch C Gate, M1-18 Full C&I, Tiered 0% Core / 2.45% Upper"
+    wait_months: 1
+    savings_gate_mode: "architecture_c"
+    savings_floor_min_gbp: 6000.0
+    savings_floor_mortgage_mult: 2.0
+    savings_copay_monthly_frac: 0.10
+    redundancy_disregard_gbp: 6000.0
+    redundancy_disregard_months: 3
+    tier1_months: 6
+    tier2_max_months: 18
+    tier2_cap_mode: "equity_backed_p85"
+    tier2_equity_coverage_ratio: 1.10
+    tier2_p85_mult_of_p75: 1.15
+    m7_18_repayment_mode: "full_ci"
+    m7_18_voluntary_io_opt_in: true
+    tier2_io_ltv_threshold: 1.01
+    clawback_covers_months_1_to_18_principal: true
+    rti_rate_band1: 0.03
+    rti_rate_band2: 0.06
+    rti_rate_band3: 0.06
+    interest_mode: "tiered_0_245"           # 0.00% on core modest-home tier (<= P75) / 2.45% PES <= CPI above P75
+    interest_core_rate: 0.0000
+    interest_upper_rate: 0.0245
+    clawback_enabled: true
+
+  option_1_low_strict:
+    label: "Option 1 (Low-Strict): 1-Month Wait, <£6k Strict Cap, M7-12 P75, 4% Flat, Full 2.45% PES <= CPI"
+    wait_months: 1
+    savings_gate_mode: "strict_6000"
+    savings_floor_min_gbp: 6000.0
+    savings_floor_mortgage_mult: 0.0
+    savings_copay_monthly_frac: 0.0
+    redundancy_disregard_gbp: 6000.0
+    redundancy_disregard_months: 3
+    tier1_months: 6
+    tier2_max_months: 12
+    tier2_cap_mode: "regional_p75"
+    tier2_equity_coverage_ratio: 1.10
+    tier2_p85_mult_of_p75: 1.00
+    m7_18_repayment_mode: "full_ci"
+    m7_18_voluntary_io_opt_in: true
+    tier2_io_ltv_threshold: 1.01
+    clawback_covers_months_1_to_18_principal: true
+    rti_rate_band1: 0.04
+    rti_rate_band2: 0.04
+    rti_rate_band3: 0.04
+    interest_mode: "full_pes_cpi_capped"
+    interest_core_rate: 0.0245
+    interest_upper_rate: 0.0245
+    clawback_enabled: true
+
+  option_3_universal_0d:
+    label: "Option 3 (Universal 0d): 0-Day Wait, Arch C Gate, M7-18 Uncapped Equity, 3%/6%/8%, Tiered 0%/2.45%"
+    wait_months: 0
+    savings_gate_mode: "architecture_c"
+    savings_floor_min_gbp: 6000.0
+    savings_floor_mortgage_mult: 2.0
+    savings_copay_monthly_frac: 0.10
+    redundancy_disregard_gbp: 6000.0
+    redundancy_disregard_months: 3
+    tier1_months: 6
+    tier2_max_months: 18
+    tier2_cap_mode: "uncapped_equity"
+    tier2_equity_coverage_ratio: 1.10
+    tier2_p85_mult_of_p75: 1.15
+    m7_18_repayment_mode: "full_ci"
+    m7_18_voluntary_io_opt_in: true
+    tier2_io_ltv_threshold: 1.01
+    clawback_covers_months_1_to_18_principal: true
+    rti_rate_band1: 0.03
+    rti_rate_band2: 0.06
+    rti_rate_band3: 0.08
+    interest_mode: "tiered_0_245"
+    interest_core_rate: 0.0000
+    interest_upper_rate: 0.0245
+    clawback_enabled: true
+
+  sensitivity_rejected_io_gt85_ltv:
+    label: "Rejected Sensitivity: Mandatory M7-18 IO Switch (LTV > 85% Only)"
+    wait_months: 1
+    savings_gate_mode: "architecture_c"
+    savings_floor_min_gbp: 6000.0
+    savings_floor_mortgage_mult: 2.0
+    savings_copay_monthly_frac: 0.10
+    redundancy_disregard_gbp: 6000.0
+    redundancy_disregard_months: 3
+    tier1_months: 6
+    tier2_max_months: 18
+    tier2_cap_mode: "equity_backed_p85"
+    tier2_equity_coverage_ratio: 1.10
+    tier2_p85_mult_of_p75: 1.15
+    m7_18_repayment_mode: "mandatory_io_gt85_ltv"
+    m7_18_voluntary_io_opt_in: false
+    tier2_io_ltv_threshold: 0.85            # Mandatory IO strictly for current LTV > 85%
+    clawback_covers_months_1_to_18_principal: true
+    rti_rate_band1: 0.03
+    rti_rate_band2: 0.06
+    rti_rate_band3: 0.06
+    interest_mode: "full_pes_cpi_capped"
+    interest_core_rate: 0.0245
+    interest_upper_rate: 0.0245
+    clawback_enabled: true
+
+  sensitivity_rejected_io_blanket_all:
+    label: "Rejected Sensitivity: Blanket M7-18 IO Switch (All Claimants, SMI-Style)"
+    wait_months: 1
+    savings_gate_mode: "architecture_c"
+    savings_floor_min_gbp: 6000.0
+    savings_floor_mortgage_mult: 2.0
+    savings_copay_monthly_frac: 0.10
+    redundancy_disregard_gbp: 6000.0
+    redundancy_disregard_months: 3
+    tier1_months: 6
+    tier2_max_months: 18
+    tier2_cap_mode: "equity_backed_p85"
+    tier2_equity_coverage_ratio: 1.10
+    tier2_p85_mult_of_p75: 1.15
+    m7_18_repayment_mode: "blanket_io_all"
+    m7_18_voluntary_io_opt_in: false
+    tier2_io_ltv_threshold: 0.00            # Blanket IO for ALL claimants reaching Month 7
+    clawback_covers_months_1_to_18_principal: true
+    rti_rate_band1: 0.03
+    rti_rate_band2: 0.06
+    rti_rate_band3: 0.06
+    interest_mode: "full_pes_cpi_capped"
+    interest_core_rate: 0.0245
+    interest_upper_rate: 0.0245
+    clawback_enabled: true
+
+# ------------------------------------------------------------------------------
+# 3. HM Treasury Green Book (Oct 2026) IT Capital, Admin & Optimism Bias
+# ------------------------------------------------------------------------------
+green_book_costs:
+  it_capex_base_gbp_m: 40.0                 # Years 0-2 CDEL (One Login, Open Banking AISP, Token API, Land Reg, RTI DD)
+  it_capex_ob_managed: 1.00                 # +100% OBC managed optimism bias -> £80.0m CDEL
+  it_capex_ob_upper: 2.00                   # +200% Green Book Equipment/Development unmitigated upper bound -> £120.0m CDEL
+  it_software_amort_years: 10               # 10-year software lifecycle amortisation memo
+  it_duration_ob_upper: 0.54                # +54% Green Book works-duration upper bound memo
+  origination_admin_per_claim_gbp: 60.0     # Automated AISP/RTI/Token/Land Reg + assisted-digital Hub blend
+  annual_servicing_admin_gbp: 38.0          # Benchmarked to SLC ARA 2025-26 (£35.26 cash RDEL / £38.30 total DEL)
+  slc_benchmark_cash_rdel_gbp: 35.26
+  slc_benchmark_total_del_gbp: 38.30
+  admin_ob_managed: 0.20                    # +20% managed RDEL uplift
+  admin_ob_upper: 0.41                      # +41% Green Book Outsourcing/Operational upper bound
+  smi_comparator_cash_outlay_gbp_m: 46.4    # DWP ARA 2024-25 across ~14,500 loans (Comparator Memo ONLY)
+  smi_comparator_active_loans: 14500
+  smi_unverified_admin_offset_gbp_m: 0.0    # Hard Dual-Ledger Firewall: £0.0m credited in Ledger 1
+  ledger_1_unverified_ta_credit_gbp_m: 0.0  # Hard Dual-Ledger Firewall: £0.0m credited in Ledger 1
+  ta_1yr_whole_of_gov_gbp: 19500.0          # MHCLG 2025/26 RO4 whole-of-government net marginal TA cost (1 year)
+  ta_1yr_la_only_gbp: 10987.0               # MHCLG 2025/26 RO4 local-authority-only net TA cost (1 year)
+  ta_2yr_modal_family_gbp: 39000.0          # MHCLG 2025/26 RO4 2-year modal family TA stay
+  ta_whole_of_gov_annual_spend_gbp_m: 2609.0 # Whole-of-gov net (£19,500/HH-yr x ~133,800 avg TA HHs; £2,930m gross; £1,470m LA net)
+  ta_nightly_bb_annual_spend_gbp_bn: 1.78   # MHCLG 2025/26 RO4 English nightly-paid / B&B expenditure
+
+# ------------------------------------------------------------------------------
+# 4. 10-Decile Empirical Calibration Table (D1-D10)
+# ------------------------------------------------------------------------------
+deciles:
+  - {d: 1,  ashe_all: 9200,  ashe_ft: 22800,  hbai_disp: 14508, hh_gross26: 17200,  shocked_earn: 15449,  mort_share: 0.018, ftb_share: 0.014, single_earner: 0.86, pmt_med: 445,  pmt_sig: 0.46, rem_ltv: 0.52, prop_val: 185000, p_zero_sav: 0.650, sav_pos_med: 1200,  inflow_haz: 0.0880, weibull_lam: 5.40, wage_scar: 0.060, perm_inact: 0.180, vol_sale_haz: 0.048, sl_prev: 0.08, p75_cap: 1050}
+  - {d: 2,  ashe_all: 15800, ashe_ft: 27100,  hbai_disp: 22400, hh_gross26: 21200,  shocked_earn: 18571,  mort_share: 0.030, ftb_share: 0.028, single_earner: 0.80, pmt_med: 485,  pmt_sig: 0.45, rem_ltv: 0.55, prop_val: 200000, p_zero_sav: 0.627, sav_pos_med: 2100,  inflow_haz: 0.0790, weibull_lam: 5.10, wage_scar: 0.070, perm_inact: 0.150, vol_sale_haz: 0.051, sl_prev: 0.11, p75_cap: 1080}
+  - {d: 3,  ashe_all: 22600, ashe_ft: 30600,  hbai_disp: 27300, hh_gross26: 26500,  shocked_earn: 22430,  mort_share: 0.048, ftb_share: 0.055, single_earner: 0.72, pmt_med: 535,  pmt_sig: 0.44, rem_ltv: 0.58, prop_val: 220000, p_zero_sav: 0.543, sav_pos_med: 3200,  inflow_haz: 0.0710, weibull_lam: 4.80, wage_scar: 0.085, perm_inact: 0.120, vol_sale_haz: 0.054, sl_prev: 0.14, p75_cap: 1120}
+  - {d: 4,  ashe_all: 27800, ashe_ft: 34400,  hbai_disp: 31900, hh_gross26: 32500,  shocked_earn: 26426,  mort_share: 0.064, ftb_share: 0.078, single_earner: 0.63, pmt_med: 595,  pmt_sig: 0.43, rem_ltv: 0.61, prop_val: 240000, p_zero_sav: 0.474, sav_pos_med: 4800,  inflow_haz: 0.0640, weibull_lam: 4.50, wage_scar: 0.100, perm_inact: 0.100, vol_sale_haz: 0.058, sl_prev: 0.18, p75_cap: 1160}
+  - {d: 5,  ashe_all: 32000, ashe_ft: 38600,  hbai_disp: 35800, hh_gross26: 40200,  shocked_earn: 31348,  mort_share: 0.078, ftb_share: 0.094, single_earner: 0.54, pmt_med: 655,  pmt_sig: 0.43, rem_ltv: 0.63, prop_val: 265000, p_zero_sav: 0.404, sav_pos_med: 6800,  inflow_haz: 0.0580, weibull_lam: 4.25, wage_scar: 0.115, perm_inact: 0.085, vol_sale_haz: 0.062, sl_prev: 0.22, p75_cap: 1200}
+  - {d: 6,  ashe_all: 36900, ashe_ft: 43600,  hbai_disp: 40500, hh_gross26: 49200,  shocked_earn: 36910,  mort_share: 0.092, ftb_share: 0.110, single_earner: 0.46, pmt_med: 720,  pmt_sig: 0.43, rem_ltv: 0.63, prop_val: 295000, p_zero_sav: 0.334, sav_pos_med: 9500,  inflow_haz: 0.0520, weibull_lam: 4.05, wage_scar: 0.125, perm_inact: 0.075, vol_sale_haz: 0.066, sl_prev: 0.26, p75_cap: 1250}
+  - {d: 7,  ashe_all: 43000, ashe_ft: 49500,  hbai_disp: 46300, hh_gross26: 60800,  shocked_earn: 43588,  mort_share: 0.125, ftb_share: 0.158, single_earner: 0.37, pmt_med: 795,  pmt_sig: 0.44, rem_ltv: 0.62, prop_val: 330000, p_zero_sav: 0.265, sav_pos_med: 13500, inflow_haz: 0.0460, weibull_lam: 4.00, wage_scar: 0.135, perm_inact: 0.065, vol_sale_haz: 0.070, sl_prev: 0.30, p75_cap: 1320}
+  - {d: 8,  ashe_all: 50700, ashe_ft: 57200,  hbai_disp: 54000, hh_gross26: 74500,  shocked_earn: 51479,  mort_share: 0.145, ftb_share: 0.175, single_earner: 0.30, pmt_med: 905,  pmt_sig: 0.45, rem_ltv: 0.60, prop_val: 385000, p_zero_sav: 0.195, sav_pos_med: 19500, inflow_haz: 0.0410, weibull_lam: 4.15, wage_scar: 0.145, perm_inact: 0.055, vol_sale_haz: 0.074, sl_prev: 0.32, p75_cap: 1400}
+  - {d: 9,  ashe_all: 63400, ashe_ft: 71200,  hbai_disp: 64600, hh_gross26: 95500,  shocked_earn: 63870,  mort_share: 0.185, ftb_share: 0.165, single_earner: 0.24, pmt_med: 1075, pmt_sig: 0.48, rem_ltv: 0.57, prop_val: 470000, p_zero_sav: 0.125, sav_pos_med: 31000, inflow_haz: 0.0360, weibull_lam: 4.35, wage_scar: 0.155, perm_inact: 0.050, vol_sale_haz: 0.078, sl_prev: 0.30, p75_cap: 1520}
+  - {d: 10, ashe_all: 96500, ashe_ft: 108000, hbai_disp: 94500, hh_gross26: 152000, shocked_earn: 100533, mort_share: 0.215, ftb_share: 0.123, single_earner: 0.22, pmt_med: 1440, pmt_sig: 0.54, rem_ltv: 0.54, prop_val: 680000, p_zero_sav: 0.070, sav_pos_med: 62000, inflow_haz: 0.0320, weibull_lam: 4.65, wage_scar: 0.165, perm_inact: 0.045, vol_sale_haz: 0.080, sl_prev: 0.26, p75_cap: 1750}
+
+# ------------------------------------------------------------------------------
+# 5. One-Off Transitional Legacy Arrears Rescue Window & Day-1 Interim Bridge
+# ------------------------------------------------------------------------------
+# Anchored strictly to UK Finance Q3 2026 (12 Nov 2026) and MoJ Q3 2026 official releases.
+transitional_legacy_arrears:
+  uk_finance_q3_2026_homeowner_stock: 8710000
+  arrears_band_2_5_to_5_0: 26560
+  arrears_band_5_0_to_7_5: 13220
+  arrears_band_7_5_to_10_0: 8060
+  arrears_band_gt_10_0: 28240               # Exact sum across 4 bands == 76,080 (0.87% of stock)
+  uk_finance_q3_2026_homeowner_possessions_quarterly: 1150 # ~4,600 annualised; 690 BTL excluded
+  moj_q3_2026_ew_claims: 5637
+  moj_q3_2026_ew_orders: 4096
+  moj_q3_2026_ew_warrants: 3459
+  moj_q3_2026_ew_repossessions: 1122
+  moj_q3_2026_median_weeks: 52.0
+
+  # Central Transitional Scenario (One-Off 12-Month Cure Window)
+  central_takeup_band_2_5_to_10_0: 0.55     # 26,312 households
+  central_takeup_band_gt_10_0: 0.35         # 9,884 households (total 36,196)
+  mean_advance_band_2_5_to_10_0_gbp: 10400.0 # Capped within 18-month contractual equivalent
+  mean_advance_band_gt_10_0_gbp: 15500.0    # Capped within 18-month contractual equivalent
+
+  # Upper Stress Transitional Scenario
+  upper_takeup_band_2_5_to_10_0: 0.70       # 33,488 households
+  upper_takeup_band_gt_10_0: 0.50           # 14,120 households (total 47,608)
+
+  # Conservative Stressed Legacy Valuation & Admin Parameters
+  legacy_stressed_ex_admin_rab: 0.080       # 8.00% stressed Option 2B ex-admin FReM RAB (92.00% F.4)
+  legacy_origination_admin_gbp: 120.0       # Assisted-digital casework + lender arrears-cure reconciliation
+  legacy_pv_servicing_admin_gbp: 320.0      # ~8.5-yr active PV servicing at £38/loan/yr
+  legacy_admin_obc_uplift: 1.20             # +20% Managed OBC -> £528.00/claim all-in PV admin
+  ledger_1_unverified_ta_credit_gbp_m: 0.0  # Hard Dual-Ledger Firewall
+  hmrc_tax_gap_yr2_capacity_gbp_m: 600.0    # Year 2 Incremental HMRC Tax-Gap Compliance (zero PP-2 overlap)
+  obr_oct_2026_stability_headroom_gbp_m: 15000.0 # OBR Oct 2026 £15.0bn Stability Rule headroom

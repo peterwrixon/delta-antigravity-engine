@@ -44,7 +44,7 @@ CANONICAL_COMMISSION_NOTICE = (
 APPENDIX_MARKERS = {
     "RP-1": "# Section 10: Technical",
     "RP-2": "# Section 8: Technical",
-    "RP-3": "# Section 6: Technical",
+    "RP-3": "### 6.3 Technical Appendix",
     "RP-4": "# 8. Complete Technical",
 }
 
@@ -201,7 +201,11 @@ def find_political_party_tables(text: str) -> List[Tuple[int, str, List[str]]]:
 
 
 def find_inline_monospace(text: str) -> List[Tuple[int, str]]:
-    """Flag any backtick-wrapped inline monospace text outside fenced code blocks."""
+    """Flag any backtick-wrapped inline monospace text outside fenced code blocks.
+
+    Scans every line with zero blind spots — including body prose, headings,
+    tables, blockquotes (`>`), and `*Source:*` / `*Note:*` table footnotes.
+    """
     findings: List[Tuple[int, str]] = []
     in_fence = False
     for line_no, line in enumerate(text.splitlines(), start=1):
@@ -214,6 +218,48 @@ def find_inline_monospace(text: str) -> List[Tuple[int, str]]:
             matches = re.findall(r"`[^`]*`", line)
             sample = ", ".join(matches[:3]) if matches else "stray backtick"
             findings.append((line_no, sample))
+    return findings
+
+
+_RP_BADGE_SPAN_RE = re.compile(r"^\[[A-E]\](?:/\[[A-E]\])*$")
+_RP_REPO_PATH_SPAN_RE = re.compile(r"^[A-Za-z0-9_./-]+\.(?:py|ya?ml|md|json|css)$")
+_RP_LEGACY_FOOTNOTE_CODE_RE = re.compile(
+    r"(?:\w+\(\)|^(?:min|max)\(|^N\s*=|^\d[\d,.\s%]*$|^Status\s+0$|^RP-\d+$|^PP-\d+$)"
+)
+
+
+def find_rp_footnote_monospace(text: str, *, strict_v050: bool = False) -> List[Tuple[int, str]]:
+    """Flag non-badge, non-repo-path inline backticks inside RP `*Source:*` / `*Note:*` footnotes.
+
+    Across all Research Papers, flags raw code calls (`fn()`), formulas (`min(...)`),
+    simulation parameter literals (`N = 40,000`, seeds), `Status 0`, and paper labels in table
+    footnotes. When `strict_v050=True` (Model v0.5.0+ RPs such as `RP-3`), flags ANY backtick
+    in table footnotes other than evidence badges (`[A]`..`[E]`).
+    """
+    findings: List[Tuple[int, str]] = []
+    in_fence = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if not stripped.startswith(("*Source", "*Note", "*Sources")):
+            continue
+        if "`" not in line:
+            continue
+        spans = re.findall(r"`([^`]+)`", line)
+        bad: List[str] = []
+        for sp in spans:
+            if _RP_BADGE_SPAN_RE.match(sp):
+                continue
+            if strict_v050:
+                bad.append(f"`{sp}`")
+            elif not _RP_REPO_PATH_SPAN_RE.match(sp) and _RP_LEGACY_FOOTNOTE_CODE_RE.search(sp):
+                bad.append(f"`{sp}`")
+        if bad:
+            findings.append((line_no, ", ".join(bad[:4])))
     return findings
 
 
@@ -364,10 +410,16 @@ def verify_manuscript_v12(
     pc = std.get("prose_contract", {})
     issues: List[str] = []
 
-    # 1. Inline monospace ban on Policy Papers
+    # 1. Inline monospace ban on Policy Papers (incl. table *Source:* footnotes & blockquotes)
     if is_pp and pc.get("ban_inline_monospace_in_policy_papers", True):
         for ln, sample in find_inline_monospace(text):
             issues.append(f"{label}:{ln} inline monospace banned in Policy Papers ({sample})")
+
+    # 1a. Table footnote backtick hygiene on Research Papers (`RP-*`)
+    if not is_pp:
+        strict_rp_fn = ("rp-3" in label.lower()) or ("v0.5.0" in text[:800].lower())
+        for ln, sample in find_rp_footnote_monospace(text, strict_v050=strict_rp_fn):
+            issues.append(f"{label}:{ln} disallowed backtick in RP table footnote ({sample})")
 
     # 1b. Single-H1 document title guard for compiled Policy Papers (`PP-*`)
     if is_pp and "batch_" not in label.lower():
@@ -846,16 +898,21 @@ def main(argv: List[str] | None = None) -> int:
             failures.append(f"RP-2.md missing required NAO Dec 2026 token '{token}'")
         print(f"  RP-2 required '{token}': {c} hits -> {'PASS' if c > 0 else 'FAIL'}")
 
-    print(f"\n=== 4. PRESENTATION STANDARDS v{std_ver} AUDIT (RP-1..RP-4, PP-2 & PB-2A..C) ===")
+    print(f"\n=== 4. PRESENTATION STANDARDS v{std_ver} AUDIT (RP-1..RP-4, PP-2/PP-3 & PB-2/PB-3) ===")
     audit_targets = [
         ROOT / "manuscripts/RP-1/RP-1.md",
         ROOT / "manuscripts/RP-2/RP-2.md",
         ROOT / "manuscripts/RP-3/RP-3.md",
         ROOT / "manuscripts/RP-4/RP-4.md",
         ROOT / "manuscripts/PP-2/PP-2.md",
+        ROOT / "manuscripts/PP-3/PP-3.md",
         ROOT / "manuscripts/PB-2/policy_brief_2a_parliamentary_and_constituency_briefing.md",
         ROOT / "manuscripts/PB-2/policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md",
         ROOT / "manuscripts/PB-2/policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3a_parliamentary_constituency_and_local_government_briefing.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3b_prudential_lending_and_regulatory_clearance_briefing.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3c_hm_treasury_obr_and_ons_fiscal_actuarial_and_budgeting_briefing.md",
+        ROOT / "manuscripts/PB-3/policy_brief_3d_a_better_mortgage_safety_net.md",
     ]
     for p in audit_targets:
         if not p.exists():
