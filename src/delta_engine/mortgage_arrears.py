@@ -707,6 +707,58 @@ class RP3PolicySimResult:
     annual_equity_m: np.ndarray
     annual_clawback_m: np.ndarray
     annual_active_loans: np.ndarray
+    annual_active_balance_m: np.ndarray
+    inflow_multiplier: float = 1.0
+
+
+@dataclass
+class RP3SteadyStateStockAndGiltCarry:
+    """Deterministic steady-state active loan stock, F.4 asset, and live-gilt D.41 carry memo."""
+
+    steady_state_active_loans: float
+    steady_state_gross_loan_stock_bn: float
+    mean_active_loan_balance_gbp: float
+    steady_state_recoverable_f4_stock_bn: float
+    live_gilt_range_low_pct: float
+    live_gilt_range_high_pct: float
+    live_gilt_midpoint_pct: float
+    mean_borrower_accrual_pct: float
+    cash_carry_spread_pp: float
+    indicative_annual_d41_carry_m: float
+    pes_nominal_rate_pct: float
+
+
+def compute_steady_state_stock_and_gilt_carry(
+    sim: RP3PolicySimResult,
+    cfg: Dict[str, Any],
+    *,
+    live_gilt_low: float = 0.045,
+    live_gilt_high: float = 0.053,
+    live_gilt_midpoint: float = 0.0475,
+) -> RP3SteadyStateStockAndGiltCarry:
+    """Compute exact steady-state gross active loan stock, F.4 asset, and indicative D.41 gilt carry."""
+    ga = cfg["global_anchors"]
+    gross_stock_m = float(np.sum(sim.annual_active_balance_m))
+    gross_stock_bn = gross_stock_m / 1000.0
+    ss_loans = float(sim.steady_state_active_loans)
+    mean_bal_gbp = (gross_stock_m * 1e6 / ss_loans) if ss_loans > 0.0 else 0.0
+    f4_stock_bn = gross_stock_bn * (float(sim.total_pv_pct) / 100.0)
+    mean_borr_rate = float(sim.mean_effective_core_rate)
+    carry_spread = max(0.0, float(live_gilt_midpoint) - mean_borr_rate)
+    d41_carry_m = gross_stock_m * carry_spread
+    return RP3SteadyStateStockAndGiltCarry(
+        steady_state_active_loans=ss_loans,
+        steady_state_gross_loan_stock_bn=gross_stock_bn,
+        mean_active_loan_balance_gbp=mean_bal_gbp,
+        steady_state_recoverable_f4_stock_bn=f4_stock_bn,
+        live_gilt_range_low_pct=100.0 * live_gilt_low,
+        live_gilt_range_high_pct=100.0 * live_gilt_high,
+        live_gilt_midpoint_pct=100.0 * live_gilt_midpoint,
+        mean_borrower_accrual_pct=100.0 * mean_borr_rate,
+        cash_carry_spread_pp=100.0 * carry_spread,
+        indicative_annual_d41_carry_m=d41_carry_m,
+        pes_nominal_rate_pct=100.0 * float(ga["pes_2025_09_nominal_discount_rate"]),
+    )
 
 
 def simulate_rp3_v050_policy(
@@ -719,6 +771,7 @@ def simulate_rp3_v050_policy(
     rti_enabled: bool = True,
     clawback_override: Optional[bool] = None,
     hpi_crash_yr1: float = 0.0,
+    inflow_multiplier: float = 1.0,
     discount_rate_override: Optional[float] = None,
     discount_rate_label: str = "PES (2025) 09 FReM (2.45% nominal)",
     custom_label: Optional[str] = None,
@@ -907,11 +960,12 @@ def simulate_rp3_v050_policy(
     annual_equity_m = np.zeros(horizon, dtype=np.float64)
     annual_clawback_m = np.zeros(horizon, dtype=np.float64)
     annual_active_loans = np.zeros(horizon, dtype=np.float64)
+    annual_active_balance_m = np.zeros(horizon, dtype=np.float64)
 
     # Year-1 RTI proration if spell extended beyond 12 months
     y1_work_frac = np.clip(1.0 - np.maximum(0.0, paid_months - 12.0) / 12.0, 0.0, 1.0)
 
-    w_gross = draws.gross_shocked_weights
+    w_gross = draws.gross_shocked_weights * float(inflow_multiplier)
     w = w_gross * takeup_rate
 
     for t in range(1, horizon + 1):
@@ -926,6 +980,7 @@ def simulate_rp3_v050_policy(
         active_years += alive.astype(np.float64)
         pv_active_years_frem += alive.astype(np.float64) * df_f
         annual_active_loans[t - 1] = float(np.sum(w[alive]))
+        annual_active_balance_m[t - 1] = float(np.sum(w[alive] * bal_start[alive])) / 1e6
 
         # Evolve earnings (t=1 uses earn_y1 directly; t>=2 compounds)
         if t >= 2:
@@ -1163,6 +1218,8 @@ def simulate_rp3_v050_policy(
         annual_equity_m=annual_equity_m,
         annual_clawback_m=annual_clawback_m,
         annual_active_loans=annual_active_loans,
+        annual_active_balance_m=annual_active_balance_m,
+        inflow_multiplier=float(inflow_multiplier),
     )
 
 
@@ -1807,6 +1864,15 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         clawback_override=False,
         custom_label="Option 2B Stress: -15% Year-1 HPI Crash (Without Bank Clawback)",
     )
+    opt_2b_joint_recession = simulate_rp3_v050_policy(
+        cfg,
+        "option_2b_full_pes",
+        draws=draws,
+        hpi_crash_yr1=-0.15,
+        inflow_multiplier=1.50,
+        clawback_override=True,
+        custom_label="Stress Test: Joint Recession (1.5x Shock Inflow plus -15% Year-1 HPI Crash)",
+    )
 
     # Discount-curve sensitivities on Option 2B
     opt_2b_prov_st = simulate_rp3_v050_policy(
@@ -1847,6 +1913,7 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
     ob_rejected_io_blanket = compute_green_book_ob_schedule(rejected_io_blanket, cfg)
     ob_2b_crash_cb = compute_green_book_ob_schedule(opt_2b_crash_cb, cfg)
     ob_2b_crash_nocb = compute_green_book_ob_schedule(opt_2b_crash_nocb, cfg)
+    ob_2b_joint_recession = compute_green_book_ob_schedule(opt_2b_joint_recession, cfg)
     ob_2b_prov_st = compute_green_book_ob_schedule(opt_2b_prov_st, cfg)
     ob_2b_prov_mt = compute_green_book_ob_schedule(opt_2b_prov_mt, cfg)
     ob_2b_stpr = compute_green_book_ob_schedule(opt_2b_stpr, cfg)
@@ -1855,6 +1922,7 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
     incidence_2a = compute_subsidy_incidence(opt_2a, ob_2a, cfg)
     ftb_audit = compute_io_vs_ci_borrower_audit(cfg)
     transitional_legacy = compute_transitional_legacy_arrears_cohort(cfg)
+    stock_gilt_carry = compute_steady_state_stock_and_gilt_carry(opt_2b, cfg)
 
     return {
         "config": cfg,
@@ -1871,6 +1939,7 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         "smi_comparator": smi_sim,
         "option_2b_crash_cb": opt_2b_crash_cb,
         "option_2b_crash_nocb": opt_2b_crash_nocb,
+        "option_2b_joint_recession": opt_2b_joint_recession,
         "option_2b_prov_st": opt_2b_prov_st,
         "option_2b_prov_mt": opt_2b_prov_mt,
         "option_2b_stpr": opt_2b_stpr,
@@ -1885,6 +1954,7 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         "ob_rejected_io_blanket": ob_rejected_io_blanket,
         "ob_2b_crash_cb": ob_2b_crash_cb,
         "ob_2b_crash_nocb": ob_2b_crash_nocb,
+        "ob_2b_joint_recession": ob_2b_joint_recession,
         "ob_2b_prov_st": ob_2b_prov_st,
         "ob_2b_prov_mt": ob_2b_prov_mt,
         "ob_2b_stpr": ob_2b_stpr,
@@ -1892,6 +1962,7 @@ def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
         "incidence_2a": incidence_2a,
         "ftb_audit": ftb_audit,
         "transitional_legacy": transitional_legacy,
+        "stock_gilt_carry": stock_gilt_carry,
     }
 
 
@@ -1940,6 +2011,7 @@ def export_rp3_v050_locked_tables(
     smi_sim: RP3PolicySimResult = suite["smi_comparator"]
     c_cb: RP3PolicySimResult = suite["option_2b_crash_cb"]
     c_nocb: RP3PolicySimResult = suite["option_2b_crash_nocb"]
+    c_joint: RP3PolicySimResult = suite["option_2b_joint_recession"]
     p_st: RP3PolicySimResult = suite["option_2b_prov_st"]
     p_mt: RP3PolicySimResult = suite["option_2b_prov_mt"]
     p_stpr: RP3PolicySimResult = suite["option_2b_stpr"]
@@ -1955,6 +2027,7 @@ def export_rp3_v050_locked_tables(
     ob_rej_all: RP3GreenBookOBSchedule = suite["ob_rejected_io_blanket"]
     ob_c_cb: RP3GreenBookOBSchedule = suite["ob_2b_crash_cb"]
     ob_c_nocb: RP3GreenBookOBSchedule = suite["ob_2b_crash_nocb"]
+    ob_c_joint: RP3GreenBookOBSchedule = suite["ob_2b_joint_recession"]
     ob_p_st: RP3GreenBookOBSchedule = suite["ob_2b_prov_st"]
     ob_p_mt: RP3GreenBookOBSchedule = suite["ob_2b_prov_mt"]
     ob_stpr: RP3GreenBookOBSchedule = suite["ob_2b_stpr"]
@@ -1966,6 +2039,7 @@ def export_rp3_v050_locked_tables(
     uk_ftb = ftb_audit["uk_ftb"]
     lon_ftb = ftb_audit["london_ftb"]
     trans: RP3TransitionalLegacyResult = suite["transitional_legacy"]
+    stock_carry: RP3SteadyStateStockAndGiltCarry = suite["stock_gilt_carry"]
 
     sections: List[str] = []
     sections.append("# Project DELTA Model v0.5.0-dev — Locked RP-3 Mortgage Protection Tables")
@@ -2103,7 +2177,15 @@ def export_rp3_v050_locked_tables(
                 f"full C&I support with voluntary borrower-elected IO at Month 6, full floating 2.45% PES interest capped stochastically at UK CPI "
                 f"(BoE/OBR 2.00% mean, 1.00pp SD, floored at 0.00%; mean effective rate {100.0 * opt_2b.mean_effective_core_rate:.2f}%), "
                 "11% combined UG-ICR stacking cap, £10,000 borrower equity floor, and 36-month bank principal clawback covering Months 1 to 18 principal. "
-                "Property sale costs retained at 3.0% for T19 parity (2.5% conveyancing sensitivity logged in config).*"
+                "Property sale costs retained at 3.0% for T19 parity (2.5% conveyancing sensitivity logged in config). "
+                f"Steady-State Stock & Live-Gilt D.41 Carry Memo: across {format_int_cell(stock_carry.steady_state_active_loans)} active steady-state loans "
+                f"(mean active balance £{format_int_cell(stock_carry.mean_active_loan_balance_gbp)}), gross active loan stock stabilises at "
+                f"£{stock_carry.steady_state_gross_loan_stock_bn:.2f}bn (recoverable F.4 balance-sheet asset £{stock_carry.steady_state_recoverable_f4_stock_bn:.2f}bn "
+                f"matched pound-for-pound in PSNFL/PSNW). Against live late-2026 gilt yields ({stock_carry.live_gilt_range_low_pct:.1f}% to "
+                f"{stock_carry.live_gilt_range_high_pct:.1f}%, {stock_carry.live_gilt_midpoint_pct:.2f}% midpoint minus {stock_carry.mean_borrower_accrual_pct:.2f}% "
+                f"mean borrower accrual = {stock_carry.cash_carry_spread_pp:.2f}pp spread), indicative steady-state cash D.41 debt-interest carry is "
+                f"£{stock_carry.indicative_annual_d41_carry_m:.1f}m/yr before higher recent gilt yields roll into HM Treasury's 10-year backward-looking PES average "
+                "(lifting floating borrower interest smoothly up to the UK CPI cap).*"
             ),
         )
     )
@@ -2345,6 +2427,7 @@ def export_rp3_v050_locked_tables(
         _t5c_row("CBA Memo: Option 2B at Green Book STPR (3.0% Real, 5.06% Nom)", p_stpr, ob_stpr, f"{100.0 * p_stpr.mean_effective_core_rate:.2f}"),
         _t5c_row("Stress Test: -15% Year-1 HPI Crash (With 36m Bank Clawback)", c_cb, ob_c_cb, f"{100.0 * c_cb.mean_effective_core_rate:.2f}"),
         _t5c_row("Stress Test: -15% Year-1 HPI Crash (Without Bank Clawback)", c_nocb, ob_c_nocb, f"{100.0 * c_nocb.mean_effective_core_rate:.2f}"),
+        _t5c_row("Stress Test: Joint Recession (1.5x Shock Inflow plus -15% Year-1 HPI Crash)", c_joint, ob_c_joint, f"{100.0 * c_joint.mean_effective_core_rate:.2f}"),
         _t5c_row("Rejected Sensitivity: Mandatory M7-18 IO Switch (LTV > 85% Only)", rej_io_gt85, ob_rej_gt85, f"{100.0 * rej_io_gt85.mean_effective_core_rate:.2f}"),
         _t5c_row("Rejected Sensitivity: Blanket M7-18 IO Switch (All Claimants, SMI-Style)", rej_io_all, ob_rej_all, f"{100.0 * rej_io_all.mean_effective_core_rate:.2f}"),
         _t5c_row("Memo: Live SMI Structural Comparator (3m UC Wait, 4.50%, 0% RTI)", smi_sim, ob_smi, "4.50"),
@@ -2368,7 +2451,14 @@ def export_rp3_v050_locked_tables(
                 f"(+{sf.spread_above_pes_bps:.0f} bps above 2.45% PES; Managed All-In Cost = £{sf.admin_inclusive_net_cost_m:+.2f}m), "
                 f"breaching the 2.00% BoE/OBR CPI target and confirming why Option 2B funds lean RDEL civic infrastructure directly. "
                 f"Under the -15% Year-1 HPI crash, the 36-month bank principal clawback recovers £{c_cb.pv_clawback_saved_m:.1f}m "
-                f"of PV write-offs (cutting ex-admin RAB from {c_nocb.frem_rab_pct:.2f}% to {c_cb.frem_rab_pct:.2f}%).*"
+                f"of PV write-offs (cutting ex-admin RAB from {c_nocb.frem_rab_pct:.2f}% to {c_cb.frem_rab_pct:.2f}%). "
+                f"Under the Joint Recession stress test (1.5x involuntary shock inflow coinciding with -15% Year-1 HPI crash and active clawback), "
+                f"annual claims scale to {format_int_cell(c_joint.annual_claims)} (£{c_joint.gross_outlay_m:.1f}m gross outlay), full nominal repayment holds at "
+                f"{c_joint.full_nominal_repay_pct:.1f}%, and Managed All-In Cost remains tightly bounded at £{ob_c_joint.all_in_managed_m:.1f}m "
+                f"(ex-admin RAB £{c_joint.ex_admin_rab_cost_m:.1f}m absorbing cleanly inside demand-led RAME without squeezing RDEL caps). "
+                f"Steady-state gross active loan stock stabilises at £{stock_carry.steady_state_gross_loan_stock_bn:.2f}bn "
+                f"(recoverable F.4 asset £{stock_carry.steady_state_recoverable_f4_stock_bn:.2f}bn; indicative live-gilt D.41 carry "
+                f"£{stock_carry.indicative_annual_d41_carry_m:.1f}m/yr at {stock_carry.live_gilt_midpoint_pct:.2f}% gilt midpoint).*"
             ),
         )
     )

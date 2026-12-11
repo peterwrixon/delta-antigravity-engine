@@ -467,3 +467,47 @@ def test_pb3_four_briefs_markdown_and_pdf_layout_gates():
 
     # All four PB-3 briefs share a byte-identical Page 1 Executive Spine
     assert all(s == spines[0] for s in spines), "PB-3A..3D Page 1 Shared Spines diverge"
+
+
+def test_joint_recession_stress_test_deterministic_and_bounded(rp3_v050_suite):
+    """Test 17: Joint Recession (1.5x shock inflow + -15% Year-1 HPI crash) converges deterministically with >=98% repay."""
+    c_joint = rp3_v050_suite["option_2b_joint_recession"]
+    ob_joint = rp3_v050_suite["ob_2b_joint_recession"]
+    c_cb = rp3_v050_suite["option_2b_crash_cb"]
+
+    # Exact 1.5x volume scaling on identical CRN draws + -15% Year-1 HPI crash
+    assert c_joint.inflow_multiplier == pytest.approx(1.50, abs=1e-9)
+    assert c_joint.annual_claims == pytest.approx(1.50 * c_cb.annual_claims, rel=1e-9)
+    assert round(c_joint.annual_claims) == 175195
+    assert round(c_joint.gross_outlay_m, 1) == 899.8
+    assert round(c_joint.frem_rab_pct, 2) == 6.40
+    assert round(c_joint.ex_admin_rab_cost_m, 1) == 57.6
+    assert round(ob_joint.all_in_managed_m, 1) == 139.5
+    assert c_joint.full_nominal_repay_pct >= 98.0
+    assert round(c_joint.full_nominal_repay_pct, 1) == 98.8
+
+
+def test_steady_state_f4_loan_stock_and_gilt_d41_carry_identity(rp3_v050_suite):
+    """Test 18: Steady-state gross loan stock reconciles exactly to active loans x mean balance with zero drift in Tables 5-5F."""
+    opt_2b = rp3_v050_suite["option_2b"]
+    ob_2b = rp3_v050_suite["ob_2b"]
+    sc = rp3_v050_suite["stock_gilt_carry"]
+
+    # Exact balance-sheet accounting identity: gross stock == active_loans * mean_active_balance
+    reconstructed_bn = (sc.steady_state_active_loans * sc.mean_active_loan_balance_gbp) / 1e9
+    assert sc.steady_state_gross_loan_stock_bn == pytest.approx(reconstructed_bn, rel=1e-9)
+    assert round(sc.steady_state_active_loans) == 1103484
+    assert round(sc.mean_active_loan_balance_gbp) == 5690
+    assert round(sc.steady_state_gross_loan_stock_bn, 2) == 6.28
+    assert round(sc.steady_state_recoverable_f4_stock_bn, 2) == 5.93
+    assert sc.steady_state_recoverable_f4_stock_bn == pytest.approx(
+        sc.steady_state_gross_loan_stock_bn * (opt_2b.total_pv_pct / 100.0), rel=1e-9
+    )
+    assert round(sc.indicative_annual_d41_carry_m, 1) == 185.6
+
+    # Zero penny drift across existing steady-state Option 2B headline invariants
+    assert round(opt_2b.annual_claims) == 116797
+    assert round(opt_2b.gross_outlay_m, 1) == 599.8
+    assert round(opt_2b.frem_rab_pct, 2) == 5.57
+    assert round(ob_2b.all_in_managed_m, 1) == 90.7
+    assert round(ob_2b.all_in_managed_m + ob_2b.gate2_all_in_managed_m, 1) == 95.3

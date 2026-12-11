@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 3A: Parliamentary, Constituency and Local Government Briefing — Preventative Two-Tier Mortgage Protection
 
 **Functional Brief 3A of 4 (MPs, Peers, Select Committees, Devolved Legislators, Local Councillors, Housing and Debt-Advice Charities)**  
-**Release Edition v3.0 | Open-Source Analytical Model v0.5.0 (60 of 60 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
+**Release Edition v3.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
 
 ## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
 
@@ -9,7 +9,7 @@
 
 Across the United Kingdom, 8.7 million mortgaged households face the steepest refinancing adjustment in a generation without a functioning safety net. With Bank Rate at 4.00%, quoted two-year fixed mortgage rates sit between 5.3% and 6.0%. Between 2026 and 2029, 6.5 million UK households must refinance onto higher monthly repayments, while 76,080 homeowner mortgages are already in serious arrears. Yet existing protections have broken down: Support for Mortgage Interest (SMI) stalled at just 14,234 Great Britain households in May 2026, commercial mortgage payment insurance collapsed after the payment protection scandal, and English councils now spend £2.9 billion gross each year on emergency Temporary Accommodation.
 
-Project DELTA Research Paper 3 proposes **RP-3 Option 2B**, a preventative two-tier income-contingent mortgage liquidity bridge for working homeowners hit by sudden redundancy, acute sickness, or partner bereavement. After a one-month waiting period, a 48-hour digital workflow using GOV.UK One Login and a neutral Lender Verification Token would pay 100% of scheduled contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files, avoids forced contract modifications, and allows the existing 12-month Mortgage Charter repossession moratorium to stack sequentially from Month 19 for 30 months of continuous housing stability.
+Project DELTA Research Paper 3 proposes **RP-3 Option 2B**, a preventative two-tier mortgage bridge with earnings-linked repayment for working homeowners hit by sudden redundancy, acute sickness, or partner bereavement. After a one-month waiting period, a 48-hour digital workflow using GOV.UK One Login and a neutral Lender Verification Token would pay 100% of scheduled contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files, avoids forced contract modifications, and allows the existing 12-month Mortgage Charter repossession moratorium to stack sequentially from Month 19 for 30 months of continuous housing stability.
 
 Repayment would operate through progressive HMRC Real Time Information earnings deductions above £24,500—automatically capped at 2% while undergraduate student loans run—alongside voluntary property sales after a protected £10,000 borrower equity floor. Under this twin-engine design, modelling indicates 94.43% of gross advances are recovered in present value and 99.9% in nominal terms. Including full HM Treasury Green Book Outline Business Case contingency, steady-state net fiscal cost is £90.7 million per year (£776 per assisted family) across 116,797 Gate 1 claims. That unit cost is 25 times lower than one year in English Temporary Accommodation, and the proposed Act pairs steady-state cover with a Day-1 Urgent Interim Bridge plus a £53.3 million one-off transitional rescue for pre-enactment arrears households.
 
@@ -61,13 +61,13 @@ Primary Ledger 1 enforces a hard Dual-Ledger Firewall crediting £0.0 million in
 No; standalone Incremental HMRC Tax-Gap Compliance already applies a conservative 25% behavioural haircut, yielding £1.50 billion mature strictly above existing Budget forecasts while leaving 100% of compliant taxpayers paying £0 extra direct tax. Alternatively, net cost fits within 11.3% of Policy Paper 2's £800 million surplus or 0.60% of the OBR's £15.0 billion Stability Rule headroom (alongside £24.0 billion Investment Rule headroom).
 
 **2. What about constituents already in arrears when the Bill passes?**
-Owners facing court claims or warrants gain immediate cover at Royal Assent via the Day-1 Urgent Interim Bridge. At launch, the One-Off 12-Month Transitional Legacy Arrears Cure Window clears arrears to £0 and resets the 12-month Mortgage Charter clock while preserving six-year credit records.
+Owners facing court claims, Suspended Possession Orders hit by a fresh shock, or imminent bailiff warrants gain immediate cover at Royal Assent via the Day-1 Urgent Interim Bridge. At launch, the One-Off 12-Month Transitional Legacy Arrears Cure Window clears arrears to £0 and resets the 12-month Mortgage Charter clock while preserving six-year credit records.
 
 **3. Why keep full capital and interest instead of forced interest-only?**
 Forcing high-LTV buyers onto interest-only in Months 7 to 18 saves taxpayers just £0.1 million annually. Yet halting principal paydown modifies the contract and transfers £3,750 in extra lifetime bank interest on a £280,000 UK home—or £6,242 on a £466,000 London home—whereas voluntary interest-only remains a borrower choice.
 
 **4. Would a second charge trap constituents on Standard Variable Rates?**
-No; unlike Help to Buy's £115 to £200 manual deeds, the proposed Act legislates £0 automatic statutory postponement for rival remortgages (including up to £2,500 switching fees), while FCA MCOB 11.6 assesses solely marginal payroll deductions.
+No; unlike Help to Buy's £115 to £200 manual deeds, the proposed Act legislates £0 automatic statutory postponement for rival remortgages (including up to £2,500 switching fees), while FCA MCOB 11.6 assesses solely marginal payroll deductions. Pre-existing Help to Buy and Your First Home equity-loan buyers also qualify on equal terms under a junior-ranking statutory rule.
 
 **5. Does this work across Scotland, Wales, and Northern Ireland?**
 Yes; reserved GOV.UK One Login and HMRC rails operate UK-wide with £0 Barnett clawback on national loan flows. Paired Scottish Parliament and Northern Ireland Assembly Sewel Legislative Consent Motions deliver identical £0 automatic postponement across Scottish standard securities and Northern Ireland's Statutory Charges Register.

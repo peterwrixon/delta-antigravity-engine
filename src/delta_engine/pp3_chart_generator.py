@@ -1206,35 +1206,37 @@ def _render_fig7(data: Dict[str, Any], out_path: Path) -> None:
     ax.set_xlim(0, 96000)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{int(v / 1000)}k" if v > 0 else "0"))
     ax.set_xlabel("UK Owner-Occupier Mortgages in Arrears (Accounts, Q3 2026)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.46, 1.19), ncol=2, frameon=False, fontsize=8.3)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.46, 1.18), ncol=2, frameon=False, fontsize=8.3)
 
     fig.suptitle(
         "Transitional Window Rescues 36,200 to 47,600 Arrears Households",
         x=0.03,
-        y=0.975,
+        y=0.962,
         ha="left",
+        va="top",
         fontsize=11.1,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
         0.03,
-        0.918,
+        0.896,
         "Q3 2026 UK homeowner arrears stock (2.5% or more; BTL excluded) vs 12-month cure uptake",
         ha="left",
+        va="top",
         fontsize=8.6,
         color=AF_PALETTE["muted"],
     )
     fig.text(
         0.03,
-        0.015,
+        0.018,
         "Source: Project DELTA Model v0.5.0-dev (Table 5F), UK Finance Q3 2026 (76,080 accounts), and MoJ Q3 2026.",
         fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.85])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
+    fig.tight_layout(rect=[0.01, 0.055, 0.99, 0.83])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.28)
     plt.close(fig)
 
 
