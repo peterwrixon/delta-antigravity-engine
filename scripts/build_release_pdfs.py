@@ -28,6 +28,7 @@ from typing import List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
+PB3_DIR = ROOT / "manuscripts" / "PB-3"
 PP2_MD = ROOT / "manuscripts" / "PP-2" / "PP-2.md"
 RP2_MD = ROOT / "manuscripts" / "RP-2" / "RP-2.md"
 PP3_MD = ROOT / "manuscripts" / "PP-3" / "PP-3.md"
@@ -39,6 +40,12 @@ PB_FILES = [
     "PB-2A_Parliamentary_and_Constituency_Briefing.pdf",
     "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf",
     "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf",
+]
+PB3_FILES = [
+    "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
+    "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf",
+    "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf",
+    "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf",
 ]
 
 
@@ -740,7 +747,7 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["PB-2", "PP-2", "RP-2", "PP-3", "RP-3"],
+        choices=["PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3"],
         default=["PB-2", "PP-2", "RP-2"],
         help="Targets to build/stage (default: Pillar 2 PB-2, PP-2, RP-2).",
     )
@@ -779,7 +786,19 @@ def main(argv: List[str] | None = None) -> int:
             body_pt=9.6,
         )
 
-    # 4. Pillar 3: Build PP-3 Policy Paper PDF
+    # 4. Pillar 3: Copy verified 4-page PB-3A, PB-3B, PB-3C, PB-3D PDFs
+    if "PB-3" in targets:
+        for pb_name in PB3_FILES:
+            src = PB3_DIR / pb_name
+            if not src.exists():
+                raise FileNotFoundError(
+                    f"Missing Policy Brief PDF: {src}. Run scripts/build_policy_brief_pdfs.py --pillar 3 first."
+                )
+            dst = out_dir / pb_name
+            shutil.copy2(src, dst)
+            print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes)")
+
+    # 5. Pillar 3: Build PP-3 Policy Paper PDF
     if "PP-3" in targets:
         build_paper_pdf(
             PP3_MD,
