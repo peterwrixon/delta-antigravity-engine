@@ -45,7 +45,13 @@ PB_FILES = [
 def _latex_to_html(expr: str) -> str:
     """Convert common inline/display LaTeX expressions into clean, readable HTML+Unicode math."""
     s = expr.strip()
-    # Replace \frac{a}{b} iteratively (handles non-nested fractions cleanly)
+    # Strip \text{...}, \mathrm{...}, \mathbf{...}, \mathcal{...} BEFORE \frac so nested braces never break \frac
+    for cmd in (r"\\text", r"\\mathrm", r"\\mathbf", r"\\mathcal", r"\\operatorname"):
+        s = re.sub(cmd + r"\{([^{}]+)\}", r"\1", s)
+    s = re.sub(r"\\tilde\{([^{}]+)\}", lambda m: m.group(1) + "\u0303", s)
+    s = re.sub(r"\\bar\{([^{}]+)\}", lambda m: m.group(1) + "\u0304", s)
+
+    # Replace \frac{a}{b} iteratively (handles nested fractions cleanly after \text stripping)
     for _ in range(6):
         m = re.search(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", s)
         if not m:
@@ -61,12 +67,6 @@ def _latex_to_html(expr: str) -> str:
         return "{ " + formatted + " }"
 
     s = re.sub(r"\\begin\{cases\}(.*?)\\end\{cases\}", _cases_repl, s, flags=re.DOTALL)
-
-    # Strip \text{...}, \mathrm{...}, \mathbf{...}, \mathcal{...}, accents
-    for cmd in (r"\\text", r"\\mathrm", r"\\mathbf", r"\\mathcal", r"\\operatorname"):
-        s = re.sub(cmd + r"\{([^{}]+)\}", r"\1", s)
-    s = re.sub(r"\\tilde\{([^{}]+)\}", lambda m: m.group(1) + "\u0303", s)
-    s = re.sub(r"\\bar\{([^{}]+)\}", lambda m: m.group(1) + "\u0304", s)
 
     # Common LaTeX symbols -> crisp Unicode
     replacements = [
@@ -163,6 +163,14 @@ def _inline_md(text: str) -> str:
         return _stash(f'<a href="{href}">{lbl}</a>')
 
     work = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", _link_repl, work)
+
+    # 3b. Stash safe inline <sub>...</sub> and <sup>...</sup> tags
+    def _sub_sup_repl(m: re.Match[str]) -> str:
+        tag = m.group(1).lower()
+        inner = html.escape(m.group(2), quote=False)
+        return _stash(f"<{tag}>{inner}</{tag}>")
+
+    work = re.sub(r"<(sub|sup)>([^<]+)</\1>", _sub_sup_repl, work, flags=re.I)
 
     # 4. Escape remaining HTML and apply bold / italic
     escaped = html.escape(work, quote=False)
@@ -609,6 +617,8 @@ table.data-table th {{
   padding: 3.5pt 4pt;
   border-bottom: 1.2px solid #0B2E4D;
   vertical-align: bottom;
+  hyphens: none;
+  -webkit-hyphens: none;
 }}
 table.data-table th code {{
   background: rgba(255, 255, 255, 0.18);
@@ -619,6 +629,8 @@ table.data-table td {{
   border-bottom: 0.5px solid #D5DCE0;
   vertical-align: top;
   overflow-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
 }}
 table.data-table tbody tr:nth-child(even) {{ background: #F8FAFC; }}
 table.data-table tr.row-subtotal td {{
@@ -772,8 +784,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             PP3_MD,
             out_dir / "PP-3_Mortgage_Protection_Policy_Paper.pdf",
-            title="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Model v0.5.0-dev)",
-            footer_label="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Release v3.0; Model v0.5.0-dev)",
+            title="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Model v0.5.0)",
+            footer_label="Project DELTA Policy Paper 3 — Preventative Two-Tier Mortgage Protection (Release v3.0; Model v0.5.0)",
             body_pt=10.2,
         )
 
@@ -782,8 +794,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP3_MD,
             out_dir / "RP-3_Mortgage_Protection_Research_Paper.pdf",
-            title="Project DELTA Research Paper 3 — Preventative Two-Tier Mortgage Protection Technical Paper (Model v0.5.0-dev)",
-            footer_label="Project DELTA Research Paper 3 — Technical Specification (Release v3.0; Model v0.5.0-dev)",
+            title="Project DELTA Research Paper 3 — Preventative Two-Tier Mortgage Protection Technical Paper (Model v0.5.0)",
+            footer_label="Project DELTA Research Paper 3 — Technical Specification (Release v3.0; Model v0.5.0)",
             body_pt=9.6,
         )
     return 0

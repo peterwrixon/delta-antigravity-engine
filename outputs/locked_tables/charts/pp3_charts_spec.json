@@ -684,13 +684,13 @@
     },
     "figure_5": {
       "id": "figure_5",
-      "title": "Option 2B Remains Below £100 Million Even Under a 15% Year-1 House-Price Crash",
+      "title": "Option 2B Stays Below £100 Million in a 15% Crash and £140 Million in a Joint Recession",
       "type": "horizontal_bar",
       "png_path": "outputs/locked_tables/charts/pp3_fig5_sensitivity_scorecard.png",
       "source_tables": [
         "Table 5C"
       ],
-      "alt_text": "Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, 100% capacity stress test, and the 15% Year-1 house-price crash scenario.",
+      "alt_text": "Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, a 15% Year-1 house-price crash, the Joint Recession stress test (£139.5m), and the 100% capacity ceiling.",
       "exact_data": {
         "labels": [
           "Option 1 Low-Strict (1m Wait, <£6k Gate)",
@@ -698,6 +698,7 @@
           "Option 2B Primary Lead (1m Wait, 62% Take-Up)",
           "Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)",
           "Option 2B at 0-Day Wait (55% Take-Up)",
+          "Option 2B: Joint Recession (1.5x Inflow + 15% Crash)",
           "Option 2B Stress: 100% Eligible Take-Up Ceiling",
           "Option 2A Sensitivity (0% Core Rate)",
           "Option 3 Universal 0-Day (Uncapped, 0% Core)"
@@ -708,6 +709,7 @@
           90.7,
           95.7,
           102.1,
+          139.5,
           141.3,
           159.1,
           171.5
@@ -718,6 +720,7 @@
           "#12436D",
           "#F46A25",
           "#28A197",
+          "#F46A25",
           "#F46A25",
           "#A285D1",
           "#801650"
@@ -733,6 +736,7 @@
             "Option 2B Primary Lead (1m Wait, 62% Take-Up)",
             "Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)",
             "Option 2B at 0-Day Wait (55% Take-Up)",
+            "Option 2B: Joint Recession (1.5x Inflow + 15% Crash)",
             "Option 2B Stress: 100% Eligible Take-Up Ceiling",
             "Option 2A Sensitivity (0% Core Rate)",
             "Option 3 Universal 0-Day (Uncapped, 0% Core)"
@@ -746,6 +750,7 @@
                 90.7,
                 95.7,
                 102.1,
+                139.5,
                 141.3,
                 159.1,
                 171.5
@@ -756,6 +761,7 @@
                 "#12436D",
                 "#F46A25",
                 "#28A197",
+                "#F46A25",
                 "#F46A25",
                 "#A285D1",
                 "#801650"

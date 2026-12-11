@@ -33,9 +33,9 @@ Stress-testing under identical Common Random Numbers confirms tight fiscal conta
 
 Primary Ledger 1 credits £0.0 million in unverified Temporary Accommodation or DWP SMI offsets and attracts £0.0 million Barnett clawback on UK-wide loan flows. Financing avoids double-counting Policy Paper 2 revenues: standalone Incremental HMRC Tax-Gap Compliance (discounted 25% to £1.50 billion mature) absorbs 6.0% of compliance receipts with £0 extra tax on compliant taxpayers, or fits inside 11.3% of Policy Paper 2's £800 million surplus or 0.60% of the OBR's £15.0 billion Stability Rule headroom (alongside £24.0 billion Investment Rule headroom).
 
-![Managed OBC annual net fiscal cost across Option 2B, alternative architectures, waiting windows, 100% capacity stress test, and a 15% Year-1 house-price crash](../../outputs/locked_tables/charts/pp3_fig5_sensitivity_scorecard.png)
+![Managed OBC annual net fiscal cost across Option 2B, alternative architectures, waiting windows, a 15% Year-1 house-price crash, Joint Recession, and the 100% capacity ceiling](../../outputs/locked_tables/charts/pp3_fig5_sensitivity_scorecard.png)
 
-*Figure 5: Managed OBC annual net fiscal cost (£ million, constant 2026 prices) across policy variants, waiting windows, the 100% statutory capacity ceiling, and a 15% Year-1 house-price crash. Source: Model v0.5.0 Table 5C.*
+*Figure 5: Managed OBC annual net fiscal cost (£ million, constant 2026 prices) across policy variants, waiting windows, a 15% Year-1 house-price crash, Joint Recession (£139.5 million), and the 100% capacity ceiling. Source: Model v0.5.0 Table 5C.*
 
 ## Compact Fiscal, CBG Control and Sensitivity Scorecard
 

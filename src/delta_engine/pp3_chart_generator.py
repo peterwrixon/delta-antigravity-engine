@@ -180,6 +180,7 @@ def load_locked_pp3_chart_data(
         ("Option 2B Primary Lead", "Option 2B Primary Lead (1m Wait, 62% Take-Up)", "Option 2B Primary Lead\n(1m Wait, 62% Take-Up)", AF_PALETTE["dark_blue"]),
         ("Stress Test: -15% Year-1 HPI Crash (With 36m", "Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)", "Option 2B: 15% Year-1\nHPI Crash (Clawback)", AF_PALETTE["orange"]),
         ("Wait Sensitivity: Option 2B at 0-Day Wait", "Option 2B at 0-Day Wait (55% Take-Up)", "Option 2B: 0-Day Wait\n(55% Take-Up)", AF_PALETTE["turquoise"]),
+        ("Stress Test: Joint Recession", "Option 2B: Joint Recession (1.5x Inflow + 15% Crash)", "Option 2B: Joint Recession\n(1.5x Inflow + 15% Crash)", AF_PALETTE["orange"]),
         ("Capacity Stress Test: Option 2B at 100%", "Option 2B Stress: 100% Eligible Take-Up Ceiling", "Option 2B: 100% Eligible\nTake-Up Ceiling", AF_PALETTE["orange"]),
         ("Option 2A Sensitivity", "Option 2A Sensitivity (0% Core Rate)", "Option 2A Sensitivity\n(0% Core Rate)", AF_PALETTE["light_purple"]),
         ("Option 3 Universal 0-Day", "Option 3 Universal 0-Day (Uncapped, 0% Core)", "Option 3 Universal 0-Day\n(Uncapped, 0% Core)", AF_PALETTE["dark_pink"]),
@@ -551,7 +552,7 @@ def _render_fig0(data: Dict[str, Any], out_path: Path) -> None:
     ax.text(
         1.5,
         1.5,
-        "Source: Project DELTA Model v0.5.0-dev (Tables 5, 5A Part 1, 5B, 5E, 5F). Steady-state cost: £90.7m (£776 per household).",
+        "Source: Project DELTA Model v0.5.0 (Tables 5, 5A Part 1, 5B, 5E, 5F). Steady-state cost: £90.7m (£776 per household).",
         ha="left",
         va="center",
         fontsize=7.9,
@@ -793,7 +794,7 @@ def _render_fig2(data: Dict[str, Any], out_path: Path) -> None:
     fig.text(
         0.03,
         0.015,
-        "Source: Project DELTA Model v0.5.0-dev (RP-3.md Section 2.3 and Table 2.2). UC drops to £0 at £16,001; Arch C applies a 10% co-pay.",
+        "Source: Project DELTA Model v0.5.0 (RP-3.md Section 2.3 and Table 2.2). UC drops to £0 at £16,001; Arch C applies a 10% co-pay.",
         fontsize=7.9,
         color=AF_PALETTE["muted"],
     )
@@ -944,7 +945,7 @@ def _render_fig4(data: Dict[str, Any], out_path: Path) -> None:
     fig.text(
         0.03,
         0.015,
-        "Source: Project DELTA Model v0.5.0-dev (Table 5A Part 1; N = 40,000). UK Total: 39.3% RTI, 55.2% Equity Sale, 5.57% RAB.",
+        "Source: Project DELTA Model v0.5.0 (Table 5A Part 1; N = 40,000). UK Total: 39.3% RTI, 55.2% Equity Sale, 5.57% RAB.",
         fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
@@ -966,7 +967,7 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
     n = len(labels)
     y = np.arange(n)[::-1]
 
-    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 5.8))
+    fig, ax = plt.subplots(figsize=(A4_FIG_WIDTH, 6.2))
     fig.patch.set_facecolor(AF_PALETTE["bg"])
     _style_axis(ax, grid_axis="x")
 
@@ -1002,7 +1003,7 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
     )
 
     ax.set_yticks(y)
-    yt = ax.set_yticklabels(labels, fontsize=8.4, color=AF_PALETTE["text"])
+    yt = ax.set_yticklabels(labels, fontsize=8.3, color=AF_PALETTE["text"])
     for idx, t in enumerate(yt):
         if "Primary Lead" in flat_labels[idx]:
             t.set_fontweight("bold")
@@ -1014,32 +1015,34 @@ def _render_fig5(data: Dict[str, Any], out_path: Path) -> None:
     ax.set_xlabel("All-In Annual Managed OBC Net Fiscal Cost (£m, 2026 Prices)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["text"], labelpad=5)
 
     fig.suptitle(
-        "Option 2B Stays Below £100m Even Under a 15% House-Price Crash",
+        "Option 2B Stays Below £100m in a 15% Crash and £140m in a Joint Recession",
         x=0.03,
-        y=0.975,
+        y=0.968,
         ha="left",
-        fontsize=11.1,
+        va="top",
+        fontsize=10.5,
         fontweight="bold",
         color=AF_PALETTE["dark_blue"],
     )
     fig.text(
         0.03,
-        0.918,
-        "Managed OBC net annual fiscal cost across policy options, waits, 100% take-up, and HPI crash",
+        0.908,
+        "Managed OBC net annual fiscal cost across policy options, waits, 15% crash, Joint Recession, and 100% take-up",
         ha="left",
-        fontsize=8.6,
+        va="top",
+        fontsize=8.4,
         color=AF_PALETTE["muted"],
     )
     fig.text(
         0.03,
         0.015,
-        "Source: Project DELTA Model v0.5.0-dev (Table 5C; CRN, N = 40,000). Includes RAB, +20% OBC RDEL, and IT amortisation.",
+        "Source: Project DELTA Model v0.5.0 (Table 5C; CRN, N = 40,000). Includes RAB, +20% OBC RDEL, and IT amortisation.",
         fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
 
-    fig.tight_layout(rect=[0.01, 0.05, 0.99, 0.88])
-    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.22)
+    fig.tight_layout(rect=[0.01, 0.055, 0.99, 0.855])
+    fig.savefig(out_path, dpi=300, facecolor=AF_PALETTE["bg"], bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 
@@ -1136,7 +1139,7 @@ def _render_fig6(data: Dict[str, Any], out_path: Path) -> None:
     fig.text(
         0.03,
         0.012,
-        "Source: Project DELTA Model v0.5.0-dev (Table 5D) and MHCLG 2025/26 RO4 Temporary Accommodation statistics.",
+        "Source: Project DELTA Model v0.5.0 (Table 5D) and MHCLG 2025/26 RO4 Temporary Accommodation statistics.",
         fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
@@ -1230,7 +1233,7 @@ def _render_fig7(data: Dict[str, Any], out_path: Path) -> None:
     fig.text(
         0.03,
         0.018,
-        "Source: Project DELTA Model v0.5.0-dev (Table 5F), UK Finance Q3 2026 (76,080 accounts), and MoJ Q3 2026.",
+        "Source: Project DELTA Model v0.5.0 (Table 5F), UK Finance Q3 2026 (76,080 accounts), and MoJ Q3 2026.",
         fontsize=8.0,
         color=AF_PALETTE["muted"],
     )
@@ -1386,11 +1389,11 @@ def build_pp3_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
             },
             "figure_5": {
                 "id": "figure_5",
-                "title": "Option 2B Remains Below £100 Million Even Under a 15% Year-1 House-Price Crash",
+                "title": "Option 2B Stays Below £100 Million in a 15% Crash and £140 Million in a Joint Recession",
                 "type": "horizontal_bar",
                 "png_path": f"outputs/locked_tables/charts/{PP3_CHART_FILENAMES['figure_5']}",
                 "source_tables": ["Table 5C"],
-                "alt_text": "Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, 100% capacity stress test, and the 15% Year-1 house-price crash scenario.",
+                "alt_text": "Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, a 15% Year-1 house-price crash, the Joint Recession stress test (£139.5m), and the 100% capacity ceiling.",
                 "exact_data": {k: v for k, v in f5.items() if k != "labels_wrapped"},
                 "chartjs": {
                     "type": "bar",

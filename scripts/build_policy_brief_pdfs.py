@@ -89,8 +89,8 @@ ul, ol { margin: 0 0 6pt 0; }
 li { margin-bottom: 3pt; }
 blockquote { font-size: 8.8pt; line-height: 1.34; padding: 5pt 9pt; margin: 5pt 0 6pt 0; }
 table { font-size: 8.6pt; line-height: 1.30; margin: 5pt 0 6pt 0; }
-th { padding: 4pt 5pt; }
-td { padding: 3.6pt 5pt; }
+th { padding: 4pt 5pt; hyphens: none; -webkit-hyphens: none; }
+td { padding: 3.6pt 5pt; hyphens: none; -webkit-hyphens: none; }
 figure { margin: 7pt 0 8pt 0; padding: 5pt 5pt 4pt 5pt; }
 img { max-height: 132mm; }
 """

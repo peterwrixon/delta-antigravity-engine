@@ -2184,7 +2184,7 @@ def export_rp3_v050_locked_tables(
                 f"matched pound-for-pound in PSNFL/PSNW). Against live late-2026 gilt yields ({stock_carry.live_gilt_range_low_pct:.1f}% to "
                 f"{stock_carry.live_gilt_range_high_pct:.1f}%, {stock_carry.live_gilt_midpoint_pct:.2f}% midpoint minus {stock_carry.mean_borrower_accrual_pct:.2f}% "
                 f"mean borrower accrual = {stock_carry.cash_carry_spread_pp:.2f}pp spread), indicative steady-state cash D.41 debt-interest carry is "
-                f"£{stock_carry.indicative_annual_d41_carry_m:.1f}m/yr before higher recent gilt yields roll into HM Treasury's 10-year backward-looking PES average "
+                f"£{stock_carry.indicative_annual_d41_carry_m:.1f} million per year before higher recent gilt yields roll into HM Treasury's 10-year backward-looking PES average "
                 "(lifting floating borrower interest smoothly up to the UK CPI cap).*"
             ),
         )
@@ -2448,7 +2448,7 @@ def export_rp3_v050_locked_tables(
                 f"62% (1-month wait lead), and 70% (3-month wait), with the 100% Capacity Stress Test showing full statutory eligibility "
                 f"({format_int_cell(opt_2b_100pct.annual_claims)} claims, £{opt_2b_100pct.gross_outlay_m:.1f}m gross outlay). "
                 f"The Self-Financing Spread solver converges at {100.0 * sf.nominal_interest_rate:.2f}% nominal "
-                f"(+{sf.spread_above_pes_bps:.0f} bps above 2.45% PES; Managed All-In Cost = £{sf.admin_inclusive_net_cost_m:+.2f}m), "
+                f"(+{sf.spread_above_pes_bps:.0f} bps above 2.45% PES; Managed All-In Cost = {'-' if sf.admin_inclusive_net_cost_m < 0 else '+'}£{abs(sf.admin_inclusive_net_cost_m):.2f}m), "
                 f"breaching the 2.00% BoE/OBR CPI target and confirming why Option 2B funds lean RDEL civic infrastructure directly. "
                 f"Under the -15% Year-1 HPI crash, the 36-month bank principal clawback recovers £{c_cb.pv_clawback_saved_m:.1f}m "
                 f"of PV write-offs (cutting ex-admin RAB from {c_nocb.frem_rab_pct:.2f}% to {c_cb.frem_rab_pct:.2f}%). "
@@ -2458,7 +2458,7 @@ def export_rp3_v050_locked_tables(
                 f"(ex-admin RAB £{c_joint.ex_admin_rab_cost_m:.1f}m absorbing cleanly inside demand-led RAME without squeezing RDEL caps). "
                 f"Steady-state gross active loan stock stabilises at £{stock_carry.steady_state_gross_loan_stock_bn:.2f}bn "
                 f"(recoverable F.4 asset £{stock_carry.steady_state_recoverable_f4_stock_bn:.2f}bn; indicative live-gilt D.41 carry "
-                f"£{stock_carry.indicative_annual_d41_carry_m:.1f}m/yr at {stock_carry.live_gilt_midpoint_pct:.2f}% gilt midpoint).*"
+                f"£{stock_carry.indicative_annual_d41_carry_m:.1f} million per year at {stock_carry.live_gilt_midpoint_pct:.2f}% gilt midpoint).*"
             ),
         )
     )
@@ -2662,13 +2662,13 @@ def export_rp3_v050_locked_tables(
             "Memo: Macro Managed OBC Delta — Mandatory M7 to 18 IO Above 85% LTV (£m)",
             _fmt_m_impact(delta_gt85_m),
             "—",
-            f"Outlay delta £{delta_outlay_gt85_m:+.1f}m; negligible Exchequer saving vs FTB penalty",
+            f"Outlay delta {'-' if delta_outlay_gt85_m < 0 else '+'}£{abs(delta_outlay_gt85_m):.1f}m; negligible Exchequer saving vs FTB penalty",
         ],
         [
             "Memo: Macro Managed OBC Delta — Blanket M7 to 18 IO All Claimants (£m)",
             _fmt_m_impact(delta_all_m),
             "—",
-            f"Outlay delta £{delta_outlay_all_m:+.1f}m; halts equity paydown and forces contract modification",
+            f"Outlay delta {'-' if delta_outlay_all_m < 0 else '+'}£{abs(delta_outlay_all_m):.1f}m; halts equity paydown and forces contract modification",
         ],
     ]
     sections.append(
@@ -2686,7 +2686,7 @@ def export_rp3_v050_locked_tables(
                 "incurs £7,098 UK (£11,814 London) in extra Month 19 to 360 bank payments (£3,440 UK / £5,725 London deferred principal "
                 "plus £3,659 UK / £6,089 London extra M19 to 360 bank interest) and £92 UK (£153 London) in extra M7 to 18 bank interest, "
                 "equalling £3,750 UK (£6,242 London) in pure extra lifetime interest transferred to commercial banks for a macro Managed OBC "
-                f"Exchequer difference of just £{delta_gt85_m:+.1f}m per year (Mandatory >85% LTV IO) or £{delta_all_m:+.1f}m "
+                f"Exchequer difference of just {'-' if delta_gt85_m < 0 else '+'}£{abs(delta_gt85_m):.1f}m per year (Mandatory >85% LTV IO) or {'-' if delta_all_m < 0 else '+'}£{abs(delta_all_m):.1f}m "
                 "per year (Blanket SMI-style IO).*"
             ),
         )
@@ -2815,8 +2815,8 @@ def export_rp3_v050_locked_tables(
                 "UK Finance Mortgage Arrears and Possessions Update Q3 2026 (12 November 2026: 76,080 homeowner mortgages in 2.5% or "
                 "more arrears across 8.71m stock; 1,150 quarterly homeowner possessions; 690 BTL possessions excluded) and MoJ Mortgage "
                 "and Landlord Possession Statistics Q3 2026 (5,637 E&W claims, 4,096 orders, 3,459 warrants, 1,122 bailiff repossessions, "
-                "52.0 weeks median). Central scenario assumes 55% take-up in 2.5% to 10.0% arrears (26,312 HHs) and 35% in over-10% "
-                "arrears (9,884 HHs); Upper Stress assumes 70% (33,488 HHs) and 50% (14,120 HHs). All steady-state Tables 5 to 5E "
+                "52.0 weeks median). Central scenario assumes 55% take-up in 2.5% to 10.0% arrears (26,312 households) and 35% in over-10% "
+                "arrears (9,884 households); Upper Stress assumes 70% (33,488 households) and 50% (14,120 households). All steady-state Tables 5 to 5E "
                 "remain strictly isolated and unchanged.*"
             ),
         )

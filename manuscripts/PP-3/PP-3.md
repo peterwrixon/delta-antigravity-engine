@@ -16,13 +16,13 @@
 
 British homeowners face their sharpest mortgage squeeze in a generation without a functioning safety net. Following the Bank of England's November 2026 rise in Bank Rate to 4.00%, quoted two-year fixed mortgage rates sit between 5.3% and 6.0%. Between 2026 and 2029, 6.5 million UK households must refinance onto higher monthly repayments, while 76,080 homeowner mortgages are already in serious arrears. Yet both existing lines of defence have failed. Support for Mortgage Interest (SMI) stalled at just 14,234 Great Britain households in May 2026, commercial mortgage payment insurance collapsed after the payment protection mis-selling scandal, and English councils now spend £2.9 billion gross each year on emergency Temporary Accommodation.
 
-This paper proposes a practical, repayable alternative: **RP-3 Option 2B**, a preventative two-tier mortgage liquidity bridge for working homeowners hit by sudden redundancy, acute sickness, or bereavement. Rather than waiting for arrears to wreck a family's credit file, Option 2B steps in after a one-month wait and pays uninterrupted contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files and stops forced home sales before county court proceedings ever begin.
+This paper proposes a practical, repayable alternative: **RP-3 Option 2B**, a preventative two-tier mortgage bridge with earnings-linked repayment for working homeowners hit by sudden redundancy, acute sickness, or bereavement. Rather than waiting for arrears to wreck a family's credit file, Option 2B steps in after a one-month wait and pays uninterrupted contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files and stops forced home sales before county court proceedings ever begin.
 
 Because the bridge is secured by a subordinated statutory charge and repaid through earnings-linked payroll deductions and voluntary property sales, modelling indicates 94% of gross advances are recovered in present value and 99.9% in nominal terms. Including full HM Treasury Green Book Outline Business Case (OBC) contingency—the central estimate incorporating formal public-sector cost buffers—the steady-state net cost to taxpayers is £91 million per year, or £776 per assisted family. To ensure households already in distress do not wait years for digital rollout, the proposed Act also activates a Day-1 Urgent Interim Bridge upon Royal Assent and a one-off transitional rescue window costing £53 million net.
 
 ![Conceptual architecture diagram showing how RP-3 Option 2B links 48-hour GOV.UK One Login and Lender Verification Token onboarding to Months 1 to 6 unrestricted and Months 7 to 18 equity-backed full contractual capital and interest servicing, plus the 12-month Mortgage Charter moratorium for 30 months of protection, and twin-engine HMRC RTI plus voluntary-sale recovery.](../../outputs/locked_tables/charts/pp3_fig0_two_tier_bridge.png)
 
-*Figure 0: End-to-end architecture of RP-3 Option 2B, reconciling locked steady-state flow parameters from DELTA_v0.5.0_RP3_Tables.md Table 5 and statutory sequencing from RP-3.md Sections 2 and 3.*
+*Figure 0: End-to-end architecture of RP-3 Option 2B, reconciling locked steady-state flow parameters from Project DELTA Model v0.5.0 locked tables (Table 5) and statutory sequencing from RP-3.md Sections 2 and 3.*
 
 ### At a Glance: What the Package Delivers
 
@@ -142,7 +142,7 @@ Because roughly 29% of shocked prime-age claimants remain out of work past Month
 | Memo: Ledger 2 Break-Even vs 1-Year LA-Only TA (£10,987) | — | — | 8,252 cases (7.07% of claims) |
 | Memo: Ledger 2 Break-Even vs 2-Year Modal Family TA (£39,000) | — | — | 2,325 cases (1.99% of claims) |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5; N = 40,000, seed 20261211). Reconciles 1:1 with RP-3.md. RDEL administration is scored strictly as lean non-profit public civic infrastructure mirroring Department for Education funding of the Student Loans Company, never as job creation. Table 1 scores permanent steady-state annual flow; Section 6 separately scores the Day-1 Urgent Interim Bridge and the one-off £53.3 million Central (£70.5 million Upper Stress) Transitional Legacy Arrears Cure Window rescuing 36,196 to 47,608 pre-enactment arrears households.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5; N = 40,000, seed 20261211). Reconciles 1:1 with RP-3.md. RDEL administration is scored strictly as lean non-profit public civic infrastructure mirroring Department for Education funding of the Student Loans Company, never as job creation. Table 1 scores permanent steady-state annual flow; Section 6 separately scores the Day-1 Urgent Interim Bridge and the one-off £53.3 million Central (£70.5 million Upper Stress) Transitional Legacy Arrears Cure Window rescuing 36,196 to 47,608 pre-enactment arrears households.*
 
 ### Cliff-Free Liquid Savings Gate (Architecture C)
 
@@ -241,11 +241,11 @@ The division of labour between those two engines delivers strong distributional 
 | D10 | 8,795 | 9,576 | 84.2 | 70.0 | 27.1 | 2.83 | 100.0 | 2.0 |
 | UK Weighted Total | 116,797 | 5,136 | 599.8 | 39.3 | 55.2 | 5.57 | 99.9 | 6.0 |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5A Part 1; N = 40,000, 4,000 paths per decile). Reconciles 1:1 with RP-3.md. Equity Sale PV includes 36-month bank principal clawback recovery. FReM RAB is ex-administration loan impairment discounted at 2.45% nominal HM Treasury PES (2025) 09. Under the Option 2A sensitivity (Table 5A Part 2, charging 0.00% on core advances up to Regional P75), UK weighted ex-administration FReM RAB rises to 17.08% (29.66% in Decile 1 to 7.99% in Decile 10) with identical 99.9% full nominal repayment.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5A Part 1; N = 40,000, 4,000 paths per decile). Reconciles 1:1 with RP-3.md. Equity Sale PV includes 36-month bank principal clawback recovery. FReM RAB is ex-administration loan impairment discounted at 2.45% nominal HM Treasury PES (2025) 09. Under the Option 2A sensitivity (Table 5A Part 2, charging 0.00% on core advances up to Regional P75), UK weighted ex-administration FReM RAB rises to 17.08% (29.66% in Decile 1 to 7.99% in Decile 10) with identical 99.9% full nominal repayment.*
 
 ![Stacked horizontal bar chart across UK income deciles 1 to 10 showing Option 2B present-value recovery split between HMRC RTI payroll deductions, voluntary equity sale plus clawback, and ex-administration FReM RAB impairment.](../../outputs/locked_tables/charts/pp3_fig4_decile_recovery_mix.png)
 
-*Figure 4: Present-value recovery composition across UK household income deciles 1 to 10 under RP-3 Option 2B, illustrating how lower-income households clear primarily via long-term property equity while higher earners repay rapidly through payroll. Source: DELTA_v0.5.0_RP3_Tables.md Table 5A Part 1.*
+*Figure 4: Present-value recovery composition across UK household income deciles 1 to 10 under RP-3 Option 2B, illustrating how lower-income households clear primarily via long-term property equity while higher earners repay rapidly through payroll. Source: Project DELTA Model v0.5.0 locked tables (Table 5A Part 1).*
 
 ### HM Treasury Green Book Costing and Lean Civic Infrastructure
 
@@ -273,7 +273,7 @@ Consistent with HM Treasury rules, this Resource Departmental Expenditure Limit 
 | Memo: DWP Live SMI Cash Outlay Comparator (2024-25 ARA) | 46.4 | 46.4 | 46.4 | ~14,500 active loans; £0.0m offset credited |
 | Memo: Unverified DWP SMI Admin Offset Credited in Ledger 1 | 0.0 | 0.0 | 0.0 | Hard Dual-Ledger Firewall |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5B), calibrated to HM Treasury Green Book (October 2026) Supplementary Optimism Bias Guidance, SLC Annual Report and Accounts 2025 to 2026, and DWP Annual Report and Accounts 2024 to 2025. Reconciles 1:1 with RP-3.md.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5B), calibrated to HM Treasury Green Book (October 2026) Supplementary Optimism Bias Guidance, SLC Annual Report and Accounts 2025 to 2026, and DWP Annual Report and Accounts 2024 to 2025. Reconciles 1:1 with RP-3.md.*
 
 ### Stress Tests, Waiting Windows and Why Self-Financing Surcharges Fail
 
@@ -309,11 +309,11 @@ Every policy lever in Option 2B has been tested under identical simulated econom
 | Rejected Sensitivity: Blanket M7-18 IO Switch (All Claimants, SMI-Style) | 115,541 | 510.3 | 1.79 | 5.40 | +27.6 | +84.0 | 99.9 |
 | Memo: Live SMI Structural Comparator (3m UC Wait, 4.50%, 0% RTI) | 69,017 | 348.7 | 4.50 | -32.88 | -114.6 | -68.0 | 99.9 |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5C; Common Random Numbers, N = 40,000, seed 20261211). Reconciles 1:1 with RP-3.md. Under Option 2B, floating 2.45% PES capped stochastically at UK CPI averages 1.79% nominal. The Joint Recession stress test combines 1.5x shock inflow with an immediate 15% Year-1 house-price fall while the 36-month bank clawback remains active; cyclical impairment absorbs cleanly inside demand-led RAME without squeezing RDEL budgets. Discounting sensitivities at 3.64% and 4.22% PES general-provisions curves and the 3.0% real Green Book Social Time Preference Rate (STPR) Cost-Benefit Analysis memorandum are disclosed transparently alongside primary 2.45% PES scoring.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5C; Common Random Numbers, N = 40,000, seed 20261211). Reconciles 1:1 with RP-3.md. Under Option 2B, floating 2.45% PES capped stochastically at UK CPI averages 1.79% nominal. The Joint Recession stress test combines 1.5x shock inflow with an immediate 15% Year-1 house-price fall while the 36-month bank clawback remains active; cyclical impairment absorbs cleanly inside demand-led RAME without squeezing RDEL budgets. Discounting sensitivities at 3.64% and 4.22% PES general-provisions curves and the 3.0% real Green Book Social Time Preference Rate (STPR) Cost-Benefit Analysis memorandum are disclosed transparently alongside primary 2.45% PES scoring.*
 
-![Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, 100% capacity stress test, and the 15% Year-1 house-price crash scenario.](../../outputs/locked_tables/charts/pp3_fig5_sensitivity_scorecard.png)
+![Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, a 15% Year-1 house-price crash, the Joint Recession stress test (£139.5m), and the 100% capacity ceiling.](../../outputs/locked_tables/charts/pp3_fig5_sensitivity_scorecard.png)
 
-*Figure 5: Managed OBC annual net fiscal cost (£ million, constant 2026 prices) across core policy variants, waiting windows, the 100% statutory eligibility ceiling, and a 15% Year-1 house-price crash. Source: DELTA_v0.5.0_RP3_Tables.md Table 5C.*
+*Figure 5: Managed OBC annual net fiscal cost (£ million, constant 2026 prices) across core policy variants, waiting windows, a 15% Year-1 house-price crash, the Joint Recession stress test (£139.5 million), and the 100% statutory eligibility ceiling. Source: Project DELTA Model v0.5.0 locked tables (Table 5C).*
 
 ### National Accounts Partitioning and Zero-Tax-Rise Modular Funding
 
@@ -343,7 +343,7 @@ Crucially, funding Option 2B requires zero double-counting of any tax measure al
 | Route 3B: Consolidated Project DELTA Active Lead Portfolio A+ Surplus (Year 5) | 2,050.0 | 90.7 | 4.4 | 95.3 | 4.6 | Absorbed inside £30.7bn mature envelope after £1.01bn UK Barnett |
 | Route 3C: Consolidated Project DELTA Co-Lead Portfolio B Surplus (Year 5) | 950.0 | 90.7 | 9.5 | 95.3 | 10.0 | Absorbed inside £29.6bn mature envelope with £0.0bn Ledger 1 credits |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5) reconciled against RP-3.md Table 4.2, RP-4 Table 3.1 revenue schedules, and OBR October 2026 fiscal-rule headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). All routes enforce £0.0 million unverified Temporary Accommodation or DWP SMI offsets in Ledger 1.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5) reconciled against RP-3.md Table 4.2, RP-4 Table 3.1 revenue schedules, and OBR October 2026 fiscal-rule headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). All routes enforce £0.0 million unverified Temporary Accommodation or DWP SMI offsets in Ledger 1.*
 
 ---
 
@@ -372,11 +372,11 @@ Compare that £776 repayable unit cost against what taxpayers currently spend wh
 | Counterfactual: English Temporary Accommodation (2-Year Modal Family) | — | 39,000 | — | 0.0% recovered; 50.2x RP-3 unit cost; private B&B landlords |
 | Counterfactual: UC Local Housing Allowance (Private-Landlord Grant) | — | 11,400 | — | 0.0% recovered; permanent non-repayable landlord transfer |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5D) and MHCLG 2025 to 2026 RO4 Temporary Accommodation statistics. Reconciles 1:1 with RP-3.md. RDEL administration is scored strictly as lean non-profit public civic infrastructure, never as job creation. Component shares are rounded independently to 1 d.p.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5D) and MHCLG 2025 to 2026 RO4 Temporary Accommodation statistics. Reconciles 1:1 with RP-3.md. RDEL administration is scored strictly as lean non-profit public civic infrastructure, never as job creation. Component shares are rounded independently to 1 d.p.*
 
 ![Two-panel stacked horizontal bar comparison showing (Panel A) the percentage split of RP-3 Option 2B's £776 net cost per household across civic infrastructure, borrower protection, and residual lender exposure, and (Panel B) per-household annual net Exchequer cost against UC Local Housing Allowance, 1-year and 2-year English Temporary Accommodation, and the 2009 Mortgage Rescue Scheme.](../../outputs/locked_tables/charts/pp3_fig6_incidence_vs_counterfactuals.png)
 
-*Figure 6: Economic incidence of RP-3 Option 2B's £776 net cost per assisted household (Panel A) contrasted against per-household taxpayer costs for permanent private-landlord rent grants, English Temporary Accommodation, and the 2009 Mortgage Rescue Scheme (Panel B). Source: DELTA_v0.5.0_RP3_Tables.md Table 5D and RP-3.md Section 5.2.*
+*Figure 6: Economic incidence of RP-3 Option 2B's £776 net cost per assisted household (Panel A) contrasted against per-household taxpayer costs for permanent private-landlord rent grants, English Temporary Accommodation, and the 2009 Mortgage Rescue Scheme (Panel B). Source: Project DELTA Model v0.5.0 locked tables (Table 5D) and RP-3.md Section 5.2.*
 
 ### Homelessness Break-Even Hurdles and Lessons From Past Recessions
 
@@ -422,10 +422,10 @@ Section 2 highlighted why Option 2B rejects mandatory interest-only switches dur
 | Total Pure Extra Lifetime Commercial Bank Interest M7 to 360 (£) | 3,750 | 6,242 | Pure extra interest paid to bank (M7-18 plus M19-360) |
 | Total Extra Lifetime Cash Paid to Commercial Bank M7 to 360 (£) | 7,190 | 11,966 | Combined M7-18 extra interest plus M19-360 payment hike |
 | Months 1 to 18 RP-3-Funded Principal Clawback Base (£) | 5,085 | 8,464 | 100% rebated by bank on negative-equity write-off within 36m |
-| Memo: Macro Managed OBC Delta — Mandatory M7 to 18 IO Above 85% LTV (£m) | -0.1 | — | Outlay delta £-1.8m; negligible Exchequer saving vs FTB penalty |
-| Memo: Macro Managed OBC Delta — Blanket M7 to 18 IO All Claimants (£m) | -6.6 | — | Outlay delta £-89.5m; halts equity paydown and forces contract modification |
+| Memo: Macro Managed OBC Delta — Mandatory M7 to 18 IO Above 85% LTV (£m) | -0.1 | — | Outlay delta -£1.8m; negligible Exchequer saving vs FTB penalty |
+| Memo: Macro Managed OBC Delta — Blanket M7 to 18 IO All Claimants (£m) | -6.6 | — | Outlay delta -£89.5m; halts equity paydown and forces contract modification |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5E; Common Random Numbers, N = 40,000, seed 20261211). Reconciles 1:1 with RP-3.md. Voluntary temporary Mortgage Charter interest-only remains available strictly at the borrower's election during the Month-6 MCOB 13 review.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5E; Common Random Numbers, N = 40,000, seed 20261211). Reconciles 1:1 with RP-3.md. Voluntary temporary Mortgage Charter interest-only remains available strictly at the borrower's election during the Month-6 MCOB 13 review.*
 
 ### Fair Boundaries: Who Is Excluded or Faces Trade-Offs
 
@@ -483,11 +483,11 @@ Modelling prices this one-off transitional cohort conservatively at a stressed 8
 | Memo: Ledger 2 Break-Even vs 2-Year Modal Family TA (£39,000) | — | — | 1,366 cases (3.77%) Central; 1,808 cases (3.80%) Upper |
 | Memo: Day-1 Urgent Interim Bridge Scope (Months 1 to 27) | — | — | 5,637 quarterly E&W claims; ~4,600 annual UK possessions via manual tokens |
 
-*Source: Project DELTA Model v0.5.0-dev (DELTA_v0.5.0_RP3_Tables.md Table 5F), calibrated to UK Finance Mortgage Arrears and Possessions Update Q3 2026 (12 November 2026) and Ministry of Justice Possession Statistics Q3 2026. Reconciles 1:1 with RP-3.md. Steady-state Tables 1 to 7 remain strictly isolated and unchanged.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5F), calibrated to UK Finance Mortgage Arrears and Possessions Update Q3 2026 (12 November 2026) and Ministry of Justice Possession Statistics Q3 2026. Reconciles 1:1 with RP-3.md. Steady-state Tables 1 to 7 remain strictly isolated and unchanged.*
 
 ![Grouped bar chart comparing Q3 2026 UK homeowner arrears stock bands (2.5% to 10% moderate-to-high versus over 10% severe) against rescued legacy households under the Central (36,196) and Upper Stress (47,608) one-off 12-month cure scenarios.](../../outputs/locked_tables/charts/pp3_fig7_transitional_legacy_rescue.png)
 
-*Figure 7: Q3 2026 UK homeowner arrears stock (76,080 accounts) partitioned by severity band alongside rescued legacy households under the Central (36,196) and Upper Stress (47,608) one-off 12-month cure scenarios. Source: DELTA_v0.5.0_RP3_Tables.md Table 5F.*
+*Figure 7: Q3 2026 UK homeowner arrears stock (76,080 accounts) partitioned by severity band alongside rescued legacy households under the Central (36,196) and Upper Stress (47,608) one-off 12-month cure scenarios. Source: Project DELTA Model v0.5.0 locked tables (Table 5F).*
 
 ### Legislative Architecture and Four-Phase 36-Month Delivery Roadmap
 
@@ -531,7 +531,7 @@ Because exact 30-year modelling proves forced interest-only is a false economy t
 No. Legacy SMI charges roughly 4.50% compounding interest with no payroll repayment rail, causing balances to snowball to 1.47 times their real value over 20 years. Option 2B floats at HM Treasury's 2.45% PES rate and is capped each year at UK CPI inflation, averaging 1.79% nominal. Even if a low-income family pays £0 through payroll for 20 years, their real debt remains flat rather than growing, and any shortfall below the £10,000 equity floor upon voluntary sale is written off non-recourse.
 
 **4. What happens to the 76,080 homeowner families already in arrears right now?**
-They are protected immediately from Royal Assent rather than waiting years for IT rollout. The Day-1 Urgent Interim Bridge activates an automatic statutory possession standstill and manual token casework team for active court claims across Months 1 to 27. Once the national portal launches, a One-Off 12-Month Transitional Legacy Arrears Cure Window rescues an estimated 36,196 to 47,608 pre-enactment arrears households—curing arrears back to £0 and resetting the 12-month Mortgage Charter clock—for a one-off net cost of £53 million to £71 million.
+They would be protected immediately from Royal Assent rather than waiting years for IT rollout. The proposed Day-1 Urgent Interim Bridge would activate an automatic statutory possession standstill and manual token casework team for active court claims across Months 1 to 27. Once the national portal launches, a One-Off 12-Month Transitional Legacy Arrears Cure Window would rescue an estimated 36,196 to 47,608 pre-enactment arrears households—clearing arrears back to £0 and resetting the 12-month Mortgage Charter clock—for a one-off net cost of £53 million to £71 million.
 
 **5. Does this require higher Income Tax or National Insurance for working families?**
 No. Funded standalone through Route 1—Incremental HMRC Tax-Gap Compliance strictly above existing Budget forecasts—RP-3 Option 2B imposes £0 in extra direct tax on 100% of compliant UK households and businesses. Alternatively, it fits easily inside 11% of Policy Paper 2's £800 million unallocated Higher Education surplus, or absorbs just 0.6% of the OBR's October 2026 £15.0 billion Stability Rule headroom.
@@ -559,4 +559,4 @@ Model v0.5.0 stress-tests both an immediate Year-1 15% house-price collapse and 
 | RDEL, CDEL and RAME | HM Treasury Consolidated Budgeting Guidance controls separating day-to-day running costs (RDEL), IT or capital investment (CDEL), and demand-led loan impairments (RAME). |
 | Temporary Accommodation (TA) | Council-funded emergency housing including nightly-paid private rentals and bed-and-breakfast hotels—costing £19,500 per household each year in England (£39,000 over two years) with 0% recovery. |
 
-*Source: Plain-English synthesis reconciled directly to RP-3.md Section 6.3A and DELTA_v0.5.0_RP3_Tables.md.*
+*Source: Plain-English synthesis reconciled directly to RP-3.md Section 6.3A and Project DELTA Model v0.5.0 locked tables.*

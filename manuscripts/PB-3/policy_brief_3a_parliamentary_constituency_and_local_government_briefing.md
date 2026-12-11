@@ -61,13 +61,13 @@ Primary Ledger 1 enforces a hard Dual-Ledger Firewall crediting £0.0 million in
 No; standalone Incremental HMRC Tax-Gap Compliance already applies a conservative 25% behavioural haircut, yielding £1.50 billion mature strictly above existing Budget forecasts while leaving 100% of compliant taxpayers paying £0 extra direct tax. Alternatively, net cost fits within 11.3% of Policy Paper 2's £800 million surplus or 0.60% of the OBR's £15.0 billion Stability Rule headroom (alongside £24.0 billion Investment Rule headroom).
 
 **2. What about constituents already in arrears when the Bill passes?**
-Owners facing court claims, Suspended Possession Orders hit by a fresh shock, or imminent bailiff warrants gain immediate cover at Royal Assent via the Day-1 Urgent Interim Bridge. At launch, the One-Off 12-Month Transitional Legacy Arrears Cure Window clears arrears to £0 and resets the 12-month Mortgage Charter clock while preserving six-year credit records.
+Owners facing court claims, Suspended Possession Orders hit by a fresh shock, or imminent bailiff warrants would gain immediate cover at Royal Assent via the Day-1 Urgent Interim Bridge. At launch, the One-Off 12-Month Transitional Legacy Arrears Cure Window would clear arrears to £0 and reset the 12-month Mortgage Charter clock while preserving six-year credit records.
 
 **3. Why keep full capital and interest instead of forced interest-only?**
-Forcing high-LTV buyers onto interest-only in Months 7 to 18 saves taxpayers just £0.1 million annually. Yet halting principal paydown modifies the contract and transfers £3,750 in extra lifetime bank interest on a £280,000 UK home—or £6,242 on a £466,000 London home—whereas voluntary interest-only remains a borrower choice.
+Forcing high-LTV buyers onto interest-only in Months 7 to 18 would save taxpayers just £0.1 million annually. Yet halting principal paydown would modify the contract and transfer £3,750 in extra lifetime bank interest on a £280,000 UK home—or £6,242 on a £466,000 London home—whereas voluntary interest-only would remain a borrower choice.
 
 **4. Would a second charge trap constituents on Standard Variable Rates?**
-No; unlike Help to Buy's £115 to £200 manual deeds, the proposed Act legislates £0 automatic statutory postponement for rival remortgages (including up to £2,500 switching fees), while FCA MCOB 11.6 assesses solely marginal payroll deductions. Pre-existing Help to Buy and Your First Home equity-loan buyers also qualify on equal terms under a junior-ranking statutory rule.
+No; unlike Help to Buy's £115 to £200 manual deeds, the proposed Act would legislate £0 automatic statutory postponement for rival remortgages (including up to £2,500 switching fees), while FCA MCOB 11.6 would assess solely marginal payroll deductions. Pre-existing Help to Buy and Your First Home equity-loan buyers would also qualify on equal terms under a junior-ranking statutory rule.
 
 **5. Does this work across Scotland, Wales, and Northern Ireland?**
 Yes; reserved GOV.UK One Login and HMRC rails operate UK-wide with £0 Barnett clawback on national loan flows. Paired Scottish Parliament and Northern Ireland Assembly Sewel Legislative Consent Motions deliver identical £0 automatic postponement across Scottish standard securities and Northern Ireland's Statutory Charges Register.
