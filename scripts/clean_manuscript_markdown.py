@@ -28,7 +28,7 @@ _NUMERIC_CELL_RE = re.compile(
     r"^(?:"
     r"[+-]?£?\d[\d,]*(?:\.\d+)?(?:\s*(?:%|pp|bn|m|k|x|bps))?"
     r"|£[+-]?\d[\d,]*(?:\.\d+)?(?:\s*(?:bn|m|k))?"
-    r"|neg|—|-|n/a"
+    r"|neg|—|-|n/a|distorted"
     r")$",
     re.IGNORECASE,
 )

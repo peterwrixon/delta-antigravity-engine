@@ -44,7 +44,7 @@ CANONICAL_COMMISSION_NOTICE = (
 APPENDIX_MARKERS = {
     "RP-1": "# Section 10: Technical",
     "RP-2": "# Section 8: Technical",
-    "RP-3": "# Section 6: Technical",
+    "RP-3": "### 6.3 Technical Appendix",
     "RP-4": "# 8. Complete Technical",
 }
 

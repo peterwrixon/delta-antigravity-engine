@@ -33,9 +33,9 @@ MANUSCRIPTS = {
         "rp_2_batch_5_model_v0_4_0.md",
     ],
     "RP-3": [
-        "rp_3_batch_1_front_matter_sections_1_2.md",
-        "rp_3_batch_2_sections_3_4.md",
-        "rp_3_batch_3_sections_5_6.md",
+        "project_delta_rp_3_v3_0_batch_1_front_matter_sections_1_and_2.md",
+        "project_delta_rp_3_v3_0_batch_2_sections_3_and_4.md",
+        "project_delta_rp_3_v3_0_batch_3_sections_5_6_glossary_and_bibliography.md",
     ],
     "RP-4": [
         "project_delta_rp_4_batch_1_front_matter_sections_1_2.md",
