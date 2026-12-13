@@ -747,14 +747,20 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3"],
-        default=["PB-2", "PP-2", "RP-2"],
-        help="Targets to build/stage (default: Pillar 2 PB-2, PP-2, RP-2).",
+        choices=["EX-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3"],
+        default=["EX-2", "PB-2", "PP-2", "RP-2"],
+        help="Targets to build/stage (default: Pillar 2 EX-2, PB-2, PP-2, RP-2).",
     )
     args = parser.parse_args(argv)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     targets = set(args.only)
+
+    # 0. Pillar 2: Build and stage EX-2-1 to EX-2-4 Explainer PDFs
+    if "EX-2" in targets:
+        from build_explainer_pdfs import build_all_explainers  # type: ignore
+
+        build_all_explainers(stage_release=True, output_dir=out_dir)
 
     # 1. Pillar 2: Copy verified 4-page PB-2A, PB-2B, PB-2C PDFs
     if "PB-2" in targets:
