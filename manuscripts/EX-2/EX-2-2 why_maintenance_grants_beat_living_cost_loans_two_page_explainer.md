@@ -28,7 +28,7 @@ In 2025–26, the Student Loans Company paid out **£24.73 billion**, split almo
 
 Under ESA 2010, even after the ONS closed the old headline-borrowing loophole in 2018, **100% of expected student-loan write-offs**—including loans used to buy food and electricity—are still classified as **capital transfers** (Net Investment), keeping them completely outside the Chancellor's day-to-day current budget rule (which requires everyday public spending to be paid from taxes rather than borrowing). By contrast, an identical pound paid as a transparent maintenance grant counts immediately against that day-to-day current budget deficit.
 
-That flaw creates a built-in paper penalty against restoring grants: swapping £1 of doomed living-cost loan for £1 of honest maintenance grant changes real cash leaving the Treasury by **£0**—and changes nothing about what a student actually buys in the real economy—yet makes the Chancellor's main fiscal rule look billions of pounds worse on paper.
+That flaw creates a built-in paper penalty against restoring grants: on the **written-off slice (roughly 30% to 32%)**, swapping £1 of doomed living-cost loan for £1 of honest maintenance grant changes long-run cash leaving the Treasury by **£0**—and changes nothing about what a student actually buys in the real economy—yet makes the Chancellor's main fiscal rule look billions of pounds worse on paper. (Converting the *repaid* portion of living loans into universal grants does carry a genuine net public cost, which Project DELTA funds explicitly below.)
 
 **Beating the delay:** Project DELTA recommends that UK statistical bodies lobby **Eurostat, alongside the IMF and UN post-2025 national-accounts revision process**, to amend ESA rules so maintenance-loan write-offs are treated honestly as current expenditure—bringing them into line with grants—backed immediately by a domestic Office for Budget Responsibility memorandum line. International accounting manuals take years to amend, however. Rather than waiting for statistical consensus to catch up, the UK should recognise that inevitability now, score living grants honestly on the current budget, and relieve students and families today.
 
@@ -43,10 +43,12 @@ Instead, universal living support is anchored to the **Joseph Rowntree Foundatio
 |**Universal Living-Support Component (Constant 2026 £)**|**Annual Support**|**Plain-English Purpose & Safeguard**|
 |**Home-Prepared Food Basket**|**£2,300/yr**|£59/week across 39 teaching weeks for healthy self-catered cooking (+£980 summer extension for care-experienced/estranged students).|
 |**Personal Care, Cleaning & Laundry Essentials**|**£480/yr**|Toiletries and domestic supplies, paired with free fair-use in-house laundry in Public Trust halls.|
-|**Circular Clothing Voucher**|**£350/yr**|Delivered via government bulk-procurement vouchers (10% discount) for winter and placement attire.|
-|**Universal Entry Starter Pack (Year 1 Only)**|**£350 one-off**|Non-repayable arrival voucher for bedding and kitchenware so no student starts in bank overdraft debt.|
+|**Circular Clothing Allowance**|**£350/yr**|Delivered via a bulk-procured **prepaid multi-retailer card** (capturing a 10% public bulk-procurement saving) for winter and placement attire.|
+|**Universal Entry Starter Pack (Year 1 Only)**|**£350 one-off**|Non-repayable **preloaded retail card (digital or physical)** procured at a 10% public bulk-buying saving for bedding and kitchenware so no student starts in bank overdraft debt.|
 |**Automated 19°C Utility & Connectivity Grant**|**£399 to £863/yr**|Paid direct to meters via 10% bulk energy discount: **£863** in private rentals (with an automatic **Landlord Thermal Penalty** recouping £109–£598/yr above Band C so landlords cannot pocket it), **£399** for the 32% living at home (no duplicated standing charges), and **£446** in Public Trust halls.|
 |**Optional Study & Personal Essentials Loan**|**Up to £1,000/yr**|Strictly opt-in borrowing for laptops, books, or personal extras—never forced for basic survival.|
+
+*Subtotal & Scope Note: Together, these core grants deliver roughly **£3,529 to £3,993 per year** for non-rent essentials (plus the £350 Year-1 starter pack). **Rent (via Public Trust housing or Years 1–9 transition protection) and commuter transport sit completely on top**, so the basket boosts real disposable support rather than cutting today's £7,771 average loan. In bills-included private HMOs, utility credits pass through transparently via the May 2026 Private Rented Sector Database, and independent, mature, estranged, or care-experienced students can access full 52-week support alongside the standard 39-week term-time food basket.*
 
 Alongside this basket, students receive automatic NHS HC2 exemptions (prescriptions, dental, optical), compulsory clinical or teaching placement travel reimbursement, and targeted childcare support for mature student parents.
 
@@ -56,9 +58,11 @@ This is the sharpest fairness question in UK higher education, and it deserves a
 
 - **Refuting the Headcount Fallacy:** Graduates make up **32.9%** of UK adults aged 16 and over, leaving **67.1%** (36.5 million adults) as non-graduates. Because UK taxation is progressive, however, graduates pay an estimated **53.5% of core household taxes** (59.5% of Income Tax, 50.3% of Employee National Insurance, and 43.6% of VAT)—placing the non-graduate share at **46.5%**, not 67.1%.
     
-- **Graduates Still Fund the Vast Majority:** Across the full Project DELTA package, graduates self-fund **81.8%** of core higher education financing. The static non-graduate taxpayer share settles at an average **£101 per adult per year**—just **£6 per year** above Plan 5 (£95) average and **£24 below** Plan 2 (£125), while ending university insolvency permanently.
+- **Graduates Still Fund the Vast Majority:** Across Core Higher Education (student-loan write-offs and university teaching grants), graduates self-fund **81.8%** of total financing. The static non-graduate taxpayer share of Core Higher Education settles at an average **£101 per adult per year**—just **£6 per year** above Plan 5 (£95) and **£24 below** Plan 2 (£125), while ending university insolvency permanently. Separately, the **~£3.0 billion to £3.2 billion per year** net cost of universal living and utility grants is financed transparently through Project DELTA's wider non-PAYE, non-VAT tax reforms across capital, wealth, and corporate tax bases.
     
 - **Lifetime Exchequer Returns and Further Education Parity:** Independent Institute for Fiscal Studies analysis (June 2026) confirms that **59% of English-domiciled degrees** generate a net lifetime Exchequer surplus (averaging £75,000 mean and £24,000 median per graduate). Higher education reform should also go hand-in-hand with Further Education. Today, HM Treasury keeps £700 million to £840 million a year in unspent employer Growth and Skills Levy receipts instead of returning it to training—so alongside these student-support reforms, we recommend ending that Treasury top-slice and reinvesting it directly into restoring England's adult classroom funding (still 54% below 2010–11 levels).
+
+Putting higher education finance on a sustainable footing is not just about today's students; it is about keeping a realistic path open for future generations from both graduate and non-graduate families alike. Fixing living support now ensures that when the next generation reaches 18, fears over day-to-day living costs do not cloud their choice of route.
     
 
 ### Three Candid Trade-Offs to Acknowledge
@@ -68,4 +72,5 @@ This is the sharpest fairness question in UK higher education, and it deserves a
 - **Universal Support vs. High-Income Tapering:** Abolishing parental means-testing at age 18 restores adult independence and saves £55,000-income parents £4,500/year, though Parliament could legitimately debate whether to retain a much higher taper (for example, above £80,000–£100,000) to redirect funds elsewhere.
     
 - **Operational Data Matching:** Routing automated 19°C utility credits and landlord thermal penalties cleanly requires linking GOV.UK One Login, energy meter registries, and the May 2026 Private Rented Sector Database—with a 14-day direct cash fallback so no student is left cold by admin delays.
-    
+
+*For full living-cost basket modelling, ESA 2010 national-accounts reconciliation, and open-source Python code, see Project DELTA Research Paper 2 (RP-2) and Policy Paper 2 (PP-2).*
