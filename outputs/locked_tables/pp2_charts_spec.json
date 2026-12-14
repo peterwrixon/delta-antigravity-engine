@@ -59,7 +59,7 @@
         },
         {
           "step": 4,
-          "label": "Pocket 2 — Choice B University Solvency",
+          "label": "Pocket 2 — Audited Net TRAC Solvency",
           "colour": "#801650",
           "metrics_exact": {
             "direct_uni_grants_bn": 2.77,
@@ -440,7 +440,7 @@
     },
     "figure_3": {
       "id": "figure_3",
-      "title": "Choice B funds 100% of audited teaching costs across all 14 subjects while targeting £2.8 billion in grants to Clinical and STEM pipelines",
+      "title": "Audited Net TRAC funds 100% of teaching costs across all 14 subjects while targeting £2.8 billion in grants to Clinical and STEM pipelines",
       "type": "horizontal_stacked_bar",
       "png_path": "outputs/locked_tables/charts/pp2_fig3_choice_b_net_trac.png",
       "source_tables": [
@@ -973,8 +973,8 @@
           "non_grat_tax_share": "46.5%",
           "grad_self_funding": "81.8%",
           "callout_lines": [
-            "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ & B)",
-            ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE/NICs/VAT/IHT)"
+            "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ and B)",
+            ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE, NICs, VAT or IHT)"
           ]
         },
         "panel_b": {

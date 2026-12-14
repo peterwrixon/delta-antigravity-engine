@@ -100,6 +100,36 @@ figure { margin: 7pt 0 8pt 0; padding: 5pt 5pt 4pt 5pt; }
 img { max-height: 132mm; }
 """
 
+# Shared Page 1 Shared Spine vertical-fit tuning for PB-2A, PB-2B, and PB-2C (defects 2B-04 / 2C-03):
+# Keeps body font at 10.0pt and all small text >= 8.0pt while ensuring the Transparency Routing box
+# sits cleanly at the bottom of Page 1 without spilling onto Page 2.
+_PB2_SPINE_FIT_CSS = """
+@page {
+  margin: 11mm 12.5mm 12.5mm 12.5mm;
+}
+body {
+  font-size: 10.0pt;
+  line-height: 1.24;
+}
+h1 { font-size: 13.8pt; line-height: 1.14; margin: 0 0 2pt 0; }
+.meta-block { font-size: 8.2pt; line-height: 1.20; margin: 0 0 3pt 0; }
+h2.spine-heading { margin: 4.5pt 0 3pt 0; padding-bottom: 1pt; }
+h3 { margin: 4pt 0 2pt 0; }
+p { margin: 0 0 3.2pt 0; }
+ul, ol { margin: 0 0 3.2pt 0; }
+li { margin-bottom: 1.4pt; }
+blockquote { font-size: 8.4pt; line-height: 1.22; padding: 3pt 7pt; margin: 2.5pt 0 3.2pt 0; }
+.redlines-box { font-size: 8.5pt; line-height: 1.22; padding: 3.2pt 7pt; margin: 3pt 0 3pt 0; }
+.routing-note {
+  font-size: 8.0pt;
+  line-height: 1.20;
+  margin: 2.5pt 0 2pt 0;
+  padding-top: 2pt;
+  break-after: page;
+  page-break-after: always;
+}
+"""
+
 PER_BRIEF_EXTRA_CSS: Dict[str, str] = {
     "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf": (
         _PB3_BASE_CSS
@@ -129,17 +159,23 @@ PER_BRIEF_EXTRA_CSS: Dict[str, str] = {
     ),
     "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf": _PB3_BASE_CSS + "img { max-height: 128mm; }\n",
     "PB-2A_Parliamentary_and_Constituency_Briefing.pdf": (
-        "p { margin: 0 0 3.8pt 0; }\n"
-        "ul, ol { margin: 0 0 3.8pt 0; }\n"
-        "li { margin-bottom: 1.8pt; }\n"
-        "h2 { margin: 6.5pt 0 3.5pt 0; }\n"
-        "blockquote { padding: 3.5pt 7pt; margin: 3pt 0 3.8pt 0; }\n"
-        "figure { margin: 3.5pt 0 4pt 0; padding: 3pt; }\n"
-        "img { max-height: 100mm; }\n"
+        _PB2_SPINE_FIT_CSS
+        + "h2.sec-heading { margin: 6.5pt 0 3.5pt 0; }\n"
+        + "figure { margin: 3.5pt 0 4pt 0; padding: 3pt; }\n"
+        + "img { max-height: 100mm; }\n"
+    ),
+    "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf": (
+        _PB2_SPINE_FIT_CSS
+        + "h2.sec-heading { margin: 6.5pt 0 3.5pt 0; }\n"
+        + "figure { margin: 4pt 0 4.5pt 0; padding: 3.5pt; }\n"
+        + "img { max-height: 112mm; }\n"
     ),
     "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf": (
-        "p { margin: 0 0 4.0pt 0; }\n"
-        "img { max-height: 114mm; }\n"
+        _PB2_SPINE_FIT_CSS
+        + "h2.sec-heading { margin: 5.5pt 0 3.0pt 0; }\n"
+        + "table.compact-table td { padding: 1.7pt 3.5pt; }\n"
+        + "figure { margin: 3pt 0 3.5pt 0; padding: 2.5pt; }\n"
+        + "img { max-height: 98mm; }\n"
     ),
     "PB-2D_Public_Student_and_Family_Overview.pdf": (
         "body { font-size: 10.0pt; line-height: 1.31; }\n"

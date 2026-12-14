@@ -131,6 +131,8 @@ blockquote.callout-box {
 
 .table-lead-in {
   margin: 0 0 4pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
   break-after: avoid;
   page-break-after: avoid;
 }
@@ -138,6 +140,10 @@ blockquote.callout-box {
 .table-wrap.keep-together {
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.table-wrap.keep-together thead {
+  display: table-row-group;
 }
 
 table {

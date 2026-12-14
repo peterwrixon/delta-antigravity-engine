@@ -1,6 +1,6 @@
 # Why Public Trust Student Housing? A First-Principles Explainer
 
-**Project DELTA | Pillar 2 — Higher Education & Student Finance**
+**Project DELTA | Pillar 2 — Higher Education and Student Finance**
 
 *Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.4.1) | December 2026*
 
@@ -37,15 +37,15 @@ The breakdown below compares **like-for-like New-Build En-Suite student rooms ou
 
 | Lifecycle Component *(Constant 2026 £, Per New-Build En-Suite Bed)* | National Public SPTSA *(EPC-A New Build)* | National Commercial PBSA *(For-Profit New Build)* | London Public SPTSA *(EPC-A High-Rise)* | London Commercial PBSA *(For-Profit New Build)* |
 |---|---:|---:|---:|---:|
-| *Upfront Turnkey Cost: Land, Build, Fees, Safety & £3.2k Fit-Out (Memo)* | *£79,000* | *~£150,000* | *£120,000* | *~£222,000* |
-| **1. Annualised Capital & Land Financing** *(50-Yr @ 2.451% Real vs. Perpetual Yield)* | **£2,758** | **~£7,600–£7,950** | **£4,190** | **~£9,500–£11,800** |
-| **2. Ring-Fenced Lifecycle Sinking Fund** *(7-Yr Refurbs & Yr-25 Overhaul)* | **£864** | *Typically debt-refinanced* | **£864** | *Typically debt-refinanced* |
+| *Upfront Turnkey Cost: Land, Build, Fees, Safety and £3.2k Fit-Out (Memo)* | *£85,000* | *~£150,000* | *£120,000* | *~£222,000* |
+| **1. Annualised Capital and Land Financing** *(50-Yr @ 2.451% Real vs. Perpetual Yield)* | **£2,968** | **~£7,600–£7,950** | **£4,190** | **~£9,500–£11,800** |
+| **2. Ring-Fenced Lifecycle Sinking Fund** *(7-Yr Refurbs and Yr-25 Overhaul)* | **£864** | *Typically debt-refinanced* | **£864** | *Typically debt-refinanced* |
 | **3. Annual Running Costs (OPEX)** | **£1,900** *(ex-utilities)* | **~£3,400–£3,550** *(incl. utilities)* | **£2,400** *(ex-utilities)* | **~£4,100–£5,050** *(incl. utilities)* |
-| &nbsp;&nbsp;*— Staffing & 24/7 Site Payroll / HQ* | *£870* | *Bundled in 30%–32% REIT OPEX* | *£1,040* | *Bundled in 30%–32% REIT OPEX* |
-| &nbsp;&nbsp;*— Repairs, Insurance, Fire/BSR & Waste* | *£810* | *Bundled in 30%–32% REIT OPEX* | *£1,030* | *Bundled in 30%–32% REIT OPEX* |
-| &nbsp;&nbsp;*— Void, Bad-Debt & Wage Contingency (5%)* | *£220* | *Bundled in 30%–32% REIT OPEX* | *£330* | *Bundled in 30%–32% REIT OPEX* |
+| &nbsp;&nbsp;*— Staffing and 24/7 Site and HQ Payroll* | *£870* | *Bundled in 30%–32% REIT OPEX* | *£1,040* | *Bundled in 30%–32% REIT OPEX* |
+| &nbsp;&nbsp;*— Repairs, Insurance, Fire, BSR and Waste* | *£810* | *Bundled in 30%–32% REIT OPEX* | *£1,030* | *Bundled in 30%–32% REIT OPEX* |
+| &nbsp;&nbsp;*— Void, Bad-Debt and Wage Contingency (5%)* | *£220* | *Bundled in 30%–32% REIT OPEX* | *£330* | *Bundled in 30%–32% REIT OPEX* |
 | **4. Less Managed Summer-Let Surplus** | **−£205** | *In investor yield* | **−£205** | *In investor yield* |
-| **Full 52-Week Net Cost** *(SPTSA ex-utilities; Commercial incl. utilities)* | **£5,317** | **~£11,040–£11,500** | **£7,249** | **£13,595–£16,845+** |
+| **Annual Full-Occupancy Net Cost** *(SPTSA 52-wk ex-utilities vs. Commercial 45–50 wk incl. utilities)* | **£5,527** | **~£11,040–£11,500** | **£7,249** | **£13,595–£16,845+** |
 | **Student Annual Rent — Years 1 to 50** *(40-Wk SPTSA vs. Commercial Lease)* | **£5,100** *(£127.50/wk)* | **£10,120–£11,500** *(£230/wk, 44–50 wks)* | **£6,900** *(£172.50/wk)* | **£13,595–£16,845+** *(£295–£341/wk)* |
 | **Total Real Rent Paid Over 50 Years** | **£255,000** | **£506,000–£575,000** | **£345,000** | **£680,000–£842,000+** |
 | **Year 51+ Annual Rent After Re-Core** *(40-Wk Lease)* | **£3,340–£3,760** *(£84–£94/wk)* | **£10,120–£11,500** *(Refinanced forever)* | **£4,350–£4,970** *(£109–£124/wk)* | **£13,595–£16,845+** *(Refinanced forever)* |
@@ -55,9 +55,11 @@ The breakdown below compares **like-for-like New-Build En-Suite student rooms ou
 * **Zero-free-land stress test (RP-2 Pathway 4):** Even buying 100% open-market brownfield (£103,000/bed England average: £15,500/bed land outside London, £42,000/bed London) retires 100% of PWLB debt to £0 by Year 50 at ~£5,650 blended 40-week rent.
 * **52-week vs. 40-week bridge:** Across the 65% 40-week / 35% 52-week lease mix, SPTSA earns £5,415/yr National and £7,343/yr London before summer lets—comfortably clearing Rows 1–4 and building a debt-paydown cushion.
 
-### Public Trust Room & Rent Structure
+*Note: SPTSA rents exclude utilities, which are covered separately by the £446/yr (£22,300 over 50 years) bulk energy grant in EX-2-2, whereas commercial rents bundle utilities.*
 
-* **Two Audited Room Standards (1.02m Beds):** **800,000 New-Build En-Suite Clusters (EPC Band A)** at £79k National / £120k London (6-bed flats with private wet-room pods, 30 m² kitchen-lounge, £3,200 fit-out, and free fair-use laundry) alongside **180,000 Refurbished University Hall Clusters (EPC Band B)** at £40k National / £62k London (2 separate lockable WCs and 2 showers per 6 students—double the HMO floor—plus 40,000 voluntary turnkey commercial acquisitions already ~91% EPC A/B). Because shared EPC-B refurbishments save **£194/yr on 40-week leases** (£229/yr on 52-week leases), the Trust can either pool rents into one simple rate or price refurbished shared rooms ~£5/wk below new-build en-suites.
+### Public Trust Room and Rent Structure
+
+* **Two Audited Room Standards (1.02m Beds):** **800,000 New-Build En-Suite Clusters (EPC Band A)** at £85k National / £120k London (6-bed flats with private wet-room pods, 30 m² kitchen-lounge, £3,200 fit-out, and free fair-use laundry) alongside **180,000 Refurbished University Hall Clusters (EPC Band B)** at £40k National / £62k London (2 separate lockable WCs and 2 showers per 6 students—double the HMO floor—plus 40,000 voluntary turnkey commercial acquisitions already ~91% EPC A/B). Because shared EPC-B refurbishments save **£194/yr on 40-week leases** (£229/yr on 52-week leases), the Trust can either pool rents into one simple rate or price refurbished shared rooms ~£5/wk below new-build en-suites.
 * **Flexible Student-Choice Leases (65% / 35% Split):** **40-Week Academic Leases (65%)** at **£5,100/yr (£127.50/wk) National** and **£6,900/yr (£172.50/wk) London**, paired with **52-Week Full-Year Leases (35%)** at **£6,000/yr (~£115/wk) National** and **£8,165/yr (~£157/wk) London** for clinical trainees, postgraduates, mature, estranged, and care-experienced students (with Years 1–9 loan-principal credits protecting early cohorts renting privately).
 
 ## 4. A Modular Path and Four Candid Hurdles
@@ -70,10 +72,10 @@ Endorsing the economic principle does **not** require committing to an £84.72 b
 
 ### Four Real-World Hurdles That Still Must Be Solved
 
-* **PSNFL Fiscal Rules & Borrowing-Rate Resilience:** Public borrowing for physical housing currently scores against Public Sector Net Financial Liabilities (PSNFL) because physical assets are excluded—requiring either an ONS-compliant arm's-length mutual/charitable trust structure or phased pilot delivery within Investment Rule headroom. Research Paper 2 also stress-tests real borrowing rates above the 2.451% Public Works Loan Board (PWLB) baseline to confirm rent affordability under tighter gilt markets.
+* **PSNFL Fiscal Rules and Borrowing-Rate Resilience:** Public borrowing for physical housing currently scores against Public Sector Net Financial Liabilities (PSNFL) because physical assets are excluded—requiring phased delivery within Investment Rule headroom alongside transparent Public Sector Net Worth reporting. Research Paper 2 also stress-tests real borrowing rates above the 2.451% Public Works Loan Board (PWLB) baseline to confirm rent affordability under tighter gilt markets.
 * **Uneven Regional Occupancy:** With national occupancy near 85.6% and sharp city-by-city divergence, blind national build targets would worsen local voids—making acquisition-first targeting essential.
 * **Building Safety Act Gateways:** High-rise PBSA regulatory gateways currently add 6 to 12 months to build timelines, favouring existing-block acquisitions and low-to-mid-rise modular designs (at or below 6 storeys / 18 metres) in early phases.
-* **University Bank Covenants & Pastoral Links:** Roughly 140,000 UK university hall beds sit inside private-finance or bank-loan contracts, so voluntary asset transfers must respect lender covenants, target unencumbered stock and natural end-of-contract handbacks cleanly, and preserve university Year-1 room nomination agreements and pastoral welfare links.
+* **University Bank Covenants and Pastoral Links:** Roughly 140,000 UK university hall beds sit inside private-finance or bank-loan contracts, so voluntary asset transfers must respect lender covenants, target unencumbered stock and natural end-of-contract handbacks cleanly, and preserve university Year-1 room nomination agreements and pastoral welfare links.
 
 ![Two-panel chart showing the 9-year build and voluntary acquisition ramp to 1.02 million non-profit student beds alongside the unplaced private-rental queue falling to zero.](../../outputs/locked_tables/charts/pp2_fig2_spts_ramp_and_queue.png)
 

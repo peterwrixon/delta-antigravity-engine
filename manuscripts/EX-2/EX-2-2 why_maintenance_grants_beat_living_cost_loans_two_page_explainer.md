@@ -1,6 +1,6 @@
 # Why Maintenance Grants Beat Living-Cost Loans: A Plain-English Explainer
 
-**Project DELTA | Pillar 2 — Higher Education & Student Finance**
+**Project DELTA | Pillar 2 — Higher Education and Student Finance**
 
 *Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.4.1) | December 2026*
 
@@ -38,16 +38,16 @@ Replacing living-cost loans with grants does not mean writing a blank cheque—n
 
 Instead, universal living support is anchored to the **Joseph Rowntree Foundation and Loughborough University Student Minimum Income Standard** (constant 2026 prices), covering real, auditable essentials:
 
-| Universal Living-Support Component (Constant 2026 £) | Annual Support | Plain-English Purpose & Safeguard |
+| Universal Living-Support Component (Constant 2026 £) | Annual Support | Plain-English Purpose and Safeguard |
 |---|---|---|
 |**Home-Prepared Food Basket**|**£2,300/yr**|£59/week across 39 teaching weeks for healthy self-catered cooking (+£980 summer extension for care-experienced/estranged students).|
-|**Personal Care, Cleaning & Laundry Essentials**|**£480/yr**|Toiletries and domestic supplies, paired with free fair-use in-house laundry in Public Trust halls.|
+|**Personal Care, Cleaning and Laundry Essentials**|**£480/yr**|Toiletries and domestic supplies, paired with free fair-use in-house laundry in Public Trust halls.|
 |**Circular Clothing Allowance**|**£350/yr**|Delivered via a bulk-procured **prepaid multi-retailer card** (capturing a 10% public bulk-procurement saving) for winter and placement attire.|
-|**Universal Entry Starter Pack (Year 1 Only)**|**£350 one-off**|Non-repayable **preloaded retail card (digital or physical)** procured at a 10% public bulk-buying saving for bedding and kitchenware so no student starts in bank overdraft debt.|
-|**Automated 19°C Utility & Connectivity Grant**|**£399 to £863/yr**|Paid direct to meters via 10% bulk energy discount: **£863** in private rentals (with an automatic **Landlord Thermal Penalty** recouping £109–£598/yr above Band C so landlords cannot pocket it), **£399** for the 32% living at home (no duplicated standing charges), and **£446** in Public Trust halls.|
-|**Optional Study & Personal Essentials Loan**|**Up to £1,000/yr**|Strictly opt-in borrowing for laptops, books, or personal extras—never forced for basic survival.|
+|**Universal Entry Starter Pack (Year 1 Only)**|**£350 one-off**|Non-repayable **preloaded retail card (digital or physical)** for bedding, kitchenware, and arrival essentials so no student starts in bank overdraft debt.|
+|**Automated 19°C Utility and Connectivity Grant**|**£399 to £863/yr**|Paid direct to meters via 10% bulk energy discount: **£863** in private rentals (with an automatic **Landlord Thermal Penalty** recouping £109–£598/yr above Band C so landlords cannot pocket it), **£399** for the 32% living at home (no duplicated standing charges), and **£446** in Public Trust halls.|
+|**Optional Study and Personal Essentials Loan**|**Up to £1,000/yr**|Strictly opt-in borrowing for laptops, books, or personal extras—never forced for basic survival.|
 
-*Subtotal & Scope Note: Together, these core grants deliver roughly **£3,529 to £3,993 per year** for non-rent essentials (plus the £350 Year-1 starter pack). **Rent (via Public Trust housing or Years 1–9 transition protection) and the £1,080/yr commuter season-ticket loan sit separately as smaller, self-funded borrowing on top of this non-repayable grant floor**, so the basket boosts real disposable support rather than cutting today's £7,771 average loan. In bills-included private HMOs, utility credits pass through transparently via the May 2026 Private Rented Sector Database, and independent, mature, estranged, or care-experienced students can access full 52-week support alongside the standard 39-week term-time food basket.*
+*Subtotal and Scope Note: Together, these core grants deliver roughly **£3,529 to £3,993 per year** for non-rent essentials (plus the £350 Year-1 starter pack). **Rent (via Public Trust housing or Years 1–9 transition protection) and the £1,080/yr commuter season-ticket loan sit separately as smaller, self-funded borrowing on top of this non-repayable grant floor**, so the basket boosts real disposable support rather than cutting today's £7,771 average loan. In bills-included private HMOs, utility credits pass through transparently via the May 2026 Private Rented Sector Database, and care-experienced or estranged students (plus clinical trainees and postgraduates on 52-week leases) can access full-year support alongside the +£980 summer sustenance extension.*
 
 Alongside this basket, students receive automatic NHS HC2 exemptions (prescriptions, dental, optical), compulsory clinical or teaching placement travel reimbursement, and targeted childcare support for mature student parents.
 
@@ -57,7 +57,7 @@ This is the sharpest fairness question in UK higher education, and it deserves a
 
 - **Refuting the Headcount Fallacy:** Graduates make up **32.9%** of UK adults aged 16 and over, leaving **67.1%** (36.5 million adults) as non-graduates. Because UK taxation is progressive, however, graduates pay an estimated **53.5% of core household taxes** (59.5% of Income Tax, 50.3% of Employee National Insurance, and 43.6% of VAT)—placing the non-graduate share at **46.5%**, not 67.1%.
     
-- **Graduates Still Fund the Vast Majority:** Across Core Higher Education (student-loan write-offs and university teaching grants), graduates self-fund **81.8%** of total financing. The static non-graduate taxpayer share of Core Higher Education settles at an average **£101 per adult per year**—just **£6 per year** above Plan 5 (£95) and **£24 below** Plan 2 (£125), while ending university insolvency permanently. Separately, the **~£3.0 billion to £3.2 billion per year** net cost of universal living and utility grants is financed transparently through Project DELTA's wider non-PAYE, non-VAT tax reforms across capital, wealth, and corporate tax bases.
+- **Graduates Still Fund the Vast Majority:** Across Core Higher Education (student-loan write-offs and university teaching grants), graduates self-fund **81.8%** of total financing. The static non-graduate taxpayer share of Core Higher Education settles at an average **£101 per adult per year**—just **£6 per year** above Plan 5 (£95) and **£24 below** Plan 2 (£125), while ending university insolvency permanently. Separately, the **~£3.0 billion to £3.2 billion per year** net cost of universal living, utility, and Starter Pack grants is financed transparently through Project DELTA's wider non-PAYE, non-VAT tax reforms across capital, wealth, and corporate tax bases.
     
 - **Lifetime Exchequer Returns and Further Education Parity:** Independent Institute for Fiscal Studies analysis (June 2026) confirms that **59% of English-domiciled degrees** generate a net lifetime Exchequer surplus (averaging £75,000 mean and £24,000 median per graduate). Higher education reform should also go hand-in-hand with Further Education. Today, HM Treasury keeps £700 million to £840 million a year in unspent employer Growth and Skills Levy receipts instead of returning it to training—so alongside these student-support reforms, we recommend ending that Treasury top-slice and reinvesting it directly into restoring England's adult classroom funding (still 54% below 2010–11 levels).
 
