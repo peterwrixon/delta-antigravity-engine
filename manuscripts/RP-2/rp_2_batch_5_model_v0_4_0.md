@@ -1,12 +1,12 @@
 # Section 7: Statutory Implementation Roadmap, Digital Delivery Architecture, Programme Risk Register and Non-Partisan Parliamentary Scrutiny
 
-A higher education finance reform that reconciles on a microsimulation ledger but stalls in Parliamentary drafting, Whitehall API delivery, Building Safety Regulator gateways, or House of Commons scrutiny is operationally unworkable. In December 2026, implementation sequencing carries acute institutional urgency: 136 English higher education providers (49% of the sector) are modelled in operating deficit under OfS 2026.64, the National Audit Office (9 December 2026) flags 73 financially at-risk providers serving roughly 394,000 students (including 15 acute-risk providers serving 44,000 students), OfS Annual TRAC 2024–25 records a £1,670 million England and Northern Ireland domestic teaching deficit, and the Lifelong Learning Entitlement (LLE) launches on 1 January 2027. Simultaneously, England's rental market is actively adjusting to the 1 May 2026 Renters' Rights Act tenure split, while residential towers reaching 18 metres face live Building Safety Act 2022 Gateway 2/3, 30 September 2026 two-staircase, and 1 October 2026 Building Safety Levy obligations.
+<span class="para-num">7.1</span> A higher education finance reform that reconciles on a microsimulation ledger but stalls in Parliamentary drafting, Whitehall API delivery, Building Safety Regulator gateways, or House of Commons scrutiny is operationally unworkable. In December 2026, implementation sequencing carries acute institutional urgency: 136 English higher education providers (49% of the sector) are modelled in operating deficit under OfS 2026.64, the National Audit Office (9 December 2026) flags 73 financially at-risk providers serving roughly 394,000 students (including 15 acute-risk providers serving 44,000 students), OfS Annual TRAC 2024–25 records a £1,670 million England and Northern Ireland domestic teaching deficit, and the Lifelong Learning Entitlement (LLE) launches on 1 January 2027. Simultaneously, England's rental market is actively adjusting to the 1 May 2026 Renters' Rights Act tenure split, while residential towers reaching 18 metres face live Building Safety Act 2022 Gateway 2/3, 30 September 2026 two-staircase, and 1 October 2026 Building Safety Levy obligations.
 
-This section sets out the complete operational delivery blueprint for RP-2 `v0.4.1`. Section 7.1 details the three mandatory statutory parts of the SPTSA Act alongside the six cross-departmental digital delivery subsystems. Section 7.2 establishes the Programme Risk Register and the phased three-stage implementation timetable anchored to the decoupled 9-year ramp and Year-1 Choice B Net TRAC Stabilization Bridge. Section 7.3 evaluates public stakeholder scrutiny and replaces legacy partisan mappings with a neutral **6-Lens Parliamentary and Policy Scrutiny Matrix**.
+<span class="para-num">7.2</span> This section sets out the complete operational delivery blueprint for RP-2 `v0.4.1`. Section 7.1 details the three mandatory statutory parts of the SPTSA Act alongside the six cross-departmental digital delivery subsystems. Section 7.2 establishes the Programme Risk Register and the phased three-stage implementation timetable anchored to the decoupled 9-year ramp and Year-1 Choice B Net TRAC Stabilization Bridge. Section 7.3 evaluates public stakeholder scrutiny and replaces legacy partisan mappings with a neutral **6-Lens Parliamentary and Policy Scrutiny Matrix**.
 
 ## 7.1 Three Mandatory SPTSA Act Statutory Parts and Cross-Departmental Digital Delivery Architecture
 
-Executing floating 2.45% nominal PES (2025) 09 accounting alignment (Layer 1), the Zero-CPO `S.11001` Split-Spec Statutory Public Trust for Student Accommodation (SPTSA) at £84.72 billion (£83,059 per bed) paired with Hybrid `Option T1-B` plus `Option T3` transition fairness (Layer 2), Choice B 14-Subject Net TRAC tuition and £2.77 billion Priority, Clinical and STEM grants governed by five anti-inflation guardrails (Layer 3), and universal cost-anchored maintenance with 3-way EPC 19°C utility protection requires enacting primary legislation—the *Higher Education Funding, Accounting Alignment, Student Entitlement and Public Trust Accommodation Act*—incorporating **three mandatory statutory parts** for the SPTSA alongside six production-tested Whitehall digital subsystems.
+<span class="para-num">7.3</span> Executing floating 2.45% nominal PES (2025) 09 accounting alignment (Layer 1), the Zero-CPO `S.11001` Split-Spec Statutory Public Trust for Student Accommodation (SPTSA) at £84.72 billion (£83,059 per bed) paired with Hybrid `Option T1-B` plus `Option T3` transition fairness (Layer 2), Choice B 14-Subject Net TRAC tuition and £2.77 billion Priority, Clinical and STEM grants governed by five anti-inflation guardrails (Layer 3), and universal cost-anchored maintenance with 3-way EPC 19°C utility protection requires enacting primary legislation—the *Higher Education Funding, Accounting Alignment, Student Entitlement and Public Trust Accommodation Act*—incorporating **three mandatory statutory parts** for the SPTSA alongside six production-tested Whitehall digital subsystems.
 
 ### Three Mandatory Statutory Parts of the SPTSA Act
 
@@ -18,7 +18,7 @@ Executing floating 2.45% nominal PES (2025) 09 accounting alignment (Layer 1), t
 
 ### Six Production-Tested Cross-Departmental Digital Delivery Subsystems
 
-Rather than commissioning bespoke greenfield IT mega-projects, RP-2 builds directly upon existing UK statutory data spines while eliminating probate estate-recovery and CPO litigation infrastructure:
+<span class="para-num">7.4</span> Rather than commissioning bespoke greenfield IT mega-projects, RP-2 builds directly upon existing UK statutory data spines while eliminating probate estate-recovery and CPO litigation infrastructure:
 
 * **Subsystem 1 (Automated Utility Matching and PRS Database Pass-Through):** Amends Schedule 1 of the *Digital Government (Disclosure of Information) Regulations 2018* under Section 35 of the Digital Economy Act 2017 paired with an Ofgem Standard Licence Condition modification, matching GOV.UK One Login and OS Open UPRN selections to Electralink DTN and DCC CSS (with a 14-day direct cash fallback) and enforcing 100% pass-through on bills-included HMOs via the May 2026 PRS Database and Ofgem Maximum Resale Price rules **[A, C]**.
 
@@ -34,7 +34,7 @@ Rather than commissioning bespoke greenfield IT mega-projects, RP-2 builds direc
 
 ## 7.2 Programme Risk Register and Phased Implementation Timetable (Years 1 to 9 through Year 50)
 
-Table 7.1 consolidates the seven principal programme risks and their verified `v0.4.1` residual bounds, while Table 7.2 maps the phased three-stage implementation timetable reconciled to locked Tables F0A-2, F1, F2, 1, and 4.
+<span class="para-num">7.5</span> Table 7.1 consolidates the seven principal programme risks and their verified `v0.4.1` residual bounds, while Table 7.2 maps the phased three-stage implementation timetable reconciled to locked Tables F0A-2, F1, F2, 1, and 4.
 
 ### Table 7.1: RP-2 Programme Risk Register — Inherent Ratings, Controls and Locked v0.4.1 Residual Bounds
 
@@ -63,7 +63,7 @@ Table 7.1 consolidates the seven principal programme risks and their verified `v
 
 ## 7.3 Non-Partisan 6-Lens Parliamentary and Policy Scrutiny Matrix
 
-To support rigorous cross-bench scrutiny across Westminster Select Committees, the House of Lords, and the Devolved Legislatures without partisan framing, Table 7.3 evaluates RP-2 `v0.4.1` strictly through **six neutral analytical lenses**.
+<span class="para-num">7.6</span> To support rigorous cross-bench scrutiny across Westminster Select Committees, the House of Lords, and the Devolved Legislatures without partisan framing, Table 7.3 evaluates RP-2 `v0.4.1` strictly through **six neutral analytical lenses**.
 
 ### Table 7.3: Non-Partisan 6-Lens Parliamentary and Policy Scrutiny Matrix (Model v0.4.1)
 

@@ -181,6 +181,13 @@ def _inline_md(text: str) -> str:
 
     work = re.sub(r"<(sub|sup)>([^<]+)</\1>", _sub_sup_repl, work, flags=re.I)
 
+    # 3c. Stash safe <span class="para-num">...</span> anchors
+    def _para_num_repl(m: re.Match[str]) -> str:
+        inner = html.escape(m.group(1), quote=False)
+        return _stash(f'<span class="para-num">{inner}</span>')
+
+    work = re.sub(r'<span class="para-num">([^<]+)</span>', _para_num_repl, work)
+
     # 4. Escape remaining HTML and apply bold / italic
     escaped = html.escape(work, quote=False)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
@@ -707,6 +714,15 @@ figure.chart-figure figcaption {{
   margin-top: 4pt;
 }}
 a {{ color: #12436D; text-decoration: none; }}
+.para-num {{
+  display: inline-block;
+  color: #64748b;
+  font-size: 7.8pt;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 4.5pt;
+  vertical-align: baseline;
+}}
 """
 
 
@@ -788,23 +804,23 @@ def main(argv: List[str] | None = None) -> int:
     if "MN-2" in targets:
         mn2_pdf = out_dir / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.pdf"
         mn2_extra_css = (
-            "@page { margin: 12mm 13mm 13.5mm 13mm; }\n"
-            "body { line-height: 1.29; }\n"
-            "h1.doc-title { font-size: 14.5pt; margin-bottom: 4pt; }\n"
-            "h2.sec-heading { font-size: 11.2pt; margin: 9pt 0 4pt 0; }\n"
-            "h3.sub-heading { font-size: 10.0pt; margin: 7pt 0 3pt 0; }\n"
-            "p { margin: 0 0 4.2pt 0; }\n"
-            "ul, ol { margin: 0 0 4.2pt 0; }\n"
-            "li { margin-bottom: 2.0pt; }\n"
-            "blockquote.commission-notice, blockquote.callout-box { font-size: 8.4pt; line-height: 1.27; padding: 4.5pt 8pt; margin: 4pt 0 5.5pt 0; }\n"
-            "table.data-table { font-size: 8.1pt; }\n"
+            "@page { margin: 10.5mm 12mm 11.5mm 12mm; }\n"
+            "body { line-height: 1.23; }\n"
+            "h1.doc-title { font-size: 13.8pt; margin-bottom: 3.5pt; }\n"
+            "h2.sec-heading { font-size: 10.8pt; margin: 7.5pt 0 3.2pt 0; }\n"
+            "h3.sub-heading { font-size: 9.6pt; margin: 6pt 0 2.5pt 0; }\n"
+            "p { margin: 0 0 3.4pt 0; }\n"
+            "ul, ol { margin: 0 0 3.4pt 0; }\n"
+            "li { margin-bottom: 1.8pt; }\n"
+            "blockquote.commission-notice, blockquote.callout-box { font-size: 8.2pt; line-height: 1.23; padding: 4pt 7pt; margin: 3.5pt 0 4.5pt 0; }\n"
+            "table.data-table { font-size: 8.0pt; }\n"
         )
         build_paper_pdf(
             MN2_MD,
             mn2_pdf,
             title="Project DELTA Methodological Note MN-2 — ESA 2010 Classification of Partitioned Student Maintenance Loans",
             footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Release v2.1; Model v0.4.1)",
-            body_pt=9.4,
+            body_pt=8.9,
             extra_css=mn2_extra_css,
         )
         local_mn2 = MN2_MD.parent / mn2_pdf.name
