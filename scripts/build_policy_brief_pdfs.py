@@ -47,6 +47,11 @@ BRIEF_SPECS: List[Tuple[str, str, str]] = [
         "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf",
         "Project DELTA Policy Brief 2C — Fiscal Rules, Public Accounting and S.11001 Capital Delivery (Model v0.4.1)",
     ),
+    (
+        "policy_brief_2d_public_student_and_family_overview.md",
+        "PB-2D_Public_Student_and_Family_Overview.pdf",
+        "Project DELTA Policy Brief 2D — A Fairer Deal for Students, Families, and Universities (Model v0.4.1)",
+    ),
 ]
 
 PB3_BRIEF_SPECS: List[Tuple[str, str, str]] = [
@@ -123,11 +128,36 @@ PER_BRIEF_EXTRA_CSS: Dict[str, str] = {
         + ".table-footnote { font-size: 8.4pt; margin: 5pt 0 8pt 0; }\n"
     ),
     "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf": _PB3_BASE_CSS + "img { max-height: 128mm; }\n",
+    "PB-2A_Parliamentary_and_Constituency_Briefing.pdf": (
+        "p { margin: 0 0 3.8pt 0; }\n"
+        "ul, ol { margin: 0 0 3.8pt 0; }\n"
+        "li { margin-bottom: 1.8pt; }\n"
+        "h2 { margin: 6.5pt 0 3.5pt 0; }\n"
+        "blockquote { padding: 3.5pt 7pt; margin: 3pt 0 3.8pt 0; }\n"
+        "figure { margin: 3.5pt 0 4pt 0; padding: 3pt; }\n"
+        "img { max-height: 100mm; }\n"
+    ),
+    "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf": (
+        "p { margin: 0 0 4.0pt 0; }\n"
+        "img { max-height: 114mm; }\n"
+    ),
+    "PB-2D_Public_Student_and_Family_Overview.pdf": (
+        "body { font-size: 10.0pt; line-height: 1.31; }\n"
+        "p { margin: 0 0 4.2pt 0; }\n"
+        "ul, ol { margin: 0 0 4.0pt 0; }\n"
+        "li { margin-bottom: 2.0pt; }\n"
+        "blockquote { padding: 3.5pt 7.5pt; margin: 3.5pt 0 4.0pt 0; }\n"
+        "figure { margin: 5.5pt 0 5.5pt 0; }\n"
+        "img { max-height: 118mm; }\n"
+    ),
 }
 
 A4_CHART_OVERRIDES: Dict[str, str] = {
     "pp2_fig0_two_pockets.png": "a4_pp2_fig0_two_pockets.png",
+    "pb2a_fig1_two_pockets.png": "a4_pb2a_fig1_two_pockets.png",
+    "pb2d_fig1_two_pockets.png": "a4_pb2d_fig1_two_pockets.png",
     "pb2a_fig2_fairness_and_family_relief.png": "a4_pb2a_fig2_fairness_and_family_relief.png",
+    "pb2d_fig2_fairness_and_family_relief.png": "a4_pb2d_fig2_fairness_and_family_relief.png",
     "pp2_fig1_waterfall_debt_and_rab.png": "a4_pp2_fig1_waterfall_debt_and_rab.png",
     "pp2_fig2_spts_ramp_and_queue.png": "a4_pp2_fig2_spts_ramp_and_queue.png",
     "pp2_fig3_choice_b_net_trac.png": "a4_pp2_fig3_choice_b_net_trac.png",

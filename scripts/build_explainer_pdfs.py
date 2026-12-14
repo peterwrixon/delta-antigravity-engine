@@ -19,6 +19,7 @@ CLI Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 from pathlib import Path
 import re
@@ -30,9 +31,42 @@ from typing import Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 EX2_DIR = ROOT / "manuscripts" / "EX-2"
+CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
+A4_CHARTS_DIR = CHARTS_DIR / "a4_print"
 RELEASE_DIR = ROOT / "outputs" / "release_pdfs"
 EXPLAINER_CSS_PATH = ROOT / "templates" / "explainer.css"
 CHROME_BIN = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+
+# Map web/landscape charts to crisp A4-print vertical variants where helpful for Page 3 readability & balance.
+# EX-2-1 intentionally keeps the landscape chart so its ~52% Page 3 prose + chart sits comfortably inside 75%-95%.
+A4_CHART_MAP: Dict[str, str] = {
+    "ex2_2_fairness_and_family_relief.png": "a4_ex2_2_fairness_and_family_relief.png",
+    "pb2a_fig2_fairness_and_family_relief.png": "a4_pb2a_fig2_fairness_and_family_relief.png",
+    "ex2_3_course_funding_split.png": "a4_ex2_3_course_funding_split.png",
+    "pp2_fig1_waterfall_debt_and_rab.png": "a4_pp2_fig1_waterfall_debt_and_rab.png",
+}
+
+# Per-explainer print-layout tuning to keep all four explainers strictly on 3 A4 pages with
+# balanced Page 3 vertical fill (75%-95%) and readable typography (modal >= 9.6pt, min >= 8.0pt).
+PER_EXPLAINER_EXTRA_CSS: Dict[str, str] = {
+    "EX-2-1_Why_Public_Trust_Student_Housing_Explainer.pdf": (
+        "figure.chart-figure img { max-height: 92mm; }\n"
+    ),
+    "EX-2-2_Why_Maintenance_Grants_Beat_Living_Cost_Loans_Explainer.pdf": (
+        "body { font-size: 9.8pt; line-height: 1.34; }\n"
+        "figure.chart-figure img { max-height: 138mm; }\n"
+    ),
+    "EX-2-3_Why_Tuition_Fees_Should_Track_True_Teaching_Costs_Explainer.pdf": (
+        "body { font-size: 9.7pt; line-height: 1.33; }\n"
+        "figure.chart-figure img { max-height: 132mm; }\n"
+    ),
+    "EX-2-4_Why_Student_Loan_Interest_Should_Track_PES_Rate_Explainer.pdf": (
+        "body { font-size: 10.0pt; line-height: 1.37; }\n"
+        "p { margin: 0 0 5.2pt 0; }\n"
+        "li { margin-bottom: 3.0pt; }\n"
+        "figure.chart-figure img { max-height: 142mm; }\n"
+    ),
+}
 
 EX2_SPECS: List[Tuple[str, str, str, str]] = [
     (
@@ -137,17 +171,24 @@ def _is_table_note(line: str) -> bool:
     )
 
 
+def _img_to_data_uri(img_path: Path) -> str:
+    b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
+
 def _classify_row(cells: List[str]) -> Tuple[bool, bool, bool]:
     """Return (is_of_which, is_memo, is_subtotal) for an Explainer table row."""
     if not cells:
         return (False, False, False)
     first = cells[0].replace("&nbsp;", " ").strip()
     plain = re.sub(r"[*_]", "", first).strip()
-    is_of_which = plain.startswith("— of which:") or plain.startswith("of which:")
+    is_of_which = plain.startswith("— ") or plain.startswith("of which:")
     is_memo = "(Memo)" in plain or plain.startswith("Memo:")
     is_subtotal = any(
         plain.startswith(prefix)
         for prefix in (
+            "Full 52-Week Net Cost",
+            "Student Annual Rent",
             "Implied Annual Student Rent",
             "Total Real Rent",
             "Year 51+ Annual Rent",
@@ -247,6 +288,31 @@ def markdown_to_explainer_html(md_path: Path, footer_label: str) -> str:
             out.append(f'<blockquote class="{cls}">{_inline_md(bq_text)}</blockquote>')
             continue
 
+        # Image + optional italic Figure caption
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
+        if m_img:
+            _close_masthead()
+            alt_text = html.escape(m_img.group(1), quote=True)
+            img_path = (md_path.parent / m_img.group(2).strip()).resolve()
+            # Swap to crisp A4-print variant when configured and present
+            a4_name = A4_CHART_MAP.get(img_path.name)
+            if a4_name and (A4_CHARTS_DIR / a4_name).exists():
+                img_path = A4_CHARTS_DIR / a4_name
+            if not img_path.exists():
+                raise FileNotFoundError(f"Chart image not found for {md_path.name}: {img_path}")
+            data_uri = _img_to_data_uri(img_path)
+            caption_html = ""
+            j = i + 1
+            while j < n and not lines[j].strip():
+                j += 1
+            if j < n and lines[j].strip().startswith("*Figure ") and lines[j].strip().endswith("*"):
+                caption_html = f'<figcaption>{_inline_md(lines[j].strip()[1:-1])}</figcaption>'
+                i = j + 1
+            else:
+                i += 1
+            out.append(f'<figure class="chart-figure"><img src="{data_uri}" alt="{alt_text}" />{caption_html}</figure>')
+            continue
+
         # Markdown pipe table
         if stripped.startswith("|") and i + 1 < n and lines[i + 1].strip().startswith("|") and "---" in lines[i + 1]:
             _close_masthead()
@@ -294,7 +360,11 @@ def markdown_to_explainer_html(md_path: Path, footer_label: str) -> str:
                 tbl_cls = ""
 
             keep_cls = " keep-together" if nrows <= 10 else ""
-            tbl_parts = [f'<div class="table-wrap{keep_cls}"><table{tbl_cls}><thead><tr>']
+            # Prevent a short table's introductory lead-in paragraph (ending in ':') from stranding on a prior page
+            lead_in_html = ""
+            if out and out[-1].startswith("<p>") and out[-1].endswith(":</p>"):
+                lead_in_html = out.pop().replace("<p>", '<p class="table-lead-in">', 1)
+            tbl_parts = [f'<div class="table-wrap{keep_cls}">{lead_in_html}<table{tbl_cls}><thead><tr>']
             for h_idx, h_cell in enumerate(headers):
                 al = aligns[h_idx] if h_idx < len(aligns) else "left"
                 tbl_parts.append(f'<th class="align-{al}">{_inline_md(h_cell)}</th>')
@@ -373,6 +443,7 @@ def markdown_to_explainer_html(md_path: Path, footer_label: str) -> str:
                 or cur_s.startswith("- ")
                 or cur_s.startswith("|")
                 or re.match(r"^\d+\.\s+", cur_s)
+                or re.match(r"^!\[", cur_s)
             ):
                 break
             para_lines.append(cur_s)
@@ -458,7 +529,13 @@ def build_all_explainers(
 
         # Inline footer text directly into @bottom-left for Chrome compatibility (Chrome ignores CSS string-set)
         css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
-        page_css = base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";') + extra_css
+        per_doc_css = PER_EXPLAINER_EXTRA_CSS.get(pdf_name, "")
+        page_css = (
+            base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";')
+            + "\n"
+            + per_doc_css
+            + extra_css
+        )
 
         body_html = markdown_to_explainer_html(md_path, footer_label=footer_label)
         doc_html = (
@@ -473,7 +550,13 @@ def build_all_explainers(
         fills_str = ", ".join(f"P{idx + 1}={val:.0f}%" for idx, val in enumerate(fills))
         modal_pt = float(metrics.get("modal_body_font_pt", 0.0))
         min_pt = float(metrics.get("min_font_pt", 0.0))
-        status = "OK (<=2 pages)" if pages <= 2 else f"OVER 2-PAGE LIMIT ({pages} pages)"
+        p3_fill = float(fills[2]) if len(fills) >= 3 else 0.0
+        if pages == 3 and 75.0 <= p3_fill <= 95.0:
+            status = "OK (3 pages, balanced P3)"
+        elif pages != 3:
+            status = f"PAGE COUNT MISMATCH ({pages} pages, target 3)"
+        else:
+            status = f"P3 FILL {p3_fill:.0f}% (target 75%-95%)"
 
         print(
             f"[PDF] {local_pdf.relative_to(ROOT)} ({local_pdf.stat().st_size:,} bytes; "
@@ -510,13 +593,19 @@ def main(argv: List[str] | None = None) -> int:
         engine_pref=args.engine,
         body_pt=args.body_pt,
     )
-    over = [(p.name, int(m.get("page_count", 0))) for p, m in results if int(m.get("page_count", 0)) > 2]
-    if over:
-        print("\n[PAGE CHECK] Explainers exceeding 2 pages:")
-        for name, pc in over:
-            print(f"  - {name}: {pc} pages")
+    bad = []
+    for p, m in results:
+        pc = int(m.get("page_count", 0))
+        fills = m.get("page_fill_pcts", [])
+        p3 = float(fills[2]) if len(fills) >= 3 else 0.0
+        if pc != 3 or not (75.0 <= p3 <= 95.0):
+            bad.append((p.name, pc, p3))
+    if bad:
+        print("\n[PAGE CHECK] Explainers needing layout adjustment:")
+        for name, pc, p3 in bad:
+            print(f"  - {name}: {pc} pages (P3 fill={p3:.1f}%)")
     else:
-        print("\n[PAGE CHECK] ALL 4 Explainers fit cleanly within <= 2 A4 pages!")
+        print("\n[PAGE CHECK] ALL 4 Explainers fit strictly on 3 A4 pages with balanced Page 3 fill (75%-95%)!")
     return 0
 
 

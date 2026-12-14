@@ -2,7 +2,7 @@
 
 **Project DELTA | Pillar 2 — Higher Education & Student Finance**
 
-*Two-Page Proof-of-Concept Note | Reconciled to Research Paper 2 (Model v0.4.1) | December 2026*
+*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.4.1) | December 2026*
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. All figures below reconcile to Project DELTA Research Paper 2 (Model v0.4.1) using publicly available UK data as of December 2026, intended to test the case in principle and invite scrutiny.
 
@@ -34,7 +34,7 @@ The cleanest fix is also the simplest: **link student loan interest directly to 
 
 Under *PES (2025) 09*, HM Treasury publishes a flat **2.45% nominal** discount rate alongside its indicative RPI path of **3.00% up to February 2030** and **2.10% thereafter** (reflecting the planned 2030 RPI reform). In simple real terms, that sits around **RPI − 0.55% up to February 2030** and **RPI + 0.35% from February 2030 onward**—meaning the interest rate remains a variable rate linked to the Treasury's published benchmark, shifting smoothly after 2030 as the PES paper sets out.
 
-Rather than choosing between two flawed extremes—charging **0% interest** (which hands a large taxpayer giveaway mainly to the highest-earning 10% of graduates, since lower earners have unpaid balances cancelled anyway) or charging **punitive RPI+3% rates** (which acts as a stealth surcharge on middle-to-upper earners)—tracking the floating PES rate turns student loans into transparent public social insurance:
+Rather than choosing between two flawed extremes—charging **0% interest** (which hands a large taxpayer giveaway mainly to the highest-earning 10% of graduates, since lower earners have unpaid balances cancelled anyway) or charging **punitive RPI + 3% rates** (which acts as a stealth surcharge on middle-to-upper earners)—tracking the floating PES rate turns student loans into transparent public social insurance:
 
 | Student Loan Metric (Constant 2026 Prices, English FT Undergraduates) | Plan 2 Baseline *(6.00% Cap, 30-Yr)* | Plan 5 Baseline *(4.10% in 2026–27, 40-Yr)* | PES Alignment Alone *(Plan 5 Terms, Layer 1)* | Combined Package *(PES + Housing + Grants + TRAC)* | Plain-English Impact | 
 | ----- | ----- | ----- | ----- | ----- | ----- | 
@@ -62,4 +62,8 @@ Because the PES rate updates once a year, a natural follow-up question is why st
 
 * **Clearer Communication Remains Essential:** Even at a lower, fairer interest rate, balances will still grow slowly during periods of low earnings. Pairing PES-linked interest with clearer annual statements—explaining plainly how 9% income-contingent protection works—is essential to lowering the temperature around student finance.
 
-*For the full mathematical proof of DfE-to-ONS convergence, 100-basis-point interest-rate stress tests, and open-source Python code, see Project DELTA Research Paper 2 (RP-2) and Policy Paper 2 (PP-2).*
+![Two-panel bar chart showing average graduation debt falling from £45,190 to £38,925 alongside exact convergence between DfE RAB and ONS D.99 subsidy estimates under HM Treasury's floating PES rate.](../../outputs/locked_tables/charts/pp2_fig1_waterfall_debt_and_rab.png)
+
+*Figure 1: Average graduation debt reduction (£45,190 to £38,925) and exact convergence between DfE RAB and ONS D.99 National Accounts subsidy estimates under HM Treasury's floating PES rate (Project DELTA Model v0.4.1). (Layers 0 to 3 map directly to the four scenarios compared in Section 3's table.)*
+
+*For the full mathematical proof of DfE-to-ONS convergence, 100-basis-point interest-rate stress tests, and open-source Python code, see Project DELTA Research Paper 2 (RP-2) and Policy Paper 2 (PP-2), alongside the 4-page Public Overview (PB-2D) and Pillar 2 Explainers (EX-2-1 to EX-2-4).*

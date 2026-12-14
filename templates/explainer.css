@@ -129,6 +129,12 @@ blockquote.callout-box {
   margin: 5pt 0 6pt 0;
 }
 
+.table-lead-in {
+  margin: 0 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
 .table-wrap.keep-together {
   break-inside: avoid;
   page-break-inside: avoid;
@@ -191,6 +197,11 @@ table.dense-table td {
   padding: 2.2pt 3.5pt;
 }
 
+table.dense-table th:first-child,
+table.dense-table td:first-child {
+  width: 24%;
+}
+
 tbody tr:nth-child(even) td {
   background: #F8FAFC;
 }
@@ -242,6 +253,36 @@ tr.row-subtotal td {
   margin: 6pt 0 0 0;
   padding-top: 4pt;
   border-top: 0.75px solid #D5DCE0;
+}
+
+figure.chart-figure {
+  margin: 6pt 0 6pt 0;
+  padding: 5pt 5pt 4pt 5pt;
+  background: #FFFFFF;
+  border: 0.6pt solid #D5DCE0;
+  border-radius: 2.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure.chart-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 128mm;
+  height: auto;
+  margin: 0 auto 3pt auto;
+  object-fit: contain;
+}
+
+figure.chart-figure figcaption {
+  margin-top: 3pt;
+  font-size: 8.1pt;
+  line-height: 1.28;
+  font-style: italic;
+  color: #505A5F;
+  text-align: left;
 }
 
 hr {

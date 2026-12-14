@@ -340,7 +340,7 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     pb_dir = root / "manuscripts" / "PB-2"
     pb_expected_charts = {
         "policy_brief_2a_parliamentary_and_constituency_briefing.md": [
-            "pp2_fig0_two_pockets.png",
+            "pb2a_fig1_two_pockets.png",
             "pb2a_fig2_fairness_and_family_relief.png",
         ],
         "policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md": [

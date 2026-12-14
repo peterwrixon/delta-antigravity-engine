@@ -235,4 +235,4 @@ On 7 December 2026, the Office for Students launched its consultation on Strateg
 
 ---
 
-*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 2-Page Explainers (EX-2-1 Housing, EX-2-2 Grants, EX-2-3 TRAC Fees, EX-2-4 PES Interest) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Full Policy and Research Papers (PP-2, RP-2, and the open-source Model v0.4.1 repository).*
+*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 3-Page Visual Explainers (EX-2-1 Housing, EX-2-2 Grants, EX-2-3 TRAC Fees, EX-2-4 PES Interest) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Full Policy, Research and Methodological Papers (PP-2, RP-2, MN-2 Open Methodological Note on ESA 2010 Classification, and the open-source Model v0.4.1 repository).*

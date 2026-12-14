@@ -1,6 +1,6 @@
 # Project DELTA Policy Brief 2B: Sector Solvency, Student Protection and Response to OfS 2026.63
 
-**Functional Brief 2B of 3 (Universities, OfS 2026.63 Consultation, DfE, Clinical Workforce and Student Unions)**  
+**Functional Brief 2B of 4 (Universities, OfS 2026.63 Consultation, DfE, Clinical Workforce and Student Unions)**  
 **Release Edition v2.1 | Open-Source Analytical Model v0.4.1 (Independently Auditable) | Priority Submission Ahead of 4 February 2027 OfS 2026.63 Deadline**
 
 ## Page 1 Shared Spine: The Two-Pockets Higher Education Settlement
@@ -77,4 +77,4 @@ To close the provider-failure exposure identified by the NAO on 9 December 2026 
 
 The thirty-five-day window between the **1 January 2027 Lifelong Learning Entitlement launch** and the **4 February 2027 OfS 2026.63 consultation deadline** is the decisive policy moment for university mission groups, finance directors, clinical royal colleges, and student unions to replace zero-sum grant redistribution with full Choice B Net TRAC solvency and statutory student protection.
 
-*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 2-Page Explainers (EX-2-1 Housing, EX-2-2 Grants, EX-2-3 TRAC Fees, EX-2-4 PES Interest) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Full Policy and Research Papers (PP-2, RP-2, Model v0.4.1).*
+*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 3-Page Visual Explainers (EX-2-1 Housing, EX-2-2 Grants, EX-2-3 TRAC Fees, EX-2-4 PES Interest) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Full Policy and Research Papers (PP-2, RP-2, Model v0.4.1).*

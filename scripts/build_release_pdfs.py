@@ -29,6 +29,7 @@ from typing import List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
 PB3_DIR = ROOT / "manuscripts" / "PB-3"
+MN2_MD = ROOT / "manuscripts" / "MN-2" / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md"
 PP2_MD = ROOT / "manuscripts" / "PP-2" / "PP-2.md"
 RP2_MD = ROOT / "manuscripts" / "RP-2" / "RP-2.md"
 PP3_MD = ROOT / "manuscripts" / "PP-3" / "PP-3.md"
@@ -40,6 +41,7 @@ PB_FILES = [
     "PB-2A_Parliamentary_and_Constituency_Briefing.pdf",
     "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf",
     "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf",
+    "PB-2D_Public_Student_and_Family_Overview.pdf",
 ]
 PB3_FILES = [
     "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
@@ -265,14 +267,27 @@ def markdown_to_html_body(md_path: Path) -> str:
             continue
 
         # Blockquote
-        if stripped.startswith("> "):
+        if stripped.startswith("> ") or stripped == ">":
             bq_lines: List[str] = []
-            while i < n and lines[i].strip().startswith("> "):
-                bq_lines.append(lines[i].strip()[2:])
+            while i < n and (lines[i].strip().startswith("> ") or lines[i].strip() == ">"):
+                raw_bq = lines[i].rstrip()
+                bq_lines.append(raw_bq[2:] if raw_bq.startswith("> ") else raw_bq[1:])
                 i += 1
-            bq_text = " ".join(bq_lines)
-            cls = "commission-notice" if "Independent Commission Notice" in bq_text else "callout-box"
-            out.append(f'<blockquote class="{cls}">{_inline_md(bq_text)}</blockquote>')
+            # Preserve explicit Markdown line breaks ('  ') and blank '>' paragraph breaks inside blockquotes
+            parts: List[str] = []
+            for bl in bq_lines:
+                if bl.strip() == "":
+                    if parts and not parts[-1].endswith("<br /><br />"):
+                        parts.append("<br /><br />")
+                elif bl.endswith("  "):
+                    sep = "" if (not parts or parts[-1].endswith("<br />")) else " "
+                    parts.append(sep + _inline_md(bl.strip()) + "<br />")
+                else:
+                    sep = "" if (not parts or parts[-1].endswith("<br />")) else " "
+                    parts.append(sep + _inline_md(bl.strip()))
+            bq_html = "".join(parts)
+            cls = "commission-notice" if "Independent Commission Notice" in bq_html else "callout-box"
+            out.append(f'<blockquote class="{cls}">{bq_html}</blockquote>')
             continue
 
         # Image + optional italic caption
@@ -729,9 +744,16 @@ def render_pdf(html_content: str, pdf_path: Path) -> str:
     return "chrome"
 
 
-def build_paper_pdf(md_path: Path, pdf_path: Path, title: str, footer_label: str, body_pt: float) -> None:
+def build_paper_pdf(
+    md_path: Path,
+    pdf_path: Path,
+    title: str,
+    footer_label: str,
+    body_pt: float,
+    extra_css: str = "",
+) -> None:
     body_html = markdown_to_html_body(md_path)
-    css_text = build_paper_css(footer_label, body_pt=body_pt)
+    css_text = build_paper_css(footer_label, body_pt=body_pt) + ("\n" + extra_css if extra_css else "")
     doc_html = (
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
         f"<title>{html.escape(title)}</title><style>{css_text}</style></head>"
@@ -747,9 +769,9 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["EX-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3"],
-        default=["EX-2", "PB-2", "PP-2", "RP-2"],
-        help="Targets to build/stage (default: Pillar 2 EX-2, PB-2, PP-2, RP-2).",
+        choices=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3"],
+        default=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2"],
+        help="Targets to build/stage (default: Pillar 2 EX-2, MN-2, PB-2, PP-2, RP-2).",
     )
     args = parser.parse_args(argv)
     out_dir = Path(args.output_dir)
@@ -761,6 +783,33 @@ def main(argv: List[str] | None = None) -> int:
         from build_explainer_pdfs import build_all_explainers  # type: ignore
 
         build_all_explainers(stage_release=True, output_dir=out_dir)
+
+    # 0b. Pillar 2: Build and stage MN-2 Open Methodological Note PDF
+    if "MN-2" in targets:
+        mn2_pdf = out_dir / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.pdf"
+        mn2_extra_css = (
+            "@page { margin: 12mm 13mm 13.5mm 13mm; }\n"
+            "body { line-height: 1.29; }\n"
+            "h1.doc-title { font-size: 14.5pt; margin-bottom: 4pt; }\n"
+            "h2.sec-heading { font-size: 11.2pt; margin: 9pt 0 4pt 0; }\n"
+            "h3.sub-heading { font-size: 10.0pt; margin: 7pt 0 3pt 0; }\n"
+            "p { margin: 0 0 4.2pt 0; }\n"
+            "ul, ol { margin: 0 0 4.2pt 0; }\n"
+            "li { margin-bottom: 2.0pt; }\n"
+            "blockquote.commission-notice, blockquote.callout-box { font-size: 8.4pt; line-height: 1.27; padding: 4.5pt 8pt; margin: 4pt 0 5.5pt 0; }\n"
+            "table.data-table { font-size: 8.1pt; }\n"
+        )
+        build_paper_pdf(
+            MN2_MD,
+            mn2_pdf,
+            title="Project DELTA Methodological Note MN-2 — ESA 2010 Classification of Partitioned Student Maintenance Loans",
+            footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Release v2.1; Model v0.4.1)",
+            body_pt=9.4,
+            extra_css=mn2_extra_css,
+        )
+        local_mn2 = MN2_MD.parent / mn2_pdf.name
+        shutil.copy2(mn2_pdf, local_mn2)
+        print(f"[COPY] {local_mn2.relative_to(ROOT)} ({local_mn2.stat().st_size:,} bytes)")
 
     # 1. Pillar 2: Copy verified 4-page PB-2A, PB-2B, PB-2C PDFs
     if "PB-2" in targets:

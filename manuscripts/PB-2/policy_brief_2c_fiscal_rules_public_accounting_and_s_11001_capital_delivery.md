@@ -1,6 +1,6 @@
 # Project DELTA Policy Brief 2C: Fiscal Rules, Public Accounting and S.11001 Capital Delivery
 
-**Functional Brief 2C of 3 (HM Treasury, OBR, ONS, NAO, IFS, Resolution Foundation, MHCLG and GLA)**  
+**Functional Brief 2C of 4 (HM Treasury, OBR, ONS, NAO, IFS, Resolution Foundation, MHCLG and GLA)**  
 **Release Edition v2.1 | Model v0.4.1 (43 of 43 Automated Verification Checks Passing)**
 
 ## Page 1 Shared Spine: The Two-Pockets Higher Education Settlement
@@ -31,7 +31,7 @@ In December 2026, watchdogs confirmed that 136 English universities face operati
 
 Binding prospective English student loan interest to HM Treasury's floating **2.45% nominal PES (2025) 09** financial instruments discount rate enforces FReM 2025–26 Chapter 8 Table 8.2 IFRS 9 Interpretation 4. That alignment collapses the DfE FReM RAB to ONS D.99 wedge to **0.00 percentage points** across Layers 1 to 3 (unified Layer 3 RAB **29.50%**) and holds surviving full-repayer RAB at **0.00%**. Under **ONS Methodological Guide Section 5.4** and **ESA 2010 paragraph 6.61**, routine annual PES resets on a pre-legislated floating contract score strictly as **zero-PSNB balance-sheet revaluations** affecting PSNFL only, mirroring CBG 2026–27 RAME ringfencing. Green Book October 2026 real Social Time Preference Rate appraisal (3.0% and 2.5% real) remains strictly quarantined inside Economic CBA memos (**55.17%** STPR NPV gap in Table F3). In parallel, an uncosted recommendation (subject to DfE and OBR stock-book valuation) would cap legacy Plan 2 interest at the floating PES rate across £29,385 to £52,885, narrowing its 14.47 percentage point DfE to ONS accounting gap.
 
-To cure the current-budget fiscal illusion created when ESA 2010 classifies 100% of student loan write-offs as capital transfers (D.99) inside PSNI, this brief proposes **two-track ESA 2010 maintenance-loan reform**: Track 1 institutes an immediate domestic **OBR Maintenance-Loan D.99 Memo** alongside the current budget that explicitly logs optional **Rail 2** write-offs alongside core maintenance borrowing; Track 2 commits the UK to international national-accounts revision reclassifying maintenance-loan write-offs as current transfers (**D.75**) while preserving tuition write-offs as capital transfers (**D.99**).
+To cure the current-budget fiscal illusion created when ESA 2010 classifies 100% of student loan write-offs as capital transfers (D.99) inside PSNI, this brief proposes **two-track ESA 2010 maintenance-loan reform**: Track 1 institutes an immediate domestic **OBR Maintenance-Loan D.99 Memo** alongside the current budget that explicitly logs optional **Rail 2** write-offs alongside core maintenance borrowing; Track 2 commits the UK to international national-accounts revision reclassifying maintenance-loan write-offs as current transfers (**D.75**) while preserving tuition write-offs as capital transfers (**D.99**)—detailed in companion Methodological Note **MN-2** (staged ONS to National Statistician to OSR ESA 2010 classification inquiry).
 
 ![Two-panel bar chart showing mean student debt dropping from £45,200 under Plan 5 to £35,200 with public student housing and living-essentials rails and settling at £38,900 after university solvency grants, alongside DfE and ONS subsidy rates converging identically to 30% in the final package.](../../outputs/locked_tables/charts/pp2_fig1_waterfall_debt_and_rab.png)
 
@@ -80,4 +80,4 @@ An empirical encumbrance audit of 325,000 existing university beds identifies ro
 
 *Figure 3 (PP-2 Figure 5): SPTSA PWLB debt peaks at £75.2bn in Year 10 and amortises to £0.0bn by Year 50 from Housing Loan rents alone; Portfolios A+ (£2.05bn) and B (£0.95bn) deliver Year 5 surpluses after Barnett and Rail 1 Starter Pack cards (Tables 4 and 1A).*
 
-*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 2-Page Explainers (EX-2-1 Housing, EX-2-2 Grants, EX-2-3 TRAC Fees, EX-2-4 PES Interest) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Full Policy and Research Papers (PP-2, RP-2, Model v0.4.1).*
+*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 3-Page Visual Explainers (EX-2-1 to EX-2-4) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Policy, Research and Methodological Papers (PP-2, RP-2, MN-2, Model v0.4.1).*
