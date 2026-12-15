@@ -44,6 +44,8 @@ A4_CHART_MAP: Dict[str, str] = {
     "pb2a_fig2_fairness_and_family_relief.png": "a4_pb2a_fig2_fairness_and_family_relief.png",
     "ex2_3_course_funding_split.png": "a4_ex2_3_course_funding_split.png",
     "pp2_fig1_waterfall_debt_and_rab.png": "a4_pp2_fig1_waterfall_debt_and_rab.png",
+    "fig_p4_who_pays.png": "a4_fig_p4_who_pays.png",
+    "fig_p4_50yr_trajectory.png": "a4_fig_p4_50yr_trajectory.png",
 }
 
 # Per-explainer print-layout tuning to keep all four explainers strictly on 3 A4 pages with

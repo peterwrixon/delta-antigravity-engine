@@ -30,7 +30,9 @@ Research Paper 4 (RP-4) synthesises Project DELTA's three substantive pillars—
 
 Credible parliamentary scrutiny starts with refusing to disguise who contributes. Earlier fiscal debates often claimed that wealth-focused packages leave over 97% of households untouched. Project DELTA retires that claim for the full three-pillar programme and draws a clean empirical line between Standalone Higher Education and Full Consolidated DELTA (RP-4 ¶1.7, ¶3.8).
 
-**[FIGURE_SLOT: fig_p4_who_pays.png]**
+![Two-panel horizontal bar chart comparing zero-extra-direct-tax UK household shares across Standalone Pillar 2 (over 98%) and Full 3-Pillar DELTA portfolios (80% to 84%) alongside mature annual tax yields by measure.](../../outputs/locked_tables/charts/fig_p4_who_pays.png)
+
+*Figure 1: Modular UK household direct-tax reach and mature Year 5+ revenue composition across Standalone Pillar 2 (£6.1bn) and Full 3-Pillar DELTA leads (DELTA_v0.5.1_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Tables 2.2 and 3.1).*
 
 ### Table 1: Modular Funding Comparison — Standalone Pillar 2 vs. Full 3-Pillar DELTA Portfolios (v0.5.1)
 
@@ -41,7 +43,7 @@ Credible parliamentary scrutiny starts with refusing to disguise who contributes
 | **Standalone Pillar 2 (HE Only; 3 Corporate Levies)** | 6.1 | -0.8 | +11.4 | -3.2 | 1.6 | **>98%** (zero pension cap, CGT, or DST) |
 | **Portfolio A+ (Full DELTA — Active UK Lead)** | 30.7 | -2.1 | +10.2 | -4.7 | 10.4 | **~80% to 82%** (adds DST and Aviation) |
 | **Portfolio B (Full DELTA — Co-Lead)** | 29.6 | -0.9 | +11.3 | -3.4 | 10.2 | **~80% to 82%** (broad-base wealth mix) |
-| **Portfolio A (Full DELTA — England-Only Benchmark)** | 27.5 | +1.3 | +13.6 | -1.0 | 11.8 | **~82% to 84%** (US Sec. 301 insulated) |
+| **Portfolio A (Full DELTA — England-Only Benchmark)** | 27.5 | +1.3 | +13.6 | -1.0 | 12.0 | **~82% to 84%** (US Sec. 301 insulated) |
 
 *Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Table 1.1, Table 1.1A and Table 2.2). Standalone Pillar 2 pairs Year 5 Standalone HE PSCBD (+£5.3bn) and PSNI (+£12.2bn Yr 5; -£1.8bn Yr 10) against three fast-ramping RP-4 levies (£2.80bn Bank Surcharge, £1.90bn LLP NICs, £1.40bn Buyback Levy; Yr 1 cash £2.35bn vs. +£3.9bn Yr 1 HE PSCBD). Exact Yr 5 PSCBD: Portfolio A+ -£2.05bn; Portfolio B -£0.95bn; Portfolio A +£1.34bn.*
 
@@ -59,7 +61,9 @@ Under Full 3-Pillar DELTA, the single largest reason why **80% to 84%**—rather
 
 A frequent objection to ambitious social and capital reform is that early deficits become permanent. Project DELTA prevents fiscal drift through three hard structural locks: a **Two-Track Sovereign Financing Architecture**, an impenetrable **Dual-Ledger Anti-Gimmick Firewall**, and **explicit UK RDEL Barnett scoring** (RP-4 ¶1.3, ¶2.3, ¶4.2).
 
-**[FIGURE_SLOT: fig_p4_50yr_trajectory.png]**
+![Two-panel chart showing 50-year consolidated borrowing flipping permanently into surplus from Year 10 as Track B stops at Year 4, alongside SPTSA initial construction PWLB debt retiring from £75.2 billion peak to £0.0 billion by Year 50.](../../outputs/locked_tables/charts/fig_p4_50yr_trajectory.png)
+
+*Figure 2: Consolidated 50-year Post-Tax PSCBD, Post-Tax PSNB, and Track B hard sunset alongside self-amortising S.11001 SPTSA PWLB debt stock (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 4).*
 
 ### Three Structural Locks Governing the 50-Year Path
 
@@ -69,7 +73,7 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 ---
 
-## Page 4: Constituency Scrutiny Q&A and Parliamentary Action Hooks
+## Page 4: Constituency Scrutiny Questions and Answers and Parliamentary Action Hooks
 
 ### Four Sharp Doorstep and Select Committee Questions
 
@@ -90,5 +94,6 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 ---
 
-*Independent Commission Notice: Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All underlying code, configurations, and 62 automated verification tests are published openly for independent audit (RP-4 Section 8).*  
-*Project DELTA Pillar 4 Pack (v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1).*
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
+
+*Project DELTA Pillar 4 Pack (v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing).*

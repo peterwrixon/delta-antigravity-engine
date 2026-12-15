@@ -199,6 +199,9 @@ A4_CHART_OVERRIDES: Dict[str, str] = {
     "pp2_fig3_choice_b_net_trac.png": "a4_pp2_fig3_choice_b_net_trac.png",
     "pp2_fig5_debt_and_fiscal.png": "a4_pp2_fig5_debt_and_fiscal.png",
     "pb2_fig_course_funding_split.png": "a4_pb2_fig_course_funding_split.png",
+    "fig_p4_who_pays.png": "a4_fig_p4_who_pays.png",
+    "fig_p4_50yr_trajectory.png": "a4_fig_p4_50yr_trajectory.png",
+    "fig_p4_stress_matrix.png": "a4_fig_p4_stress_matrix.png",
 }
 
 

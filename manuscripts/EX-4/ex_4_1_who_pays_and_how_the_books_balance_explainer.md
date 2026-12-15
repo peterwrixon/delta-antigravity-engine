@@ -14,7 +14,9 @@ In late 2026, frozen tax thresholds are already pulling millions of ordinary ear
 
 Project DELTA is also **modular**, meaning Parliament does not have to take an all-or-nothing gamble. Both the funding requirement and who contributes depend directly on whether Parliament adopts Higher Education reform on its own, or all three pillars together.
 
-**[FIGURE_SLOT: fig_p4_who_pays.png]**
+![Two-panel horizontal bar chart comparing zero-extra-direct-tax UK household shares across Standalone Pillar 2 (over 98%) and Full 3-Pillar DELTA portfolios (80% to 84%) alongside mature annual tax yields by measure.](../../outputs/locked_tables/charts/fig_p4_who_pays.png)
+
+*Figure 1: Share of UK households paying £0 extra direct tax under Standalone Higher Education versus Full 3-Pillar DELTA, alongside mature Year 5+ revenue by measure (DELTA_v0.5.1_Locked_Tables.md, Tables F1, 1 and 1A).*
 
 ### Two Clear Paths—and an Honest Answer on Who Pays
 
@@ -22,7 +24,7 @@ Project DELTA is also **modular**, meaning Parliament does not have to take an a
 
 * **Path 2 — The Full Three-Pillar Programme (80% to 84% of UK Households Untouched):** Adding Universal Credit subsistence reform and mortgage-arrears support brings mature funding to **£30.7 billion** (Portfolio A+, the active UK lead) or **£29.6 billion** (Portfolio B, the co-lead). Even at full scale, **80% to 84% of UK households pay £0 extra direct tax**. The reason that share is 80% to 84%—rather than 98%—is candid: funding all three pillars includes capping upfront pension tax relief at 30% for higher- and additional-rate earners.
 
-> **Plain-English Fiscal Guide:** This explainer avoids Whitehall acronyms and translates public-finance terms into everyday language ("day-to-day budget", "self-paying building loans", "the public purse"). For readers who want to check how these map onto official Treasury and Office for National Statistics terms, see our Plain-English Fiscal Guide at `/fiscal-terms`.
+> **Plain-English Fiscal Guide:** This explainer avoids Whitehall acronyms and translates public-finance terms into everyday language ("day-to-day budget", "self-paying building loans", "the public purse"). For readers who want to check how these map onto official Treasury and Office for National Statistics terms, see our Plain-English Fiscal Guide at /fiscal-terms.
 
 ## Page 2: Who Actually Contributes? A Candid Walk-Through
 
@@ -52,7 +54,9 @@ Earlier policy debates sometimes claimed that wealth-focused tax packages leave 
 
 Most big policy plans fail the credibility test in one of two ways: they either promise that future NHS and homelessness savings will pay for today's bills, or they borrow indefinitely to cover day-to-day running costs. Project DELTA bans both habits using **two hard anti-gimmick locks**.
 
-**[FIGURE_SLOT: fig_p4_50yr_trajectory.png]**
+![Two-panel chart showing 50-year consolidated borrowing flipping permanently into surplus from Year 10 as Track B stops at Year 4, alongside SPTSA initial construction PWLB debt retiring from £75.2 billion peak to £0.0 billion by Year 50.](../../outputs/locked_tables/charts/fig_p4_50yr_trajectory.png)
+
+*Figure 2: 50-year consolidated public borrowing and self-amortising public student housing loans, showing temporary bridging stops at Year 4 and permanent surpluses from Year 10 (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 4).*
 
 ### Lock 1: Two Separate Ledgers (Zero Wishful Thinking Upfront) | Lock 2: Two-Track Borrowing (Short Bridge Stops Dead at Year 4)
 
@@ -60,6 +64,6 @@ Most big policy plans fail the credibility test in one of two ways: they either 
 | :--- | :--- |
 | **Ledger 1 (The Real Budget) counts £0 of hoped-for savings.** Better incomes, warmer homes, and preventing repossessions will almost certainly reduce pressure on the NHS, courts, and council emergency homelessness budgets over time. Our separate **Ledger 2** estimates those downstream savings could reach **£6.3 billion** a year by Year 5 and **£17.1 billion** by Year 50 (with homelessness savings strictly capped below England's £2.93 billion national spend). **Not a single penny of Ledger 2 is counted to balance the books.** Even £1.7 billion a year in extra VAT from higher low-income spending is kept strictly off the balance line. If every single hoped-for saving fails to appear, the day-to-day budget still runs a surplus by Year 5 (**£2.1 billion** under Portfolio A+; **£0.9 billion** under Portfolio B). | **Day-to-day borrowing stops dead in Year 4.** In Years 1 to 3, support rolls out faster than property valuations and capital gains tax bills can be collected. A temporary short-term bridge covers that gap (£10.4 billion in Year 1 under Portfolio A+, or about 4% of annual government gilt sales), then **stops legally at £0.0 billion from Year 4 onwards**. From Year 4, day-to-day surpluses pay off that short-term bridge completely before Year 20. **Public student housing repays itself like a 50-year mortgage.** Borrowing to build **1.02 million** non-profit student beds (£84.7 billion, with zero forced land seizures) is backed by real buildings and 40-week rents (excluding utilities, paired with automated energy grants) capped at £127.50 a week nationally and £172.50 in London. Initial construction loans peak at **£75.2 billion** in Year 10 and pay themselves off to **£0 by Year 50** (a separate Year-25 refurbishment bridge clears by Year 58)—turning the whole programme into a permanent annual surplus of **£4.7 billion** in Year 10 growing to **£6.4 billion** by Year 50. |
 
-*Independent Commission Notice: Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All underlying code, configurations, and 62 automated verification tests are published openly for independent audit.*
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1).*
+*Project DELTA Pillar 4 Pack (v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing).*

@@ -29,11 +29,14 @@ from typing import List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
 PB3_DIR = ROOT / "manuscripts" / "PB-3"
+PB4_DIR = ROOT / "manuscripts" / "PB-4"
+EX4_DIR = ROOT / "manuscripts" / "EX-4"
 MN2_MD = ROOT / "manuscripts" / "MN-2" / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md"
 PP2_MD = ROOT / "manuscripts" / "PP-2" / "PP-2.md"
 RP2_MD = ROOT / "manuscripts" / "RP-2" / "RP-2.md"
 PP3_MD = ROOT / "manuscripts" / "PP-3" / "PP-3.md"
 RP3_MD = ROOT / "manuscripts" / "RP-3" / "RP-3.md"
+RP4_MD = ROOT / "manuscripts" / "RP-4" / "RP-4.md"
 RELEASE_DIR = ROOT / "outputs" / "release_pdfs"
 CHROME_BIN = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
@@ -49,24 +52,65 @@ PB3_FILES = [
     "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf",
     "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf",
 ]
+PB4_SPECS = [
+    (
+        "pb_4a_parliamentary_and_political_economy_brief.md",
+        "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf",
+        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy Brief (Model v0.5.1)",
+        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy (Release v4.0; Model v0.5.1)",
+    ),
+    (
+        "pb_4b_hmt_obr_hmrc_and_dmo_technical_brief.md",
+        "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf",
+        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Model v0.5.1)",
+        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Release v4.0; Model v0.5.1)",
+    ),
+]
+EX4_SPEC = (
+    "ex_4_1_who_pays_and_how_the_books_balance_explainer.md",
+    "EX-4-1_Who_Pays_and_How_the_Books_Balance_Explainer.pdf",
+    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Model v0.5.1)",
+    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Release v4.0; Model v0.5.1)",
+)
 
 
 def _latex_to_html(expr: str) -> str:
     """Convert common inline/display LaTeX expressions into clean, readable HTML+Unicode math."""
     s = expr.strip()
-    # Strip \text{...}, \mathrm{...}, \mathbf{...}, \mathcal{...} BEFORE \frac so nested braces never break \frac
-    for cmd in (r"\\text", r"\\mathrm", r"\\mathbf", r"\\mathcal", r"\\operatorname"):
-        s = re.sub(cmd + r"\{([^{}]+)\}", r"\1", s)
+    # Strip \text{...}, \mathrm{...}, \mathbf{...}, \mathcal{...} BEFORE \frac (run twice to clear nested braces)
+    for _ in range(2):
+        for cmd in (r"\\text", r"\\mathrm", r"\\mathbf", r"\\mathcal", r"\\operatorname"):
+            s = re.sub(cmd + r"\{([^{}]+)\}", r"\1", s)
     s = re.sub(r"\\tilde\{([^{}]+)\}", lambda m: m.group(1) + "\u0303", s)
     s = re.sub(r"\\bar\{([^{}]+)\}", lambda m: m.group(1) + "\u0304", s)
 
-    # Replace \frac{a}{b} iteratively (handles nested fractions cleanly after \text stripping)
-    for _ in range(6):
-        m = re.search(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", s)
-        if not m:
+    def _extract_brace_group(text: str, open_idx: int) -> Tuple[str, int] | None:
+        if open_idx >= len(text) or text[open_idx] != "{":
+            return None
+        depth = 0
+        for idx in range(open_idx, len(text)):
+            if text[idx] == "{":
+                depth += 1
+            elif text[idx] == "}":
+                depth -= 1
+                if depth == 0:
+                    return text[open_idx + 1 : idx], idx + 1
+        return None
+
+    # Replace \frac{a}{b} iteratively with balanced-brace extraction (supports nested ^{...} / _{...})
+    for _ in range(8):
+        pos = s.find("\\frac{")
+        if pos == -1:
             break
-        num, den = m.group(1), m.group(2)
-        s = s[: m.start()] + f"({num}) / ({den})" + s[m.end() :]
+        num_parsed = _extract_brace_group(s, pos + len("\\frac"))
+        if num_parsed is None:
+            break
+        num, next_idx = num_parsed
+        den_parsed = _extract_brace_group(s, next_idx)
+        if den_parsed is None:
+            break
+        den, end_idx = den_parsed
+        s = s[:pos] + f"({num}) / ({den})" + s[end_idx:]
 
     # Handle \begin{cases} ... \end{cases} cleanly as stacked piecewise clauses
     def _cases_repl(m: re.Match[str]) -> str:
@@ -125,6 +169,11 @@ def _latex_to_html(expr: str) -> str:
         (r"\\lambda", "λ"),
         (r"\\pi", "π"),
         (r"\\tau", "τ"),
+        (r"\\phi", "φ"),
+        (r"\\Phi", "Φ"),
+        (r"\\psi", "ψ"),
+        (r"\\omega", "ω"),
+        (r"\\Omega", "Ω"),
         (r"\\infty", "∞"),
         (r"\\%", "%"),
         (r"\\_", "_"),
@@ -780,12 +829,12 @@ def build_paper_pdf(
 
 
 def main(argv: List[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compile Project DELTA Release PDFs (Pillar 2 and Pillar 3).")
+    parser = argparse.ArgumentParser(description="Compile Project DELTA Release PDFs (Pillars 2, 3 and 4).")
     parser.add_argument("--output-dir", default=str(RELEASE_DIR), help="Target release PDF directory.")
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3"],
+        choices=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3", "EX-4", "PB-4", "RP-4"],
         default=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2"],
         help="Targets to build/stage (default: Pillar 2 EX-2, MN-2, PB-2, PP-2, RP-2).",
     )
@@ -886,6 +935,108 @@ def main(argv: List[str] | None = None) -> int:
             out_dir / "RP-3_Mortgage_Protection_Research_Paper.pdf",
             title="Project DELTA Research Paper 3 — Preventative Two-Tier Mortgage Protection Technical Paper (Model v0.5.0)",
             footer_label="Project DELTA Research Paper 3 — Technical Specification (Release v3.0; Model v0.5.0)",
+            body_pt=9.6,
+        )
+
+    # 6. Pillar 4: Build EX-4-1 Visual Explainer PDF (strictly 3 A4 pages; Figure 1 on Page 1)
+    if "EX-4" in targets:
+        from build_explainer_pdfs import (  # type: ignore
+            EXPLAINER_CSS_PATH,
+            markdown_to_explainer_html,
+            render_pdf as render_explainer_pdf,
+        )
+
+        md_name, pdf_name, doc_title, footer_label = EX4_SPEC
+        md_path = EX4_DIR / md_name
+        local_pdf = EX4_DIR / pdf_name
+        base_css = EXPLAINER_CSS_PATH.read_text(encoding="utf-8")
+        css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+        ex4_extra_css = (
+            "@page { margin: 16.5mm 12.5mm 20.5mm 12.5mm; }\n"
+            "body { font-size: 9.4pt; line-height: 1.22; }\n"
+            "h2.sec-heading { margin: 4pt 0 2pt 0; }\n"
+            "p { margin: 0 0 2.8pt 0; }\n"
+            "figure.chart-figure { margin: 2.5pt 0 3.5pt 0; padding: 2.5pt; }\n"
+            "figure.chart-figure img { max-height: 100mm; }\n"
+        )
+        page_css = base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";') + "\n" + ex4_extra_css
+        body_html = markdown_to_explainer_html(md_path, footer_label=footer_label)
+        doc_html = (
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
+            f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
+            f"<body>{body_html}</body></html>"
+        )
+        engine_used = render_explainer_pdf(doc_html, local_pdf, engine_pref="auto")
+        dst = out_dir / pdf_name
+        shutil.copy2(local_pdf, dst)
+        print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes; engine={engine_used})")
+
+    # 7. Pillar 4: Build PB-4A and PB-4B Policy Brief PDFs (strictly 4 A4 pages each)
+    if "PB-4" in targets:
+        from build_policy_brief_pdfs import (  # type: ignore
+            _weasyprint_available,
+            build_html_document,
+            markdown_to_html_body,
+            render_pdf_with_chrome,
+            render_pdf_with_weasyprint,
+        )
+
+        pb4_extra_css_by_file: Dict[str, str] = {
+            "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf": (
+                "@page { margin: 20.5mm 12mm 23.5mm 12mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.23; }\n"
+                "h1.doc-title { font-size: 13.6pt; margin-bottom: 2.2pt; }\n"
+                "h2.sec-heading { font-size: 10.6pt; margin: 4.5pt 0 2.2pt 0; }\n"
+                "h3.sub-heading { font-size: 9.6pt; margin: 3.5pt 0 1.6pt 0; }\n"
+                "p { margin: 0 0 2.8pt 0; }\n"
+                "ul, ol { margin: 0 0 2.8pt 0; }\n"
+                "li { margin-bottom: 1.1pt; }\n"
+                "blockquote.commission-notice { font-size: 8.1pt; line-height: 1.18; padding: 2.5pt 6.5pt; margin: 2pt 0 3pt 0; }\n"
+                "table.data-table { font-size: 8.0pt; line-height: 1.17; margin: 2.5pt 0 3pt 0; }\n"
+                "figure.chart-figure { margin: 2.5pt 0 3pt 0; padding: 2.5pt; }\n"
+                "figure.chart-figure img { max-height: 100mm; }\n"
+            ),
+            "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf": (
+                "@page { margin: 20.5mm 11.5mm 23.5mm 11.5mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.16; }\n"
+                "h1.doc-title { font-size: 13.3pt; margin-bottom: 1.6pt; }\n"
+                "h2.sec-heading { font-size: 10.4pt; margin: 3.2pt 0 1.6pt 0; }\n"
+                "h3.sub-heading { font-size: 9.4pt; margin: 2.4pt 0 1.2pt 0; }\n"
+                "p { margin: 0 0 1.8pt 0; }\n"
+                "ul, ol { margin: 0 0 1.8pt 0; }\n"
+                "li { margin-bottom: 0.7pt; }\n"
+                "blockquote.commission-notice { font-size: 8.0pt; line-height: 1.14; padding: 2.2pt 5.5pt; margin: 1.6pt 0 2.2pt 0; }\n"
+                ".table-wrap { break-inside: auto; page-break-inside: auto; }\n"
+                "thead { display: table-header-group; }\n"
+                "tr { break-inside: avoid; page-break-inside: avoid; }\n"
+                "table.data-table { font-size: 8.0pt; line-height: 1.12; margin: 1.6pt 0 2.2pt 0; }\n"
+                "table.data-table th, table.data-table td { padding: 1.2pt 3.0pt; }\n"
+                "figure.chart-figure { margin: 1.8pt 0 2.2pt 0; padding: 2pt; }\n"
+                "figure.chart-figure img { max-height: 90mm; }\n"
+            ),
+        }
+        for md_name, pdf_name, doc_title, footer_label in PB4_SPECS:
+            md_path = PB4_DIR / md_name
+            local_pdf = PB4_DIR / pdf_name
+            pb4_extra_css = pb4_extra_css_by_file[pdf_name]
+            body_html = markdown_to_html_body(md_path, chart_mode="a4")
+            if _weasyprint_available():
+                html_doc = build_html_document(doc_title, footer_label, body_html, for_chrome=False, extra_css=pb4_extra_css)
+                render_pdf_with_weasyprint(html_doc, local_pdf)
+            else:
+                html_doc = build_html_document(doc_title, footer_label, body_html, for_chrome=True, extra_css=pb4_extra_css)
+                render_pdf_with_chrome(html_doc, local_pdf)
+            dst = out_dir / pdf_name
+            shutil.copy2(local_pdf, dst)
+            print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes)")
+
+    # 8. Pillar 4: Build RP-4 Research Paper PDF
+    if "RP-4" in targets:
+        build_paper_pdf(
+            RP4_MD,
+            out_dir / "RP-4_Unified_Fiscal_Envelope_Research_Paper.pdf",
+            title="Project DELTA Research Paper 4 — Unified Fiscal Envelope and Portfolio Stress Technical Paper (Model v0.5.1)",
+            footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Release v4.0; Model v0.5.1)",
             body_pt=9.6,
         )
     return 0
