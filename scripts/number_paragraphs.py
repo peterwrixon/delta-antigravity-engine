@@ -34,11 +34,19 @@ RP2_BATCHES = [
     ROOT / "manuscripts" / "RP-2" / "rp_2_batch_4_model_v0_4_0.md",
     ROOT / "manuscripts" / "RP-2" / "rp_2_batch_5_model_v0_4_0.md",
 ]
+RP4_BATCHES = [
+    ROOT / "manuscripts" / "RP-4" / "project_delta_rp_4_batch_1_front_matter_sections_1_2.md",
+    ROOT / "manuscripts" / "RP-4" / "project_delta_rp_4_batch_2_sections_3_4.md",
+    ROOT / "manuscripts" / "RP-4" / "project_delta_rp_4_batch_3_sections_5_6.md",
+    ROOT / "manuscripts" / "RP-4" / "project_delta_rp_4_batch_4_sections_7_8.md",
+]
 MN2_PATH = ROOT / "manuscripts" / "MN-2" / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md"
 
 _PARA_PREFIX_RE = re.compile(r'^(?:<span class="para-num">¶?[^<]+</span>\s*)+')
 _RP2_SEC_RE = re.compile(r"^# Section (\d+):")
 _RP2_STOP_RE = re.compile(r"^# Section 8:\s*Technical\b")
+_RP4_SEC_RE = re.compile(r"^# (\d+)\.\s+")
+_RP4_STOP_RE = re.compile(r"^# 8\.\s+Complete Technical\b")
 _MN2_SEC_RE = re.compile(r"^## (\d+)\.\s+")
 
 
@@ -241,6 +249,12 @@ def main(argv: List[str] | None = None) -> int:
         section_re=_RP2_SEC_RE,
         stop_re=_RP2_STOP_RE,
     )
+    rp4_index = number_doc_files(
+        doc_label="RP-4",
+        files=RP4_BATCHES,
+        section_re=_RP4_SEC_RE,
+        stop_re=_RP4_STOP_RE,
+    )
     mn2_index = number_doc_files(
         doc_label="MN-2",
         files=[MN2_PATH],
@@ -248,11 +262,12 @@ def main(argv: List[str] | None = None) -> int:
         stop_on_final_rule_in_last_section=True,
     )
 
-    combined = {**rp2_index, **mn2_index}
+    combined = {**rp2_index, **rp4_index, **mn2_index}
     args.index_out.parent.mkdir(parents=True, exist_ok=True)
     args.index_out.write_text(json.dumps(combined, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(f"[PARAGRAPHS] RP-2 indexed: {len(rp2_index)} paragraphs (Sections 1-7)")
+    print(f"[PARAGRAPHS] RP-4 indexed: {len(rp4_index)} paragraphs (Sections 1-7)")
     print(f"[PARAGRAPHS] MN-2 indexed: {len(mn2_index)} paragraphs (Sections 1-6)")
     print(f"[INDEX]      Wrote {len(combined)} total entries to {args.index_out.relative_to(ROOT)}")
     return 0
