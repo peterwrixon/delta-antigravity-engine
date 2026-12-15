@@ -2185,7 +2185,7 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
     """Vertically stacked A4 print variant of Figure 1 (Mean Debt over Unified Subsidy Rate)."""
     f1 = data["fig1"]
     debt_cut_l2 = _round_half_up_100(f1["mean_debt_gbp"][0] - f1["mean_debt_gbp"][2])
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 4.95), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.15), dpi=300)
 
     fig.suptitle(
         f"Public student housing cuts graduation debt by £{debt_cut_l2:,}, creating headroom for university solvency\n"
@@ -2206,7 +2206,7 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
     _style_axis(ax1, grid_axis="y")
     bars_a = ax1.bar(x, f1["mean_debt_gbp"], width=0.56, color=bar_colors, zorder=3)
     ax1.set_title("Panel A: Mean Graduation Debt (£ per borrower)", fontsize=10.0, fontweight="bold", loc="left", pad=8)
-    ax1.set_ylim(0, 62000)
+    ax1.set_ylim(0, 74000)
     ax1.set_yticks([0, 15000, 30000, 45000, 60000])
     ax1.set_yticklabels(["£0", "£15,000", "£30,000", "£45,000", "£60,000"], fontsize=8.5)
     ax1.set_xticks(x)
@@ -2219,9 +2219,9 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
         )
     ax1.annotate(
         f"Pocket 1 cuts debt\nby £{debt_cut_l2:,}",
-        xy=(2, f1["mean_debt_gbp"][2] + 4800), xytext=(2, 54500),
-        ha="center", va="center", fontsize=8.4, fontweight="bold", color=AF_PALETTE["turquoise"],
-        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"]),
+        xy=(2, f1["mean_debt_gbp"][2] + 9800), xytext=(2, 65000),
+        ha="center", va="center", fontsize=8.2, fontweight="bold", color=AF_PALETTE["turquoise"],
+        bbox=dict(boxstyle="round,pad=0.28", facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"]),
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["turquoise"], lw=1.3),
     )
 
@@ -2231,7 +2231,7 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
     b_dfe = ax2.bar(x - w / 2, f1["dfe_rab_pct"], width=w, label="DfE FReM RAB (%)", color=AF_PALETTE["dark_blue"], zorder=3)
     b_ons = ax2.bar(x + w / 2, f1["ons_d99_pct"], width=w, label="ONS D.99 Transfer (%)", color=AF_PALETTE["turquoise"], zorder=3)
     ax2.set_title("Panel B: Official Subsidy Rate — DfE RAB vs ONS D.99 (%)", fontsize=9.8, fontweight="bold", loc="left", pad=22)
-    ax2.set_ylim(0, 66)
+    ax2.set_ylim(0, 76)
     ax2.set_yticks([0, 15, 30, 45, 60])
     ax2.set_yticklabels(["0%", "15%", "30%", "45%", "60%"], fontsize=8.4)
     ax2.set_xticks(x)
@@ -2254,9 +2254,9 @@ def _render_a4_fig1(data: Dict[str, Any], out_path: Path) -> None:
             ax2.text(b_ons[idx].get_x() + w / 2, o_val + 1.2, f"{_round_half_up_int(o_val)}%", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=AF_PALETTE["turquoise"])
 
     ax2.text(
-        2.0, 55.5, "0.00pp DfE–ONS gap across Layers 1 to 3",
-        ha="center", va="center", fontsize=8.1, fontweight="bold", color=AF_PALETTE["dark_blue"],
-        bbox=dict(boxstyle="round,pad=0.30", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"]),
+        2.0, 67.5, "0.00pp DfE–ONS gap across Layers 1 to 3",
+        ha="center", va="center", fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_blue"],
+        bbox=dict(boxstyle="round,pad=0.26", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"]),
     )
 
     fig.text(
@@ -2427,7 +2427,7 @@ def _render_a4_fig2(data: Dict[str, Any], out_path: Path) -> None:
     ax1.bar(x, t1b, bottom=t1a, width=0.58, color=AF_PALETTE["orange"], label="Tier 1B T3 Turnkey (40k)", zorder=3)
     ax1.bar(x, t2, bottom=t1a + t1b, width=0.58, color=AF_PALETTE["turquoise"], label="Tier 2 New Build (800k)", zorder=3)
     ax1.set_title("Panel A: Annual SPTSA Active Bed Additions (thousands)", fontsize=9.8, fontweight="bold", loc="left", pad=6)
-    ax1.set_ylim(0, 232)
+    ax1.set_ylim(0, 265)
     ax1.set_xlim(-0.5, 8.65)
     ax1.set_yticks([0, 50, 100, 150, 200])
     ax1.set_yticklabels(["0", "50k", "100k", "150k", "200k"], fontsize=8.3)
@@ -2440,11 +2440,11 @@ def _render_a4_fig2(data: Dict[str, Any], out_path: Path) -> None:
         ax1.text(x[idx], tot + 4.5, f"{int(tot)}k", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=AF_PALETTE["text"])
 
     ax1.text(
-        0.015, 0.94,
+        0.015, 0.97,
         f"Cumulative active beds:\nYr 1: {cum[0]}k | Yr 5: {cum[4]}k | Yr 9: 1.02m",
         transform=ax1.transAxes, fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_blue"],
         va="top", linespacing=1.32,
-        bbox=dict(boxstyle="round,pad=0.32", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"], lw=0.8),
+        bbox=dict(boxstyle="round,pad=0.28", facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"], lw=0.8),
     )
 
     # Panel B (Bottom): Unplaced Living-Away Queue Covered by Option T1-B

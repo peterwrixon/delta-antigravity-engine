@@ -19,3 +19,6 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+
+# Local red-team F-pattern skim packets (generated on demand)
+outputs/red_team_packets/
