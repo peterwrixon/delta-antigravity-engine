@@ -27,6 +27,12 @@ from typing import Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INDEX_PATH = ROOT / "outputs" / "paragraph_index.json"
 
+RP1_BATCHES = [
+    ROOT / "manuscripts" / "RP-1" / "rp_1_batch_1_front_matter_section_1_section_2.md",
+    ROOT / "manuscripts" / "RP-1" / "rp_1_batch_2_section_3_section_4.md",
+    ROOT / "manuscripts" / "RP-1" / "rp_1_batch_3_section_5_section_6.md",
+    ROOT / "manuscripts" / "RP-1" / "rp_1_batch_4_sections_7_8_9_10.md",
+]
 RP2_BATCHES = [
     ROOT / "manuscripts" / "RP-2" / "rp_2_batch_1_model_v0_4_0.md",
     ROOT / "manuscripts" / "RP-2" / "rp_2_batch_2_model_v0_4_0.md",
@@ -43,6 +49,8 @@ RP4_BATCHES = [
 MN2_PATH = ROOT / "manuscripts" / "MN-2" / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md"
 
 _PARA_PREFIX_RE = re.compile(r'^(?:<span class="para-num">¶?[^<]+</span>\s*)+')
+_RP1_SEC_RE = re.compile(r"^# Section (\d+):")
+_RP1_STOP_RE = re.compile(r"^# Section 10:\s*Technical\b")
 _RP2_SEC_RE = re.compile(r"^# Section (\d+):")
 _RP2_STOP_RE = re.compile(r"^# Section 8:\s*Technical\b")
 _RP4_SEC_RE = re.compile(r"^# (\d+)\.\s+")
@@ -94,7 +102,8 @@ def number_doc_files(
     stopped = False
 
     for file_path in files:
-        raw_lines = file_path.read_text(encoding="utf-8").splitlines()
+        orig_text = file_path.read_text(encoding="utf-8")
+        raw_lines = orig_text.splitlines()
         out_lines: List[str] = []
         in_code_fence = False
         in_display_math = False
@@ -230,10 +239,11 @@ def number_doc_files(
             }
             in_prose_para = True
 
-        # Preserve trailing newline only if original file had one
-        had_nl = file_path.read_text(encoding="utf-8").endswith("\n")
+        # Preserve trailing newline only if original file had one, and avoid touching unchanged files
+        had_nl = orig_text.endswith("\n")
         new_text = "\n".join(out_lines) + ("\n" if had_nl else "")
-        file_path.write_text(new_text, encoding="utf-8")
+        if new_text != orig_text:
+            file_path.write_text(new_text, encoding="utf-8")
 
     return index
 
@@ -243,6 +253,12 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("--index-out", type=Path, default=DEFAULT_INDEX_PATH, help="Output JSON index path.")
     args = parser.parse_args(argv)
 
+    rp1_index = number_doc_files(
+        doc_label="RP-1",
+        files=RP1_BATCHES,
+        section_re=_RP1_SEC_RE,
+        stop_re=_RP1_STOP_RE,
+    )
     rp2_index = number_doc_files(
         doc_label="RP-2",
         files=RP2_BATCHES,
@@ -262,10 +278,11 @@ def main(argv: List[str] | None = None) -> int:
         stop_on_final_rule_in_last_section=True,
     )
 
-    combined = {**rp2_index, **rp4_index, **mn2_index}
+    combined = {**rp1_index, **rp2_index, **rp4_index, **mn2_index}
     args.index_out.parent.mkdir(parents=True, exist_ok=True)
     args.index_out.write_text(json.dumps(combined, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    print(f"[PARAGRAPHS] RP-1 indexed: {len(rp1_index)} paragraphs (Sections 1-9)")
     print(f"[PARAGRAPHS] RP-2 indexed: {len(rp2_index)} paragraphs (Sections 1-7)")
     print(f"[PARAGRAPHS] RP-4 indexed: {len(rp4_index)} paragraphs (Sections 1-7)")
     print(f"[PARAGRAPHS] MN-2 indexed: {len(mn2_index)} paragraphs (Sections 1-6)")
