@@ -233,7 +233,7 @@ _PROTECTED_DOT_RE = re.compile(
     r"|\b[a-zA-Z]\.[a-zA-Z]\."  # e.g. e.g., i.e., U.K.
     r"|\b[DFPS]\.\d+(?:[a-z])?"  # ESA / HMT codes: D.99, D.759, F.4, P.51c, S.11001
     r"|§\d+(?:\.\d+)*"           # ESA §4.138, §4.165
-    r"|\bv?\d+(?:\.\d+)+"        # version numbers and decimals: v0.4.1, 2.45%, 2026.63
+    r"|\bv?\d+(?:\.\d+)+"        # version numbers and decimals: v0.5.1, 2.45%, 2026.63
     r")"
 )
 
@@ -823,7 +823,7 @@ Here is/are the full, unredacted frozen PDF document(s) (including the full Page
     chat9_path = out_dir / "CHAT9_MASTER_SYNTHESIS_PROMPT.md"
     chat9_body = """# CHAT #9 MASTER RED-TEAM SYNTHESIS PROMPT (CROSS-PERSONA TRIAGE)
 
-You are the **Chief External Affairs & Analytical Review Editor** for Project DELTA (Pillar 2 — Higher Education, Model v0.4.1). Attached or pasted below are the complete **Stage A + Stage B Red-Team outputs across all 8 independent stakeholder personas** (`01` Non-Graduate Taxpayer, `02` Constituency MP, `03` Hostile Treasury Analyst, `04` Post-1992 VC/FD, `05` Russell Group Pro-VC, `06` Commercial PBSA REIT Analyst, `07` Angry Plan 2 Graduate, `08` Squeezed-Middle Parent).
+You are the **Chief External Affairs & Analytical Review Editor** for Project DELTA (Pillar 2 — Higher Education, Model v0.5.1). Attached or pasted below are the complete **Stage A + Stage B Red-Team outputs across all 8 independent stakeholder personas** (`01` Non-Graduate Taxpayer, `02` Constituency MP, `03` Hostile Treasury Analyst, `04` Post-1992 VC/FD, `05` Russell Group Pro-VC, `06` Commercial PBSA REIT Analyst, `07` Angry Plan 2 Graduate, `08` Squeezed-Middle Parent).
 
 Synthesise all 24 simulated respondents (`8 personas × R1/R2/R3`) strictly objectively—do **not** cheerlead for the policy package or minimise severe objections. Produce all three sections below:
 
@@ -832,7 +832,7 @@ Sort all recurring objections across the 8 personas by **cross-persona frequency
 - Include: Rank, Friction Theme, Affected Personas, Stage A vs. Stage B Survival Rate (did reading the full PDF resolve it or did it harden?), Trigger Phrase(s), and Classification (`[COMMS COVER-NOTE]`, `[FAQ / BRIEFING Q&A]`, or `[FROZEN-PDF AUDIT CANDIDATE]`).
 
 ### 2. One-Page Internal Rebuttal Matrix (Top 10 Hostile Headlines)
-Select the **10 deadliest hostile headlines / attack lines** surfaced across the 24 respondents and provide a ready-to-use **2-sentence factual rebuttal** for each, strictly anchored to verified `RP-2` and `MN-2` paragraph numbers (`RP-2 ¶X.Y`, `MN-2 ¶X.Y`) and locked Model `v0.4.1` figures:
+Select the **10 deadliest hostile headlines / attack lines** surfaced across the 24 respondents and provide a ready-to-use **2-sentence factual rebuttal** for each, strictly anchored to verified `RP-2` and `MN-2` paragraph numbers (`RP-2 ¶X.Y`, `MN-2 ¶X.Y`) and locked Model `v0.5.1` figures:
 
 | # | Hostile Attack Line (<= 10 Words) | Primary Persona(s) | Two-Sentence Factual Rebuttal (Plain English) | Locked Anchor (`RP-2` / `MN-2` ¶) |
 |---|---|---|---|---|

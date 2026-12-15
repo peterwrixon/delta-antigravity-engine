@@ -819,7 +819,7 @@ def main(argv: List[str] | None = None) -> int:
             MN2_MD,
             mn2_pdf,
             title="Project DELTA Methodological Note MN-2 — ESA 2010 Classification of Partitioned Student Maintenance Loans",
-            footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Release v2.1; Model v0.4.1)",
+            footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Release v2.1; Model v0.5.1)",
             body_pt=8.9,
             extra_css=mn2_extra_css,
         )
@@ -842,8 +842,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             PP2_MD,
             out_dir / "PP-2_Higher_Education_Policy_Paper.pdf",
-            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.4.1)",
-            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.4.1)",
+            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.5.1)",
+            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.5.1)",
             body_pt=10.2,
         )
 
@@ -852,8 +852,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP2_MD,
             out_dir / "RP-2_Higher_Education_Research_Paper.pdf",
-            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.4.1)",
-            footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.4.1)",
+            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.5.1)",
+            footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.5.1)",
             body_pt=9.6,
         )
 

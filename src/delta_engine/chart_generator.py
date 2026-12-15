@@ -1,4 +1,4 @@
-"""Publication-Grade Chart & Chart.js Spec Generator for Project DELTA Policy Paper 2 (v0.4.1).
+"""Publication-Grade Chart & Chart.js Spec Generator for Project DELTA Policy Paper 2 (v0.5.1).
 
 Single Source of Truth for PP-2 Figures 0 through 5:
   - Parses exact locked numerical values directly from `outputs/locked_tables/DELTA_v{__version__}_Locked_Tables.md`
@@ -1546,7 +1546,7 @@ def build_chartjs_spec(data: Dict[str, Any]) -> Dict[str, Any]:
                 "source_tables": ["Table 3B", "Table 3D"],
                 "alt_text": (
                     "Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups "
-                    "under Model v0.4.1 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). "
+                    "under Model v0.5.1 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). "
                     "Each bar splits total per-completer funding into non-repayable upfront grants (teal), expected Exchequer loan write-off subsidy "
                     "(orange), and expected graduate loan repayment (dark blue)."
                 ),
@@ -1651,7 +1651,7 @@ def generate_pp2_charts(
 # ==============================================================================
 # Designed specifically for A4 portrait Policy Brief PDFs so printed chart text
 # stays crisp (8.5–10.5pt effective) instead of shrinking ~50% from wide 14in
-# side-by-side web figures. Reads identical locked data from DELTA_v0.4.1.
+# side-by-side web figures. Reads identical locked data from DELTA_v0.5.1.
 
 def _render_a4_fig0(
     data: Dict[str, Any],

@@ -1,4 +1,4 @@
-"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.4.1).
+"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.5.1).
 
 Routes 100% of Markdown tables through `src/delta_engine/table_formatter.py` obeying
 `config/presentation_standards.yaml` v1.2 (borrowing-impact sign convention banners,

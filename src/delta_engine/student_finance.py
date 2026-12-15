@@ -329,7 +329,7 @@ LIVING_HOME_SHARE: float = 0.32
 CLINICAL_52WK_SUBJECT_CODES: Tuple[str, ...] = ("1", "11", "12")  # Medicine & Dentistry, Nursing & Midwifery, Allied Health (52-wk clinical placements)
 PBSA_LIVING_AWAY_NON_TUITION_ANNUAL_GBP: float = 5_391.60  # Blended 40-wk SPTSA rent (83.8% £5,100 + 16.2% £6,900; £0 equipment)
 LEGACY_COMMUTER_COMBINED_ANNUAL_GBP: float = 1_685.00      # v0.4.0 legacy commuter transport + embedded equipment bundle
-COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP: float = 1_080.00       # v0.4.1 Option A pure commuter transport (matches RP-1 Comp 4 urban pass; £605/yr equipment migrated to Rail 2)
+COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP: float = 1_080.00       # v0.5.1 Option A pure commuter transport (matches RP-1 Comp 4 urban pass; £605/yr equipment migrated to Rail 2)
 PBSA_LIVING_HOME_NON_TUITION_ANNUAL_GBP: float = COMMUTER_TRANSPORT_ONLY_ANNUAL_GBP
 EMPIRICAL_TAKEUP_COMPLETION_FACTOR: float = 0.785          # Bridges statutory max to DfE/SFE cohort mean borrowing
 
@@ -564,7 +564,7 @@ def _generate_unified_14_subject_cohort(
         sq_non_tuition = np.where(is_away, 9_800.0, 6_700.0)
         p_l0_raw = dur * (statutory_2026_fee + sq_non_tuition) * eff_takeup
 
-        # v0.4.1 Option A Deduplication + Rail 2 (Optional Capped Study & Personal Essentials ICR Loan):
+        # v0.5.1 Option A Deduplication + Rail 2 (Optional Capped Study & Personal Essentials ICR Loan):
         #   - Dedicated independent RNG stream preserves Plan 5 / Plan 2 CRN draws identically.
         #   - Base non-tuition = pure 40-wk SPTSA rent (£5,391.60 away) OR pure commuter transport
         #     (£1,080.00 home, migrating the legacy £605/yr commuter equipment slice into universal Rail 2).
@@ -766,7 +766,7 @@ def compute_student_utilities_and_grants(
     existing_grants_replaced_bn = 3.72
     net_living_grant_marginal_bn = living_grant_gross_bn - existing_grants_replaced_bn
 
-    # v0.4.1 Rail 1: Entry Starter Pack Voucher (universal one-off RDEL grant per entering English FT UG cohort)
+    # v0.5.1 Rail 1: Entry Starter Pack Voucher (universal one-off RDEL grant per entering English FT UG cohort)
     entering_cohort = int(sf_base["annual_entering_ug_cohort"]["value"])  # 450,000
     r1_voucher_gbp = float(sf_levers.get("rail1_starter_pack_voucher_gbp", 350.0))
     r1_takeup = float(sf_levers.get("rail1_starter_pack_takeup_share", 1.00))
@@ -948,7 +948,7 @@ def compute_option_t1b_transition(
 
 
 # ==============================================================================
-# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.4.1)
+# MASTER RP-2 STUDENT FINANCE SIMULATION ENGINE (v0.5.1)
 # ==============================================================================
 
 @dataclass(frozen=True)
@@ -1003,7 +1003,7 @@ class StudentFinanceResult:
     net_student_finance_psnb_bn: float
     # v0.4.0 Hybrid Option T1-B Transition Module (strictly separated from Layer 3 steady-state RAB)
     option_t1b: OptionT1BResult
-    # v0.4.1 Living-Essentials Rails (Rail 1 Starter Pack Voucher + Rail 2 Optional Capped ICR Loan)
+    # v0.5.1 Living-Essentials Rails (Rail 1 Starter Pack Voucher + Rail 2 Optional Capped ICR Loan)
     living_essentials_rails: Dict[str, Any]
 
 
@@ -1365,7 +1365,7 @@ def run_student_finance_engine(
         death_year_by_borrower=shared_death_years,
     )
 
-    # v0.4.1 Rail 2 Sensitivities (£750/yr comparator & £0/yr no-Rail-2 base on identical floating 2.45% PES rail)
+    # v0.5.1 Rail 2 Sensitivities (£750/yr comparator & £0/yr no-Rail-2 base on identical floating 2.45% PES rail)
     ref_frem_40_rail2_sens = simulate_icr_cohort(
         principals_gbp=l3_choice_b_rail2_sens_principals,
         earnings_matrix_gbp=earnings_nom_58,
@@ -1817,7 +1817,7 @@ def run_student_finance_engine(
     net_psni_d99_change_bn = ref_d99_bn - base_d99_bn
     net_sf_psnb_bn = pscbd_grants_utilities_bn + net_psni_d99_change_bn
 
-    # Exact v0.4.1 Rail 1 + Rail 2 living-essentials summary (Option A commuter deduplication audit)
+    # Exact v0.5.1 Rail 1 + Rail 2 living-essentials summary (Option A commuter deduplication audit)
     rail2_mean_inc_gbp = float(np.sum(weights * cohort["rail2_principal_increment"]))
     rail2_gross_lending_bn = rail2_mean_inc_gbp * entering_cohort / 1e9
     rail2_marginal_rab_bn = float(l3_row["cohort_rab_outlay_bn"]) - float(rail2_zero_wf["cohort_rab_outlay_bn"])

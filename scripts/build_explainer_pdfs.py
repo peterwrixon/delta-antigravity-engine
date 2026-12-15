@@ -73,25 +73,25 @@ EX2_SPECS: List[Tuple[str, str, str, str]] = [
         "EX-2-1 why_public_trust_student_housing_two_page_explainer.md",
         "EX-2-1_Why_Public_Trust_Student_Housing_Explainer.pdf",
         "Project DELTA Explainer EX-2-1 — Why Public Trust Student Housing?",
-        "Project DELTA Explainer EX-2-1 - Public Trust Student Housing (Model v0.4.1)",
+        "Project DELTA Explainer EX-2-1 - Public Trust Student Housing (Model v0.5.1)",
     ),
     (
         "EX-2-2 why_maintenance_grants_beat_living_cost_loans_two_page_explainer.md",
         "EX-2-2_Why_Maintenance_Grants_Beat_Living_Cost_Loans_Explainer.pdf",
         "Project DELTA Explainer EX-2-2 — Why Maintenance Grants Beat Living-Cost Loans",
-        "Project DELTA Explainer EX-2-2 - Universal Maintenance Grants (Model v0.4.1)",
+        "Project DELTA Explainer EX-2-2 - Universal Maintenance Grants (Model v0.5.1)",
     ),
     (
         "EX-2-3 why_tuition_fees_should_track_true_teaching_costs_two_page_explainer.md",
         "EX-2-3_Why_Tuition_Fees_Should_Track_True_Teaching_Costs_Explainer.pdf",
         "Project DELTA Explainer EX-2-3 — Why Tuition Fees Should Track True Teaching Costs",
-        "Project DELTA Explainer EX-2-3 - Audited Net TRAC Teaching Fees (Model v0.4.1)",
+        "Project DELTA Explainer EX-2-3 - Audited Net TRAC Teaching Fees (Model v0.5.1)",
     ),
     (
         "EX-2-4 why_student_loan_interest_should_track_hm_treasury_s_pes_rate_two_page_explainer.md",
         "EX-2-4_Why_Student_Loan_Interest_Should_Track_PES_Rate_Explainer.pdf",
         "Project DELTA Explainer EX-2-4 — Why Student Loan Interest Should Track HM Treasury's PES Rate",
-        "Project DELTA Explainer EX-2-4 - Floating PES Interest Alignment (Model v0.4.1)",
+        "Project DELTA Explainer EX-2-4 - Floating PES Interest Alignment (Model v0.5.1)",
     ),
 ]
 

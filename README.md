@@ -1,9 +1,9 @@
-# Project DELTA — Open-Source UK Public Finance & Higher Education RAP (`delta-antigravity-engine` v0.4.1)
+# Project DELTA — Open-Source UK Public Finance & Higher Education RAP (`delta-antigravity-engine` v0.5.1)
 
 <!-- Release Links — replace placeholders once GitHub Release & Zenodo archive are published -->
 **Live Launch Pad:** `[PLACEHOLDER: https://project-delta.org.uk]`  
-**Zenodo Archival DOI:** `[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)` *(placeholder — auto-minted upon GitHub release `v0.4.1`)*  
-**Release:** `Release Edition v2.1` | **Model Tag:** `v0.4.1` | **Presentation Standards:** `v1.3` | **Assurance Suite:** `44/44 pytest checks passing` *(43/43 core Model v0.4.1 invariants + Table 3D / v1.3 layout audit)*
+**Zenodo Archival DOI:** `[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)` *(placeholder — auto-minted upon GitHub release `v0.5.1`)*  
+**Release:** `Release Edition v2.1` | **Model Tag:** `v0.5.1` | **Presentation Standards:** `v1.3` | **Assurance Suite:** `62/62 pytest checks passing` *(44/44 Pillar 2 Model v0.5.1 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -13,11 +13,11 @@
 
 `delta-antigravity-engine` is a **Single Source of Truth** Python Reproducible Analytical Pipeline (RAP) built to **UK Government Analysis Function "Duck Book"**, **HM Treasury AQuA Book (2025)**, **Consolidated Budgeting Guidance (CBG 2026–27)**, **HM Treasury `PES (2025) 09` FReM (effective 31 March 2026)**, **HM Treasury Green Book (October 2026)**, and **ONS ESA 2010 / MGDD 2022** standards.
 
-Every figure in the Higher Education publication suite—from the 4-page Parliamentary and Treasury briefs to the 39,000-word technical paper—is generated deterministically from one unified 75,000-borrower, 14-subject Department for Education (DfE) LEO 2023–24 Monte Carlo cohort and reconciled with zero residual seam to [`outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md) (active UK lead `portfolio_a_plus`) and [`outputs/portfolio_b/DELTA_v0.4.1_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.4.1_Locked_Tables.md) (co-lead `portfolio_b`).
+Every figure in the Higher Education publication suite—from the 4-page Parliamentary and Treasury briefs to the 39,000-word technical paper—is generated deterministically from one unified 75,000-borrower, 14-subject Department for Education (DfE) LEO 2023–24 Monte Carlo cohort and reconciled with zero residual seam to [`outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md) (active UK lead `portfolio_a_plus`) and [`outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md) (co-lead `portfolio_b`).
 
 ---
 
-## Higher Education Publication Suite (Release Edition v2.1, Model v0.4.1)
+## Higher Education Publication Suite (Release Edition v2.1, Model v0.5.1)
 
 | Document | Audience & Focus | Canonical Markdown | Release PDF (`outputs/release_pdfs/`) |
 |---|---|---|---|
@@ -31,12 +31,12 @@ Companion technical papers covering the wider three-pillar Project DELTA framewo
 
 ---
 
-## Core Accounting & Anti-Defect Guarantees (Model v0.4.1)
+## Core Accounting & Anti-Defect Guarantees (Model v0.5.1)
 
 1. **Zero Hard-Coded Scorecards or Plugs:** Every cell across Years 1, 5, 10, 15, 20, 25, and 50 is computed dynamically from YAML configuration (`config/`) and Python modules (`src/delta_engine/`), asserting `PSCBD + PSNI == PSNB` across all 50 years.
 2. **DfE–ONS Accounting Unity (`0.00pp` Gap):** Binding prospective student loan interest to HM Treasury's floating **2.45% nominal `PES (2025) 09`** discount rate enforces FReM 2025–26 Chapter 8 Table 8.2 IFRS 9 Interpretation 4, collapsing the DfE RAB vs. ONS `D.99` wedge to **0.00 percentage points** across Layers 1–3 (`29.50%` unified Layer 3 RAB; `0.00%` surviving full-repayer RAB) with zero-PSNB balance-sheet revaluations (`ONS Section 5.4`, `ESA 2010 §6.61`). Green Book real STPR (`3.0% / 2.5%`) stays quarantined inside Economic CBA memos (`Table F3`).
 3. **Zero-CPO `S.11001` Split-Spec SPTSA & Hybrid `Option T1-B + T3` Bridge:** 1,020,000 non-profit public beds (**£84.72bn / £83,059 per bed** across 800k EPC Band A new builds, 180k Band B hall retrofits, and 40k voluntary turnkey `Option T3` buys) self-amortise via student Housing Loans from £75.2bn Year 10 peak PWLB debt to **£0.0bn by Year 50** (zero LURA 2023 compulsory purchase orders; zero lifelong probate).
-4. **Living-Essentials Rails 1 & 2 (`v0.4.1`):** Universal £350 Entry Starter Pack (`RDEL` + `19.86%` explicit UK Barnett = £0.192bn/yr PSCBD) paired with an optional £1,000/yr Study & Personal-Extras ICR loan (`F.4` / `D.99 RAME`; £0.00 `RDEL`, £0.00 Barnett, cleanly deduplicated against the £1,080/yr commuter transport base).
+4. **Living-Essentials Rails 1 & 2 (`v0.5.1`):** Universal £350 Entry Starter Pack (`RDEL` + `19.86%` explicit UK Barnett = £0.192bn/yr PSCBD) paired with an optional £1,000/yr Study & Personal-Extras ICR loan (`F.4` / `D.99 RAME`; £0.00 `RDEL`, £0.00 Barnett, cleanly deduplicated against the £1,080/yr commuter transport base).
 5. **Dual-Ledger Firewall & Modular Funding Transparency:** Ledger 1 credits **£0.0 billion** of unverified prevention or HMO-release offsets (Ledger 2 Temporary Accommodation savings capped `<= £2.93bn` MHCLG RO4). Standalone Higher Education (`£5.3bn` Year 5 PSCBD incl. £1.0bn UK Barnett) can be funded independently via three fast-ramping RP-4 measures totalling **£6.1bn** (permanent 8% bank surcharge, LLP Employer NICs, and 4% share-buyback levy — leaving pensions, CGT, DST, and >98% of households untouched) or inside the full three-pillar Project DELTA envelope under **Portfolio A+** (£30.7bn; `£2.1bn` Year 5 surplus) or **Portfolio B** (£29.6bn; `£0.9bn` surplus).
 
 ---
@@ -51,7 +51,7 @@ venv/bin/pip install -e ".[dev]"
 
 ### 2. Run Full Automated Verification Suite (`pytest`)
 ```bash
-# Run all 44 automated checks (43/43 core Model v0.4.1 invariants + Table 3D & v1.3 layout audit)
+# Run all 62 automated checks (44/44 Pillar 2 Model v0.5.1 invariants + 18/18 Pillar 3 Model v0.5.0 checks)
 venv/bin/pytest -q
 ```
 *(In restricted sandboxes where `~/.matplotlib` is read-only, prefix with `MPLCONFIGDIR=/tmp/mpl_cache venv/bin/pytest -q`.)*
@@ -91,7 +91,7 @@ venv/bin/python scripts/build_release_pdfs.py
 ├── scripts/                    # Deterministic manuscript compiler, sanitiser, polish verifier, and PDF builders
 ├── templates/                  # Print CSS stylesheets (UK Parliament / GOV.UK accessible typography)
 ├── manuscripts/                # Canonical Markdown source batches & compiled editions (PB-2, PP-2, RP-1 to RP-4)
-└── outputs/                    # Locked tables (DELTA_v0.4.1_Locked_Tables.md), 300 DPI charts, Chart.js specs & release_pdfs/
+└── outputs/                    # Locked tables (DELTA_v0.5.1_Locked_Tables.md), 300 DPI charts, Chart.js specs & release_pdfs/
 ```
 
 ---

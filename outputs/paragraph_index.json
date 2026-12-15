@@ -33,7 +33,7 @@
     "doc": "RP-2",
     "section": 1,
     "file": "manuscripts/RP-2/rp_2_batch_1_model_v0_4_0.md",
-    "preview": "This paper—RP-2 (Release Edition v2.1; Model v0.4.1), Paper 2 of 4 in the Project DELTA Research Paper series—proposes a"
+    "preview": "This paper—RP-2 (Release Edition v2.1; Model v0.5.1), Paper 2 of 4 in the Project DELTA Research Paper series—proposes a"
   },
   "RP-2 ¶1.7": {
     "doc": "RP-2",
@@ -165,7 +165,7 @@
     "doc": "RP-2",
     "section": 1,
     "file": "manuscripts/RP-2/rp_2_batch_1_model_v0_4_0.md",
-    "preview": "All Ledger 1 flows from RP-2 integrate directly into Project DELTA's unified public finance architecture (DELTA_v0.4.1_L"
+    "preview": "All Ledger 1 flows from RP-2 integrate directly into Project DELTA's unified public finance architecture (DELTA_v0.5.1_L"
   },
   "RP-2 ¶2.1": {
     "doc": "RP-2",
@@ -291,13 +291,13 @@
     "doc": "RP-2",
     "section": 3,
     "file": "manuscripts/RP-2/rp_2_batch_2_model_v0_4_0.md",
-    "preview": "All student finance outputs in RP-2 v0.4.1 are generated deterministically by the Project DELTA Fiscal Model v0.4.1 (43 "
+    "preview": "All student finance outputs in RP-2 v0.5.1 are generated deterministically by the Project DELTA Fiscal Model v0.5.1 (43 "
   },
   "RP-2 ¶3.3": {
     "doc": "RP-2",
     "section": 3,
     "file": "manuscripts/RP-2/rp_2_batch_2_model_v0_4_0.md",
-    "preview": "Within the Project DELTA Fiscal Model v0.4.1, every simulation is initialised from an immutable deterministic pseudo-ran"
+    "preview": "Within the Project DELTA Fiscal Model v0.5.1, every simulation is initialised from an immutable deterministic pseudo-ran"
   },
   "RP-2 ¶3.4": {
     "doc": "RP-2",
@@ -333,7 +333,7 @@
     "doc": "RP-2",
     "section": 3,
     "file": "manuscripts/RP-2/rp_2_batch_2_model_v0_4_0.md",
-    "preview": "Across every policy layer and explored sensitivity in v0.4.1, UK statutory law governs death unconditionally: at $t = D_"
+    "preview": "Across every policy layer and explored sensitivity in v0.5.1, UK statutory law governs death unconditionally: at $t = D_"
   },
   "RP-2 ¶3.10": {
     "doc": "RP-2",
@@ -393,7 +393,7 @@
     "doc": "RP-2",
     "section": 3,
     "file": "manuscripts/RP-2/rp_2_batch_2_model_v0_4_0.md",
-    "preview": "A decisive operational upgrade in v0.4.1 is resolving horizontal fairness during the 9-year SPTSA construction ramp. Und"
+    "preview": "A decisive operational upgrade in v0.5.1 is resolving horizontal fairness during the 9-year SPTSA construction ramp. Und"
   },
   "RP-2 ¶3.20": {
     "doc": "RP-2",
@@ -429,7 +429,7 @@
     "doc": "RP-2",
     "section": 4,
     "file": "manuscripts/RP-2/rp_2_batch_3_model_v0_4_0.md",
-    "preview": "The utilities engine inside the Project DELTA Fiscal Model v0.4.1 calculates property-specific annual energy, water, and"
+    "preview": "The utilities engine inside the Project DELTA Fiscal Model v0.5.1 calculates property-specific annual energy, water, and"
   },
   "RP-2 ¶4.4": {
     "doc": "RP-2",
@@ -453,7 +453,7 @@
     "doc": "RP-2",
     "section": 4,
     "file": "manuscripts/RP-2/rp_2_batch_3_model_v0_4_0.md",
-    "preview": "A central engineering upgrade in v0.4.1 is transitioning the SPTSA capital specification from a blanket Certified Passiv"
+    "preview": "A central engineering upgrade in v0.5.1 is transitioning the SPTSA capital specification from a blanket Certified Passiv"
   },
   "RP-2 ¶4.8": {
     "doc": "RP-2",
@@ -489,7 +489,7 @@
     "doc": "RP-2",
     "section": 4,
     "file": "manuscripts/RP-2/rp_2_batch_3_model_v0_4_0.md",
-    "preview": "A decisive empirical audit in v0.4.1 tested the earlier assumption that 220,000 unencumbered university hall beds could "
+    "preview": "A decisive empirical audit in v0.5.1 tested the earlier assumption that 220,000 unencumbered university hall beds could "
   },
   "RP-2 ¶4.14": {
     "doc": "RP-2",
@@ -669,7 +669,7 @@
     "doc": "RP-2",
     "section": 6,
     "file": "manuscripts/RP-2/rp_2_batch_4_model_v0_4_0.md",
-    "preview": "Table 6.4 synthesises ten structured sensitivity channels anchored directly to the Project DELTA Fiscal Model v0.4.1 (Ta"
+    "preview": "Table 6.4 synthesises ten structured sensitivity channels anchored directly to the Project DELTA Fiscal Model v0.5.1 (Ta"
   },
   "RP-2 ¶7.1": {
     "doc": "RP-2",
@@ -681,7 +681,7 @@
     "doc": "RP-2",
     "section": 7,
     "file": "manuscripts/RP-2/rp_2_batch_5_model_v0_4_0.md",
-    "preview": "This section sets out the complete operational delivery blueprint for RP-2 v0.4.1. Section 7.1 details the three mandato"
+    "preview": "This section sets out the complete operational delivery blueprint for RP-2 v0.5.1. Section 7.1 details the three mandato"
   },
   "RP-2 ¶7.3": {
     "doc": "RP-2",
@@ -699,7 +699,7 @@
     "doc": "RP-2",
     "section": 7,
     "file": "manuscripts/RP-2/rp_2_batch_5_model_v0_4_0.md",
-    "preview": "Table 7.1 consolidates the seven principal programme risks and their verified v0.4.1 residual bounds, while Table 7.2 ma"
+    "preview": "Table 7.1 consolidates the seven principal programme risks and their verified v0.5.1 residual bounds, while Table 7.2 ma"
   },
   "RP-2 ¶7.6": {
     "doc": "RP-2",
