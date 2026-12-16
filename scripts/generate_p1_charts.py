@@ -579,22 +579,22 @@ def render_fig2(d: Dict[str, Any], out_path: Path) -> None:
 
 
 def render_fig3(d: Dict[str, Any], out_path: Path) -> None:
-    fig = plt.figure(figsize=(12.5, 5.6), dpi=300)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.08], wspace=0.42, left=0.14, right=0.97, top=0.80, bottom=0.20)
-    ax1 = fig.add_subplot(gs[0, 0])
-    ax2 = fig.add_subplot(gs[0, 1])
+    fig = plt.figure(figsize=(7.8, 6.4), dpi=300)
+    ax1 = fig.add_axes([0.25, 0.575, 0.71, 0.255])
+    ax2 = fig.add_axes([0.25, 0.105, 0.71, 0.315])
 
     fig.suptitle(
         "Empirical Anchors for Utilities (Component 2) and Mobility (Component 4)",
-        fontsize=13.0, fontweight="bold", color=AF_PALETTE["title"], x=0.03, y=0.955, ha="left",
+        fontsize=11.6, fontweight="bold", color=AF_PALETTE["title"], x=0.02, y=0.965, ha="left",
     )
     fig.text(
-        0.03, 0.895,
-        "EHS 2024–25 tenure EPC splits enforce landlord thermal accountability (Panel A); RUC21 geography and youth filters lock Comp 4 at £9.48bn (Panel B).",
-        fontsize=9.3, color=AF_PALETTE["subtitle"], ha="left",
+        0.02, 0.905,
+        "EHS 2024–25 tenure EPC splits enforce landlord thermal accountability (Panel A);\n"
+        "RUC21 geography and youth filters lock Component 4 at £9.48bn (Panel B).",
+        fontsize=8.6, color=AF_PALETTE["subtitle"], ha="left", linespacing=1.25,
     )
 
-    # Panel A
+    # Panel A (Top)
     _style_axis(ax1, "x")
     y_t = np.arange(len(d["tenures"]))[::-1]
     ac = np.array(d["epc_ac"])
@@ -606,53 +606,53 @@ def render_fig3(d: Dict[str, Any], out_path: Path) -> None:
     ax1.barh(y_t, eg, left=ac + band_d, height=0.52, color=AF_PALETTE["dark_pink"], label="EPC Bands E–G", zorder=3)
 
     for yi, a, dv, ev in zip(y_t, ac, band_d, eg):
-        ax1.text(a / 2, yi, f"{a:.0f}%", va="center", ha="center", fontsize=8.6, fontweight="bold", color="#FFFFFF")
-        ax1.text(a + dv / 2, yi, f"{dv:.0f}%", va="center", ha="center", fontsize=8.6, fontweight="bold", color="#FFFFFF")
+        ax1.text(a / 2, yi, f"{a:.0f}%", va="center", ha="center", fontsize=8.4, fontweight="bold", color="#FFFFFF")
+        ax1.text(a + dv / 2, yi, f"{dv:.0f}%", va="center", ha="center", fontsize=8.4, fontweight="bold", color="#FFFFFF")
         if ev >= 5:
-            ax1.text(a + dv + ev / 2, yi, f"{ev:.0f}%", va="center", ha="center", fontsize=8.2, fontweight="bold", color="#FFFFFF")
+            ax1.text(a + dv + ev / 2, yi, f"{ev:.0f}%", va="center", ha="center", fontsize=8.1, fontweight="bold", color="#FFFFFF")
 
     ax1.text(
-        50, -0.58,
+        50, -0.60,
         "PRS Band D–G (49%) triggers £230–£1,200/yr landlord LHA clawback",
-        ha="center", va="center", fontsize=8.1, fontweight="bold", color=AF_PALETTE["dark_pink"],
-        bbox=dict(boxstyle="round,pad=0.25", facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"], lw=0.8),
+        ha="center", va="center", fontsize=8.0, fontweight="bold", color=AF_PALETTE["dark_pink"],
+        bbox=dict(boxstyle="round,pad=0.22", facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"], lw=0.8),
     )
-    ax1.set_title("A. Tenure EPC Band Shares (EHS 2024–25)", fontsize=10.5, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=10)
+    ax1.set_title("A. Tenure EPC Band Shares (EHS 2024–25)", fontsize=10.0, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=6)
     ax1.set_xlim(0, 100)
-    ax1.set_ylim(-0.85, 2.55)
+    ax1.set_ylim(-0.90, 2.55)
     ax1.set_xticks([0, 20, 40, 60, 80, 100])
-    ax1.set_xticklabels(["0%", "20%", "40%", "60%", "80%", "100%"], fontsize=8.8)
+    ax1.set_xticklabels(["0%", "20%", "40%", "60%", "80%", "100%"], fontsize=8.5)
     ax1.set_yticks(y_t)
-    ax1.set_yticklabels(d["tenures"], fontsize=8.6, fontweight="bold")
-    ax1.set_xlabel("Share of Dwellings (%)", fontsize=9.5, fontweight="bold", color=AF_PALETTE["axis"])
-    ax1.legend(bbox_to_anchor=(0.48, -0.21), loc="upper center", ncol=3, frameon=False, fontsize=8.2)
+    ax1.set_yticklabels(d["tenures"], fontsize=8.3, fontweight="bold")
+    ax1.set_xlabel("Share of Dwellings (%)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
+    ax1.legend(bbox_to_anchor=(0.48, -0.25), loc="upper center", ncol=3, frameon=False, fontsize=8.1)
 
-    # Panel B
+    # Panel B (Bottom)
     _style_axis(ax2, "x")
     y_c = np.arange(len(d["sub_comps"]))[::-1]
     c_cols = [AF_PALETTE["dark_blue"], AF_PALETTE["turquoise"], AF_PALETTE["orange"], AF_PALETTE["mid_blue"], AF_PALETTE["soft_teal"]]
     ax2.barh(y_c, d["outlays"], height=0.56, color=c_cols, zorder=3)
     for yi, val, sh in zip(y_c, d["outlays"], d["shares"]):
-        ax2.text(val + 0.14, yi, f"£{val:.2f}bn ({sh:.1f}%)", va="center", ha="left", fontsize=8.4, fontweight="bold", color=AF_PALETTE["title"])
+        ax2.text(val + 0.14, yi, f"£{val:.2f}bn ({sh:.1f}%)", va="center", ha="left", fontsize=8.3, fontweight="bold", color=AF_PALETTE["title"])
 
     ax2.text(
-        5.15, 0.35,
+        5.55, 0.35,
         "5–15 age sensitivity:\n£9.36bn (-£0.12bn)",
-        ha="center", va="center", fontsize=8.1, fontweight="bold", color=AF_PALETTE["axis"],
-        bbox=dict(boxstyle="round,pad=0.28", facecolor=AF_PALETTE["soft_slate"], edgecolor=AF_PALETTE["light_grey"], lw=0.8),
+        ha="center", va="center", fontsize=8.0, fontweight="bold", color=AF_PALETTE["axis"],
+        bbox=dict(boxstyle="round,pad=0.25", facecolor=AF_PALETTE["soft_slate"], edgecolor=AF_PALETTE["light_grey"], lw=0.8),
     )
-    ax2.set_title("B. Comp 4 Transport Outlay (£9.48bn Lead)", fontsize=10.5, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=10)
-    ax2.set_xlim(0, 8.4)
+    ax2.set_title("B. Comp 4 Transport Outlay (£9.48bn Lead)", fontsize=10.0, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=6)
+    ax2.set_xlim(0, 8.6)
     ax2.set_xticks([0, 2, 4, 6, 8])
-    ax2.set_xticklabels(["£0bn", "£2bn", "£4bn", "£6bn", "£8bn"], fontsize=8.8)
+    ax2.set_xticklabels(["£0bn", "£2bn", "£4bn", "£6bn", "£8bn"], fontsize=8.5)
     ax2.set_yticks(y_c)
-    ax2.set_yticklabels(d["sub_comps"], fontsize=8.4, fontweight="bold")
-    ax2.set_xlabel("Annual Outlay (£ billion)", fontsize=9.5, fontweight="bold", color=AF_PALETTE["axis"])
+    ax2.set_yticklabels(d["sub_comps"], fontsize=8.2, fontweight="bold")
+    ax2.set_xlabel("Annual Outlay (£ billion)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
 
     fig.text(
-        0.03, 0.015,
+        0.02, 0.012,
         "Source: MHCLG EHS 2024–25 Ch. 2, Project DELTA Fiscal Model v0.5.1 (Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.",
-        fontsize=8.0, style="italic", color=AF_PALETTE["source"],
+        fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.20)
@@ -660,28 +660,28 @@ def render_fig3(d: Dict[str, Any], out_path: Path) -> None:
 
 
 def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
-    fig = plt.figure(figsize=(13.2, 5.9), dpi=300)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.12], wspace=0.45, left=0.07, right=0.97, top=0.81, bottom=0.18)
-    ax1 = fig.add_subplot(gs[0, 0])
-    ax2 = fig.add_subplot(gs[0, 1])
+    fig = plt.figure(figsize=(7.8, 6.9), dpi=300)
+    ax1 = fig.add_axes([0.11, 0.565, 0.85, 0.275])
+    ax2 = fig.add_axes([0.33, 0.095, 0.63, 0.365])
 
     fig.suptitle(
         "Consolidated Ledger 1 Trajectory and RP-1 Borrowing Sensitivities",
-        fontsize=13.0, fontweight="bold", color=AF_PALETTE["title"], x=0.03, y=0.955, ha="left",
+        fontsize=11.6, fontweight="bold", color=AF_PALETTE["title"], x=0.02, y=0.965, ha="left",
     )
     fig.text(
-        0.03, 0.895,
-        "Portfolio A+ delivers a -£2.1bn Year 5 current surplus and permanent -£4.7bn to -£6.4bn borrowing surpluses from Year 10 (Panel A).",
-        fontsize=9.4, color=AF_PALETTE["subtitle"], ha="left",
+        0.02, 0.905,
+        "Portfolio A+ delivers a -£2.1bn Year 5 current surplus and permanent -£4.7bn to -£6.4bn borrowing surpluses from Year 10 (Panel A);\n"
+        "annual stress tests remain bounded cleanly around baseline headroom (Panel B).",
+        fontsize=8.5, color=AF_PALETTE["subtitle"], ha="left", linespacing=1.25,
     )
 
-    # Panel A
+    # Panel A (Top, full width)
     _style_axis(ax1, "y")
     x_h = np.arange(len(d["horizons"]))
     ax1.axhline(0.0, color=AF_PALETTE["axis"], linewidth=1.0, zorder=2)
-    ax1.plot(x_h, d["pa_pscbd"], color=AF_PALETTE["dark_blue"], lw=2.2, marker="o", ms=5.8, label="Portfolio A+ Post-Tax PSCBD", zorder=4)
-    ax1.plot(x_h, d["pa_psnb"], color=AF_PALETTE["turquoise"], lw=1.9, ls="--", marker="s", ms=5.2, label="Portfolio A+ Post-Tax PSNB", zorder=4)
-    ax1.plot(x_h, d["pb_pscbd"], color=AF_PALETTE["light_purple"], lw=1.9, ls=":", marker="^", ms=5.6, label="Portfolio B Post-Tax PSCBD", zorder=4)
+    ax1.plot(x_h, d["pa_pscbd"], color=AF_PALETTE["dark_blue"], lw=2.2, marker="o", ms=5.5, label="Portfolio A+ Post-Tax PSCBD", zorder=4)
+    ax1.plot(x_h, d["pa_psnb"], color=AF_PALETTE["turquoise"], lw=1.9, ls="--", marker="s", ms=5.0, label="Portfolio A+ Post-Tax PSNB", zorder=4)
+    ax1.plot(x_h, d["pb_pscbd"], color=AF_PALETTE["light_purple"], lw=1.9, ls=":", marker="^", ms=5.4, label="Portfolio B Post-Tax PSCBD", zorder=4)
 
     ax1.annotate(
         "Yr 5 PSCBD: -£2.1bn",
@@ -695,17 +695,17 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
         ha="left", va="center", fontsize=8.2, fontweight="bold", color=AF_PALETTE["turquoise"],
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["turquoise"], lw=1.1),
     )
-    ax1.set_title("A. Consolidated Ledger 1 Balance (Years 1 to 50)", fontsize=10.5, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=10)
-    ax1.set_ylim(-8.5, 17.5)
+    ax1.set_title("A. Consolidated Ledger 1 Balance (Years 1 to 50)", fontsize=10.0, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=6)
+    ax1.set_ylim(-8.6, 17.5)
     ax1.set_yticks([-8, -4, 0, 4, 8, 12, 16])
-    ax1.set_yticklabels(["-£8bn", "-£4bn", "£0bn", "+£4bn", "+£8bn", "+£12bn", "+£16bn"], fontsize=8.8)
+    ax1.set_yticklabels(["-£8bn", "-£4bn", "£0bn", "+£4bn", "+£8bn", "+£12bn", "+£16bn"], fontsize=8.5)
     ax1.set_xticks(x_h)
-    ax1.set_xticklabels(d["horizons"], fontsize=8.8, fontweight="bold")
-    ax1.set_ylabel("Borrowing (+) / Surplus (-) (£ billion)", fontsize=9.6, fontweight="bold", color=AF_PALETTE["axis"])
-    ax1.set_xlabel("Programme Horizon Year", fontsize=9.5, fontweight="bold", color=AF_PALETTE["axis"])
-    ax1.legend(loc="upper right", frameon=True, facecolor=AF_PALETTE["bg"], edgecolor=AF_PALETTE["grid"], fontsize=8.1)
+    ax1.set_xticklabels(d["horizons"], fontsize=8.5, fontweight="bold")
+    ax1.set_ylabel("Borrowing (+) / Surplus (-)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
+    ax1.set_xlabel("Programme Horizon Year", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
+    ax1.legend(loc="upper right", frameon=True, facecolor=AF_PALETTE["bg"], edgecolor=AF_PALETTE["grid"], fontsize=8.0)
 
-    # Panel B
+    # Panel B (Bottom)
     _style_axis(ax2, "x")
     y_s = np.arange(len(d["channels"]))[::-1]
     ax2.axvline(0.0, color=AF_PALETTE["axis"], linewidth=1.0, zorder=3)
@@ -716,7 +716,6 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
             lo_str = f"-£{abs(lo):.2f}bn" if abs(lo) == 0.12 else f"-£{abs(lo):.1f}bn"
             ax2.text(lo - 0.12, yi, lo_str, va="center", ha="right", fontsize=8.0, fontweight="bold", color=AF_PALETTE["turquoise"])
         if lo > 0.0 and hi > lo:
-            # Pure one-sided positive range (Nil-Award +0.6 to +1.4)
             ax2.barh(yi, hi - lo, left=lo, height=0.56, color=AF_PALETTE["dark_pink"], zorder=3)
             ax2.text(hi + 0.12, yi, f"+£{lo:.1f} to +£{hi:.1f}bn", va="center", ha="left", fontsize=7.9, fontweight="bold", color=AF_PALETTE["dark_pink"])
         elif hi > 0.0:
@@ -724,18 +723,18 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
             hi_str = "+£1.15bn" if hi == 1.15 else f"+£{hi:.1f}bn"
             ax2.text(hi + 0.12, yi, hi_str, va="center", ha="left", fontsize=8.0, fontweight="bold", color=AF_PALETTE["dark_pink"])
 
-    ax2.set_title("B. Annual Ledger 1 Sensitivity Bounds (£bn)", fontsize=10.5, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=10)
-    ax2.set_xlim(-4.35, 4.45)
+    ax2.set_title("B. Annual Ledger 1 Sensitivity Bounds (£bn)", fontsize=10.0, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=6)
+    ax2.set_xlim(-4.4, 4.6)
     ax2.set_xticks([-4, -2, 0, 2, 4])
-    ax2.set_xticklabels(["-£4bn", "-£2bn", "£0bn", "+£2bn", "+£4bn"], fontsize=8.8)
+    ax2.set_xticklabels(["-£4bn", "-£2bn", "£0bn", "+£2bn", "+£4bn"], fontsize=8.5)
     ax2.set_yticks(y_s)
     ax2.set_yticklabels(d["channels"], fontsize=8.2, fontweight="bold")
-    ax2.set_xlabel("Delta vs Central Baseline (£ billion/yr)", fontsize=9.5, fontweight="bold", color=AF_PALETTE["axis"])
+    ax2.set_xlabel("Delta vs Central Baseline (£ billion/yr)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
 
     fig.text(
-        0.03, 0.015,
+        0.02, 0.012,
         "Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1 and 1A) and RP-1 Table 8.1. Constant 2026 prices.",
-        fontsize=8.0, style="italic", color=AF_PALETTE["source"],
+        fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.20)
@@ -743,21 +742,20 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
 
 
 def render_fig5(d: Dict[str, Any], out_path: Path) -> None:
-    fig = plt.figure(figsize=(12.8, 5.8), dpi=300)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.34, left=0.06, right=0.97, top=0.80, bottom=0.18)
-    ax1 = fig.add_subplot(gs[0, 0])
+    fig = plt.figure(figsize=(7.8, 7.0), dpi=300)
+    ax1 = fig.add_axes([0.11, 0.585, 0.85, 0.270])
 
     fig.suptitle(
         "Quarantined Ledger 2 Prevention Pathways and Unaggregated Civic-Capacity Streams",
-        fontsize=13.0, fontweight="bold", color=AF_PALETTE["title"], x=0.03, y=0.955, ha="left",
+        fontsize=11.4, fontweight="bold", color=AF_PALETTE["title"], x=0.02, y=0.965, ha="left",
     )
     fig.text(
-        0.03, 0.895,
+        0.02, 0.910,
         "Conditional prevention pathways remain strictly excluded from Ledger 1 (£0.0bn); civic-capacity hours are never summed or monetised.",
-        fontsize=9.4, color=AF_PALETTE["subtitle"], ha="left",
+        fontsize=8.5, color=AF_PALETTE["subtitle"], ha="left",
     )
 
-    # Panel A
+    # Panel A (Top, full width)
     _style_axis(ax1, "y")
     x_h = np.arange(len(d["horizons"]))
     ax1.fill_between(x_h, d["l2_low"], d["l2_high"], color=AF_PALETTE["dark_blue"], alpha=0.10, zorder=2)
@@ -766,49 +764,48 @@ def render_fig5(d: Dict[str, Any], out_path: Path) -> None:
     ax1.plot(x_h, d["l2_low"], color=AF_PALETTE["dark_grey"], lw=1.6, ls=":", label="Conditional Low Pathway", zorder=3)
     ax1.plot(x_h, d["ta_capped"], color=AF_PALETTE["orange"], lw=2.0, marker="s", ms=4.8, label="Capped High TA (<= £2.93bn RO4)", zorder=4)
     ax1.axhline(2.93, color=AF_PALETTE["orange"], lw=1.1, ls=":", zorder=2)
-    ax1.text(4.85, 3.35, "MHCLG RO4 Hard TA Cap (£2.93bn)", fontsize=7.9, fontweight="bold", color=AF_PALETTE["orange"], ha="center")
+    ax1.text(4.85, 3.45, "MHCLG RO4 Hard TA Cap (£2.93bn)", fontsize=8.0, fontweight="bold", color=AF_PALETTE["orange"], ha="center")
 
-    ax1.set_title("A. Ledger 2 Pathways (£0.0bn Credited in Ledger 1)", fontsize=10.4, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=10)
+    ax1.set_title("A. Ledger 2 Pathways (£0.0bn Credited in Ledger 1)", fontsize=10.0, fontweight="bold", color=AF_PALETTE["title"], loc="left", pad=6)
     ax1.set_ylim(0, 30.0)
     ax1.set_yticks([0, 5, 10, 15, 20, 25, 30])
-    ax1.set_yticklabels(["£0bn", "£5bn", "£10bn", "£15bn", "£20bn", "£25bn", "£30bn"], fontsize=8.8)
+    ax1.set_yticklabels(["£0bn", "£5bn", "£10bn", "£15bn", "£20bn", "£25bn", "£30bn"], fontsize=8.5)
     ax1.set_xticks(x_h)
-    ax1.set_xticklabels(d["horizons"], fontsize=8.8, fontweight="bold")
-    ax1.set_ylabel("Potential Annual Fiscal Offset (£ billion)", fontsize=9.5, fontweight="bold", color=AF_PALETTE["axis"])
-    ax1.set_xlabel("Programme Horizon Year", fontsize=9.5, fontweight="bold", color=AF_PALETTE["axis"])
+    ax1.set_xticklabels(d["horizons"], fontsize=8.5, fontweight="bold")
+    ax1.set_ylabel("Potential Fiscal Offset (£bn)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
+    ax1.set_xlabel("Programme Horizon Year", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
     ax1.legend(loc="upper left", frameon=True, facecolor=AF_PALETTE["bg"], edgecolor=AF_PALETTE["grid"], fontsize=8.0)
 
-    # Panel B: 3 independent-axis small-multiples rows
-    sub_gs = gs[0, 1].subgridspec(3, 1, hspace=0.68)
+    # Panel B (Bottom): 3 independent-axis small-multiples rows spanning full width
+    fig.text(
+        0.11, 0.488,
+        "B. Unaggregated Civic-Capacity Streams  |  Ledger 1 Fiscal Credit: £0.0bn",
+        fontsize=10.0, fontweight="bold", color=AF_PALETTE["title"], ha="left",
+    )
     stream_specs = [
-        ("Household Coping and Admin Time", d["low_hrs"][0], d["central_hrs"][0], d["high_hrs"][0], 1950.0, [0, 500, 1000, 1500], "980m hrs/yr (420m–1,600m)"),
-        ("Food Bank and Voluntary Staff Effort", d["low_hrs"][1], d["central_hrs"][1], d["high_hrs"][1], 8.6, [0, 2, 4, 6, 8], "3.5m hrs/yr (1.2m–6.8m)"),
-        ("MPs and Constituency Casework Hours", d["low_hrs"][2], d["central_hrs"][2], d["high_hrs"][2], 2.7, [0, 0.5, 1.0, 1.5, 2.0, 2.5], "1.2m hrs/yr (0.45m–2.1m)"),
+        ("Household Coping and Admin Time", d["low_hrs"][0], d["central_hrs"][0], d["high_hrs"][0], 1950.0, [0, 500, 1000, 1500], "980m hrs/yr (420m–1,600m)", 0.375),
+        ("Food Bank and Voluntary Staff Effort", d["low_hrs"][1], d["central_hrs"][1], d["high_hrs"][1], 8.6, [0, 2, 4, 6, 8], "3.5m hrs/yr (1.2m–6.8m)", 0.240),
+        ("MPs and Constituency Casework Hours", d["low_hrs"][2], d["central_hrs"][2], d["high_hrs"][2], 2.7, [0, 0.5, 1.0, 1.5, 2.0, 2.5], "1.2m hrs/yr (0.45m–2.1m)", 0.105),
     ]
-    for r_idx, (st_lbl, lo, mid, hi, xmax, xticks, ann_txt) in enumerate(stream_specs):
-        sax = fig.add_subplot(sub_gs[r_idx, 0])
+    for r_idx, (st_lbl, lo, mid, hi, xmax, xticks, ann_txt, bot_y) in enumerate(stream_specs):
+        sax = fig.add_axes([0.11, bot_y, 0.85, 0.072])
         _style_axis(sax, "x")
         sax.plot([lo, hi], [0.0, 0.0], color=AF_PALETTE["light_purple"], lw=7.0, solid_capstyle="round", alpha=0.55, zorder=3)
-        sax.scatter([mid], [0.0], color=AF_PALETTE["dark_blue"], marker="D", s=62, zorder=4)
-        sax.text(mid, 0.25, ann_txt, ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=AF_PALETTE["dark_blue"])
+        sax.scatter([mid], [0.0], color=AF_PALETTE["dark_blue"], marker="D", s=60, zorder=4)
+        sax.text(mid, 0.24, ann_txt, ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=AF_PALETTE["dark_blue"])
         sax.set_xlim(0.0, xmax)
         sax.set_ylim(-0.45, 0.65)
         sax.set_yticks([])
         sax.set_xticks(xticks)
         sax.set_xticklabels([f"{t:g}m" for t in xticks], fontsize=8.2)
-        sax.set_title(st_lbl, fontsize=9.0, fontweight="bold", color=AF_PALETTE["axis"], loc="left", pad=3)
-        if r_idx == 0:
-            sax.text(
-                0.98, 1.38, "B. Unaggregated Civic-Capacity Streams  |  Ledger 1 Fiscal Credit: £0.0bn",
-                transform=sax.transAxes, ha="right", va="bottom", fontsize=9.8, fontweight="bold", color=AF_PALETTE["title"],
-            )
+        sax.set_title(st_lbl, fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"], loc="left", pad=3)
         if r_idx == 2:
-            sax.set_xlabel("Annual Hours Reclaimed (millions — independent scales, never summed)", fontsize=9.0, fontweight="bold", color=AF_PALETTE["axis"])
+            sax.set_xlabel("Annual Hours Reclaimed (millions — independent scales, never summed)", fontsize=8.8, fontweight="bold", color=AF_PALETTE["axis"])
 
     fig.text(
-        0.03, 0.015,
+        0.02, 0.012,
         "Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1. Strictly excluded from Ledger 1.",
-        fontsize=8.0, style="italic", color=AF_PALETTE["source"],
+        fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.20)
