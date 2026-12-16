@@ -6,7 +6,7 @@
 
 ---
 
-## Page 1 — How Today's System Manufactures Debt on Day 1
+## How Today's System Manufactures Debt on Day 1
 
 When a working family loses a job or sees their hours cut, the first thing legacy Universal Credit asks them to do is wait **five weeks (35 days)** for their first assessment and payment. Because rent, food, and electricity bills do not pause for five weeks, roughly half of all new applicants are pushed straight into a **repayable waiting-period loan** (officially a Universal Credit Advance). From that moment on, the system claws back its own loan directly out of monthly survival money.
 
@@ -24,12 +24,12 @@ Project DELTA replaces state-created waiting-period debt with three linked opera
 
 Crucially, the entire pipeline is engineered around a hard **30-second API timeout safety net**: if any government database lags or a home record is missing, food money never pauses.
 
-![Four-stage operational pipeline diagram for Project DELTA T+48h Automated Onboarding: Stage 1 shows GOV.UK One Login (<2 min NFC biometric check) alongside Walk-In Assisted-Digital Hubs (Jobcentres, Post Offices, libraries for the 6% digitally excluded); Stage 2 shows a single Digital Economy Act Part 5 consent handshake querying HMRC Accrual RTI, DWP CIS and NHS Spine, 60-second Open Banking, and Ordnance Survey 12-digit UPRN; Stage 3 shows the 30-Second Timeout Safety Net automatically triggering a zero-clawback provisional cash proxy if any API lags; Stage 4 shows T+48h disbursal of a non-repayable 14-day grant plus a 0% in-benefit debt freeze.](ex1_3_48hr_onboarding_and_fallback.png)
+![Four-stage operational pipeline diagram for Project DELTA T+48h Automated Onboarding: Stage 1 shows GOV.UK One Login (<2 min NFC biometric check) alongside Walk-In Assisted-Digital Hubs (Jobcentres, Post Offices, libraries for the 6% digitally excluded); Stage 2 shows a single Digital Economy Act Part 5 consent handshake querying HMRC Accrual RTI, DWP CIS and NHS Spine, 60-second Open Banking, and Ordnance Survey 12-digit UPRN; Stage 3 shows the 30-Second Timeout Safety Net automatically triggering a zero-clawback provisional cash proxy if any API lags; Stage 4 shows T+48h disbursal of a non-repayable 14-day grant plus a 0% in-benefit debt freeze.](../../outputs/locked_tables/charts/ex1_3_48hr_onboarding_and_fallback.png)
 *Figure 1: End-to-end T+48h automated onboarding and 30-second fallback pipeline, showing how live statutory gateways and automatic provisional cash proxies eliminate the five-week wait without IT-delay risk. Source: Project DELTA Research Paper 1 (RP-1, Section 2.1).*
 
 ---
 
-## Page 2 — Show Your Working: Live UK Rails and Anti-IT-Fiasco Engineering
+## Show Your Working: Live UK Rails and Anti-IT-Fiasco Engineering
 
 Sceptical readers rightly ask how a six-department digital pipeline can pay households within 48 hours without turning into another Whitehall IT fiasco. The answer is that Project DELTA does not invent a speculative megaproject—it connects live UK statutory and commercial rails already operating today, backed by hard fallback engineering.
 
@@ -39,7 +39,7 @@ Today's online-only onboarding requires uploading paper tenancy agreements, util
 
 ### 2. Ending Two-Payday Nil-Award Chaos (Accrual Pay Normalisation)
 
-Today's monthly assessment engine reads raw cash pay dates rather than the days actually worked, triggering sudden nil awards whenever two paydays fall in one month. Under a single consent token, Project DELTA's **Automated Accrual Pay-Period Normalisation** reads two fields already submitted by UK employers on every **HMRC Real Time Information (RTI)** Full Payment Submission—`Pay Frequency` and `Earnings Period End Date`—and apportions wages strictly to the exact calendar days worked.
+Today's monthly assessment engine reads raw cash pay dates rather than the days actually worked, triggering sudden nil awards whenever two paydays fall in one month. Under a single consent token, Project DELTA's **Automated Accrual Pay-Period Normalisation** reads two fields already submitted by UK employers on every **HMRC Real Time Information (RTI)** Full Payment Submission—"Pay Frequency" and "Earnings Period End Date"—and apportions wages strictly to the exact calendar days worked.
 
 In the same handshake, the engine queries DWP CIS and the **NHS Spine** to auto-enrol free **NHS Pharmacy First**, prescriptions, dental care, and optical vouchers across 100% of the active earnings taper, while running a **60-second read-only Open Banking check** under the *Payment Services Regulations 2017* to verify liquid savings (with an offline statement fallback for unbanked applicants) and resolving the home address to its 12-digit Ordnance Survey **Unique Property Reference Number (UPRN)**.
 
@@ -49,12 +49,12 @@ In the same handshake, the engine queries DWP CIS and the **NHS Spine** to auto-
 * **Zero-Clawback 30-Second Timeout Fallback:** If any upstream API (EPC Register, energy meter database, or Open Banking) lags past **30 seconds**, or a pre-2008 home lacks a lodged EPC, payment never pauses. The engine disburses a **T+48h Provisional Median Cash Proxy** automatically while a 14-working-day background queue reconciles the record. By statutory rule, claimants face **zero clawback** if the provisional proxy slightly exceeded the reconciled tariff, backed by an automated **7-day Mandatory Review** (paid at the higher provisional rate) and free appeal to an independent **HMCTS Adjudicator**.
 * **Phased Rollout Plus 200% Green Book IT Contingency:** **Phase 0 (Months 1 to 6)** delivers 100% Day-1 relief—the 0% debt freeze, sanction abolition, T+48h onboarding grants, and interim cash proxies—over *existing DWP payment rails* while automated utility and transit supplier pipes cut over across Years 1 to 3. The IT budget carries the full **200% HM Treasury Green Book IT Optimism Bias** (£140 million base to £420 million ceiling), supported by £0.3 billion/year in ongoing Delivery Administration.
 
-![Horizontal bar chart showing the composition of August 2026 Universal Credit in-benefit debt deductions across 3.3 million deducting households (47% of caseload, £53/month average, £2.10bn/year annualised): 32% repayable waiting-period loans (UC Advances), 23% central government debts (repayable crisis appliance loans and Tax Credit overpayments), 11% third-party rent, utility, and council tax arrears, and 34% other or combined deduction categories, annotated with the Project DELTA components that cut off each root cause.](ex1_3_debt_deduction_composition.png)
+![Horizontal bar chart showing the composition of August 2026 Universal Credit in-benefit debt deductions across 3.3 million deducting households (47% of caseload, £53/month average, £2.10bn/year annualised): 32% repayable waiting-period loans (UC Advances), 23% central government debts (repayable crisis appliance loans and Tax Credit overpayments), 11% third-party rent, utility, and council tax arrears, and 34% other or combined deduction categories, annotated with the Project DELTA components that cut off each root cause.](../../outputs/locked_tables/charts/ex1_3_debt_deduction_composition.png)
 *Figure 2: Composition of August 2026 in-benefit debt deductions across 3.3 million households (47% of caseload; £53/month mean; £2.10bn/year), showing how T+48h onboarding, Component 5 housing, and Component 6 appliances cut off state-engineered debt at source. Source: DWP Universal Credit Deductions Statistics (Nov 2026) and RP-1 Section 1.2.*
 
 ---
 
-## Page 3 — Ending Debt Deductions Without Moral Hazard and Working-Family Reciprocity
+## Ending Debt Deductions Without Moral Hazard and Working-Family Reciprocity
 
 ### Deferred Recovery Rather Than Free Write-Offs
 
@@ -81,6 +81,6 @@ Millions of working people never expect to claim Universal Credit—until sudden
 
 ---
 
-**Series Navigation:** Previous: EX-1-2 19°C Warm Homes | Next: EX-1-4 Right-to-Repair | EX-1-5 Voluntary Hubs | Plain-English Fiscal Terms Guide at `/fiscal-terms`
+**Series Navigation:** Previous: EX-1-2 19°C Warm Homes | Next: EX-1-4 Right-to-Repair | EX-1-5 Voluntary Hubs | Plain-English Fiscal Terms Guide at /fiscal-terms
 
-*Independent Commission Notice: Project DELTA is an independent analytical research and policy-design workstream; no UK political party, government department, regulator, or external institute has commissioned, reviewed, or endorsed these papers. All underlying code, configurations, and automated verification checks are published openly for independent audit.*
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.

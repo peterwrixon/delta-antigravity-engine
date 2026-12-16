@@ -5,7 +5,7 @@
 
 ---
 
-## Page 1: Why Survival Firefighting Blocks Work — And What Reclaimed Time Looks Like
+## Why Survival Firefighting Blocks Work — And What Reclaimed Time Looks Like
 
 A human mind can focus properly on only one demanding task at a time. When low-income adults spend every week juggling prepayment-meter top-ups, frozen rent shortfalls, £53/month in-benefit debt deductions (often recovering repayable waiting-period loans), and food-bank queues—while logging up to 35 hours/week of solitary home job search under threat of 100% payment sanctions—executive focus is systematically crowded out. In August 2026, Universal Credit carried a **5.3% active sanction rate**, burning roughly **£0.2 billion per year** in compliance administration and appeals even though National Audit Office reviews found limited evidence that sanctions improve sustained employment or earnings.
 
@@ -15,12 +15,12 @@ Project DELTA's fresh idea addresses both sides of unemployment together. First,
 
 Crucially, Project DELTA operates **two separate ledgers**. Relieving survival firefighting reclaims vast household, charity, and parliamentary time every year—yet **£0.00** of accelerated re-employment or reclaimed time is counted upfront in Ledger 1 to balance the budget.
 
-`[FIGURE_SLOT: pp1_fig5_ledger2_prevention.png]`
-*Figure 1 (Reused from PP-1 Figure 5): Quarantined Ledger 2 conditional prevention pathways (Panel A) alongside three independent, unaggregated civic-capacity streams (Panel B)—980 million household coping hours/year (420 million to 1,600 million), 3.5 million food-bank and voluntary staff hours/year (1.2 million to 6.8 million), and 1.2 million MP constituency casework hours/year (0.45 million to 2.1 million)—each carrying £0.0 billion counted upfront in Ledger 1. Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.*
+![Quarantined Ledger 2 conditional prevention pathways with the hard £2.93 billion Temporary Accommodation cap (Panel A) alongside three independent, unaggregated civic-capacity time streams carrying £0.0 billion Ledger 1 credit (Panel B).](../../outputs/locked_tables/charts/ex1_5_ledger2_and_reclaimed_time.png)
+*Figure 1 (Adapted from PP-1 Figure 5): Quarantined Ledger 2 conditional prevention pathways (Panel A) alongside three independent, unaggregated civic-capacity streams (Panel B)—980 million household coping hours/year (420 million to 1,600 million), 3.5 million food-bank and voluntary staff hours/year (1.2 million to 6.8 million), and 1.2 million MP constituency casework hours/year (0.45 million to 2.1 million)—each carrying £0.0 billion counted upfront in Ledger 1. Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.*
 
 ---
 
-## Page 2: Inside the Voluntary Library-Style Employment Hubs (Components 7A and 7B)
+## Inside the Voluntary Library-Style Employment Hubs (Components 7A and 7B)
 
 Turning Jobcentres into quiet, welcoming career hubs requires **£2.3 billion per year** in day-to-day funding plus **£0.3 billion per year** in temporary Years 1 to 4 retrofit capital. Here is how the system works step by step, and how live UK estate and contracting rails prove it can be built without stranded buildings.
 
@@ -34,12 +34,12 @@ Turning Jobcentres into quiet, welcoming career hubs requires **£2.3 billion pe
 * **Tiered IT via CCS TePAS 2:** Because roughly 65% of working-age adults own a device, IT is tiered into **40% pure Bring-Your-Own-Device desks** (£0 hardware), **25% BYOD plus 24-inch USB-C monitor docks** (£110), and **35% dedicated 15W thin-client workstations** (£260, flexing up to 50% in high-deprivation wards)—cutting hardware capital cost by **68%** and power draw by **70%**.
 * **Dynamic Core-and-Flex Estate:** Over Years 1 to 4, the Government Property Agency retrofits up to **180,000 permanent State Core spaces (756,000 m²)** at £0.3 billion per year (£1.1 billion to £1.2 billion base; £1.7 billion ceiling with full 51% Green Book building Optimism Bias). Peak launch demand is absorbed by 3-year break-clause commercial flex-leases that taper to **£0 by Year 7**, while **30,000 spare Core spaces convert into civic SME incubators and adult FE annexes by Year 10** (150,000 active Hub spaces plus 30,000 civic bays—zero stranded buildings).
 
-`[FIGURE_SLOT: ex1_5_hub_waves_and_estate_taper.png]`
+![Daily four-hour Hub wave schedule and Two-Tier Booking Engine (Panel A) paired with the 10-year Core-and-Flex estate trajectory showing commercial flex-leases tapering to £0 by Year 7 and 30,000 spare State Core spaces converting into civic SME and FE incubators by Year 10 (Panel B).](../../outputs/locked_tables/charts/ex1_5_hub_waves_and_estate_taper.png)
 *Figure 2: Daily Hub wave schedule and Two-Tier Booking Engine (Panel A), paired with the 10-year Core-and-Flex estate trajectory showing commercial flex-leases tapering to £0 by Year 7 and 30,000 spare State Core spaces converting into civic SME and FE incubators by Year 10 (Panel B). Source: Project DELTA Fiscal Model v0.5.1 locked tables and RP-1 Section 3.3 and Table 3.2.*
 
 ---
 
-## Page 3: Anti-Blank-Cheque Safeguards, Break-Even Speed and Reclaimed Civic Time
+## Anti-Blank-Cheque Safeguards, Break-Even Speed and Reclaimed Civic Time
 
 Fiscal sceptics rightly ask two questions about sanction-free employment hubs: does removing sanctions create an open-ended cash transfer, and are you relying on optimistic job-finding assumptions to balance the books? Project DELTA's answer is built into the design.
 
@@ -53,7 +53,7 @@ Fiscal sceptics rightly ask two questions about sanction-free employment hubs: d
 | Dimension | Legacy Jobcentre Plus | Project DELTA Voluntary Hubs |
 |---|---|---|
 | **Conditionality and Staff Role** | 5.3% active sanction rate; ~£0.2bn/yr compliance admin; Work Coaches police 35-hr home search logs | Sanctions abolished on basic floor; ~5,200 Work Coaches redeployed as Career Progression Brokers |
-| **Access and Daily Structure** | Brief fortnightly compliance appointments during standard weekday office hours | Three daily 4-hour library waves (08:00–22:00, Mon–Sat); 10 paid tokens (£15/shift, £150/mo limit) + free overflow |
+| **Access and Daily Structure** | Brief fortnightly compliance appointments during standard weekday office hours | Three daily 4-hour library waves (08:00–22:00, Mon–Sat); up to 10 rewarded sessions/month (£15/shift earned, £150/mo limit) + free overflow |
 | **Skills and Self-Employment** | 16-week full-time training restriction; rigid self-employed assumed-earnings rule | 52-week Skills England entitlement + 24-hour Personal Skills Wallet; 12-month rolling income averaging |
 | **Estate and Fiscal Discipline** | Static office estate; speculative sanction gains unverified by NAO | 4.2 m² library standard; flex-leases £0 by Yr 7; 30k civic SME/FE bays Yr 10; £0.0bn Ledger 1 offset |
 
@@ -61,4 +61,4 @@ Fiscal sceptics rightly ask two questions about sanction-free employment hubs: d
 
 *Previous: EX-1-4 Right-to-Repair | Full Series: PP-1 Policy Paper | PB-1A to PB-1D Briefs | Plain-English Fiscal Terms Guide at /fiscal-terms*
 
-> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream; no UK political party, government department, statutory regulator, or external institute has commissioned, reviewed, or endorsed these papers. All underlying code, configurations, and automated verification tests (Model v0.5.1) are published openly for independent audit.
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.

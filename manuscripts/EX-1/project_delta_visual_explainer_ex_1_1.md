@@ -5,7 +5,7 @@
 
 ---
 
-## Page 1 — Why Flat Cash Fails and How Delivery Neutrality Breaks the Stalemate
+## Why Flat Cash Fails and How Delivery Neutrality Breaks the Stalemate
 
 Imagine a working-age social security system designed to deliver real, measurable human outcomes: nutritionally complete Eatwell diets that support childhood development and community-wide health resilience, warm and dry 19°C homes, durable school uniforms, and reliable local transport to reach jobs and shops. Every pound of that improvement is funded transparently upfront—with **£0.00 of future health, council, or re-employment gains counted upfront to balance the budget**.
 
@@ -22,13 +22,12 @@ UK welfare debates usually stall between two ideological camps: those insisting 
 1. **Build the protected basic floor from real physical needs:** Start with what a human body and household actually require—2,250 kcal a day of Eatwell nutrition, 19°C indoor warmth calibrated to the home's insulation, weatherproof clothing, and local urban or rural travel—and update each element using its own real-world price index.
 2. **Test every delivery method strictly on net cost and outcome:** For each need, test unrestricted cash side by side against collective bulk buying or direct supplier payments on identical household outcomes, strictly net of card-processing and administrative costs. Cash wins wherever markets are competitive; bulk buying wins wherever it strips out middleman markups or fixes a broken market.
 
-`[FIGURE_SLOT: ex1_1_delivery_neutrality_flow.png]`
-*Alt-text: Horizontal process and decision matrix showing how five essential household needs—Food, Clothing, Urban Transit, Rural Mobility, and 19°C Energy—are tested under strict delivery neutrality into three winning modes (Unrestricted Cash, Hybrid Card plus Circular Cash, and Direct Bulk Pipes) before ending cleanly at the Explicit Stopping Point.*
+![Horizontal process and decision matrix showing how five essential household needs—Food, Clothing, Urban Transit, Rural Mobility, and 19°C Energy—are tested under strict delivery neutrality into three winning modes (Unrestricted Cash, Hybrid Card plus Circular Cash, and Direct Bulk Pipes) before ending cleanly at the Explicit Stopping Point.](../../outputs/locked_tables/charts/ex1_1_delivery_neutrality_flow.png)
 *Figure 1: Delivery neutrality in action—matching each physical need to the lowest-cost, highest-dignity UK delivery mode, stopping cleanly at the Essential Living Standards floor. Source: Project DELTA Fiscal Model v0.5.1 (Locked Tables) and Policy Paper 1.*
 
 ---
 
-## Page 2 — Show Your Working: Food, Clothing and Mobility
+## Show Your Working: Food, Clothing and Mobility
 
 ### 1. Food, Personal Care and Cleaning (£60.00/week single-adult lead; £28.6 billion gross)
 * **Why today's fix fails:** Flat monthly allowances force families to raid grocery budgets to cover rent shortfalls, minimum council tax bills, or **in-benefit debt deductions** (which strip an average of £53 a month from 3.3 million households, largely to repay **repayable waiting-period loans** and **repayable crisis loans**).
@@ -57,12 +56,11 @@ UK welfare debates usually stall between two ideological camps: those insisting 
 
 ---
 
-## Page 3 — The Explicit Stopping Point, Work Incentives and Shared Civic Optimism
+## The Explicit Stopping Point, Work Incentives and Shared Civic Optimism
 
 Every pound of today's **£87.65 billion** Universal Credit budget is accounted for with zero hidden gaps. Replacing **£42.8 billion** of inadequate ordinary allowances, carrying **£26.2 billion** of existing housing support symmetrically, and keeping **£18.65 billion** of disability, carer, childcare, and transitional protections **100% ringfenced and untouched** yields a clear **+£23.1 billion a year** net day-to-day investment.
 
-`[FIGURE_SLOT: pp1_fig2_components_breakdown.png]`
-*Alt-text: Horizontal bar chart showing every pound of Great Britain's £87.65 billion Universal Credit budget reconciled into Components 1 to 7, with £42.8 billion in replaced ordinary allowances, £18.65 billion in ringfenced specialist protections untouched, and +£23.1 billion a year in net day-to-day investment.*
+![Left-to-right waterfall bridge reconciling Great Britain's £87.65 billion Universal Credit baseline across Components 1 to 7: £59.4 billion in gross essentials (Components 1 to 4) minus £42.8 billion in replaced ordinary allowances plus £6.5 billion net housing, voluntary hubs, NHS Pharmacy First, delivery administration, and appliance grants equals +£23.1 billion a year in net day-to-day investment, while £18.65 billion in specialist protections remains 100% untouched.](../../outputs/locked_tables/charts/ex1_1_budget_waterfall.png)
 *Figure 2: Whole-floor budget reconciliation—every pound of today's £87.65 billion Universal Credit baseline accounted for, yielding +£23.1 billion a year in net day-to-day investment. Source: Project DELTA Fiscal Model v0.5.1 (Locked Table 2) and Policy Paper 1.*
 
 ### Where Support Stops — And Why Paid Work Always Pays
@@ -81,6 +79,6 @@ Project DELTA applies this exact same needs-based floor and clear stopping point
 
 ---
 
-**Next:** EX-1-2 19°C Warm Homes | EX-1-3 48-Hour Entry | EX-1-4 Right-to-Repair | EX-1-5 Voluntary Hubs | Plain-English Fiscal Terms Guide at `/fiscal-terms`
+**Next:** EX-1-2 19°C Warm Homes | EX-1-3 48-Hour Entry | EX-1-4 Right-to-Repair | EX-1-5 Voluntary Hubs | Plain-English Fiscal Terms Guide at /fiscal-terms
 
-*Independent Commission Notice: Project DELTA is an independent analytical research and policy-design workstream; no UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All underlying code, configurations, and automated verification tests (Model v0.5.1, 62 of 62 checks passing) are published openly for independent audit.*
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.

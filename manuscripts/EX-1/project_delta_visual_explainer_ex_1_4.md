@@ -6,7 +6,7 @@
 
 ---
 
-## Page 1 — Why Frozen Crisis Loans Push Families Into F-Rated Appliances and Weekly Debt
+## Why Frozen Crisis Loans Push Families Into F-Rated Appliances and Weekly Debt
 
 When a family's washing machine, fridge-freezer, or cooker breaks down—or when a household exits homelessness, local authority care, or a domestic abuse refuge into an unfurnished social flat—legacy Universal Credit channels them toward a **repayable crisis loan** (officially a Budgeting Advance). On paper, that looks like a modest emergency safety net. In practice, it fails households and taxpayers in three ways at once.
 
@@ -20,15 +20,13 @@ Project DELTA's Component 6 replaces frozen repayable crisis loans across **800,
 2. **Stage 2 — Wholesale A-Rated Replacement:** Only when an engineer certifies an appliance is beyond economic repair—or a council verifies an unfurnished move—does the portal unlock a £310 wholesale A-rated unit, delivered, installed, and with the old machine recycled.
 3. **Stage 3 — Fair Capability Split:** Severely disabled claimants and full-time carers receive a 100% non-repayable grant (**Component 6A**). Unemployed and working claimants receive a deferred micro-loan (**Component 6B**) with **£0 repayments** until they are in sustained work earning above the **£24,500/year** full-time National Living Wage.
 
-`[FIGURE_SLOT: ex1_4_three_stage_appliance_portal.png]`
-
-*Alt-text: Three-stage circular-economy flow diagram mapping Project DELTA Component 6 across 800,000 to 860,000 annual requests. Stage 1 dispatches a 48-hour local engineer (£95 grant), solving 55% of faults (~440,000 to 480,000 repairs per year) with a 12-month warranty and diverting 27,000 to 29,000 tonnes of electrical waste. Stage 2 unlocks £310 wholesale A-rated replacements (38% below £500 retail) behind a cryptographic Beyond Economic Repair code or verified unfurnished-tenancy referral (~580,000 to 630,000 units per year), with mandatory old-appliance recycling. Stage 3 splits financing between 100% non-repayable grants for severely disabled LCWRA claimants and full-time carers (Component 6A: £0.1bn/year day-to-day budget) and deferred £0-below-£24,500 PAYE micro-loans for other claimants (Component 6B: £0.1bn/year recoverable public lending).*
+![Three-stage circular-economy flow diagram mapping Project DELTA Component 6 across 800,000 to 860,000 annual requests. Stage 1 dispatches a 48-hour local engineer (£95 grant), solving 55% of faults (~440,000 to 480,000 repairs per year) with a 12-month warranty and diverting 27,000 to 29,000 tonnes of electrical waste. Stage 2 unlocks £310 wholesale A-rated replacements (38% below £500 retail) behind a cryptographic Beyond Economic Repair code or verified unfurnished-tenancy referral (~580,000 to 630,000 units per year), with mandatory old-appliance recycling. Stage 3 splits financing between 100% non-repayable grants for severely disabled LCWRA claimants and full-time carers (Component 6A: £0.1bn/year day-to-day budget) and deferred £0-below-£24,500 PAYE micro-loans for other claimants (Component 6B: £0.1bn/year recoverable public lending).](../../outputs/locked_tables/charts/ex1_4_three_stage_appliance_portal.png)
 
 *Figure 1: The Three-Stage Circular-Economy Appliance Portal—combining 48-hour local repair, cryptographic wholesale A-rated procurement, and post-employment repayment. Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Section 3.2.*
 
 ---
 
-## Page 2 — Show Your Working: Live UK Supply Rails, Delivery Neutrality and Public Accounting Proof
+## Show Your Working: Live UK Supply Rails, Delivery Neutrality and Public Accounting Proof
 
 Good policy should not rely on inventing state warehouses from scratch. Component 6 runs directly on live UK public-procurement and tax rails that already operate at national scale today.
 
@@ -44,19 +42,17 @@ Project DELTA tests cash against direct procurement on identical household outco
 
 ### Passing International Public Accounting Recoverability Rules (57% Recovery)
 
-Under international public accounting recoverability rules (Eurostat and ONS standards; see Plain-English Fiscal Terms Guide at `/fiscal-terms`), a government loan counts as a **recoverable balance-sheet financial asset** rather than an immediate day-to-day deficit grant only if expected present-value recovery exceeds **50%**.
+Under international public accounting recoverability rules (Eurostat and ONS standards; see Plain-English Fiscal Terms Guide at /fiscal-terms), a government loan counts as a **recoverable balance-sheet financial asset** rather than an immediate day-to-day deficit grant only if expected present-value recovery exceeds **50%**.
 
 Stochastic modelling across 50,000 draws shows why Component 6B's design matters. A naive 10-year loan collecting 2.0% via payroll recovers only **34%** in present value—failing the 50% rule and forcing reclassification as an immediate grant. Component 6B's central design—a 20-year working-life horizon, **£0 repaid while unemployed or earning below £24,500/year**, and silent **3.0% HMRC PAYE recovery above £24,500/year** (£9.00/month at £28,100/year, coordinated under a unified 3.0% combined PAYE limit alongside Policy Paper 3's **48-hour mortgage protection bridge**)—achieves **57% expected present-value recovery**, staying at **51%** even under a severe recessionary stress test. It cleanly clears the 50% threshold while keeping active Universal Credit claimants 100% free of monthly in-benefit debt deductions.
 
-`[FIGURE_SLOT: ex1_4_appliance_economics_and_recovery.png]`
-
-*Alt-text: Two-panel economic and accounting proof chart. Panel A compares annual public outlay for unrestricted £500 retail cash grants (~£0.40bn/year day-to-day spending) against Project DELTA Component 6 (£0.1bn/year Component 6A day-to-day grants plus £0.1bn/year Component 6B recoverable public lending). Panel B compares expected present-value loan recovery against the 50% international financial-asset threshold: Component 6B Central achieves 57% and stays at 51% under severe recession stress (both passing), while the rejected 10-year baseline scores 34% (failing).*
+![Two-panel economic and accounting proof chart. Panel A compares annual public outlay for unrestricted £500 retail cash grants (~£0.40bn/year day-to-day spending) against Project DELTA Component 6 (£0.1bn/year Component 6A day-to-day grants plus £0.1bn/year Component 6B recoverable public lending). Panel B compares expected present-value loan recovery against the 50% international financial-asset threshold: Component 6B Central achieves 57% and stays at 51% under severe recession stress (both passing), while the rejected 10-year baseline scores 34% (failing).](../../outputs/locked_tables/charts/ex1_4_appliance_economics_and_recovery.png)
 
 *Figure 2: Delivery-neutrality cost proof (Panel A) and international public accounting recoverability test across 50,000 stochastic draws (Panel B). Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3.*
 
 ---
 
-## Page 3 — Anti-Gaming Locks, Workforce Transition Amnesty and Future Universal Scope
+## Anti-Gaming Locks, Workforce Transition Amnesty and Future Universal Scope
 
 ### Built-In Anti-Gaming and Fair-Transition Safeguards
 
@@ -76,10 +72,10 @@ Every practical public-service design must answer two grounded questions: how do
 
 ### Optional Future Extension (Transparently Outside Locked Model v0.5.1)
 
-In strict keeping with our transparent accounting, locked Model v0.5.1 costs Component 6B solely on Universal Credit households (£0.1bn/year recoverable public lending). However, `RP-1` sets out an optional future parliamentary design variant decoupling eligibility from Universal Credit so **asset-poor working households** with under **£6,000** in accessible liquid savings (tapering to £16,000, excluding primary homes and pensions, verified via GOV.UK One Login and Open Banking) can access the same wholesale portal under an amendable statutory Essential Household Goods schedule—protecting working families from high-cost borrowing while strengthening loan-book recovery.
+In strict keeping with our transparent accounting, locked Model v0.5.1 costs Component 6B solely on Universal Credit households (£0.1bn/year recoverable public lending). However, RP-1 sets out an optional future parliamentary design variant decoupling eligibility from Universal Credit so **asset-poor working households** with under **£6,000** in accessible liquid savings (tapering to £16,000, excluding primary homes and pensions, verified via GOV.UK One Login and Open Banking) can access the same wholesale portal under an amendable statutory Essential Household Goods schedule—protecting working families from high-cost borrowing while strengthening loan-book recovery.
 
 ---
 
-**Previous:** EX-1-3 48-Hour Entry | **Next:** EX-1-5 Voluntary Library Hubs | **Plain-English Fiscal Terms Guide** at `/fiscal-terms`
+**Previous:** EX-1-3 48-Hour Entry | **Next:** EX-1-5 Voluntary Library Hubs | **Plain-English Fiscal Terms Guide** at /fiscal-terms
 
-*Independent Commission Notice: Project DELTA is an independent analytical research and policy-design workstream; no UK political party, government department, statutory regulator, or external institute has commissioned, reviewed, or endorsed these papers. All comparisons reflect independent analysis of publicly available documents as of December 2026, with all underlying code and verification tests published openly for audit.*
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.

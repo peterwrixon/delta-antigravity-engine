@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
 PB3_DIR = ROOT / "manuscripts" / "PB-3"
 PB4_DIR = ROOT / "manuscripts" / "PB-4"
+EX1_DIR = ROOT / "manuscripts" / "EX-1"
 EX4_DIR = ROOT / "manuscripts" / "EX-4"
 MN2_MD = ROOT / "manuscripts" / "MN-2" / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md"
 PP1_MD = ROOT / "manuscripts" / "PP-1" / "PP-1.md"
@@ -66,6 +67,38 @@ PB4_SPECS = [
         "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf",
         "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Model v0.5.1)",
         "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Release v4.0; Model v0.5.1)",
+    ),
+]
+EX1_SPECS = [
+    (
+        "project_delta_visual_explainer_ex_1_1.md",
+        "EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf",
+        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Release v2.1; Model v0.5.1)",
+    ),
+    (
+        "project_delta_visual_explainer_ex_1_2.md",
+        "EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf",
+        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes, Meter Matching and Fair Landlords (Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes and Fair Landlords (Release v2.1; Model v0.5.1)",
+    ),
+    (
+        "project_delta_visual_explainer_ex_1_3.md",
+        "EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf",
+        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry, Smooth Pay and Ending the Debt Trap (Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry and Ending the Debt Trap (Release v2.1; Model v0.5.1)",
+    ),
+    (
+        "project_delta_visual_explainer_ex_1_4.md",
+        "EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf",
+        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Release v2.1; Model v0.5.1)",
+    ),
+    (
+        "project_delta_visual_explainer_ex_1_5.md",
+        "EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf",
+        "Project DELTA Visual Explainer EX-1-5 — Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time (Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-5 — Voluntary Library Hubs and Reclaimed Time (Release v2.1; Model v0.5.1)",
     ),
 ]
 EX4_SPEC = (
@@ -836,7 +869,7 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["RP-1", "PP-1", "EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3", "EX-4", "PB-4", "RP-4"],
+        choices=["EX-1", "RP-1", "PP-1", "EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3", "EX-4", "PB-4", "RP-4"],
         default=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2"],
         help="Targets to build/stage (default: Pillar 2 EX-2, MN-2, PB-2, PP-2, RP-2).",
     )
@@ -844,6 +877,127 @@ def main(argv: List[str] | None = None) -> int:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     targets = set(args.only)
+
+    # 0. Pillar 1: Build and stage EX-1-1 to EX-1-5 Explainer PDFs (strictly 3 A4 pages each; primary visual on Page 1)
+    if "EX-1" in targets:
+        from build_explainer_pdfs import (  # type: ignore
+            EXPLAINER_CSS_PATH,
+            inspect_pdf_metrics,
+            markdown_to_explainer_html,
+            render_pdf as render_explainer_pdf,
+        )
+
+        base_css = EXPLAINER_CSS_PATH.read_text(encoding="utf-8")
+        ex1_extra_css_by_file: Dict[str, str] = {
+            "EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf": (
+                "@page { margin: 10mm 12.5mm 11.5mm 12.5mm; }\n"
+                "body { font-size: 8.9pt; line-height: 1.20; }\n"
+                "h1 { font-size: 13.6pt; margin-bottom: 2pt; }\n"
+                "h2 { font-size: 10.4pt; margin: 4.5pt 0 2.5pt 0; }\n"
+                "h3 { font-size: 9.4pt; margin: 3.5pt 0 1.8pt 0; }\n"
+                "p { margin: 0 0 2.8pt 0; }\n"
+                "ul, ol { margin: 0 0 2.8pt 0; }\n"
+                "li { margin-bottom: 1.2pt; }\n"
+                "hr { margin: 3pt 0; }\n"
+                "figure.chart-figure { margin: 3pt 0 3.5pt 0; padding: 3pt; }\n"
+                "figure.chart-figure img { width: 100%; max-height: 122mm; height: auto; }\n"
+                "blockquote.commission-notice { font-size: 7.6pt; line-height: 1.18; padding: 3pt 6pt; margin: 3.5pt 0 1pt 0; }\n"
+            ),
+            "EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf": (
+                "@page { margin: 10.5mm 12.5mm 12mm 12.5mm; }\n"
+                "body { font-size: 9.2pt; line-height: 1.24; }\n"
+                "h1 { font-size: 13.8pt; margin-bottom: 2pt; }\n"
+                "h2 { font-size: 10.6pt; margin: 5.5pt 0 3pt 0; }\n"
+                "h3 { font-size: 9.6pt; margin: 4.2pt 0 2pt 0; }\n"
+                "p { margin: 0 0 3.5pt 0; }\n"
+                "ul, ol { margin: 0 0 3.5pt 0; }\n"
+                "li { margin-bottom: 1.6pt; }\n"
+                "ol { margin: 10pt 0 12pt 0; }\n"
+                "ol li { margin-bottom: 9.0pt; }\n"
+                "hr { margin: 3.5pt 0; }\n"
+                "figure.chart-figure { margin: 3.5pt 0 4pt 0; padding: 3pt; }\n"
+                "figure.chart-figure img { width: 100%; max-height: 122mm; height: auto; }\n"
+                "blockquote.commission-notice { font-size: 8.5pt; line-height: 1.32; padding: 8pt 10pt; margin: 14pt 0 2pt 0; }\n"
+            ),
+            "EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf": (
+                "@page { margin: 10.5mm 12.5mm 12mm 12.5mm; }\n"
+                "body { font-size: 9.0pt; line-height: 1.21; }\n"
+                "h1 { font-size: 13.6pt; margin-bottom: 2pt; }\n"
+                "h2 { font-size: 10.4pt; margin: 5pt 0 2.8pt 0; }\n"
+                "h3 { font-size: 9.4pt; margin: 3.8pt 0 1.8pt 0; }\n"
+                "p { margin: 0 0 3.0pt 0; }\n"
+                "ul, ol { margin: 0 0 3.0pt 0; }\n"
+                "li { margin-bottom: 1.3pt; }\n"
+                "hr { margin: 3pt 0; }\n"
+                "figure.chart-figure { margin: 3pt 0 3.5pt 0; padding: 3pt; }\n"
+                "figure.chart-figure img { width: 100%; max-height: 122mm; height: auto; }\n"
+                ".table-wrap { margin: 9pt 0 11pt 0; }\n"
+                "table { font-size: 9.0pt; line-height: 1.34; }\n"
+                "th, td { padding: 6.5pt 6.5pt; }\n"
+                "blockquote.commission-notice { font-size: 8.2pt; line-height: 1.28; padding: 6.5pt 8.5pt; margin: 10pt 0 2pt 0; }\n"
+            ),
+            "EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf": (
+                "@page { margin: 10.5mm 12.5mm 12mm 12.5mm; }\n"
+                "body { font-size: 9.3pt; line-height: 1.25; }\n"
+                "h1 { font-size: 13.8pt; margin-bottom: 2pt; }\n"
+                "h2 { font-size: 10.6pt; margin: 5.8pt 0 3.2pt 0; }\n"
+                "h3 { font-size: 9.6pt; margin: 4.5pt 0 2pt 0; }\n"
+                "p { margin: 0 0 3.6pt 0; }\n"
+                "ul, ol { margin: 0 0 3.6pt 0; }\n"
+                "li { margin-bottom: 1.6pt; }\n"
+                "hr { margin: 3.5pt 0; }\n"
+                "figure.chart-figure { margin: 3.5pt 0 4pt 0; padding: 3pt; }\n"
+                "figure.chart-figure img { width: 100%; max-height: 122mm; height: auto; }\n"
+                ".table-wrap { margin: 10pt 0 12pt 0; }\n"
+                "table { font-size: 9.1pt; line-height: 1.36; }\n"
+                "th, td { padding: 7.5pt 6.5pt; }\n"
+                "blockquote.commission-notice { font-size: 8.4pt; line-height: 1.30; padding: 7pt 9pt; margin: 12pt 0 2pt 0; }\n"
+            ),
+            "EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf": (
+                "@page { margin: 10mm 12mm 11mm 12mm; }\n"
+                "body { font-size: 8.9pt; line-height: 1.19; }\n"
+                "h1 { font-size: 13.2pt; margin-bottom: 1.5pt; }\n"
+                "h2 { font-size: 10.2pt; margin: 4pt 0 2.2pt 0; }\n"
+                "h3 { font-size: 9.3pt; margin: 3.2pt 0 1.5pt 0; }\n"
+                "p { margin: 0 0 2.6pt 0; }\n"
+                "ul, ol { margin: 0 0 2.6pt 0; }\n"
+                "li { margin-bottom: 1.1pt; }\n"
+                "hr { margin: 2.5pt 0; }\n"
+                "figure.chart-figure { margin: 2.5pt 0 3pt 0; padding: 2.5pt; }\n"
+                "figure.chart-figure img { width: 100%; max-height: 122mm; height: auto; }\n"
+                ".table-wrap { margin: 14pt 0 16pt 0; }\n"
+                "table { font-size: 9.2pt; line-height: 1.42; }\n"
+                "th, td { padding: 9pt 8pt; }\n"
+                "blockquote.commission-notice { font-size: 8.4pt; line-height: 1.34; padding: 8pt 10pt; margin: 14pt 0 2pt 0; }\n"
+            ),
+        }
+        ex1_common_css = "hr:has(+ h2) { display: none; }\n"
+        for md_name, pdf_name, doc_title, footer_label in EX1_SPECS:
+            md_path = EX1_DIR / md_name
+            local_pdf = EX1_DIR / pdf_name
+            css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+            page_css = (
+                base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";')
+                + "\n"
+                + ex1_common_css
+                + ex1_extra_css_by_file[pdf_name]
+            )
+            body_html = markdown_to_explainer_html(md_path, footer_label=footer_label)
+            doc_html = (
+                f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
+                f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
+                f"<body>{body_html}</body></html>"
+            )
+            engine_used = render_explainer_pdf(doc_html, local_pdf, engine_pref="auto")
+            dst = out_dir / pdf_name
+            shutil.copy2(local_pdf, dst)
+            metrics = inspect_pdf_metrics(dst)
+            fills = ", ".join(f"P{idx + 1}={val:.0f}%" for idx, val in enumerate(metrics.get("page_fill_pcts", [])))
+            print(
+                f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes; engine={engine_used}; "
+                f"{metrics.get('page_count')} pages; modal={metrics.get('modal_body_font_pt', 0.0):.1f}pt; "
+                f"min={metrics.get('min_font_pt', 0.0):.1f}pt; fill=[{fills}])"
+            )
 
     # 0. Pillar 2: Build and stage EX-2-1 to EX-2-4 Explainer PDFs
     if "EX-2" in targets:

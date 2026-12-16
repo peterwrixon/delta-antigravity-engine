@@ -338,6 +338,7 @@ def _draw_box(
 
 def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(12.0, 6.4), dpi=300)
+    fig.subplots_adjust(left=0.015, right=0.985, top=0.88, bottom=0.05)
     ax.set_xlim(0.0, 1.0)
     ax.set_ylim(0.0, 1.0)
     ax.axis("off")
@@ -354,15 +355,15 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
 
     # Column Headers
     for cx, cw, lbl, col in (
-        (0.015, 0.24, "1. Statutory 2026–27 Baseline", AF_PALETTE["dark_blue"]),
-        (0.295, 0.415, "2. Modular Essentials (Comp 1 to 7)", AF_PALETTE["dark_blue"]),
-        (0.75, 0.235, "3. Dual-Ledger Fiscal Guardrails", AF_PALETTE["dark_grey"]),
+        (0.015, 0.255, "1. Statutory 2026–27 Baseline", AF_PALETTE["dark_blue"]),
+        (0.305, 0.405, "2. Modular Essentials (Comp 1 to 7)", AF_PALETTE["dark_blue"]),
+        (0.750, 0.235, "3. Dual-Ledger Fiscal Guardrails", AF_PALETTE["dark_grey"]),
     ):
         ax.text(cx + cw / 2, 0.875, lbl, ha="center", va="center", fontsize=9.8, fontweight="bold", color=col)
 
     # Column 1 Boxes
     _draw_box(
-        ax, 0.015, 0.67, 0.24, 0.16,
+        ax, 0.015, 0.67, 0.255, 0.16,
         facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"],
         header_bar=AF_PALETTE["dark_blue"],
         title="DWP 2026–27 GB UC Perimeter",
@@ -370,21 +371,21 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
         title_fs=8.5, body_fs=8.0,
     )
     _draw_box(
-        ax, 0.015, 0.46, 0.24, 0.16,
+        ax, 0.015, 0.46, 0.255, 0.16,
         facecolor=AF_PALETTE["tint_pink"], edgecolor=AF_PALETTE["dark_pink"],
         title=f"Replaced Ordinary: -£{d['ord_rep']:.2f}bn",
         body="SA £29.80bn + Child £13.00bn\n(Replaced by Comp 1 to 4)",
         title_color=AF_PALETTE["dark_pink"], title_fs=8.4, body_fs=7.8,
     )
     _draw_box(
-        ax, 0.015, 0.25, 0.24, 0.16,
+        ax, 0.015, 0.25, 0.255, 0.16,
         facecolor=AF_PALETTE["soft_slate"], edgecolor=AF_PALETTE["dark_grey"],
         title=f"Status Quo Housing: £{d['uche']:.2f}bn",
-        body="UCHE base carried symmetrically\ninside Component 5 (+£3.3bn net)",
-        title_color=AF_PALETTE["dark_grey"], title_fs=8.4, body_fs=7.8,
+        body="UCHE base carried\nsymmetrically inside\nComponent 5 (+£3.3bn net)",
+        title_color=AF_PALETTE["dark_grey"], title_fs=8.4, body_fs=7.6,
     )
     _draw_box(
-        ax, 0.015, 0.04, 0.24, 0.16,
+        ax, 0.015, 0.04, 0.255, 0.16,
         facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"],
         title=f"Ringfenced Specialist: £{d['specialist']:.2f}bn",
         body="LCWRA, Carer, DC, CC and TP\n(£0.0bn marginal — untouched)",
@@ -407,13 +408,13 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
     for idx, (label, fc, ec, tc) in enumerate(comp_items):
         yy = y_top - idx * step_y
         _draw_box(
-            ax, 0.295, yy, 0.415, 0.068,
-            facecolor=fc, edgecolor=ec, title=label, title_color=tc, title_fs=7.8,
+            ax, 0.305, yy, 0.405, 0.068,
+            facecolor=fc, edgecolor=ec, title=label, title_color=tc, title_fs=7.7,
         )
 
     # Column 3 Guardrails
     _draw_box(
-        ax, 0.75, 0.59, 0.235, 0.24,
+        ax, 0.750, 0.59, 0.235, 0.24,
         facecolor=AF_PALETTE["tint_blue"], edgecolor=AF_PALETTE["dark_blue"],
         header_bar=AF_PALETTE["dark_blue"],
         title="Net Marginal PSCBD",
@@ -421,7 +422,7 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
         title_fs=8.6, body_fs=8.0,
     )
     _draw_box(
-        ax, 0.75, 0.31, 0.235, 0.22,
+        ax, 0.750, 0.31, 0.235, 0.22,
         facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"],
         header_bar=AF_PALETTE["turquoise"],
         title="Ledger 1 Tax Funding",
@@ -429,7 +430,7 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
         title_fs=8.6, body_fs=7.9,
     )
     _draw_box(
-        ax, 0.75, 0.04, 0.235, 0.21,
+        ax, 0.750, 0.04, 0.235, 0.21,
         facecolor=AF_PALETTE["tint_orange"], edgecolor=AF_PALETTE["orange"],
         header_bar=AF_PALETTE["orange"],
         title="Four Hard Red Lines",
@@ -439,9 +440,9 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
 
     # Connecting Arrows (Col 1 -> Col 2 -> Col 3)
     arrow_kw = dict(arrowstyle="-|>,head_width=0.3,head_length=0.5", lw=1.3, color=AF_PALETTE["dark_blue"])
-    ax.annotate("", xy=(0.285, 0.68), xytext=(0.265, 0.54), arrowprops={**arrow_kw, "color": AF_PALETTE["dark_pink"], "connectionstyle": "arc3,rad=-0.06"})
-    ax.annotate("", xy=(0.285, 0.39), xytext=(0.265, 0.33), arrowprops={**arrow_kw, "color": AF_PALETTE["dark_grey"]})
-    ax.annotate("", xy=(0.285, 0.12), xytext=(0.265, 0.12), arrowprops={**arrow_kw, "color": AF_PALETTE["turquoise"]})
+    ax.annotate("", xy=(0.295, 0.68), xytext=(0.278, 0.54), arrowprops={**arrow_kw, "color": AF_PALETTE["dark_pink"], "connectionstyle": "arc3,rad=-0.06"})
+    ax.annotate("", xy=(0.295, 0.39), xytext=(0.278, 0.33), arrowprops={**arrow_kw, "color": AF_PALETTE["dark_grey"]})
+    ax.annotate("", xy=(0.295, 0.12), xytext=(0.278, 0.12), arrowprops={**arrow_kw, "color": AF_PALETTE["turquoise"]})
 
     ax.annotate("", xy=(0.740, 0.71), xytext=(0.720, 0.62), arrowprops={**arrow_kw, "connectionstyle": "arc3,rad=0.06"})
     ax.annotate("", xy=(0.740, 0.42), xytext=(0.720, 0.42), arrowprops={**arrow_kw, "color": AF_PALETTE["turquoise"]})
