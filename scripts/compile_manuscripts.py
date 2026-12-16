@@ -44,6 +44,10 @@ MANUSCRIPTS = {
         "project_delta_rp_4_batch_3_sections_5_6.md",
         "project_delta_rp_4_batch_4_sections_7_8.md",
     ],
+    "PP-1": [
+        "project_delta_policy_paper_1_batch_1_of_2.md",
+        "project_delta_policy_paper_1_batch_2_of_2.md",
+    ],
     "PP-2": [
         "project_delta_policy_paper_2_batch_1.md",
         "project_delta_policy_paper_2_batch_2.md",

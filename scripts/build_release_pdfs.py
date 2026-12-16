@@ -32,6 +32,8 @@ PB3_DIR = ROOT / "manuscripts" / "PB-3"
 PB4_DIR = ROOT / "manuscripts" / "PB-4"
 EX4_DIR = ROOT / "manuscripts" / "EX-4"
 MN2_MD = ROOT / "manuscripts" / "MN-2" / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md"
+PP1_MD = ROOT / "manuscripts" / "PP-1" / "PP-1.md"
+RP1_MD = ROOT / "manuscripts" / "RP-1" / "RP-1.md"
 PP2_MD = ROOT / "manuscripts" / "PP-2" / "PP-2.md"
 RP2_MD = ROOT / "manuscripts" / "RP-2" / "RP-2.md"
 PP3_MD = ROOT / "manuscripts" / "PP-3" / "PP-3.md"
@@ -834,7 +836,7 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3", "EX-4", "PB-4", "RP-4"],
+        choices=["RP-1", "PP-1", "EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3", "EX-4", "PB-4", "RP-4"],
         default=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2"],
         help="Targets to build/stage (default: Pillar 2 EX-2, MN-2, PB-2, PP-2, RP-2).",
     )
@@ -1037,6 +1039,26 @@ def main(argv: List[str] | None = None) -> int:
             out_dir / "RP-4_Unified_Fiscal_Envelope_Research_Paper.pdf",
             title="Project DELTA Research Paper 4 — Unified Fiscal Envelope and Portfolio Stress Technical Paper (Model v0.5.1)",
             footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Release v4.0; Model v0.5.1)",
+            body_pt=9.6,
+        )
+
+    # 9. Pillar 1: Build PP-1 Policy Paper PDF
+    if "PP-1" in targets:
+        build_paper_pdf(
+            PP1_MD,
+            out_dir / "PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf",
+            title="Project DELTA Policy Paper 1 — Ending Deep Material Destitution (Model v0.5.1)",
+            footer_label="Project DELTA Policy Paper 1 — Universal Credit Subsistence Floor (Release v2.1; Model v0.5.1)",
+            body_pt=10.2,
+        )
+
+    # 10. Pillar 1: Build RP-1 Research Paper PDF
+    if "RP-1" in targets:
+        build_paper_pdf(
+            RP1_MD,
+            out_dir / "RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf",
+            title="Project DELTA Research Paper 1 — Universal Credit and Essential Living Standards Technical Paper (Model v0.5.1)",
+            footer_label="Project DELTA Research Paper 1 — Universal Credit Subsistence Floor (Release v2.1; Model v0.5.1)",
             body_pt=9.6,
         )
     return 0

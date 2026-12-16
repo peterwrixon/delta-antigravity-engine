@@ -18,16 +18,16 @@ Because Pillar 1 represents the largest current-budget commitment across Project
 
 ### Table 2: Pillar 1 CBG 2026 to 2027 Control Totals and Consolidated Ledger 1 Funding Check (Constant 2026 Prices)
 
-**Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving); exact structural zeros display as 0.0. All figures in £ billion per year, constant 2026 prices unless stated.
+**Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving); exact structural zeros display as 0.0; unsigned Track B bridge figures denote cash-financing shifts rather than incremental current spending. All figures in £ billion per year, constant 2026 prices unless stated.
 
 | Pillar 1 Standalone CBG 2026 to 2027 Control Total | Status Quo Baseline (£bn) | Steady-State Reformed (£bn) | Net Marginal Impact (£bn) | Fiscal Aggregate |
 |---|---:|---:|---:|---|
-| Resource AME (RAME — Demand-Led Transfers: Comp 1–5, 7A Rewards/Travel, Specialist) | 87.65 | 109.7 | +22.0 | PSCBD |
+| Resource AME (RAME — Demand-Led Transfers: Comp 1–5, 7A Rewards and Travel, Specialist) | 87.65 | 109.7 | +22.0 | PSCBD |
 | Resource DEL (RDEL — Comp 6A Grants, 7A Net Hub OpEx, DHSC Passporting, Admin) | 0.00 | 1.1 | +1.1 | PSCBD |
 | **Subtotal: Standalone Pillar 1 Current Budget (RAME plus RDEL)** | **87.65** | **110.8** | **+23.1** | **PSCBD** |
 | Capital AME (CAME — Comp 6B Recoverable Appliance ICR Micro-Loan) | 0.00 | 0.1 | +0.1 | PSNI |
 | Capital DEL (CDEL — Comp 7B Hub Core Estate Retrofit, Years 1 to 4 Only) | 0.00 | 0.3 | +0.3 | PSNI |
-| **Total Standalone Pillar 1 Managed Expenditure (TME, Years 1 to 4)** | **87.65** | **111.2** | **+23.5** | **PSNB / TME** |
+| **Total Standalone Pillar 1 Managed Expenditure (TME, Years 1 to 4)** | **87.65** | **111.2** | **+23.5** | **PSNB and TME** |
 
 | Consolidated Funding Envelope Check (PP-1 to PP-4, Active Lead Portfolio A+) | Year 1 (£bn) | Year 5 (£bn) | Year 10 (£bn) | Year 25 (£bn) | Year 50 (£bn) |
 |---|---:|---:|---:|---:|---:|
@@ -36,7 +36,8 @@ Because Pillar 1 represents the largest current-budget commitment across Project
 | **Consolidated Post-Tax PSCBD (Portfolio A+)** | **+10.4** | **-2.1** | **-2.9** | **-3.0** | **-4.1** |
 | **Consolidated Post-Tax PSNB (Portfolio A+)** | **+14.4** | **+10.2** | **-4.7** | **-5.1** | **-6.4** |
 | Track B Transition Gilt Bridge (Hard Statutory Sunset to 0.0 From Year 4) | 10.4 | 0.0 | 0.0 | 0.0 | 0.0 |
-| Memo: Co-Lead Portfolio B Post-Tax PSCBD / PSNB (£29.60bn Mature) | +10.2 / +14.2 | -0.9 / +11.3 | -1.7 / -3.4 | -1.9 / -4.0 | -3.0 / -5.3 |
+| Memo: Co-Lead Portfolio B Post-Tax PSCBD (£29.60bn Mature) | +10.2 | -0.9 | -1.7 | -1.9 | -3.0 |
+| Memo: Co-Lead Portfolio B Post-Tax PSNB (£29.60bn Mature) | +14.2 | +11.3 | -3.4 | -4.0 | -5.3 |
 | Memo: Mechanical First-Round VAT Net of Financing Drag (Unadded) | -1.1 | -1.7 | -1.7 | -1.7 | -1.7 |
 
 *Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1, 1A and 2; Portfolio B companion locked tables) and RP-1 Tables 6.3, 6.3A and 6.4A. Incremental consolidated PSNFL/GDP moves from +1.78% in Year 5 to +2.19% in Year 10 under Portfolio A+ (+1.82% to +2.40% under Portfolio B) before declining monotonically. Anchored against OBR October 2026 headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). Ledger 1 credits 0.0 from Ledger 2 prevention pathways. Full tax-measure and cross-pillar details appear in Policy Paper 4.*
@@ -45,13 +46,13 @@ Because Pillar 1 represents the largest current-budget commitment across Project
 
 To ensure the settlement remains resilient under adverse economic or operational conditions, Table 3 stress-tests key baseline locks, procurement assumptions, caseload perimeters and macroeconomic shocks against the central Model v0.5.1 baseline. Notably, Portfolio A+'s built-in £2.05 billion Year 5 current-budget surplus absorbs single-channel operational shocks—including full Day-1 catch-up from frozen April 2024 Local Housing Allowance ceilings (+£1.1 billion to +£1.6 billion per year)—cleanly inside Ledger 1, while upgrading Component 1 to the £66.00 per week high basket (+£2.8 billion to +£3.1 billion per year) is explicitly gated on Portfolio A+ alongside the quarantined Optional Inheritance Tax Reform Reserve if combined with simultaneous LHA catch-up (RP-1, para. 8.1, 8.7, 8.10–8.11).
 
-### Table 3: Key Parameter, Scope and Macroeconomic Sensitivities on Annual Ledger 1 PSCBD / PSNB (Constant 2026 Prices)
+### Table 3: Key Parameter, Scope and Macroeconomic Sensitivities on Annual Ledger 1 PSCBD and PSNB (Constant 2026 Prices)
 
 **Sign convention:** Positive (+) increases annual public sector borrowing relative to the central Model v0.5.1 baseline; negative (-) reduces borrowing (expands surplus); exact structural zeros display as 0.0. All figures in £ billion per year, constant 2026 prices unless stated.
 
 | Sensitivity Channel or Baseline Memo | Perturbed Parameter Range | Low-Cost Delta (£bn) | High-Cost Stress Delta (£bn) | Structural Mitigation and Governance Rule |
 |---|---|---:|---:|---|
-| OBR October 2026 UC Baseline Memo | £87.95bn vs £87.65bn Spring Forecast | 0.00 | +0.30 | Reflects OBR Oct 2026 Table 5.6 (+£0.2bn health; +£0.1bn fraud/error) |
+| OBR October 2026 UC Baseline Memo | £87.95bn vs £87.65bn Spring Forecast | 0.00 | +0.30 | Reflects OBR Oct 2026 Table 5.6 (+£0.2bn health; +£0.1bn fraud and error) |
 | Comp 4 Child Bus Passes (Ages 5 to 15 vs 5 to 18) | 2,570,568 vs 2,935,652 passes (£9.36bn vs £9.48bn) | -0.12 | 0.00 | Filtered net of 24% ages 0 to 4 and 27.8% Zip/U22/Our Pass; Wales retained |
 | Comp 1 High-Basket Option (£66.00 vs £60.00/wk) | +10% dietary and rural headroom (£31.5bn gross) | 0.0 | +3.1 | Exact central delta +£2.86bn (range +£2.8bn to +£3.1bn); gated on Portfolio A+ |
 | Nil-Award Caseload Scaling (7.20m vs 6.70m HHs) | 0.50m nil-award partial-month taper absorption | +0.6 | +1.4 | Automated accrual RTI smooths partial awards; upper bound fully bounded |
@@ -65,8 +66,7 @@ To ensure the settlement remains resilient under adverse economic or operational
 
 *Source: Project DELTA Fiscal Model v0.5.1 and RP-1 Tables 1.1, 2.3 and 8.1. Component 6B Appliance ICR (51% to 83% PV recovery) and RP-3 Mortgage Arrears ICR (MCOB 13 cure 45% to 65%) remain strictly above the 50% Eurostat/ONS MGDD F.4 threshold across all stress scenarios, generating negligible (<£0.05bn) annual PSNB variance.*
 
-[FIGURE_SLOT: pp1_fig4_fiscal_and_sensitivities.png]
-*Alt-text: Two-panel chart showing (Panel A) Consolidated Ledger 1 Post-Tax Current Budget Balance and Public Sector Net Borrowing trajectories from Year 1 to Year 50 under Portfolio A+ and Portfolio B, and (Panel B) a horizontal tornado sensitivity chart displaying annual Ledger 1 borrowing deltas across key RP-1 parameter and macroeconomic stress tests.*
+![Two-panel chart showing (Panel A) Consolidated Ledger 1 Post-Tax Current Budget Balance and Public Sector Net Borrowing trajectories from Year 1 to Year 50 under Portfolio A+ and Portfolio B, and (Panel B) a horizontal tornado sensitivity chart displaying annual Ledger 1 borrowing deltas across key RP-1 parameter and macroeconomic stress tests.](../../outputs/locked_tables/charts/pp1_fig4_fiscal_and_sensitivities.png)
 
 *Figure 4: Consolidated Ledger 1 fiscal trajectory across Years 1 to 50 under Portfolio A+ and Portfolio B (Panel A), paired with annual borrowing sensitivity bounds across key parameter, procurement, caseload, and macroeconomic shocks (Panel B). Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1 and 1A) and RP-1 Table 8.1.*
 
@@ -101,7 +101,7 @@ Separately, Table 4B records three unaggregated, non-monetised civic-capacity st
 
 ### Table 4B: Unaggregated Non-Monetised Time-Poverty and Civic-Capacity Streams (Strictly Unaggregated; £0.0 Billion Ledger 1 Credit)
 
-| Unaggregated Civic-Capacity Stream (Never Summed) | Low (m hrs/yr) | Central (m hrs/yr) | High (m hrs/yr) | Ledger 1 Credit (£bn) |
+| Unaggregated Civic-Capacity Stream (Never Summed) | Low (million hours per year) | Central (million hours per year) | High (million hours per year) | Ledger 1 Credit (£bn) |
 |---|---:|---:|---:|---:|
 | Household Coping, Budgeting and Welfare Administration Time | 420 | 980 | 1,600 | 0.0 |
 | Food Bank and Voluntary Sector Volunteer and Paid Staff Effort | 1.2 | 3.5 | 6.8 | 0.0 |
@@ -109,8 +109,7 @@ Separately, Table 4B records three unaggregated, non-monetised civic-capacity st
 
 *Source: Project DELTA Fiscal Model v0.5.1 locked tables (Table 7). Reconciles 1:1 with RP-1 Table 5.1. Streams are reported separately to preserve non-fungibility and carry zero cashable Exchequer credit.*
 
-[FIGURE_SLOT: pp1_fig5_ledger2_prevention.png]
-*Alt-text: Two-panel chart showing (Panel A) Ledger 2 conditional prevention pathways (Low, Central, and High) from Year 1 to Year 50 alongside the hard £2.93 billion MHCLG RO4 Temporary Accommodation cap, and (Panel B) the three unaggregated non-monetised civic-capacity hour streams.*
+![Two-panel chart showing (Panel A) Ledger 2 conditional prevention pathways (Low, Central, and High) from Year 1 to Year 50 alongside the hard £2.93 billion MHCLG RO4 Temporary Accommodation cap, and (Panel B) the three unaggregated non-monetised civic-capacity hour streams.](../../outputs/locked_tables/charts/pp1_fig5_ledger2_prevention.png)
 
 *Figure 5: Quarantined Ledger 2 conditional prevention trajectories with the hard £2.93 billion MHCLG RO4 Temporary Accommodation ceiling (Panel A) and the three unaggregated non-monetised civic-capacity streams carrying £0.0 billion Ledger 1 credit (Panel B). Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.*
 
@@ -126,7 +125,7 @@ To show how the reconciled floor operates in everyday life across both Universal
 |---|---|---|---|
 | **1. Employed Single Parent with 2 Children (PRS, Band D)** | Faces 58% PRS LHA shortfall risk, 75% to 85% stacking local CTR tapers, £53/month average debt clawback and high heating bills in a Band D rental | 0% in-benefit debt freeze (+£636/year liquidity); live 34th-percentile LHA and 100% central CTR (unified 55% taper above £450/month Work Allowance); £96.60/week Comp 1 mean base; 19°C meter credits (landlord pays £230/year Band D penalty); £1,410/year family clothing; 48-hour appliance repair; NHS Pharmacy First | Eliminates rent and heating shortfalls and stacking local tapers; restores parental coping time; keeps work incentives sharp via sequential taper withdrawing 19°C utilities last |
 | **2. Rural Low-Income Couple with 2 School-Age Children (RUC21 Rural)** | Isolated from urban bus networks and discount supermarkets; faces elevated rural motoring and off-gas heating costs; frozen Benefit Cap and legacy clothing strain | £133.80/week Comp 1 base (£6,977/year pre-taper); £1,680 primary plus £1,092 second-adult unrestricted rural mobility cash (£2,772/year) plus two filtered 5 to 18 bus passes (£640/year outside free zones); £1,860/year clothing (£450 × 2 adults; £480 × 2 children); 19°C actual fuel-vector utilities plus £0-fee supermarket delivery covenant | Solves rural transport and off-gas energy penalties directly without forcing unsuitable urban vouchers; guarantees full winter uniform and school-holiday nutrition |
-| **3. Full-Time Unpaid Carer Supporting a Disabled Relative (Specialist Tier)** | Carer Element (£209.34/month) eroded by Carer's Allowance earnings cliffs, continuous daytime heating bills and local council tax minimum-payment bills | 100% of the £18.65 billion statutory specialist tier retained symmetrically untouched (including £1.90 billion Carer Element and £12.60 billion LCWRA); continuous daytime 19°C heating ($\Omega_{\text{occ}} = 0.92$) plus 650 kWh/year medical-equipment uplift; 100% non-repayable Comp 6A appliance grants; smooth 55% taper above £450/month Work Allowance | Zero raiding of disability or caring protections; removes abrupt earnings cliffs; protects medically essential electricity and white-good reliability |
+| **3. Full-Time Unpaid Carer Supporting a Disabled Relative (Specialist Tier)** | Carer Element (£209.34/month) eroded by Carer's Allowance earnings cliffs, continuous daytime heating bills and local council tax minimum-payment bills | 100% of the £18.65 billion statutory specialist tier retained symmetrically untouched (including £1.90 billion Carer Element and £12.60 billion LCWRA); continuous daytime 19°C heating (occupancy factor 0.92) plus 650 kWh/year medical-equipment uplift; 100% non-repayable Comp 6A appliance grants; smooth 55% taper above £450/month Work Allowance | Zero raiding of disability or caring protections; removes abrupt earnings cliffs; protects medically essential electricity and white-good reliability |
 | **4. Non-UC Working Non-Graduate Household (£24,500 NLW or £50,270 Basic Rate)** | Pays £0 welfare transfers; faces 5-week UC wait and 3-month interest-only SMI if redundant or ill; bears front-line NHS and council tax pressure from poverty | Pays **£0 extra direct tax** under Portfolio A+ or Portfolio B (zero Basic Rate IT, Employee NICs, VAT or RNRB rises); gains Day-1 social insurance via T+48h non-repayable onboarding and Policy Paper 3's 24-hour mortgage arrears bridge; voluntary evening Hub upskilling available | Clear, fair reciprocity: working non-graduates see the same needs-based floor and stopping point applied consistently across society without higher payroll taxes |
 
 *Source: Reconciled directly to RP-1 Section 5.3 (Tables 2.1, 2.2B, 2.3 and 5.2) and Project DELTA Fiscal Model v0.5.1.*
@@ -153,20 +152,20 @@ Delivering a seven-component welfare reform across six government departments re
 |---|---|---|---|
 | **Phase 0: Enabling Legislation and Day-1 Interim Bridge (Year 0 / Months 1 to 6)** | Secondary SIs under Welfare Reform Act 2012 and Digital Economy Act 2017 Part 5; Finance Bill anti-forestalling clauses; introduce Essential Living Standards and Employment Hubs Reform Bill | Existing DWP rails deliver immediate Day-1 protection to **100% of paid UC households**: T+48h onboarding, accrual RTI, 0% debt freeze, sanction abolition, Bedroom Tax repeal, live 34th-percentile LHA, Pharmacy First and interim cash proxies for Comp 2 and Comp 4 | Staged infrastructure ramp begins toward 65% in Year 1; Combined Pre-Tax PSCBD +£18.9bn vs -£8.5bn Year 1 tax cash → **£10.4bn Track B bridge** (Portfolio B: £10.2bn) |
 | **Phase 1: Supplier Pipe Cutover and Hub Mobilisation (Years 1 to 3 / Months 6 to 36)** | Royal Assent for Essential Living Standards Act and Finance Act; joint HMT–DWP–MHCLG–DESNZ–DHSC–DfT–DfE Delivery Board under Permanent Secretary SRO | Section 36 direct-to-meter 19°C energy/water/FTTP pipes (RM6251) and urban ITSO smart passes replace interim cash proxies; Two-Step PRS Band C clawback and Comp 6 Right-to-Repair live; VOA 2026 high-value roll completes (autumn 2027); first 135,000 State Core Hub spaces open | Staged component and estate ramp progresses cleanly across **65% (Year 1) → 85% (Year 2) → 95% (Year 3)**; Track B bridge tapers sharply across Years 2 and 3 as tax receipts mature |
-| **Phase 2: 100% Steady State, CapEx Sunset and Track B Sunset (Year 4 to Year 5)** | Statutory Track B Sunset Order triggers automatically at Year 4; full Phase 2 ONS, OBR and NAO baseline audit of Ledger 2 pathways and break-even hurdles | All 180,000 permanent State Core Hub spaces complete (756,000 m² NIA); **Comp 7B Hub estate CapEx (£0.3bn/yr) sunsets after Year 4**; 52-week Skills Wallet fully scaled | **100% steady-state Pillar 1 (+£23.1bn/yr PSCBD)**; **Track B sunsets to £0.0bn from Year 4 onwards**; Year 5 consolidated Post-Tax PSCBD reaches **-£2.1bn** (-£2.05bn exact; Portfolio B -£0.95bn), clearing Stability Rule |
+| **Phase 2: 100% Steady State, CapEx Sunset and Track B Sunset (Year 4 to Year 5)** | Statutory Track B Sunset Order triggers automatically at Year 4; full Phase 2 ONS, OBR and NAO baseline audit of Ledger 2 pathways and break-even hurdles | All 180,000 permanent State Core Hub spaces complete (756,000 m² NIA); **Comp 7B Hub estate CapEx (£0.3bn per year) sunsets after Year 4**; 52-week Skills Wallet fully scaled | **100% steady-state Pillar 1 (+£23.1bn per year PSCBD)**; **Track B sunsets to £0.0bn from Year 4 onwards**; Year 5 consolidated Post-Tax PSCBD reaches **-£2.1bn** (-£2.05bn exact; Portfolio B -£0.95bn), clearing Stability Rule |
 | **Phase 3: Generational Maturity and Verified Ledger 2 Harvest (Years 6 to 50)** | Annual disaggregated ONS and regulatory uprating (RP-1 Table 1.4); parliamentary Spending Review gates on deploying independently verified Ledger 2 dividends | Hub commercial flex-leases reach £0 by Year 7; 30,000 spare Core Hub spaces convert to civic SME and FE incubators by Year 10 | Consolidated Post-Tax PSNB reaches **-£4.7bn (Year 10)** deepening to **-£6.4bn (Year 50)** under Portfolio A+ (-£3.4bn to -£5.3bn under Portfolio B); verified Ledger 2 offsets (-£6.3bn Yr 5 → -£17.1bn Yr 50 Central) harvested only post-OBR audit |
 
 *Source: Reconciled directly to RP-1 Section 9.2 (Tables 9.2 and 9.3) and Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1 and 6).*
 
 ### Institutional Scrutiny, Pre-Enactment Verification and Open Audit
 
-Before any Bill reaches Second Reading, transparent governance requires completing five bounded empirical cross-checks directly with official departmental custodians (RP-1, para. 10.1):
+Before any Bill reaches Second Reading, transparent governance requires completing five bounded empirical cross-checks directly with official departmental custodians (RP-1, Section 10.1):
 
 * **DWP administrative microdata locks:** Direct cell-level verification of DWP's Autumn 2026 Benefit Expenditure and Caseload workbooks (noting that symmetrical retention of the £18.65 billion specialist tier shields Net Marginal PSCBD from internal split variance), alongside DWP Stat-Xplore LSOA-to-RUC21 joins confirming the 12.0% rural share and Family Resources Survey disaggregation of the 0.50 million nil-award cohort.
 * **MHCLG and DESNZ housing-energy locks:** Ingesting the English Housing Survey 2025 to 2026 Energy Efficiency chapter (due January 2027) and subsequent UK Data Service microdata to lock the simultaneous tenure-by-Universal-Credit-by-EPC Band A to G matrix, alongside regional kerosene heating-oil and LPG benchmarks for off-grid rural households.
 * **DfT, HMRC and HMCTS operational audits:** Confirming Combined Authority ITSO bulk-pass contracts and Welsh Government post-March 2027 youth fare-cap renewals, verifying HMRC Real Time Information accrual pay-period fields with payroll software vendors, and linking MoJ possession claims to MHCLG H-CLIC homelessness returns for Ledger 2 evaluation.
 
-Every underlying Python module, YAML configuration file and locked table in Project DELTA Fiscal Model v0.5.1 is published openly under UK Government Analysis Function "Duck Book" standards, with **62 of 62 automated pytest verification checks passing** prior to export—enforcing £0.00 billion perimeter residual, £0.0 billion Ledger 1 prevention credits and hard statutory sunsets programmatically (RP-1, para. 10.1).
+Every underlying Python module, YAML configuration file and locked table in Project DELTA Fiscal Model v0.5.1 is published openly under UK Government Analysis Function "Duck Book" standards, with **62 of 62 automated pytest verification checks passing** prior to export—enforcing £0.00 billion perimeter residual, £0.0 billion Ledger 1 prevention credits and hard statutory sunsets programmatically (RP-1, Section 10.1).
 
 ---
 
@@ -215,6 +214,6 @@ All four Project DELTA papers share one coherent civic philosophy: a verified, n
 | Unaggregated Civic-Capacity Streams | Household coping time (980m hrs), food-bank effort (3.5m hrs) and MP casework (1.2m hrs) tracked separately without summing across groups or monetising into Treasury savings. |
 | Zero-Residual Perimeter Bridge | Reconciling 100% of DWP's £87.65 billion 2026 to 2027 GB UC forecast into replaced ordinary allowances (£42.80bn), UCHE (£26.20bn) and retained specialist protections (£18.65bn) with £0.00bn residual. |
 
-*For broader national-accounts and public-finance definitions (PSCBD, PSNI, PSNB, PSNFL, RDEL, CDEL, RAME and ESA 2010 codes), see the website's Plain-English Fiscal Terms Guide at `/fiscal-terms`.*
+*For broader national-accounts and public-finance definitions (PSCBD, PSNI, PSNB, PSNFL, RDEL, CDEL, RAME and ESA 2010 codes), see the website's Plain-English Fiscal Terms Guide at /fiscal-terms.*
 
 *Project DELTA Pillar 1 Pack: PP-1 (Release Edition v2.1, Model v0.5.1, 62/62 automated verification checks passing) | Companion Technical Paper: RP-1 | Locked Tables: DELTA_v0.5.1_Locked_Tables.md | December 2026.*
