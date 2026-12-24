@@ -181,16 +181,16 @@ def render_ex1_1_flow(out_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(7.2, 4.45), dpi=400)
     fig.subplots_adjust(left=0.0, right=1.0, top=1.0, bottom=0.0)
     ax.set_xlim(0.0, 100.0)
-    ax.set_ylim(0.0, 62.0)
+    ax.set_ylim(0.0, 64.0)
     ax.axis("off")
 
     ax.text(
-        1.0, 60.5,
+        1.0, 61.6,
         "Delivery Neutrality: Matching Five Physical Needs to the Lowest-Cost UK Mode",
         fontsize=9.4, fontweight="bold", color=NAVY_ALT, ha="left", va="top",
     )
     ax.text(
-        1.0, 57.0,
+        1.0, 57.8,
         "Testing cash vs. bulk procurement strictly net of card and admin costs across 6.70m UC households",
         fontsize=7.8, color=MUTED, ha="left", va="top",
     )
@@ -233,7 +233,7 @@ def render_ex1_1_flow(out_path: Path) -> None:
     modes = [
         (34.8, 13.8, TEAL, "#E6F4F5", "MODE A: UNRESTRICTED CASH", "Faster Payments + CCS £0-fee\nrural/disabled delivery covenant.\nLowest cost, zero checkout stigma.", [42.4 + rh / 2, 34.8 + rh / 2]),
         (27.2, 6.2, AMBER, "#FDF6E7", "MODE B: HYBRID + CIRCULAR", "CCS 0%-fee essentials card + £200\nVinted/charity cash (2.5x–2.7x).", [27.2 + rh / 2]),
-        (12.0, 13.8, STEEL, "#EBF3F9", "MODE C: DIRECT BULK PIPES", "ITSO smart passes (Oyster/Bee) +\nSec. 36 direct meter payments and\nBand D–G landlord penalty.", [19.6 + rh / 2, 12.0 + rh / 2]),
+        (12.0, 13.8, STEEL, "#EBF3F9", "MODE C: DIRECT BULK PIPES", "ITSO smart passes (Oyster/Bee) +\nSec. 36 direct meter payments and\nBand D–G landlord efficiency charge.", [19.6 + rh / 2, 12.0 + rh / 2]),
     ]
     for my, mh, bcol, fcol, mtitle, mbody, ys in modes:
         ax.add_patch(mpatches.FancyBboxPatch((69.0, my), 30.0, mh, boxstyle="round,pad=0.2,rounding_size=0.7", facecolor=fcol, edgecolor=bcol, lw=1.4, zorder=2))
@@ -387,7 +387,7 @@ def render_ex1_2_loop(out_path: Path) -> None:
     ax.annotate("", xy=(4.48, 1.45), xytext=(4.48, 0.78), arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.45", linestyle="--", lw=1.6, color=AMBER_BRIGHT), zorder=3)
     ax.text(
         7.35, 0.78,
-        "Commercial incentive: Upgrade to Band C (£7,040 mean) -> Charge drops to £0/yr",
+        "Commercial incentive: Upgrade to Band C (£7,040 mean) → Charge drops to £0/yr",
         fontsize=7.7, fontweight="bold", color="#92400E", ha="center", va="center",
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#FEF5E7", edgecolor=AMBER_BRIGHT, lw=1.2), zorder=5,
     )
@@ -409,7 +409,7 @@ def render_ex1_2_epc(d: Dict[str, object], out_path: Path) -> None:
     ax1 = fig.add_axes([0.115, 0.565, 0.86, 0.275])
     ax2 = fig.add_axes([0.115, 0.125, 0.86, 0.295])
 
-    fig.text(0.02, 0.965, "Building Physics Drives a Fourfold Energy Gap and Landlord Penalty", fontsize=9.4, fontweight="bold", color=NAVY_ALT, ha="left", va="top")
+    fig.text(0.02, 0.965, "Building Physics Drives a Fourfold Energy Gap and Landlord Energy-Efficiency Charge", fontsize=9.4, fontweight="bold", color=NAVY_ALT, ha="left", va="top")
     fig.text(0.02, 0.918, "Delivered 19°C heating demand, blended net utility cost (water and FTTP), and PRS charges", fontsize=7.8, color=MUTED, ha="left", va="top")
 
     x = np.arange(len(bands))
@@ -452,8 +452,7 @@ def render_ex1_2_epc(d: Dict[str, object], out_path: Path) -> None:
     )
     for idx, val in enumerate(penalty):
         if val == 0:
-            ax2.plot([idx - w / 2, idx + w / 2], [12, 12], color=TEAL, lw=2.5, zorder=4)
-            ax2.text(idx, 55, "£0", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=TEAL)
+            ax2.text(idx, 35, "£0", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=TEAL)
         else:
             col = "#B45309" if idx <= 4 else BURGUNDY
             ax2.text(idx, val + 42, f"£{val:,}", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=col)
@@ -508,7 +507,7 @@ def render_ex1_3_onboarding(out_path: Path) -> None:
     ax.add_patch(mpatches.Rectangle((1.5, 3.4), 1.0, 4.0, facecolor=NAVY, edgecolor="none", zorder=3))
     ax.text(
         50.8, 5.4,
-        "Phase 0 (M1–6): Day-1 relief on DWP rails  |  200% Green Book IT Optimism Bias (£140m base -> £420m ceiling)",
+        "Phase 0 (M1–6): Day-1 relief on DWP rails  |  200% Green Book IT Optimism Bias (£140m base → £420m ceiling)",
         fontsize=7.3, fontweight="bold", color=SLATE, ha="center", va="center", zorder=4,
     )
 
@@ -533,27 +532,25 @@ def render_ex1_3_debt_trap(out_path: Path) -> None:
     )
 
     categories = [
-        "Other and combined\n(Residual / multi-debt)",
         "Third-party arrears\n(Rent, utility, CT)",
         "Central govt debts\n(Crisis, Tax Credits)",
         "Waiting-period loans\n(UC Advances)",
     ]
-    shares = [34, 11, 23, 32]
-    colors = [GREY_BAR, ORANGE, NAVY, BURGUNDY_ALT]
+    shares = [11, 23, 32]
+    colors = [ORANGE, NAVY, BURGUNDY_ALT]
     fixes = [
-        ("Frozen at 0% on receipt", "Protected on Comps 1–5;\n£0 below £24.5k/yr PAYE"),
         ("Comp 5 LHA + Comp 2", "100% CTR, LHA 34th + direct\n19°C meter pay"),
         ("Comp 6 + PAYE rail", "48h repair + £310 OEM;\n3% PAYE (>£24.5k/yr)"),
         ("T+48h Onboarding", "Non-repayable 14-day grant\nends 5-week wait"),
     ]
     y = np.arange(len(categories))
-    ax.barh(y, shares, height=0.56, color=colors, zorder=3)
+    ax.barh(y, shares, height=0.52, color=colors, zorder=3)
     ax.set_xlim(0, 44)
     ax.set_xticks([0, 10, 20, 30, 40])
     ax.set_xticklabels(["0%", "10%", "20%", "30%", "40%"], fontsize=8.0)
     ax.set_yticks(y)
     ax.set_yticklabels(categories, fontsize=8.0, fontweight="bold", color="#1F2937")
-    ax.set_xlabel("Share of Active Deduction Caseload (%)", fontsize=8.2, color=SLATE)
+    ax.set_xlabel("Share of Deducting Households (%)", fontsize=8.2, color=SLATE)
     ax.grid(axis="x", color=GRID, lw=0.7, zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -567,8 +564,8 @@ def render_ex1_3_debt_trap(out_path: Path) -> None:
 
     fig.text(
         0.02, 0.065,
-        "Note: Even under April 2025's 15% limit, 21% sit at the 15% cap (£63.74/mo) and 3% face >15%.",
-        fontsize=7.5, color=SLATE, ha="left",
+        "Note: Shares of deducting households; households may hold multiple deduction types. At April 2025's 15% cap, 21% sit at 15% (£63.74/mo) and 3% face >15%.",
+        fontsize=7.0, color=SLATE, ha="left",
     )
     fig.text(0.02, 0.015, "Source: DWP Universal Credit Deductions Statistics (Nov 2026) and RP-1 Section 1.2.", fontsize=7.2, style="italic", color=MUTED, ha="left")
     _save(fig, out_path)
@@ -621,11 +618,11 @@ def render_ex1_4_portal(out_path: Path) -> None:
     ax.add_patch(mpatches.FancyBboxPatch((70.0, 13.5), 29.0, 14.3, boxstyle="round,pad=0.2,rounding_size=0.7", facecolor="#FEF5E7", edgecolor=AMBER_BRIGHT, lw=1.5, zorder=2))
     ax.add_patch(mpatches.FancyBboxPatch((70.0, 23.5), 29.0, 4.3, boxstyle="round,pad=0.2,rounding_size=0.6", facecolor=AMBER_BRIGHT, edgecolor=AMBER_BRIGHT, zorder=3))
     ax.text(84.5, 25.65, "3B: DEFERRED LOAN", fontsize=7.9, fontweight="bold", color="#FFFFFF", ha="center", va="center", zorder=4)
-    ax.text(71.2, 21.9, "• Other claimants (~60%)\n• £0 <£24.5k; 3% PAYE >\n• £0.1bn/yr recoverable", fontsize=7.5, color="#1A202C", ha="left", va="top", linespacing=1.30, zorder=4)
+    ax.text(71.2, 21.9, "• Other claimants (~60%)\n• £0 <£24.5k; 3% PAYE >£24.5k\n• £0.1bn/yr recoverable", fontsize=7.1, color="#1A202C", ha="left", va="top", linespacing=1.30, zorder=4)
 
     # Bottom Banner
     ax.add_patch(mpatches.FancyBboxPatch((1.0, 5.2), 98.0, 5.0, boxstyle="round,pad=0.2,rounding_size=0.6", facecolor="#F8FAFC", edgecolor=BORDER, lw=1.0, zorder=2))
-    ax.text(50.0, 7.7, "Live CCS Framework RM6213   |   Zero In-Benefit Debt Deductions   |   ~4,500–4,900 UK Technician and Logistics Roles", fontsize=7.9, fontweight="bold", color=NAVY_ALT, ha="center", va="center", zorder=4)
+    ax.text(50.0, 7.7, "Live CCS Framework RM6213   |   Zero In-Benefit Debt Deductions   |   ~4,500–4,900 UK Technician and Logistics Roles", fontsize=7.2, fontweight="bold", color=NAVY_ALT, ha="center", va="center", zorder=4)
 
     ax.text(1.0, 1.0, "Source: Project DELTA Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3. BER = Beyond Economic Repair.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")
     _save(fig, out_path)
@@ -839,8 +836,8 @@ def render_ex1_5_hubs(out_path: Path) -> None:
             ax2.text(idx, sc + fl + cs / 2, f"{int(cs + 0.5)}", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#FFFFFF", zorder=4)
 
     ax2.axvline(3.5, color="#64748B", linestyle="--", lw=1.1, zorder=2)
-    ax2.text(3.62, 260, "Yr 4: Retrofit CapEx ends\n(180k Core = 756k m²)", fontsize=7.5, color=SLATE, ha="left", va="center")
-    ax2.annotate("Yr 7: Flex £0", xy=(6, 182), xytext=(6.0, 224), ha="center", va="center", fontsize=7.8, fontweight="bold", color="#B45309", arrowprops=dict(arrowstyle="-|>,head_width=0.3,head_length=0.4", lw=1.2, color=AMBER_BRIGHT))
+    ax2.text(3.40, 298, "Yr 4: Retrofit CapEx ends\n(180k Core = 756k m²)", fontsize=7.2, color=SLATE, ha="right", va="center")
+    ax2.annotate("Yr 7: Flex £0", xy=(6, 182), xytext=(6.2, 216), ha="center", va="center", fontsize=7.8, fontweight="bold", color="#B45309", arrowprops=dict(arrowstyle="-|>,head_width=0.3,head_length=0.4", lw=1.2, color=AMBER_BRIGHT))
     ax2.annotate("Yr 10: 150k +\n30k Civic/FE", xy=(9, 182), xytext=(8.5, 228), ha="center", va="center", fontsize=7.8, fontweight="bold", color="#008080", arrowprops=dict(arrowstyle="-|>,head_width=0.3,head_length=0.4", lw=1.2, color="#008080"))
 
     fig.text(0.02, 0.012, "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Section 3.3 and Table 3.2.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")

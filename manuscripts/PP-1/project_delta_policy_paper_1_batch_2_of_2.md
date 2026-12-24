@@ -216,4 +216,4 @@ All four Project DELTA papers share one coherent civic philosophy: a verified, n
 
 *For broader national-accounts and public-finance definitions (PSCBD, PSNI, PSNB, PSNFL, RDEL, CDEL, RAME and ESA 2010 codes), see the website's Plain-English Fiscal Terms Guide at /fiscal-terms.*
 
-*Project DELTA Pillar 1 Pack: PP-1 (Release Edition v2.1, Model v0.5.1, 62/62 automated verification checks passing) | Companion Technical Paper: RP-1 | Locked Tables: DELTA_v0.5.1_Locked_Tables.md | December 2026.*
+*Project DELTA Pillar 1 Pack: Policy Briefs PB-1A to PB-1D | Visual Explainers EX-1-1 to EX-1-5 | Policy Paper PP-1 (Release Edition v2.1, Model v0.5.1, 62/62 automated verification checks passing) | Companion Technical Paper: RP-1 | Locked Tables: DELTA_v0.5.1_Locked_Tables.md | December 2026.*

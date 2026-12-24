@@ -206,10 +206,10 @@ A4_CHART_OVERRIDES: Dict[str, str] = {
 
 
 def _inline_md(text: str) -> str:
-    """Convert inline Markdown (**bold**, *italic*) to safe HTML."""
+    """Convert inline Markdown (**bold**, *italic*) to safe HTML (supports nested *italic* inside **bold**)."""
     escaped = html.escape(text, quote=False)
-    # Bold first, then italic
-    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    # Bold first (non-greedy so nested *italic* inside **bold** renders cleanly), then italic
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", escaped)
     return escaped
 

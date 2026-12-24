@@ -27,6 +27,7 @@ import tempfile
 from typing import List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
+PB1_DIR = ROOT / "manuscripts" / "PB-1"
 PB2_DIR = ROOT / "manuscripts" / "PB-2"
 PB3_DIR = ROOT / "manuscripts" / "PB-3"
 PB4_DIR = ROOT / "manuscripts" / "PB-4"
@@ -43,6 +44,32 @@ RP4_MD = ROOT / "manuscripts" / "RP-4" / "RP-4.md"
 RELEASE_DIR = ROOT / "outputs" / "release_pdfs"
 CHROME_BIN = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
+PB1_SPECS = [
+    (
+        "pb_1a_parliamentary_constituency_and_local_government_briefing.md",
+        "PB-1A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
+        "Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Model v0.5.1)",
+        "Project DELTA Policy Brief 1A — Parliamentary and Constituency Briefing (Release v2.1; Model v0.5.1)",
+    ),
+    (
+        "pb_1b_delivery_local_government_and_third_sector_briefing.md",
+        "PB-1B_Delivery_Local_Government_and_Third_Sector_Briefing.pdf",
+        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Model v0.5.1)",
+        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector (Release v2.1; Model v0.5.1)",
+    ),
+    (
+        "pb_1c_hm_treasury_obr_and_fiscal_governance_briefing.md",
+        "PB-1C_HMT_OBR_and_Fiscal_Governance_Briefing.pdf",
+        "Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Model v0.5.1)",
+        "Project DELTA Policy Brief 1C — HMT, OBR and Fiscal Governance Briefing (Release v2.1; Model v0.5.1)",
+    ),
+    (
+        "pb_1d_public_working_family_and_household_overview.md",
+        "PB-1D_Public_Working_Family_and_Household_Overview.pdf",
+        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Model v0.5.1)",
+        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Release v2.1; Model v0.5.1)",
+    ),
+]
 PB_FILES = [
     "PB-2A_Parliamentary_and_Constituency_Briefing.pdf",
     "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf",
@@ -869,7 +896,7 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["EX-1", "RP-1", "PP-1", "EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3", "EX-4", "PB-4", "RP-4"],
+        choices=["EX-1", "PB-1", "RP-1", "PP-1", "EX-2", "MN-2", "PB-2", "PP-2", "RP-2", "PB-3", "PP-3", "RP-3", "EX-4", "PB-4", "RP-4"],
         default=["EX-2", "MN-2", "PB-2", "PP-2", "RP-2"],
         help="Targets to build/stage (default: Pillar 2 EX-2, MN-2, PB-2, PP-2, RP-2).",
     )
@@ -995,6 +1022,104 @@ def main(argv: List[str] | None = None) -> int:
             fills = ", ".join(f"P{idx + 1}={val:.0f}%" for idx, val in enumerate(metrics.get("page_fill_pcts", [])))
             print(
                 f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes; engine={engine_used}; "
+                f"{metrics.get('page_count')} pages; modal={metrics.get('modal_body_font_pt', 0.0):.1f}pt; "
+                f"min={metrics.get('min_font_pt', 0.0):.1f}pt; fill=[{fills}])"
+            )
+
+    # 0a. Pillar 1: Build and stage PB-1A to PB-1D Policy Brief PDFs (strictly 4 balanced A4 pages each)
+    if "PB-1" in targets:
+        from build_policy_brief_pdfs import (  # type: ignore
+            _weasyprint_available,
+            build_html_document,
+            markdown_to_html_body as pb_markdown_to_html_body,
+            render_pdf_with_chrome,
+            render_pdf_with_weasyprint,
+        )
+        from build_explainer_pdfs import inspect_pdf_metrics  # type: ignore
+
+        pb1_common_css = (
+            ".header-rule { display: none; }\n"
+            "hr { display: none; }\n"
+            ".meta-block { font-size: 8.1pt; line-height: 1.24; padding: 3.5pt 6.5pt; margin: 0 0 4.5pt 0; background: #F8FAFC; border: 0.75px solid #CBD5E1; border-radius: 2.5pt; }\n"
+            "blockquote { font-size: 8.0pt; line-height: 1.22; padding: 4pt 7.5pt; margin: 3pt 0 5.5pt 0; }\n"
+            "h2 { font-size: 11.2pt; line-height: 1.20; margin: 7.5pt 0 3.5pt 0; padding-bottom: 1.5pt; }\n"
+            "h3 { font-size: 10.0pt; line-height: 1.22; margin: 6pt 0 2.5pt 0; }\n"
+            "figure { margin: 5pt 0 5pt 0; padding: 3pt; }\n"
+            "figcaption { font-size: 8.0pt; line-height: 1.22; margin-top: 2.5pt; }\n"
+            ".table-wrap { break-inside: auto; page-break-inside: auto; margin: 3.5pt 0 4.5pt 0; }\n"
+            "thead { display: table-header-group; }\n"
+            "tr { break-inside: avoid; page-break-inside: avoid; }\n"
+            ".sign-banner { font-size: 8.1pt; line-height: 1.22; padding: 3pt 6pt; margin: 3pt 0 3.5pt 0; }\n"
+            ".table-footnote { font-size: 8.0pt; line-height: 1.22; margin: 2.5pt 0 4pt 0; }\n"
+        )
+        pb1_extra_css_by_file: Dict[str, str] = {
+            "PB-1A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf": (
+                "@page { margin: 13.5mm 13mm 14.5mm 13mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.27; }\n"
+                "h1 { font-size: 13.9pt; line-height: 1.15; margin-bottom: 2.8pt; }\n"
+                "p { margin: 0 0 3.9pt 0; }\n"
+                "ul, ol { margin: 0 0 3.9pt 0; }\n"
+                "li { margin-bottom: 2.1pt; }\n"
+                "table { font-size: 8.2pt; line-height: 1.23; margin: 3pt 0 4pt 0; }\n"
+                "th, td { padding: 2.6pt 4.2pt; }\n"
+                "img { max-height: 108mm; }\n"
+                + pb1_common_css
+            ),
+            "PB-1B_Delivery_Local_Government_and_Third_Sector_Briefing.pdf": (
+                "@page { margin: 14mm 13.5mm 15mm 13.5mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.30; }\n"
+                "h1 { font-size: 13.9pt; line-height: 1.15; margin-bottom: 3pt; }\n"
+                "p { margin: 0 0 4.4pt 0; }\n"
+                "ul, ol { margin: 0 0 4.4pt 0; }\n"
+                "li { margin-bottom: 2.5pt; }\n"
+                "table { font-size: 8.2pt; line-height: 1.24; margin: 4pt 0 4.5pt 0; }\n"
+                "th, td { padding: 3.0pt 4.2pt; }\n"
+                "img { max-height: 114mm; }\n"
+                + pb1_common_css
+            ),
+            "PB-1C_HMT_OBR_and_Fiscal_Governance_Briefing.pdf": (
+                "@page { margin: 14mm 13mm 15mm 13mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.26; }\n"
+                "h1 { font-size: 13.7pt; line-height: 1.15; margin-bottom: 2.6pt; }\n"
+                "p { margin: 0 0 3.7pt 0; }\n"
+                "ul, ol { margin: 0 0 3.7pt 0; }\n"
+                "li { margin-bottom: 1.9pt; }\n"
+                "table { font-size: 8.0pt; line-height: 1.21; margin: 3pt 0 3.5pt 0; }\n"
+                "th, td { padding: 2.4pt 3.6pt; }\n"
+                "img { max-height: 108mm; }\n"
+                + pb1_common_css
+            ),
+            "PB-1D_Public_Working_Family_and_Household_Overview.pdf": (
+                "@page { margin: 14mm 13mm 15mm 13mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.30; }\n"
+                "h1 { font-size: 14.0pt; line-height: 1.16; margin-bottom: 3pt; }\n"
+                "p { margin: 0 0 4.4pt 0; }\n"
+                "ul, ol { margin: 0 0 4.4pt 0; }\n"
+                "li { margin-bottom: 2.4pt; }\n"
+                "blockquote { font-size: 8.4pt; line-height: 1.26; }\n"
+                "table { font-size: 8.3pt; line-height: 1.24; margin: 3.5pt 0 4.5pt 0; }\n"
+                "th, td { padding: 2.9pt 4.2pt; }\n"
+                "img { max-height: 112mm; }\n"
+                + pb1_common_css
+            ),
+        }
+        for md_name, pdf_name, doc_title, footer_label in PB1_SPECS:
+            md_path = PB1_DIR / md_name
+            local_pdf = PB1_DIR / pdf_name
+            pb1_extra_css = pb1_extra_css_by_file[pdf_name]
+            body_html = pb_markdown_to_html_body(md_path, chart_mode="a4")
+            if _weasyprint_available():
+                html_doc = build_html_document(doc_title, footer_label, body_html, for_chrome=False, extra_css=pb1_extra_css)
+                render_pdf_with_weasyprint(html_doc, local_pdf)
+            else:
+                html_doc = build_html_document(doc_title, footer_label, body_html, for_chrome=True, extra_css=pb1_extra_css)
+                render_pdf_with_chrome(html_doc, local_pdf)
+            dst = out_dir / pdf_name
+            shutil.copy2(local_pdf, dst)
+            metrics = inspect_pdf_metrics(dst)
+            fills = ", ".join(f"P{idx + 1}={val:.0f}%" for idx, val in enumerate(metrics.get("page_fill_pcts", [])))
+            print(
+                f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes; "
                 f"{metrics.get('page_count')} pages; modal={metrics.get('modal_body_font_pt', 0.0):.1f}pt; "
                 f"min={metrics.get('min_font_pt', 0.0):.1f}pt; fill=[{fills}])"
             )
