@@ -521,7 +521,7 @@ def render_stress_matrix(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.015,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 1A; RP-4 ¶3.6 and Table 5.1).\n"
+        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 1A; RP-4, para. 3.6 and Table 5.1).\n"
         "Uniform shocks report full endogenous runs incl. Track B interest; +10pp CGT shock reports first-order swing.",
         fontsize=7.5, style="italic", color=P4_PALETTE["slate"], linespacing=1.28,
     )
@@ -777,7 +777,7 @@ def render_a4_stress_matrix(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.008,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 1A; RP-4 ¶3.6 and Table 5.1).\n"
+        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 1A; RP-4, para. 3.6 and Table 5.1).\n"
         "Uniform shocks report full endogenous runs incl. Track B interest; +10pp CGT shock reports first-order swing.",
         fontsize=7.8, style="italic", color=P4_PALETTE["slate"], linespacing=1.24,
     )
