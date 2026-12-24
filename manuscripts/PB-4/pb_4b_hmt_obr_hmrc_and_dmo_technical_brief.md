@@ -3,11 +3,11 @@
 **Exchequer Accounting, Post-Autumn Budget 2026 Tax-Base Scrubbing, Sovereign Financing and Stress-Testing Audit**
 
 **Audience:** HM Treasury, OBR, HMRC, DMO, IFS, CenTax and House of Commons Treasury Committee Clerks  
-**Release Edition v2.1 | Model v0.5.1 (Target Publication Tag v0.5.2; 62 of 62 Automated Verification Checks Passing)**
+**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 
-## Page 1: Live Macro-Fiscal Baseline, Six Integrity Controls and Consolidated Scorecard
+## Live Macro-Fiscal Baseline, Six Integrity Controls and Consolidated Scorecard
 
 Project DELTA Research Paper 4 (RP-4) synthesises RP-1 (Universal Credit subsistence), RP-2 (Higher Education finance and Zero-CPO S.11001 SPTSA), and RP-3 (Mortgage Arrears ICR) into a single 50-year Exchequer ledger executed deterministically inside Model v0.5.1 (RP-4 ¶1.2). Every parameter is anchored live to three post-Autumn Budget 2026 statutory baselines:
 
@@ -36,11 +36,11 @@ Project DELTA Research Paper 4 (RP-4) synthesises RP-1 (Universal Credit subsist
 
 *Source: DELTA_v0.5.1_Locked_Tables.md (Tables 1 and 1A, active UK lead Portfolio A+ and Portfolio B co-lead). Explicit 19.86% UK RDEL Barnett adds +£1.01bn Yr 5 (+£0.382bn Choice B Uni Grants, +£0.630bn net living/utility incl. Rail 1 [+£0.032bn], +£0.003bn Option T1-B admin). Exact Yr 5 PSCBD incl. Barnett: Portfolio A+ -£2.05bn; Portfolio B -£0.95bn; Portfolio A +£1.34bn. Note on modularity: Standalone Pillar 2 (£5.3bn Yr 5 PSCBD) can be funded separately by £6.1bn across three corporate levies (8% Bank Surcharge £2.8bn, LLP Employer NICs £1.9bn, 4% Share-Buyback Levy £1.4bn), leaving >98% of UK households paying £0 extra direct tax versus ~80% to 84% under Full 3-Pillar DELTA (RP-4 ¶1.7, ¶3.10).*
 
-> **RP-3 Reconciler Boundary Note (v0.5.1 / v0.5.2 to v0.6.0):** These v0.5.2 consolidated tables hold the locked v0.5.1 reconciler baseline (preserving 100% parity with published Pillar 2, scoring RP-3 on its £40.3 million PV financial gap and £5.0 million upfront administration baseline), with Pillar 3's upgraded v0.5.0 Option 2B (£90.7 million per year, under 0.2% of consolidated pre-tax PSCBD) scheduled for unified integration alongside Pillar 1 in v0.6.0.
+> **RP-3 Reconciler Boundary Note (v0.5.1 to v0.6.0):** These Release Edition v2.1 consolidated tables hold the locked v0.5.1 reconciler baseline (preserving 100% parity with published Pillars 1 and 2, scoring RP-3 on its £40.3 million PV financial gap and £5.0 million upfront administration baseline), with Pillar 3's upgraded Option 2B (£90.7 million per year, under 0.2% of consolidated pre-tax PSCBD) scheduled for unified reconciler integration in v0.6.0.
 
 ---
 
-## Page 2: Post-Autumn Budget 2026 Tax-Base Scrubbing and HHI Concentration Audit
+## Post-Autumn Budget 2026 Tax-Base Scrubbing and HHI Concentration Audit
 
 To eliminate vintage staleness and double-counting of measures enacted across Autumn Budgets 2024 to 2026, every instrument in the 2026 Tax Registry undergoes a mandatory post-AB26 scrubbing audit and absorbs an explicit **20% to 25% behavioural haircut** (22.0% blended in Portfolio A+; 20.3% in Portfolio B; 22.3% in Portfolio A) prior to entering Ledger 1 (RP-4 ¶1.15, ¶2.12, ¶3.2).
 
@@ -68,7 +68,7 @@ Evaluating mature revenue shares via HHI = Σ s_m² highlights the structural di
 
 ---
 
-## Page 3: Stress-Testing Suite and Sovereign Financing / Gilt-Shock Architecture
+## Stress-Testing Suite and Sovereign Financing / Gilt-Shock Architecture
 
 Because HMRC's Ready Reckoner is under review and HM Treasury's backward-looking **2.45% nominal PES (2025) 09** rate sits more than 200 basis points below live November 2026 10-year nominal gilt yields (~5.20%) and HM Treasury's IAS 37 curve (3.64% to 5.32% nominal), RP-4 stress-tests both behavioural revenue leakage and +100bps to +250bps sovereign rate shocks (RP-4 ¶4.21, ¶5.1).
 
@@ -91,7 +91,7 @@ Applied atop the locked 20% to 25% ex-ante haircuts, uniform stress tests (θ = 
 
 ---
 
-## Page 4: 50-Year Trajectory, Charter Investment Rule Protocol and ESA 2010 Reform
+## 50-Year Trajectory, Charter Investment Rule Protocol and ESA 2010 Reform
 
 Once S.11001 SPTSA construction completes in Year 9 and Hybrid Option T1-B sunsets to £0.0 billion, consolidated PSNI flips permanently negative (-£1.7 billion Year 10 to -£2.2 billion Year 50), locking consolidated Post-Tax PSNB into structural surplus from Year 10 through Year 50 under both UK leads (RP-4 ¶1.6).
 
@@ -117,4 +117,4 @@ While Ledger 1 scores RP-2 strictly under current ONS law, RP-4 and companion Me
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing).*
+*Project DELTA Pillar 4 Pack (Release Edition v2.1, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*

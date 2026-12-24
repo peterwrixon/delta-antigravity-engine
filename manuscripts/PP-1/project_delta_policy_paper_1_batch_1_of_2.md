@@ -4,7 +4,7 @@
 
 **Companion Technical Paper:** Project DELTA Research Paper 1 (RP-1, Release Edition v2.1)
 
-**Cross-References:** Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Policy Paper 3 (Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity), Policy Paper 4 (Consolidated UK Fiscal Envelope and Tax Portfolios)
+**Cross-References:** Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Policy Paper 3 (Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity), Research Paper 4 (RP-4: Unified Fiscal Envelope, Non-Double-Counted Tax Portfolios and Macroeconomic Governance) and Policy Briefs PB-4A and PB-4B
 
 **Active Fiscal and Delivery Architecture:** Replaces £42.8 billion in inadequate ordinary Universal Credit allowances with £59.4 billion in needs-based essentials—delivering a net steady-state investment of £23.1 billion per year in current spending (plus £0.4 billion per year in temporary Years 1 to 4 investment) across Great Britain's 6.7 million paid Universal Credit households. Reconciles 100% of DWP's £87.65 billion 2026 to 2027 baseline with £0.00 billion unallocated residual, holds £18.65 billion in disability, carer, childcare and transitional protections strictly untouched, and rebases housing reform onto £26.20 billion in existing housing support. Funded inside consolidated Portfolio A+ (£30.7 billion mature yield) or co-lead Portfolio B (£29.6 billion mature yield) with zero increases in headline Income Tax, Employee National Insurance or VAT and £0.0 billion in unverified prevention credits on Ledger 1.
 

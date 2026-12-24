@@ -87,13 +87,13 @@ PB4_SPECS = [
         "pb_4a_parliamentary_and_political_economy_brief.md",
         "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf",
         "Project DELTA Policy Brief 4A — Parliamentary and Political Economy Brief (Model v0.5.1)",
-        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy (Release v4.0; Model v0.5.1)",
+        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy (Release v2.1; Model v0.5.1)",
     ),
     (
         "pb_4b_hmt_obr_hmrc_and_dmo_technical_brief.md",
         "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf",
         "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Model v0.5.1)",
-        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Release v4.0; Model v0.5.1)",
+        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Release v2.1; Model v0.5.1)",
     ),
 ]
 EX1_SPECS = [
@@ -132,7 +132,7 @@ EX4_SPEC = (
     "ex_4_1_who_pays_and_how_the_books_balance_explainer.md",
     "EX-4-1_Who_Pays_and_How_the_Books_Balance_Explainer.pdf",
     "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Model v0.5.1)",
-    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Release v4.0; Model v0.5.1)",
+    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Release v2.1; Model v0.5.1)",
 )
 
 
@@ -1317,7 +1317,7 @@ def main(argv: List[str] | None = None) -> int:
             RP4_MD,
             out_dir / "RP-4_Unified_Fiscal_Envelope_Research_Paper.pdf",
             title="Project DELTA Research Paper 4 — Unified Fiscal Envelope and Portfolio Stress Technical Paper (Model v0.5.1)",
-            footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Release v4.0; Model v0.5.1)",
+            footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Release v2.1; Model v0.5.1)",
             body_pt=9.6,
         )
 

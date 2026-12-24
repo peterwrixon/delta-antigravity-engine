@@ -2,11 +2,11 @@
 
 **Modular, Fully Costed Public Finance Without Broad-Based Tax Hikes**  
 **Audience:** MPs, Peers, Select Committees, Parliamentary Researchers and Political Editors  
-**Release Edition v2.1 | Model v0.5.1 (Target Publication Tag v0.5.2; 62 of 62 Automated Checks Passing)**
+**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Checks Passing)**
 
 ---
 
-## Page 1: Modular Public Finance Under Post-Autumn Budget 2026 Constraints
+## Modular Public Finance Under Post-Autumn Budget 2026 Constraints
 
 UK public finance in December 2026 leaves virtually no room for uncosted pledges. According to the Office for Budget Responsibility (OBR) October 2026 *Economic and fiscal outlook*, baseline Stability Rule headroom stands at **£15.0 billion** (a 56% probability of compliance) and Investment Rule headroom at **£24.0 billion** (a 54% probability), while the Debt Management Office (DMO) faces a **£250.6 billion** gross gilt remit and personal tax threshold freezes already raise **£41 billion** in 2026–27, climbing to **£61 billion** by 2031–32 (RP-4 ¶1.9, ¶1.11, ¶1.13).
 
@@ -26,7 +26,7 @@ Research Paper 4 (RP-4) synthesises Project DELTA's three substantive pillars—
 
 ---
 
-## Page 2: Who Pays, Portfolio Choices and the 30% Pension Relief Cap
+## Who Pays, Portfolio Choices and the 30% Pension Relief Cap
 
 Credible parliamentary scrutiny starts with refusing to disguise who contributes. Earlier fiscal debates often claimed that wealth-focused packages leave over 97% of households untouched. Project DELTA retires that claim for the full three-pillar programme and draws a clean empirical line between Standalone Higher Education and Full Consolidated DELTA (RP-4 ¶1.7, ¶3.8).
 
@@ -57,7 +57,7 @@ Under Full 3-Pillar DELTA, the single largest reason why **80% to 84%**—rather
 
 ---
 
-## Page 3: 50-Year Fiscal Trajectory, Dual-Ledger Firewall and UK Barnett Honesty
+## 50-Year Fiscal Trajectory, Dual-Ledger Firewall and UK Barnett Honesty
 
 A frequent objection to ambitious social and capital reform is that early deficits become permanent. Project DELTA prevents fiscal drift through three hard structural locks: a **Two-Track Sovereign Financing Architecture**, an impenetrable **Dual-Ledger Anti-Gimmick Firewall**, and **explicit UK RDEL Barnett scoring** (RP-4 ¶1.3, ¶2.3, ¶4.2).
 
@@ -73,7 +73,7 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 ---
 
-## Page 4: Constituency Scrutiny Questions and Answers and Parliamentary Action Hooks
+## Constituency Scrutiny Questions and Answers and Parliamentary Action Hooks
 
 ### Four Sharp Doorstep and Select Committee Questions
 
@@ -96,4 +96,4 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing).*
+*Project DELTA Pillar 4 Pack (Release Edition v2.1, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*
