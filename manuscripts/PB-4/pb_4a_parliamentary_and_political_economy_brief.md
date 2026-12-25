@@ -75,7 +75,7 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 ## Constituency Scrutiny Questions and Answers and Parliamentary Action Hooks
 
-### Four Sharp Doorstep and Select Committee Questions
+### Four Key Fiscal and Political-Economy Challenges
 
 * **Q1: Won't corporate levies on banks, buybacks, and digital platforms just be passed on to ordinary shoppers and savers?**  
   *Candid Answer:* Economic honesty requires acknowledging modest indirect pass-through—corporate levies are shared between foreign and domestic equity shareholders, employees, and customers via small margin adjustments (RP-4, para. 3.11). However, UK retail investors hold a modest minority of FTSE equity, meaning a large share of the 4% buyback levy and 8% bank surcharge is exported to non-UK institutional investors, while lower- and middle-income households receive large net gains from Universal Credit subsistence, affordable student housing, and zero rises in everyday taxes (RP-4, para. 3.11, 3.12).

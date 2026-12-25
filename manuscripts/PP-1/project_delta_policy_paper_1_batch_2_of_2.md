@@ -157,7 +157,7 @@ Delivering a seven-component welfare reform across six government departments re
 
 *Source: Reconciled directly to RP-1 Section 9.2 (Tables 9.2 and 9.3) and Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1 and 6).*
 
-### Institutional Scrutiny, Pre-Enactment Verification and Open Audit
+### Pre-Enactment Empirical Verification and Open Audit
 
 Before any Bill reaches Second Reading, transparent governance requires completing five bounded empirical cross-checks directly with official departmental custodians (RP-1, Section 10.1):
 
@@ -171,7 +171,7 @@ Every underlying Python module, YAML configuration file and locked table in Proj
 
 ## Annex: Plain-English Questions, Answers and Key Terms
 
-### Frequently Asked Questions (Select Committee and Public Scrutiny)
+### Frequently Asked Questions and Core Policy Challenges
 
 **1. Will raising the Universal Credit floor weaken work incentives?**
 No. Legacy Universal Credit traps working families in effective marginal deduction rates of 75% to 85% because localised English Council Tax Support tapers (20% to 25%) stack on top of Universal Credit's 55% taper alongside automatic 15% debt clawbacks. Centralising 100% Council Tax Reduction, freezing in-benefit debt clawbacks at 0%, establishing a unified £450 per month Work Allowance and operating a Sequential 55% Taper Waterfall that withdraws 19°C utility credits and NHS Pharmacy First exemptions last cuts marginal deduction rates cleanly to 55% net (69% gross for Basic Rate taxpayers), ensuring paid work always pays (RP-1, para. 1.15, 3.38, 8.2–8.3).

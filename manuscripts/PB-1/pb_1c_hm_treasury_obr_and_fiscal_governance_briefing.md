@@ -9,7 +9,7 @@
 
 ## Page 1: Zero-Residual Baseline Closure and CBG 2026–27 Control Totals
 
-Project DELTA Pillar 1 is engineered from first principles to withstand HM Treasury Spending Review, OBR forecast, and ONS National Accounts scrutiny. Every outlay is scored on a strictly matched marginal basis against DWP's official **£87.65 billion** 2026–27 Great Britain Universal Credit forecast—independently corroborated by DWP's August 2026 paid run-rate (**6.70 million paid households × £1,090/month × 12 = £87.636 billion**, matching to within 0.015%), with OBR October 2026 Table 5.6 (+£0.30 billion listed UC revisions) carried transparently as an **£87.95 billion** Autumn memo (RP-1, para. 1.25–1.26).
+Project DELTA Pillar 1 is engineered from first principles to meet Spending Review, fiscal-forecasting, and National Accounts accounting standards. Every outlay is scored on a strictly matched marginal basis against DWP's official **£87.65 billion** 2026–27 Great Britain Universal Credit forecast—independently corroborated by DWP's August 2026 paid run-rate (**6.70 million paid households × £1,090/month × 12 = £87.636 billion**, matching to within 0.015%), with OBR October 2026 Table 5.6 (+£0.30 billion listed UC revisions) carried transparently as an **£87.95 billion** Autumn memo (RP-1, para. 1.25–1.26).
 
 Triangulating against late-2026 DWP outturns closes the £87.65 billion perimeter with a **£0.00 billion unallocated residual**: £42.80 billion in mechanically replaced ordinary allowances (Standard Allowance £29.80bn plus Child Element £13.00bn embedding the £2.4bn April 2026 two-child limit repeal), £26.20 billion in verified status-quo UC Housing Element (UCHE) carried symmetrically inside Component 5, and £18.65 billion in retained specialist and eroding protections (Pure LCWRA £12.60bn, Carer Element £1.90bn, Disabled Child Additions £2.00bn, UC Childcare £0.80bn, and Transitional Protection £1.35bn) held at £0.0 billion net marginal change (RP-1, para. 1.27–1.29).
 
@@ -48,7 +48,7 @@ Four methodological guardrails protect National Accounts classification and fisc
 
 ## Page 3: Twelve-Channel Sensitivity Audit and Green Book Optimism Bias Discipline
 
-Static steady-state scoring is insufficient for OBR and HM Treasury scrutiny. Model v0.5.1 stress-tests twelve behavioural, baseline, procurement, and macroeconomic channels alongside full **HM Treasury Green Book (October 2026) Optimism Bias** contingencies (RP-1, Section 8 and para. 9.9):
+Static steady-state scoring is insufficient for robust fiscal stress-testing. Model v0.5.1 stress-tests twelve behavioural, baseline, procurement, and macroeconomic channels alongside full **HM Treasury Green Book (October 2026) Optimism Bias** contingencies (RP-1, Section 8 and para. 9.9):
 
 * **Frozen April 2024 LHA Catch-Up (+£1.1bn to +£1.6bn per year):** Component 5's locked +£0.4bn net LHA line scores the incremental step from a live 30th-percentile benchmark to the live 34th percentile. Executing full Day-1 catch-up from frozen April 2024 nominal LHA ceilings across Great Britain PRS claims adds +£1.1bn to +£1.6bn per year—**absorbed cleanly inside Portfolio A+'s -£2.05bn Year 5 current-budget surplus** (sitting at the boundary of Portfolio B's -£0.95bn surplus) (RP-1, para. 3.7, 8.7).
 * **Component 1 £66.00/wk High-Basket Option (+£2.8bn to +£3.1bn per year):** Upgrading the single-adult floor by +10% (+£2.86bn exact) for wider medically prescribed or rural dietary headroom is explicitly gated on Portfolio A+ (plus the quarantined ~£4.9bn–£5.0bn Optional IHT Reform Reserve if combined with simultaneous Day-1 LHA catch-up) (RP-1, para. 2.6, 8.10–8.11).
@@ -61,7 +61,7 @@ Static steady-state scoring is insufficient for OBR and HM Treasury scrutiny. Mo
 
 ---
 
-## Page 4: Compact Sensitivity Table, Dual-Ledger Quarantine and HM Treasury and OBR Questions and Answers
+## Page 4: Compact Sensitivity Table, Dual-Ledger Quarantine and Technical Fiscal Challenges
 
 **Sign convention:** Positive (+) increases annual Ledger 1 borrowing (PSCBD/PSNB) relative to the central Model v0.5.1 baseline; negative (-) reduces borrowing (expands surplus); exact structural zeros display as 0.0. All figures in £ billion per year, constant 2026 prices.
 
@@ -84,7 +84,7 @@ Static steady-state scoring is insufficient for OBR and HM Treasury scrutiny. Mo
 * **Reverse Break-Even Hurdles and Separated Discounting:** Component 7A Voluntary Hubs (£2.3bn per year; *EX-1-5*) break even under DWP Working Paper 86 methodology at **~1.3 weeks (9 days) societal** or **~5.8 weeks (41 days) narrow cash** accelerated job entry (RP-1, para. 3.37, Table 6.2). Unaggregated civic-capacity hours (980m household, 3.5m voluntary, 1.2m MP casework) carry **£0.0bn** fiscal credit. Financial accounting uses **HMT PES (2025) 09 FReM** exclusively, strictly separated from **HM Treasury Green Book (October 2026) real STPR (3.0%/2.5%)** Economic CBA memos (25-year Lens B Central BCR **2.1:1 to 2.9:1**; Low **1.2:1 to 1.4:1**) (RP-1, para. 9.4, Table 9.1).
 * **Duck Book QA:** All tables are auto-generated from immutable YAML configs in Model v0.5.1 with **62 of 62 automated pytest checks passing** (enforcing £0.00bn perimeter residual, £0.0bn Ledger 1 prevention credits, and Year 4 Track B sunset) (RP-1, Section 10.1).
 
-### Three-Question HM Treasury and OBR Technical Questions and Answers
+### Three Core Fiscal and Budgeting Challenges
 
 1. **Why not raise the Universal Credit earnings taper from 55% to 58% to fund full Day-1 2024 LHA relinking?** Raising the earnings taper would directly increase effective marginal deduction rates on working families—undermining the core labour-supply dividend of centralising 100% CTR—whereas Portfolio A+'s built-in **-£2.05 billion** Year 5 current-budget surplus already absorbs full Day-1 2024 LHA catch-up (+£1.1bn–£1.6bn per year) cleanly without penalising in-work progression (RP-1, para. 8.3, 8.7).
 2. **Why exclude -£1.7 billion/year of mechanical first-round VAT from Stability Rule compliance?** Although transferring +£23.1bn per year to high-MPC deciles generates a genuine net first-round indirect tax flow even after netting financing drag and 0%-rated groceries/children's clothing/transit, keeping -£1.7bn per year strictly as an unadded memo line gives HM Treasury an additional prudence buffer against behavioural tax-yield or tariff shocks (RP-1, para. 6.2).

@@ -55,7 +55,7 @@ Primary Ledger 1 enforces a hard Dual-Ledger Firewall crediting £0.0 million in
 
 *Source: Model v0.5.0-dev Tables 5 and 5F (N = 40,000). Reconciles 1:1 with RP-3 and PP-3.*
 
-## Five-Question Constituency and Select Committee Questions and Answers
+## Five Key Constituency and Policy Scrutiny Questions
 
 **1. Would this raise Income Tax or National Insurance for constituents?**
 No; standalone Incremental HMRC Tax-Gap Compliance already applies a conservative 25% behavioural haircut, yielding £1.50 billion mature strictly above existing Budget forecasts while leaving 100% of compliant taxpayers paying £0 extra direct tax. Alternatively, net cost fits within 11.3% of Policy Paper 2's £800 million surplus or 0.60% of the OBR's £15.0 billion Stability Rule headroom (alongside £24.0 billion Investment Rule headroom).

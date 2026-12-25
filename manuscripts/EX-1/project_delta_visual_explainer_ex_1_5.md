@@ -41,7 +41,7 @@ Turning Jobcentres into quiet, welcoming career hubs requires **£2.3 billion pe
 
 ## Anti-Blank-Cheque Safeguards, Break-Even Speed and Reclaimed Civic Time
 
-Fiscal sceptics rightly ask two questions about sanction-free employment hubs: does removing sanctions create an open-ended cash transfer, and are you relying on optimistic job-finding assumptions to balance the books? Project DELTA's answer is built into the design.
+Two core fiscal-discipline challenges arise with sanction-free employment hubs: whether removing sanctions creates an open-ended cash transfer, and whether the budget relies on optimistic job-finding assumptions to balance the books. Project DELTA's answer is built into the design.
 
 ### Built-In Safeguards and Conditional Break-Even Speed
 * **Hard Limit on Shift Rewards:** Paid participation stops strictly at **10 sessions per month (£150/month limit)**. Learners who want extra study hours can still use Hubs free of charge through Tier 2 overflow: unbooked desks open via **T-24h standby release**, and any reserved desk not tapped via NFC turnstile within 15 minutes of wave start (**08:15, 13:15, or 18:15**) auto-releases to walk-in learners.

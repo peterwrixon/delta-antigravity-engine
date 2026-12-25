@@ -989,7 +989,7 @@ $$
 
 <span class="para-num">6.6</span> Table 6.4 synthesises ten structured sensitivity channels anchored directly to the Project DELTA Fiscal Model `v0.5.1` (Tables 3C, 4A, F0C, and F1–F2), confirming fiscal resilience across behavioural elasticities, non-CPO land pathways, summer planning overrides, energy tariff shocks, and a 100 basis point upward floating PES nominal rate drift.
 
-### Table 6.4: OBR and IFS Behavioural, Non-CPO PBSA, Accounting and Macroeconomic Sensitivity Matrix (Anchored to Locked v0.5.1 Baselines, Constant 2026 Prices)
+### Table 6.4: Behavioural, Non-CPO PBSA, Accounting and Macroeconomic Sensitivity Matrix (Anchored to Locked v0.5.1 Baselines, Constant 2026 Prices)
 
 | Sensitivity Channel | Perturbed Parameter Range | PSCBD Delta (Low, Central and High) | PSNI, Cohort RAB or CapEx Delta | Total PSNB or Subsidy Delta | Structural Mitigation or Governing Rule | Badge |
 |---|---|---|---|---|---|---|

@@ -35,7 +35,7 @@ Crucially, this same whole-life floor protects **working non-graduate constituen
 
 ## Page 3: Council Relief, Voluntary Hubs and 1.2 Million MP Casework Hours Reclaimed
 
-Local government leaders across every region warn that reactive homelessness spending is crowding out core municipal services. MHCLG's 2025/26 Revenue Outturn (RO4) confirms English councils spent **£2.93 billion gross (£8 million per day, up 88% in five years)** on Temporary Accommodation—comprising **£1.47 billion** in net council General Fund shortfall plus £1.46 billion in frozen central Housing Benefit subsidy—supporting **136,280 households** and **178,690 children** by June 2026 (RP-1, para. 1.16, 4.13).
+Across England, rising reactive homelessness expenditure is increasingly crowding out core municipal services. MHCLG's 2025/26 Revenue Outturn (RO4) confirms English councils spent **£2.93 billion gross (£8 million per day, up 88% in five years)** on Temporary Accommodation—comprising **£1.47 billion** in net council General Fund shortfall plus £1.46 billion in frozen central Housing Benefit subsidy—supporting **136,280 households** and **178,690 children** by June 2026 (RP-1, para. 1.16, 4.13).
 
 Component 5 (+£3.3 billion per year net marginal outlay, rebased transparently on the verified £26.20 billion status-quo Housing Element) tackles the three direct drivers of council caseload pressure (RP-1, para. 3.3, 3.14):
 
