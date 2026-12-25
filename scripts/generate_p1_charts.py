@@ -2,8 +2,8 @@
 """Deterministic 300-DPI Matplotlib & Chart.js Spec Generator for Project DELTA Pillar 1 (PP-1).
 
 Reads exact locked series from:
-  - `outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md` (Tables 1, 1A, 2, 2A, 2B, 6, 7)
-  - `outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md` (Table 1)
+  - `outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md` (Tables 1, 1A, 2, 2A, 2B, 6, 7)
+  - `outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md` (Table 1)
 
 Outputs 300-DPI `#FFFFFF` single-axis-per-panel PNGs following
 `manuscripts/PP-1/project_delta_pillar_1_matplotlib_chart_specifications.md` and
@@ -32,8 +32,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PA_PLUS_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.1_Locked_Tables.md"
-DEFAULT_PB_MD = ROOT / "outputs" / "portfolio_b" / "DELTA_v0.5.1_Locked_Tables.md"
+DEFAULT_PA_PLUS_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.2_Locked_Tables.md"
+DEFAULT_PB_MD = ROOT / "outputs" / "portfolio_b" / "DELTA_v0.5.2_Locked_Tables.md"
 DEFAULT_CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 DEFAULT_SPEC_JSON = ROOT / "outputs" / "locked_tables" / "pp1_charts_spec.json"
 
@@ -128,7 +128,7 @@ def _style_axis(ax: plt.Axes, grid_axis: str = "y") -> None:
 
 
 def load_p1_chart_data() -> Dict[str, Any]:
-    """Load and cross-verify exact Pillar 1 datasets from locked v0.5.1 tables."""
+    """Load and cross-verify exact Pillar 1 datasets from locked v0.5.2 tables."""
     pa_tables = _parse_markdown_tables_by_heading(DEFAULT_PA_PLUS_MD.read_text(encoding="utf-8"))
     pb_tables = _parse_markdown_tables_by_heading(DEFAULT_PB_MD.read_text(encoding="utf-8"))
 
@@ -450,7 +450,7 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.03, 0.012,
-        "Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 2 and 2A) and RP-1 Section 1.4. Constant 2026 prices.",
+        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 2 and 2A) and RP-1 Section 1.4. Constant 2026 prices.",
         fontsize=8.0, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -517,7 +517,7 @@ def render_fig1(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.03, 0.018,
-        "Source: Project DELTA Fiscal Model v0.5.1 locked tables (Table 2A) and RP-1 Table 1.1. OBR Oct 2026 memo: £87.95bn.",
+        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Table 2A) and RP-1 Table 1.1. OBR Oct 2026 memo: £87.95bn.",
         fontsize=8.0, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -571,7 +571,7 @@ def render_fig2(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.03, 0.015,
-        "Source: Project DELTA Fiscal Model v0.5.1 locked tables (Table 2) and RP-1 Table 1.2. 6.70 million paid UC households.",
+        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Table 2) and RP-1 Table 1.2. 6.70 million paid UC households.",
         fontsize=8.0, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -652,7 +652,7 @@ def render_fig3(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.012,
-        "Source: MHCLG EHS 2024–25 Ch. 2, Project DELTA Fiscal Model v0.5.1 (Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.",
+        "Source: MHCLG EHS 2024–25 Ch. 2, Project DELTA Fiscal Model v0.5.2 (Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.",
         fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -734,7 +734,7 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.012,
-        "Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1 and 1A) and RP-1 Table 8.1. Constant 2026 prices.",
+        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 1 and 1A) and RP-1 Table 8.1. Constant 2026 prices.",
         fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -805,7 +805,7 @@ def render_fig5(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.012,
-        "Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1. Strictly excluded from Ledger 1.",
+        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1. Strictly excluded from Ledger 1.",
         fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -833,7 +833,7 @@ def generate_p1_charts(charts_dir: Path = DEFAULT_CHARTS_DIR, spec_path: Path = 
 
     spec_payload = {
         "schema_version": "1.0",
-        "engine_version": "0.5.1",
+        "engine_version": "0.5.2",
         "publication_tag": "v0.5.2",
         "palette": AF_PALETTE,
         "charts": {

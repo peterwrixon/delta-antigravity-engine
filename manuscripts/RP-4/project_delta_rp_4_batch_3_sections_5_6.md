@@ -2,7 +2,7 @@
 
 <span class="para-num">5.1</span> A fiscal framework that balances only under benign central assumptions is not a governance plan; it is a single-point forecast waiting to fracture on contact with the business cycle. In the live post-Autumn Budget 2026 environment — where baseline Stability Rule headroom stands at **£15bn (56% probability)**, baseline Investment Rule headroom stands at **£24bn (54% probability)**, 10-year nominal UK gilt yields trade near **~5.20% nominal**, and HMRC formally deferred its Ready Reckoner on **7 July 2026** pending an elasticity review — HM Treasury and OBR reviewers will inevitably test Project DELTA against severe downside shocks.
 
-<span class="para-num">5.2</span> This section subjects the locked Project DELTA Fiscal Model v0.5.1 Ledger 1 envelope to a three-part stress-testing suite: (i) **behavioural tax-revenue shortfalls** and single-measure CGT concentration shocks; (ii) **+100bps to +250bps sovereign financing-rate and PES (2025) 09 convergence shocks** across Track B debt service, PBSA PWLB amortisation, and RP-2/RP-3 loan valuations; and (iii) **pillar-level parameter, cost-overrun, and policy-option sensitivities** spanning RP-1 caseload/age-band boundaries, RP-2 explored alternatives, strictly non-CPO PBSA brownfield costs, and RP-3 severe-arrears volume scaling.
+<span class="para-num">5.2</span> This section subjects the locked Project DELTA Fiscal Model v0.5.2 Ledger 1 envelope to a three-part stress-testing suite: (i) **behavioural tax-revenue shortfalls** and single-measure CGT concentration shocks; (ii) **+100bps to +250bps sovereign financing-rate and PES (2025) 09 convergence shocks** across Track B debt service, PBSA PWLB amortisation, and RP-2/RP-3 loan valuations; and (iii) **pillar-level parameter, cost-overrun, and policy-option sensitivities** spanning RP-1 caseload/age-band boundaries, RP-2 explored alternatives, strictly non-CPO PBSA brownfield costs, and RP-3 severe-arrears volume scaling.
 
 ---
 
@@ -14,17 +14,17 @@
 
 ### 5.1.1 Portfolio-by-Portfolio Stability Rule Resilience Under Uniform Yield Shocks
 
-<span class="para-num">5.5</span> Evaluating Year 5 Post-Tax PSCBD against exact locked v0.5.1 Pre-Tax PSCBD outturns including +£1.01bn explicit UK RDEL Barnett (**£28.65bn** under Portfolio A+ and Portfolio B, where £30.70bn tax yields **-£2.05bn** and £29.60bn yields **-£0.95bn**; and **£28.84bn** under England-only benchmark Portfolio A, where £27.50bn tax leaves a **+£1.34bn** gap) exposes a clear hierarchy of UK-wide fiscal resilience:
+<span class="para-num">5.5</span> Evaluating Year 5 Post-Tax PSCBD against exact locked v0.5.2 Pre-Tax PSCBD outturns including +£1.01bn explicit UK RDEL Barnett (**£28.65bn** under Portfolio A+ and Portfolio B, where £30.70bn tax yields **-£2.05bn** and £29.60bn yields **-£0.95bn**; and **£28.84bn** under England-only benchmark Portfolio A, where £27.50bn tax leaves a **+£1.34bn** gap) exposes a clear hierarchy of UK-wide fiscal resilience:
 
 - **Portfolio A+ — Active UK Consolidated Lead (Robust Shock Absorption; 93.3% Break-Even Yield):** Clearing Year 5 UK consolidated current balance by **-£2.05bn** after explicit UK RDEL Barnett, Portfolio A+ withstands up to a **6.7%** uniform revenue shortfall across all eight measures before breaching Year 5 current balance. Under a **-5% uniform shock** ($\theta = 0.95$, reducing mature receipts by **-£1.535bn** to **£29.165bn**), full endogenous Year 5 Post-Tax PSCBD remains firmly in surplus at **-£0.43bn** (including secondary Year 1–3 Track B bridge interest feedback), passing the Stability Rule with zero reliance on baseline headroom or memo offsets. Under an extreme **-10% uniform shock** ($\theta = 0.90$, cutting mature receipts by **-£3.070bn** to **£27.630bn**, equivalent to a **29.8%** cumulative haircut off static yields), full endogenous Year 5 Post-Tax PSCBD tips modestly to **+£1.17bn** — well below RP-1's uncredited -£1.7bn/yr Mechanical VAT memo and easily covered by the quarantined Optional IHT Reserve.
 - **Portfolio B — Co-Lead (Broad-Base Wealth and Fairness Option; 96.8% Break-Even Yield):** Carrying a **-£0.95bn** Year 5 current-budget buffer after explicit UK RDEL Barnett, Portfolio B withstands up to a **3.2%** uniform shortfall across all eight measures (and survives an isolated +10pp CGT elasticity shock in surplus at **-£0.10bn** first-order, or **-£0.06bn** full endogenous). Under a **-5% uniform shock** ($\theta = 0.95$, cutting receipts by **-£1.480bn** to **£28.120bn**), full endogenous Year 5 Post-Tax PSCBD sits marginally positive at **+£0.61bn** (+£2.15bn at -10%).
-- **Portfolio A — England-Only Lean Benchmark (104.9% UK Break-Even Threshold):** Sitting at +£0.3bn excluding UK Barnett and **+£1.34bn** including +£1.01bn explicit UK RDEL Barnett, England-only Portfolio A requires a £1.3bn revenue top-up before absorbing any adverse behavioural shock (+£2.77bn full endogenous at -5%; +£4.20bn at -10%) — confirming why v0.5.1 promotes **Portfolio A+** and **Portfolio B** as the two UK-wide Stability Rule leads.
+- **Portfolio A — England-Only Lean Benchmark (104.9% UK Break-Even Threshold):** Sitting at +£0.3bn excluding UK Barnett and **+£1.34bn** including +£1.01bn explicit UK RDEL Barnett, England-only Portfolio A requires a £1.3bn revenue top-up before absorbing any adverse behavioural shock (+£2.77bn full endogenous at -5%; +£4.20bn at -10%) — confirming why v0.5.2 promotes **Portfolio A+** and **Portfolio B** as the two UK-wide Stability Rule leads.
 
 ### 5.1.2 Single-Measure CGT Elasticity Stress Test (+10pp Haircut Shock)
 
 <span class="para-num">5.6</span> In practice, revenue disappointments rarely strike all tax bases uniformly; they cluster in the highest-elasticity capital taxes. Because **CGT Equalisation with RRA** accounts for **34.2%** of Portfolio A+ (£10.50bn / £30.70bn) and **38.2%** of England-only Portfolio A (£10.50bn / £27.50bn) compared with **23.0%** for **Graduated CGT Reform** inside Portfolio B (£6.80bn / £29.60bn), RP-4 tests an isolated **+10 percentage point deterioration in CGT behavioural leakage** — raising the CGT haircut from **25% to 35%** under Portfolio A+ / Portfolio A (removing **-£1.40bn/yr** off the £14.00bn static base, cutting net CGT yield to **£9.10bn**) and from **20% to 30%** under Portfolio B (removing **-£0.85bn/yr** off the £8.50bn static base, cutting net CGT yield to **£5.95bn**).
 
-<span class="para-num">5.7</span> The divergence in outcomes confirms the value of v0.5.1's UK consolidated lead promotion:
+<span class="para-num">5.7</span> The divergence in outcomes confirms the value of v0.5.2's UK consolidated lead promotion:
 
 - Under active UK lead **Portfolio A+**, the +10pp CGT elasticity miss trims Year 5 Post-Tax PSCBD from -£2.05bn to **-£0.65bn** — preserving a full **£0.65bn current-budget surplus** without a single mid-Parliament legislative amendment.
 - Under co-lead **Portfolio B**, the +10pp CGT elasticity miss trims Year 5 Post-Tax PSCBD from -£0.95bn to **-£0.10bn** — likewise staying cleanly in surplus.
@@ -43,7 +43,7 @@
 | **Isolated CGT Elasticity Shock (+10pp CGT Haircut)** | **-£0.65bn** (-£1.40bn; 35% CGT haircut; Met) | **-£0.10bn** (-£0.85bn; 30% CGT haircut; Met) | **+£2.74bn** (-£1.40bn; 35% CGT haircut; Breach) | Both Portfolio A+ and Portfolio B absorb a +10pp CGT shock strictly inside surplus. |
 | **Secondary Track B Interest Feedback Direction** | Smaller Yr 1–3 bridge dampens secondary interest feedback | Smaller Yr 1–3 bridge dampens secondary interest feedback | Larger Yr 1–3 bridge adds upward drift to Yr 5 Pre-Tax PSCBD | Reinforces advantage of faster Year 1 cash collection (£8.54bn–£8.73bn vs. £6.94bn). |
 
-*Source and Provenance [C]: Exact stress propagation computed directly from Project DELTA Fiscal Model v0.5.1 Year 5 PSCBD incl. UK Barnett outturns (-£2.05bn Portfolio A+; -£0.95bn Portfolio B; +£1.34bn Portfolio A) and the 2026 Tax Registry static/net measure yields. Uniform yield shocks ($\theta = 0.95$ and $\theta = 0.90$) report full endogenous model runs from `fiscal_reconciler.py` including secondary Year 1–3 Track B bridge interest feedback (+£0.06bn to +£0.15bn in Year 5), whereas the isolated +10pp CGT elasticity row reports first-order revenue swings (-£0.65bn Portfolio A+, -£0.10bn Portfolio B, +£2.74bn Portfolio A; full endogenous equivalents remain strictly in surplus for both UK leads at -£0.58bn and -£0.06bn, and +£2.79bn for Portfolio A).*
+*Source and Provenance [C]: Exact stress propagation computed directly from Project DELTA Fiscal Model v0.5.2 Year 5 PSCBD incl. UK Barnett outturns (-£2.05bn Portfolio A+; -£0.95bn Portfolio B; +£1.34bn Portfolio A) and the 2026 Tax Registry static/net measure yields. Uniform yield shocks ($\theta = 0.95$ and $\theta = 0.90$) report full endogenous model runs from `fiscal_reconciler.py` including secondary Year 1–3 Track B bridge interest feedback (+£0.06bn to +£0.15bn in Year 5), whereas the isolated +10pp CGT elasticity row reports first-order revenue swings (-£0.65bn Portfolio A+, -£0.10bn Portfolio B, +£2.74bn Portfolio A; full endogenous equivalents remain strictly in surplus for both UK leads at -£0.58bn and -£0.06bn, and +£2.79bn for Portfolio A).*
 
 ---
 
@@ -73,26 +73,26 @@
 
 ### 5.2.4 Channel 4 — RP-3 Mortgage Arrears ICR Discount-Rate Sensitivity
 
-<span class="para-num">5.14</span> For RP-3 (**20,000 severe-arrears borrowers/yr**, £6,300 mean advance, £0.1bn/yr gross lending), the Project DELTA Fiscal Model v0.5.1 already locks a direct dual-rate comparison quantifying valuation sensitivity. Shifting discount valuation from **2.45% nominal PES (2025) 09** (which yields **77.0% PV Recovery**, **23.0% PES FReM RAB**, **£40.3m/cohort** total PV financial gap plus admin/servicing, and a **10.3%** break-even TA prevention hurdle against MHCLG RO4's £19,500 1-year whole-of-government net TA cost) upward to the steeper **Green Book October 2026 real STPR curve (3.00% / 2.50% real)** lowers PV Recovery by 13.0pp to **64.0%**, increases the PV gap plus admin/servicing by **+£14.9m/cohort** to **£55.2m**, and raises the break-even TA prevention hurdle by 3.9pp to **14.2%**. Because gross RP-3 lending is only **£0.1bn/yr**, even a +250bps sovereign rate shift alters consolidated national PSCBD/PSNI by less than **£0.02bn/yr** — making RP-3 virtually immune to macro yield shocks while retaining a remarkably low (<15%) homelessness prevention break-even bar.
+<span class="para-num">5.14</span> For RP-3 (**20,000 severe-arrears borrowers/yr**, £6,300 mean advance, £0.1bn/yr gross lending), the Project DELTA Fiscal Model v0.5.2 already locks a direct dual-rate comparison quantifying valuation sensitivity. Shifting discount valuation from **2.45% nominal PES (2025) 09** (which yields **77.0% PV Recovery**, **23.0% PES FReM RAB**, **£40.3m/cohort** total PV financial gap plus admin/servicing, and a **10.3%** break-even TA prevention hurdle against MHCLG RO4's £19,500 1-year whole-of-government net TA cost) upward to the steeper **Green Book October 2026 real STPR curve (3.00% / 2.50% real)** lowers PV Recovery by 13.0pp to **64.0%**, increases the PV gap plus admin/servicing by **+£14.9m/cohort** to **£55.2m**, and raises the break-even TA prevention hurdle by 3.9pp to **14.2%**. Because gross RP-3 lending is only **£0.1bn/yr**, even a +250bps sovereign rate shift alters consolidated national PSCBD/PSNI by less than **£0.02bn/yr** — making RP-3 virtually immune to macro yield shocks while retaining a remarkably low (<15%) homelessness prevention break-even bar.
 
 <span class="para-num">5.15</span> Table 5.2 consolidates all four sovereign financing-rate and valuation-convergence stress channels.
 
 ### Table 5.2: Sovereign Financing-Rate and Valuation-Curve Stress-Test Matrix (+100bps to +250bps and Real vs. Nominal Carry Audit)
 
-| Transmission Channel | Locked v0.5.1 Baseline Anchor | +100bps Rate Shock | +150bps Rate Shock | +250bps / Live ~5.20% Nominal Benchmark | Structural Mitigation and Governance Control |
+| Transmission Channel | Locked v0.5.2 Baseline Anchor | +100bps Rate Shock | +150bps Rate Shock | +250bps / Live ~5.20% Nominal Benchmark | Structural Mitigation and Governance Control |
 |---|---|---|---|---|---|
 | **Track B Bridge Debt Service (PSCBD)** | £10.4bn Yr 1 (Portfolio A+) / £10.2bn (Portfolio B); hard sunset **£0.00 Yr 4+** | +£0.10bn/yr per £10bn bridge stock (~+£0.15bn–£0.25bn Yr 5) | +£0.15bn/yr per £10bn bridge stock | ~+£0.38bn–£0.63bn Yr 5 (absorbed cleanly inside Portfolio A+ -£2.05bn and Portfolio B -£0.95bn surpluses) | Automatic Track B retirement from Yr 4+ surpluses; UK leads insulate against full +250bps rate spikes. |
 | **SPTSA PWLB Self-Amortisation (Split-Spec S.11001: £83,059/bed)** | 2.45% PWLB → **3.49%** 50-yr / **3.95%** 40-yr annuity (**£0.0bn** Yr 50 debt) | 3.78% core YoC + £209.5m summer surplus + 40 bps NLF cover holds across real curve | 50-yr PWLB / CPI-linked Index-Linked Gilts preserve full amortisation | Live ~5.20% **nominal** gilt implies ~2.5%–3.0% **real** yield vs. real CPIH-indexed SPTSA NOI (real rail stays self-amortising) | Match Track A SPTSA borrowing to CPI-linked Index-Linked Gilts or 50-yr PWLB maturity; never freeze SPTSA rents in nominal terms against nominal debt. |
 | **RP-2 Student Loans (Floating PES Rail)** | **2.45% nominal PES (2025) 09**; **0.00pp** DfE–ONS gap; **29.50%** RAB | Routine PES reset scores **£0.0bn PSNB** (ONS Sec. 5.4 / ESA 2010 para 6.61); **0.00pp** gap preserved | Same zero-PSNB revaluation rule; full-repayer RAB remains **0.00%** | Narrowing PES–gilt spread reduces sovereign economic carry cost as 10-yr rolling PES drifts toward live gilts | Floating PES lock eliminates arbitrary Plan 2/5 RAME whiplash while preserving permanent DfE–ONS alignment. |
 | **RP-3 Mortgage Arrears ICR (£0.1bn/yr Gross)** | **2.45% nominal PES**: **77.0%** PV Rec. / **£40.3m** gap / **10.3%** TA hurdle | Negligible macro budget impact (<£0.01bn/yr) | Quarantined STPR (3.0%/2.5% real) proxy: **64.0%** PV Rec. / **£55.2m** gap / **14.2%** TA hurdle | Macro fiscal impact remains <£0.02bn/yr; break-even prevention hurdle stays below 15% | Small gross lending footprint (£0.1bn/yr) insulates Exchequer completely from sovereign rate volatility. |
 
-*Source and Provenance [A/B/C]: Exact annuity hurdles calculated from standard level-payment formula $A(r,N) = r / (1 - (1+r)^{-N})$ applied to locked v0.5.1 Split-Spec S.11001 SPTSA (£83,059/bed; £84.72bn) and locked v0.5.1 RP-2/RP-3 outputs.*
+*Source and Provenance [A/B/C]: Exact annuity hurdles calculated from standard level-payment formula $A(r,N) = r / (1 - (1+r)^{-N})$ applied to locked v0.5.2 Split-Spec S.11001 SPTSA (£83,059/bed; £84.72bn) and locked v0.5.2 RP-2/RP-3 outputs.*
 
 ---
 
 ## 5.3 Pillar-Level Scope, Cost-Overrun and Policy-Option Sensitivities (RP-1, RP-2 and RP-3)
 
-<span class="para-num">5.16</span> Beyond macro tax and interest shocks, HM Treasury spending teams routinely test each policy pillar against operational cost overruns, legislative scope choices, and caseload drift. Project DELTA v0.5.1 locks an audited cross-pillar sensitivity register directly from its upstream engines so Chancellors can quantify every trade-off in advance without altering core accounting identities.
+<span class="para-num">5.16</span> Beyond macro tax and interest shocks, HM Treasury spending teams routinely test each policy pillar against operational cost overruns, legislative scope choices, and caseload drift. Project DELTA v0.5.2 locks an audited cross-pillar sensitivity register directly from its upstream engines so Chancellors can quantify every trade-off in advance without altering core accounting identities.
 
 ### 5.3.1 RP-1 Universal Credit Perimeter and Scope Sensitivities
 
@@ -112,7 +112,7 @@
    - *Choice A (Full 14-Subject Grants — £4.06bn Direct Grants, Capped Non-Priority Fees):* Lowers mean debt to **£36,668** and RAB to **27.73%** (£4.58bn RAB outlay), closing 100% of universities' domestic TRAC deficit (£0.00 residual) at a Total Core HE Subsidy of **£8.64bn** (**+£0.70bn/cohort** net cost vs. Choice B; requires **+£1.29bn** extra upfront PSCBD Direct Uni Grants, partially offset by -£0.59bn lower D.99 RAB).
    - *Choice C (Capped Non-Priority Fees Without Non-Priority Grants — £2.77bn Grants):* Cuts Total Core HE Subsidy by **-£0.59bn/cohort** to **£7.35bn**, but leaves an unsustainable **-£1.29bn/cohort** unpaid domestic TRAC deficit on English universities — explaining why RP-2 rejects Choice C in favour of Choice B's full TRAC solvency.
 3. **GraT / Non-GraT Taxpayer Incidence Sensitivity (Badge [C]):** Holding Layer 3 Core HE Subsidy fixed at **£7.94bn** across **36.5m UK Non-GraT adults** (32.9% of UK adults 16+ hold RQF Level 6+ qualifications; constructed central core household tax share $\alpha_{\text{gen}}$ = 53.5% GraT [Income Tax 59.5%, Emp NICs 50.3%, VAT 43.6%] / 46.5% Non-GraT), varying the Non-GraT tax share across its empirical HMRC/LFS confidence band (**42.9% Low** → **46.5% Central** → **51.2% High**) moves the static Non-GraT tax bill narrowly from **£3.41bn (£93/adult)** to **£3.69bn (£101/adult)** and **£4.06bn (£111/adult)**.
-4. **Strictly Non-CPO SPTSA Land and Construction Cost Overruns (Table 4A):** If zero surplus public/NHS/LA land is available and the Public Trust purchases private sites on the open market (**Pathway 4: Voluntary Open-Market Brownfield @ £103,000/bed**, **+24.0%** above the v0.5.1 Split-Spec SPTSA lead of £83,059/bed), 1.02m-bed CapEx rises by **+£20.3bn** (from £84.72bn to **£105.06bn**), Year 10 peak PWLB debt climbs by **+£20.3bn** (from £75.2bn to **£95.5bn**), yet closing debt still retires to **£0.0bn by Year 50** via a modest GLA grant or 45–50-year tenor. Conversely, achieving **Pathway 1a (Low-Rise <18m Campus MMC Floor @ £70,990/bed)** trims CapEx by **-£12.3bn** to **£72.41bn** and cuts peak Year 10 PWLB debt to **£58.8bn** (Year 10 PBSA PSCBD **-£2.5bn**).
+4. **Strictly Non-CPO SPTSA Land and Construction Cost Overruns (Table 4A):** If zero surplus public/NHS/LA land is available and the Public Trust purchases private sites on the open market (**Pathway 4: Voluntary Open-Market Brownfield @ £103,000/bed**, **+24.0%** above the v0.5.2 Split-Spec SPTSA lead of £83,059/bed), 1.02m-bed CapEx rises by **+£20.3bn** (from £84.72bn to **£105.06bn**), Year 10 peak PWLB debt climbs by **+£20.3bn** (from £75.2bn to **£95.5bn**), yet closing debt still retires to **£0.0bn by Year 50** via a modest GLA grant or 45–50-year tenor. Conversely, achieving **Pathway 1a (Low-Rise <18m Campus MMC Floor @ £70,990/bed)** trims CapEx by **-£12.3bn** to **£72.41bn** and cuts peak Year 10 PWLB debt to **£58.8bn** (Year 10 PBSA PSCBD **-£2.5bn**).
 
 ### 5.3.3 RP-3 Mortgage Arrears Severe-Recession Caseload Sensitivity
 
@@ -120,9 +120,9 @@
 
 <span class="para-num">5.19</span> Table 5.3 compiles the complete cross-pillar sensitivity register across RP-1, RP-2, and RP-3.
 
-### Table 5.3: Cross-Pillar Policy-Option, Cost-Overrun and Caseload Sensitivity Register (RP-1, RP-2 and RP-3 Locked v0.5.1 Bounds)
+### Table 5.3: Cross-Pillar Policy-Option, Cost-Overrun and Caseload Sensitivity Register (RP-1, RP-2 and RP-3 Locked v0.5.2 Bounds)
 
-| Pillar | Sensitivity / Explored Alternative | Parameter Shift vs. Lead v0.5.1 | Key Fiscal Impact vs. Lead | Balance-Sheet / Policy Verdict | Badge |
+| Pillar | Sensitivity / Explored Alternative | Parameter Shift vs. Lead v0.5.2 | Key Fiscal Impact vs. Lead | Balance-Sheet / Policy Verdict | Badge |
 |---|---|---|---|---|:---:|
 | **RP-1** | **OBR Oct 2026 UC Revisions Memo** | Official UC baseline **£87.95bn** (+£0.30bn vs. DWP £87.65bn) | £0.00bn perimeter residual preserved; minimal net marginal shift | Matched subtraction insulates Ledger 1 from baseline level revisions. | [A] |
 | **RP-1** | **Comp 4 School Bus Passes (Ages 5–15 vs. 5–18)** | Restrict passes to ages 5–15 (vs. 2,935,652 ages 5–18 lead) | **-£0.12bn/yr** PSCBD (Comp 4 £9.36bn vs. £9.48bn) | Retaining ages 16–18 mobility costs just £120m/yr across GB. | [B] |
@@ -135,7 +135,7 @@
 | **RP-2** | **PBSA Pathway 1a (Campus <18m MMC Floor)** | **£70,990/bed** (-14.5% vs. £83,059/bed Split-Spec lead; peppercorn land) | **-£12.3bn** CapEx (£72.41bn); **-£16.4bn** Yr 10 debt (£58.8bn); Yr 10 PSCBD -£2.5bn | 5.50% YoC; accelerates debt paydown well ahead of Year 50. | [B/C] |
 | **RP-3** | **Upper Severe-Arrears Recession Cohort** | **35,000** borrowers/yr (+75% vs. 20,000 lead; £6,300 advance) | Gross lending **~£0.2bn/yr** (+£0.1bn); PV gap **~£70.5m/cohort** (+£30.2m) | High-leverage recession stabiliser with negligible (~£0.03bn/yr) Exchequer downside. | [B/C] |
 
-*Source and Provenance: Compiled directly from locked Project DELTA Fiscal Model v0.5.1 Tables 2A, 2B, 3C, 4A, and 5.*
+*Source and Provenance: Compiled directly from locked Project DELTA Fiscal Model v0.5.2 Tables 2A, 2B, 3C, 4A, and 5.*
 
 ---
 
@@ -160,12 +160,12 @@ $$I_t^{\text{mech}} = -\left[\frac{B_t^{\text{PBSA}} \cdot \max\!\left(0,\; u_{\
 
 <span class="para-num">6.4</span> Inside the RP-1 Universal Credit model and the fiscal reconciler, this **Mechanical VAT Net of Financing Drag** is calculated explicitly net of the consumption drag imposed by upper-quintile tax funding, scaling along RP-1's operational phase-in curve ([0.65, 0.85, 0.95, 1.00...]) from **-£1.1bn** in Year 1 to **-£1.7bn/yr** across Years 5 through 50. Even though the OBR routinely scores indirect-tax VAT feedback on major welfare and fiscal packages, Project DELTA enforces a stricter standard under **Fiscal Integrity Rule #5**: Mechanical VAT Net Drag is **never subtracted from Pre-Tax PSCBD** and **never counted toward Stability Rule compliance**. Instead, it sits quarantined in the rightmost memo column of Table 1.1 as an explicit uncredited upside buffer — capable, in real-world outturns, of offsetting more than half of even an extreme -10% behavioural tax yield shock.
 
-### 6.1.3 Explicit UK RDEL Barnett Consequentials Scored Inside Ledger 1 PSCBD (Model v0.5.1)
+### 6.1.3 Explicit UK RDEL Barnett Consequentials Scored Inside Ledger 1 PSCBD (Model v0.5.2)
 
-<span class="para-num">6.5</span> Constitutional fiscal accuracy requires scoring devolved Statement of Funding Policy consequentials directly inside the UK current budget rather than relegating RDEL consequentials to an unfinanced footnote. Across Project DELTA's three pillars in v0.5.1:
+<span class="para-num">6.5</span> Constitutional fiscal accuracy requires scoring devolved Statement of Funding Policy consequentials directly inside the UK current budget rather than relegating RDEL consequentials to an unfinanced footnote. Across Project DELTA's three pillars in v0.5.2:
 
 - **RP-1 (Universal Credit and Subsistence Floor):** Operates across Great Britain (6.7m paid GB households; Northern Ireland parity governed via standard UK–NI welfare funding arrangements).
-- **RP-2 (Higher Education Finance and S.11001 SPTSA):** Higher education RDEL grants are devolved; v0.5.1 scores **+19.86% explicit UK RDEL Barnett consequentials** directly inside consolidated Ledger 1 PSCBD (**+£0.7bn Yr 1; +£1.01bn / +£1.0bn Yr 5; +£1.0bn Yr 10–50** across Choice B Direct University Grants +£0.382bn, net student living, utility, and Rail 1 Starter Pack grants +£0.630bn [including +£0.032bn on Rail 1], and Option T1-B admin +£0.003bn). By contrast, England's student-loan RAME savings and S.11001 PWLB capital outlays sit strictly outside Barnett (**£0.00 negative clawback**; Scotland, Wales, and Northern Ireland gain statutory opt-in PWLB access alongside Legislative Consent Motions for the summer planning clause).
+- **RP-2 (Higher Education Finance and S.11001 SPTSA):** Higher education RDEL grants are devolved; v0.5.2 scores **+19.86% explicit UK RDEL Barnett consequentials** directly inside consolidated Ledger 1 PSCBD (**+£0.7bn Yr 1; +£1.01bn / +£1.0bn Yr 5; +£1.0bn Yr 10–50** across Choice B Direct University Grants +£0.382bn, net student living, utility, and Rail 1 Starter Pack grants +£0.630bn [including +£0.032bn on Rail 1], and Option T1-B admin +£0.003bn). By contrast, England's student-loan RAME savings and S.11001 PWLB capital outlays sit strictly outside Barnett (**£0.00 negative clawback**; Scotland, Wales, and Northern Ireland gain statutory opt-in PWLB access alongside Legislative Consent Motions for the summer planning clause).
 - **RP-3 (Mortgage Arrears ICR Liquidity):** Pre-verified inside the fiscal reconciler, RP-3's £5.0m/yr upfront RDEL origination admin generates a negligible £0.99m/yr (neg, or £2.26m/yr / neg including steady-state servicing) Barnett consequential even on an England-only basis, while its £0.126bn/yr ICR loan outlays (£0.097bn F.4 + £0.029bn D.99 RAME) sit strictly outside Barnett (£0.00 clawback; devolved opt-in available).
 
 <span class="para-num">6.6</span> Table 6.1 summarises all four mechanical interaction, Barnett, and isolated Exchequer memo channels.
@@ -179,7 +179,7 @@ $$I_t^{\text{mech}} = -\left[\frac{B_t^{\text{PBSA}} \cdot \max\!\left(0,\; u_{\
 | **Explicit UK RDEL Barnett Consequentials (19.86%)** | RP-2 England RDEL Grants (+ RP-3 neg check) | **+£0.7bn** (Yr 1) → **+£1.01bn (+1.0)** (Yr 5) → **+£1.0bn** (Yr 10–50); RP-3 admin Barnett = £0.99m/yr (neg); £0.00 clawback on RAME | **Scored directly inside Ledger 1 PSCBD** (Table 1 and Table 1A) | Full UK-wide Statement of Funding Policy compliance; drives promotion of Portfolio A+ and Portfolio B. | [A/C] |
 | **Isolated Memo: Mechanical VAT Net of Financing Drag** | RP-1 UC Consumption × RP-4 Tax Funding | **-£1.1bn** (Yr 1) scaling to **-£1.7bn/yr** (Yrs 5–50), strictly net of upper-quintile tax consumption drag | **STRICTLY EXCLUDED from Ledger 1 Stability Rule** (isolated on Table 1.1 memo column) | Preserves conservative OBR-ready funding floor while documenting true uncredited indirect-tax cushion. | [C] |
 
-*Source and Provenance: Direct audit of the fiscal reconciler and locked Project DELTA Fiscal Model v0.5.1 outputs.*
+*Source and Provenance: Direct audit of the fiscal reconciler and locked Project DELTA Fiscal Model v0.5.2 outputs.*
 
 ---
 
@@ -202,7 +202,7 @@ $$I_t^{\text{mech}} = -\left[\frac{B_t^{\text{PBSA}} \cdot \max\!\left(0,\; u_{\
 
 ### 6.2.2 Locked Ledger 2 Multi-Horizon Trajectory (Uncredited Fiscal Upside)
 
-<span class="para-num">6.10</span> Table 6.2 reproduces the exact locked Ledger 2 outputs verbatim from *DELTA_v0.5.1_Locked_Tables.md* Table 6 alongside their implied ratio to Pre-Tax PSCBD under active UK lead Portfolio A+ — demonstrating the scale of potential *uncredited* long-term fiscal upside without ever treating a single pound of it as a funding assumption.
+<span class="para-num">6.10</span> Table 6.2 reproduces the exact locked Ledger 2 outputs verbatim from *DELTA_v0.5.2_Locked_Tables.md* Table 6 alongside their implied ratio to Pre-Tax PSCBD under active UK lead Portfolio A+ — demonstrating the scale of potential *uncredited* long-term fiscal upside without ever treating a single pound of it as a funding assumption.
 
 ### Table 6.2: Quarantined Ledger 2 Conditional Prevention Pathways Across Years 1–50 (Low, Central and High; Capped <= £2.93bn MHCLG RO4 TA Ceiling; £0.0bn Ledger 1 Credit)
 
@@ -218,7 +218,7 @@ $$I_t^{\text{mech}} = -\left[\frac{B_t^{\text{PBSA}} \cdot \max\!\left(0,\; u_{\
 | Year 25 | -5.6 | -16.1 | -24.9 | 2.82 | 58.5 | 0.0 | [E] |
 | Year 50 | -6.0 | -17.1 | -26.5 | 2.87 | 64.8 | 0.0 | [E] |
 
-*Source and Provenance: Exact locked outputs from *DELTA_v0.5.1_Locked_Tables.md* Table 6 (Consolidated Fiscal Model). Central Pathway Share of Pre-Tax PSCBD computed directly against locked Portfolio A+ Pre-Tax PSCBD (+18.9 Yr 1; +28.6 Yr 5; +27.8 Yr 10; +27.6 Yr 15; +27.4 Yr 20; +27.7 Yr 25; +26.6 Yr 50). High TA component reaches 2.87 (£bn) at Year 50, strictly obeying the MHCLG RO4 £2.93bn English TA spending cap.*
+*Source and Provenance: Exact locked outputs from *DELTA_v0.5.2_Locked_Tables.md* Table 6 (Consolidated Fiscal Model). Central Pathway Share of Pre-Tax PSCBD computed directly against locked Portfolio A+ Pre-Tax PSCBD (+18.9 Yr 1; +28.6 Yr 5; +27.8 Yr 10; +27.6 Yr 15; +27.4 Yr 20; +27.7 Yr 25; +26.6 Yr 50). High TA component reaches 2.87 (£bn) at Year 50, strictly obeying the MHCLG RO4 £2.93bn English TA spending cap.*
 
 <span class="para-num">6.11</span> Three fiscal-governance insights emerge from Table 6.2:
 
@@ -239,7 +239,7 @@ $$I_t^{\text{mech}} = -\left[\frac{B_t^{\text{PBSA}} \cdot \max\!\left(0,\; u_{\
 
 <span class="para-num">6.13</span> Standard Treasury cost-benefit appraisals frequently succumb to **pseudo-monetisation**: multiplying saved household or volunteer hours by arbitrary shadow wage rates to manufacture billions of pounds in notional "welfare gains" that never appear in HMRC bank accounts. Project DELTA explicitly rejects pseudo-monetisation. Under **Fiscal Integrity Rule #5**, **Unaggregated Non-Monetised Time-Poverty and Civic-Capacity Streams** are measured strictly in **unaggregated physical hours per year**, never converted into GBP, and assigned **£0.0bn** Ledger 1 credit.
 
-<span class="para-num">6.14</span> Table 6.3 locks the complete unaggregated civic-capacity physical-hours inventory from the Project DELTA Fiscal Model v0.5.1.
+<span class="para-num">6.14</span> Table 6.3 locks the complete unaggregated civic-capacity physical-hours inventory from the Project DELTA Fiscal Model v0.5.2.
 
 ### Table 6.3: Unaggregated Non-Monetised Time-Poverty and Civic-Capacity Streams (Unaggregated Physical Hours; £0.0bn Ledger 1 Credit)
 
@@ -249,6 +249,6 @@ $$I_t^{\text{mech}} = -\left[\frac{B_t^{\text{PBSA}} \cdot \max\!\left(0,\; u_{\
 | **Food Bank and Voluntary Sector Volunteer / Paid Staff Effort** | **1.2** | **3.5** | **6.8** | **£0.0bn** | Releases millions of hours of charitable logistics, emergency parcel packing, and crisis triage back toward community-building, youth services, and specialist advocacy. | [E] |
 | **MPs and Constituency Office Welfare / Housing Casework Hours** | **0.45** | **1.2** | **2.1** | **£0.0bn** | Relieves Parliamentary constituency offices of acute subsistence, UC error, and eviction-crisis fire-fighting — restoring legislative scrutiny and local economic development capacity across all 650 UK constituencies. | [E] |
 
-*Source and Provenance: Exact locked outputs from the Project DELTA Fiscal Model v0.5.1 Table 7. Streams are strictly unaggregated across rows because household coping hours, voluntary-sector logistics hours, and parliamentary casework hours represent non-commensurable institutional capacities.*
+*Source and Provenance: Exact locked outputs from the Project DELTA Fiscal Model v0.5.2 Table 7. Streams are strictly unaggregated across rows because household coping hours, voluntary-sector logistics hours, and parliamentary casework hours represent non-commensurable institutional capacities.*
 
 <span class="para-num">6.15</span> Separating unaggregated civic-capacity streams into physical hours enforces intellectual discipline on both sides of the political divide: Treasury officials can verify immediately that zero shadow-wage hours are hiding inside the fiscal balance, while Parliamentarians and Select Committees can inspect directly the immense civic-capacity release — **980 million central household coping hours**, **3.5 million voluntary-sector hours**, and **1.2 million MP constituency casework hours** every year — generated by replacing crisis administration with a solvent, automated subsistence and housing floor.

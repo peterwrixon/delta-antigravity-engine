@@ -2,7 +2,7 @@
 
 ## 3.1 Master Registry Micro-Fiscal Specification and Multi-Year Cash-Flow Mechanics
 
-<span class="para-num">3.1</span> A credible funding strategy cannot rest on headline steady-state yields alone. Between Royal Assent and full steady-state collection, capital, property, banking, and compliance taxes exhibit starkly different administrative lags, behavioural elasticities, and portfolio concentration profiles. Inside the Project DELTA Fiscal Model v0.5.1, every revenue instrument is governed by a single machine-validated master registry in the 2026 Tax Registry and processed dynamically by the tax model.
+<span class="para-num">3.1</span> A credible funding strategy cannot rest on headline steady-state yields alone. Between Royal Assent and full steady-state collection, capital, property, banking, and compliance taxes exhibit starkly different administrative lags, behavioural elasticities, and portfolio concentration profiles. Inside the Project DELTA Fiscal Model v0.5.2, every revenue instrument is governed by a single machine-validated master registry in the 2026 Tax Registry and processed dynamically by the tax model.
 
 <span class="para-num">3.2</span> Every measure in the registry is specified by five hard quantitative parameters: (i) a unique **tax-base identifier** preventing cross-measure base overlap (Fiscal Integrity Rule #6); (ii) a post-Autumn Budget 2026 **static annual yield** expressed in constant 2026 prices; (iii) an explicit **behavioural response haircut** of either **20%** or **25%** capturing avoidance, deferral, migration, incorporation, or consumption-substitution responses; (iv) a **10-year annual cash-collection ramp** capturing statutory commencement dates, valuation rolls, and Self Assessment collection lags; and (v) a mandatory **Basic Rate Income Tax lock** verified as zero-impact across all 13 instruments.
 
@@ -99,7 +99,7 @@ $$T_t(\mathcal{P}, \theta) = \sum_{m \in \mathcal{P}} \theta \cdot Y_m^{\text{st
 
 ## 3.3 Honest Distributional Incidence Analysis and Net Household Fiscal-Transfer Balance
 
-<span class="para-num">3.8</span> Distributional credibility is the Achilles' heel of most large-scale UK fiscal blueprints. Legacy policy debates have repeatedly asserted that wealth- and capital-oriented funding packages leave "97.6% of UK households paying £0 extra tax." Project DELTA v0.5.1 **permanently retires that claim** and replaces it with an empirically anchored, dual-incidence audit distinguishing **statutory direct tax incidence** (households directly remitting higher taxes to HMRC) from **indirect economic pass-through** (shareholders, bank equity holders, and corporate customers).
+<span class="para-num">3.8</span> Distributional credibility is the Achilles' heel of most large-scale UK fiscal blueprints. Legacy policy debates have repeatedly asserted that wealth- and capital-oriented funding packages leave "97.6% of UK households paying £0 extra tax." Project DELTA v0.5.2 **permanently retires that claim** and replaces it with an empirically anchored, dual-incidence audit distinguishing **statutory direct tax incidence** (households directly remitting higher taxes to HMRC) from **indirect economic pass-through** (shareholders, bank equity holders, and corporate customers).
 
 ### 3.3.1 Quantifying the True Direct Tax Footprint (~80%–84% Zero Extra Direct Tax)
 
@@ -143,7 +143,7 @@ $$T_t(\mathcal{P}, \theta) = \sum_{m \in \mathcal{P}} \theta \cdot Y_m^{\text{st
 | **Top 2%–5% Ultra-Affluent, Asset-Rich and LLP Partner Households** | ~2%–5% | **Primary Net Contributors** (majority of £29.6bn–£30.7bn UK lead yield) | **CGT Reform (Portfolios A/A+ and B)**, **30% Pension Relief Cap** (45%→30%), **High-Value Property Surcharge** (>£2m net of HVCTS, with deferral), **LLP Employer NICs**, **DST and Aviation Levy** (Portfolios A+ and B) | Concentrated domestic equity incidence from **the Permanent 8% Bank Surcharge (Portfolios A/A+ and B)** and **4% Share-Buyback Levy** | **Primary Net Funder:** Normal investment returns shielded by RRA (Portfolio A+); cash-poor >£2m owners shielded by deferral; family-home RNRB preserved untouched. |
 | **Non-Compliant Evaders and Foreign Corporate Shareholders** | External / Non-Compliant | **Targeted Enforcement and Corporate Incidence** | **HMRC Compliance Package** (£1.50bn net incremental) | Significant share of FTSE buyback (4%) and bank surcharge incidence exported to non-UK institutional investors | **Exchequer Recovery:** Closes horizontal equity gap without burdening compliant UK Basic Rate taxpayers. |
 
-*Source and Provenance: Demographic calibration anchored to HMRC Income Tax Liabilities Table 2.1 (July 2026: ~8.99m higher/additional-rate taxpayers) and locked 2026 Tax Registry parameters. RP-1/RP-2/RP-3 transfer anchors from the Project DELTA Fiscal Model v0.5.1 Locked Tables.*
+*Source and Provenance: Demographic calibration anchored to HMRC Income Tax Liabilities Table 2.1 (July 2026: ~8.99m higher/additional-rate taxpayers) and locked 2026 Tax Registry parameters. RP-1/RP-2/RP-3 transfer anchors from the Project DELTA Fiscal Model v0.5.2 Locked Tables.*
 
 ---
 
@@ -177,7 +177,7 @@ $$\text{TrackA}_t = \max\!\left(0,\; \text{PSNI}_t\right) + \max\!\left(0,\; F_{
 
 ### 4.1.3 Diagnosing the Year 4 Ramp Pinch and DMO Market-Absorption Capacity
 
-<span class="para-num">4.6</span> A candid gilt-market review confirms how v0.5.1's promotion of **Portfolio A+** resolves the Year 4 Ramp Pinch. Under **Portfolio A+** (£30.03bn in Year 4 vs. £30.70bn Year 5 maturity) and **Portfolio B** (£29.45bn in Year 4 vs. £29.60bn maturity), both UK-compliant portfolios clear full Year 4 current balance ahead of the statutory Year 5 Stability Rule deadline even as Track B hard-sunsets strictly to **£0.00**. By contrast, England-only benchmark **Portfolio A** reaches £26.83bn in Year 4 and £27.50bn in Year 5 — sitting +£1.34bn short once explicit +£1.01bn UK RDEL Barnett is included.
+<span class="para-num">4.6</span> A candid gilt-market review confirms how v0.5.2's promotion of **Portfolio A+** resolves the Year 4 Ramp Pinch. Under **Portfolio A+** (£30.03bn in Year 4 vs. £30.70bn Year 5 maturity) and **Portfolio B** (£29.45bn in Year 4 vs. £29.60bn maturity), both UK-compliant portfolios clear full Year 4 current balance ahead of the statutory Year 5 Stability Rule deadline even as Track B hard-sunsets strictly to **£0.00**. By contrast, England-only benchmark **Portfolio A** reaches £26.83bn in Year 4 and £27.50bn in Year 5 — sitting +£1.34bn short once explicit +£1.01bn UK RDEL Barnett is included.
 
 <span class="para-num">4.7</span> From a **DMO market-absorption perspective**, incremental Year 1 Post-Tax PSNB totals **+£14.4bn** under Portfolio A+ (**+£10.4bn** Track B current bridge + **+£4.1bn** PSNI capital) and **+£14.2bn** under Portfolio B (**+£10.2bn** Track B + **+£4.1bn** PSNI). Measured against DMO's **£250.6bn** 2026–27 gross gilt sales remit, Track B represents **4.0%–4.1%** of annual gross supply — a manageable, explicitly time-limited short-to-medium maturity issuance sleeve (2-to-5-year Treasury gilts matched directly to the 3-year hard sunset and post-Year-5 surplus retirement schedule) that avoids crowding the long-dated 20-to-30-year gilt sector where pension-fund LDI demand has thinned. Meanwhile, Track A SPTSA borrowing is naturally matched to long-dated 30-to-50-year PWLB / gilt maturities backed by inflation-linked student housing cash flows.
 
@@ -197,19 +197,19 @@ $$\text{TrackA}_t = \max\!\left(0,\; \text{PSNI}_t\right) + \max\!\left(0,\; F_{
 | **Incremental PSNFL / GDP (%)** | Portfolio A+ | — | **+1.78** | **+2.19** | Declining | Amortising | Peaks at Yr 10 SPTSA completion; declines via £3.2bn/yr NOI |
 | **Incremental PSNFL / GDP (%)** | Portfolio B | — | **+1.82** | **+2.40** | Declining | Amortising | England-only Portfolio A benchmark peaks higher (+2.24% → +3.14%) |
 
-*Source and Provenance [A/C]: Exact locked outputs from *DELTA_v0.5.1_Locked_Tables.md* and *outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md* (Project DELTA Fiscal Model v0.5.1) benchmarked against DMO's revised 28 October 2026 Financing Remit (£250.6bn gross gilt sales; £258.6bn NFR). All £bn figures in constant 2026 prices.*
+*Source and Provenance [A/C]: Exact locked outputs from *DELTA_v0.5.2_Locked_Tables.md* and *outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md* (Project DELTA Fiscal Model v0.5.2) benchmarked against DMO's revised 28 October 2026 Financing Remit (£250.6bn gross gilt sales; £258.6bn NFR). All £bn figures in constant 2026 prices.*
 
 ---
 
 ## 4.2 Zero-CPO S.11001 Split-Spec SPTSA 50-Year PWLB Vintage Debt Curve and Strictly Non-CPO Pathway Sensitivity
 
-<span class="para-num">4.9</span> The single largest balance-sheet driver in Project DELTA across Years 1–50 is RP-2's **1.02 million-bed Zero-CPO S.11001 Split-Spec Statutory Public Trust for Student Accommodation (SPTSA)** programme. Because capital-intensive housing builds are historically vulnerable to land-acquisition litigation, Building Safety Regulator Gateway 2 delays, and unamortised public debt, v0.5.1 upgrades RP-2 to a **strictly non-CPO, Split-Spec S.11001 PNFC 50-year PWLB vintage amortisation engine** (the RP-2 SPTSA capital model).
+<span class="para-num">4.9</span> The single largest balance-sheet driver in Project DELTA across Years 1–50 is RP-2's **1.02 million-bed Zero-CPO S.11001 Split-Spec Statutory Public Trust for Student Accommodation (SPTSA)** programme. Because capital-intensive housing builds are historically vulnerable to land-acquisition litigation, Building Safety Regulator Gateway 2 delays, and unamortised public debt, v0.5.2 upgrades RP-2 to a **strictly non-CPO, Split-Spec S.11001 PNFC 50-year PWLB vintage amortisation engine** (the RP-2 SPTSA capital model).
 
 <span class="para-num">4.10</span> **Permanent Policy Exclusion:** Both **Lifelong Probate** and **LURA 2023 hope-value Compulsory Purchase Orders (CPOs)** are permanently excluded from Project DELTA by design. All SPTSA delivery relies exclusively on voluntary public/university land transfers, voluntary unencumbered hall transfers, and voluntary commercial acquisitions.
 
-### 4.2.1 v0.5.1 Lead: Split-Spec S.11001 SPTSA (£83,059/bed; £84.72bn)
+### 4.2.1 v0.5.2 Lead: Split-Spec S.11001 SPTSA (£83,059/bed; £84.72bn)
 
-<span class="para-num">4.11</span> The v0.5.1 central lead pathway — **Split-Spec S.11001 SPTSA (800k New Builds + 180k Retrofits + 40k Option T3 Turnkey)** — replaces blanket Passivhaus A+ with value-engineered Split-Spec EPC Band A/B on a decoupled 9-year ramp:
+<span class="para-num">4.11</span> The v0.5.2 central lead pathway — **Split-Spec S.11001 SPTSA (800k New Builds + 180k Retrofits + 40k Option T3 Turnkey)** — replaces blanket Passivhaus A+ with value-engineered Split-Spec EPC Band A/B on a decoupled 9-year ramp:
 
 - **Unit Cost and Total CapEx:** **£83,059/bed** blended across **1,020,000 beds** (**£84.72bn** gross CapEx, constant 2026 prices): 800,000 Tier 2 Band A modular new builds (£92,000/bed = £73.60bn), 180,000 Tier 1A Band B unencumbered legacy hall retrofits (£44,000/bed = £7.92bn), and 40,000 Tier 1B Option T3 voluntary turnkey commercial acquisitions (£80,000/bed = £3.20bn), plus a separate self-financing £0.6bn Model C2 summer catering hub memo excluded from core CapEx.
 - **Affordability, Sinking Fund and Consolidated Current Cover:** Rents are locked strictly at **£127.50/week National** and **£172.50/week London** across 40-week leases (ex-utilities, paired with automated energy grants) (65% 40-wk / 35% 52-wk split locking 90% domestic annuity revenue), generating **£3.2bn/yr** in stabilised Net Operating Income (NOI) after £1,900 Nat / £2,400 Lon bottom-up OPEX (~19,000 FTEs) and a **£863.78/bed/yr** CPIH-indexed lifecycle sinking fund (£0.881bn/yr; smoothed across Years 30–50 via a planned Revolving PWLB Liquidity Bridge extinguishing by Year 58). Under S.11001 consolidation, ONS PIM P.51c depreciation (£1.271bn early → £1.694bn steady state) is covered by the sinking fund (£0.881bn), the 40 bps NLF PWLB-over-gilt margin (£0.339bn at peak), and £209.5m/yr recalibrated summer surplus (£1.430bn/yr consolidated cover; strictly PSNB-neutral).
@@ -222,13 +222,13 @@ $$\text{TrackA}_t = \max\!\left(0,\; \text{PSNI}_t\right) + \max\!\left(0,\; F_{
 
 ### 4.2.2 Mandatory Non-CPO Delivery Pathway Stress-Test (Land and HRB Cost Sensitivity)
 
-<span class="para-num">4.12</span> Because surplus NHS, Ministry of Defence, university, and local-authority land parcels cannot guarantee 100% spatial coverage in every university city, RP-4 retains RP-2's full strictly non-CPO sensitivity matrix directly alongside the v0.5.1 Split-Spec lead in Table 4.2 (including prior v0.3.2 Pathway 1b reference at £81,800/bed, Pathway 1a Campus MMC floor at £70,990/bed, Pathway 4 Voluntary Open-Market Brownfield at £103,000/bed, and Pathway 3 Standalone London Open-Market HRB at £155,000/bed). The operational governance rule for HM Treasury remains unambiguous: **London SPTSA must be gated strictly on Transport for London (TfL), NHS, or surplus public land transfers and/or targeted GLA capital grants, never unassisted open-market London HRB acquisition.**
+<span class="para-num">4.12</span> Because surplus NHS, Ministry of Defence, university, and local-authority land parcels cannot guarantee 100% spatial coverage in every university city, RP-4 retains RP-2's full strictly non-CPO sensitivity matrix directly alongside the v0.5.2 Split-Spec lead in Table 4.2 (including prior v0.3.2 Pathway 1b reference at £81,800/bed, Pathway 1a Campus MMC floor at £70,990/bed, Pathway 4 Voluntary Open-Market Brownfield at £103,000/bed, and Pathway 3 Standalone London Open-Market HRB at £155,000/bed). The operational governance rule for HM Treasury remains unambiguous: **London SPTSA must be gated strictly on Transport for London (TfL), NHS, or surplus public land transfers and/or targeted GLA capital grants, never unassisted open-market London HRB acquisition.**
 
-<span class="para-num">4.13</span> Table 4.2 reproduces Locked Tables 4 and 4A verbatim from *DELTA_v0.5.1_Locked_Tables.md*.
+<span class="para-num">4.13</span> Table 4.2 reproduces Locked Tables 4 and 4A verbatim from *DELTA_v0.5.2_Locked_Tables.md*.
 
 ### Table 4.2: SPTSA 50-Year Split-Spec S.11001 Debt Curve and Strictly Non-CPO Delivery Pathway Sensitivity Matrix (2026 Prices)
 
-#### Part A: v0.5.1 Lead — Split-Spec S.11001 SPTSA (£83,059/bed; £84.72bn; 1.02m Beds) — 50-Year Milestones (= Locked Table 4)
+#### Part A: v0.5.2 Lead — Split-Spec S.11001 SPTSA (£83,059/bed; £84.72bn; 1.02m Beds) — 50-Year Milestones (= Locked Table 4)
 
 **Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ billion, constant 2026 prices unless stated.
 
@@ -246,13 +246,13 @@ $$\text{TrackA}_t = \max\!\left(0,\; \text{PSNI}_t\right) + \max\!\left(0,\; F_{
 
 | Non-CPO Delivery Pathway (2026 Prices) | Land (£/bed) | Build Fees and BSA (£/bed) | Blended All-In (£/bed) | Total CapEx (£bn) | Yield-on-Cost (%) | Yr 10 Peak Debt (£bn) | Yr 10 PBSA PSCBD (£bn) | Yr 50 Closing Debt (£bn) | Viability and Policy Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| v0.5.1 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
+| v0.5.2 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
 | 1a. Low-Rise (<18m) Campus MMC Floor | 3,600 | 67,390 | 70,990 | 72.41 | 5.50 | 58.8 | -2.5 | 0.0 | Best-case peppercorn public land + <=6-storey (<18m) MMC avoiding HRB Gateway 2/3. |
 | 1b. Surplus Public/NHS/LA Land — 2026 QS Central (v0.3.2 Reference) | 6,200 | 75,600 | 81,800 | 83.44 | 4.78 | 71.2 | -2.2 | 0.0 | Self-amortising (>3.95% 40-yr PWLB annuity); 80% Reg <18m MMC + 20% Lon HRB. |
 | 4. Voluntary Open-Market Brownfield (80% Reg / 20% Lon — Mandatory Sensitivity) | 20,800 | 82,200 | 103,000 | 105.06 | 3.79 | 95.5 | -1.6 | 0.0 | Clears 2.45% PWLB interest comfortably; modest GLA grant or 45-50yr term closes principal gap. |
 | 3. Standalone London Open-Market HRB Memo (>=18m, G2/3 + 2nd Staircase) | 42,000 | 113,000 | 155,000 | 158.10 | 2.52 | 155.3 | -0.2 | 143.2 | YoC < 3.95% 40-yr PWLB annuity — requires public/TfL land transfer or GLA capital grant. |
 
-*Source and Provenance [B/C]: Exact locked outputs from *DELTA_v0.5.1_Locked_Tables.md* Tables 4 and 4A (the RP-2 SPTSA capital model); 40-week rents (ex-utilities, paired with automated energy grants) £127.50/wk National, £172.50/wk London; £863.78/bed/yr CPIH-indexed lifecycle sinking fund.*
+*Source and Provenance [B/C]: Exact locked outputs from *DELTA_v0.5.2_Locked_Tables.md* Tables 4 and 4A (the RP-2 SPTSA capital model); 40-week rents (ex-utilities, paired with automated energy grants) £127.50/wk National, £172.50/wk London; £863.78/bed/yr CPIH-indexed lifecycle sinking fund.*
 
 ---
 
@@ -270,7 +270,7 @@ $$\text{TrackA}_t = \max\!\left(0,\; \text{PSNI}_t\right) + \max\!\left(0,\; F_{
 
 ### 4.3.2 Candid Assessment of the Year 5 → Year 10 PSNFL Trajectory and Governance Protocol
 
-<span class="para-num">4.16</span> Inside the accounting module (fiscal-rules compliance evaluator) and the tax model, Project DELTA tracks cumulative incremental PSNFL/GDP transparently without masking SPTSA construction. The exact locked v0.5.1 outturns confirm:
+<span class="para-num">4.16</span> Inside the accounting module (fiscal-rules compliance evaluator) and the tax model, Project DELTA tracks cumulative incremental PSNFL/GDP transparently without masking SPTSA construction. The exact locked v0.5.2 outturns confirm:
 
 - Under active UK lead **Portfolio A+**, incremental PSNFL/GDP stands at **+1.78% in Year 5** and rises by +0.41pp to **+2.19% in Year 10** (at peak £75.2bn SPTSA debt) before declining steadily across Years 11–50 as consolidated Post-Tax PSNB runs permanent annual surpluses of **-£4.7bn to -£6.4bn**.
 - Under co-lead **Portfolio B**, incremental PSNFL/GDP moves from **+1.82% in Year 5** to **+2.40% in Year 10** before falling steeply on **-£3.4bn to -£5.3bn/yr** surpluses from Year 10 onwards (compared with **+2.24% → +3.14%** under England-only benchmark Portfolio A).
@@ -311,9 +311,9 @@ $$\text{TrackA}_t = \max\!\left(0,\; \text{PSNI}_t\right) + \max\!\left(0,\; F_{
 
 <span class="para-num">4.24</span> Although flagged by the **Institute for Fiscal Studies (IFS 2024–25 Annual Report, Box 5.1)**, this structural asymmetry has not yet been addressed by the OBR, the House of Commons Treasury Committee (**HC 14**, July 2026), ONS 2026 development roadmaps, the UN **2025 System of National Accounts (SNA)**, or the **IMF Government Finance Statistics Manual (GFSM)**. RP-4 maintains strict comparability with current ONS law inside Ledger 1 (never inventing unilateral national-accounts rules), while formally recommending that HM Treasury commission a joint ONS–OBR statistical review to **disaggregate student loan write-offs by economic purpose** — retaining **D.99 Capital Transfer** classification strictly for human-capital tuition loans while reclassifying expected living-cost maintenance-loan write-offs to **D.75 Current Transfers** inside PSCBD. Ending this accounting distortion removes the perverse Treasury incentive to force low-income students into high-debt maintenance loans rather than transparent living-cost grants or affordable Public Trust PBSA.
 
-<span class="para-num">4.25</span> Table 4.3 synthesises every valuation rate, national-accounts code, and balance-sheet treatment enforced across Project DELTA v0.5.1.
+<span class="para-num">4.25</span> Table 4.3 synthesises every valuation rate, national-accounts code, and balance-sheet treatment enforced across Project DELTA v0.5.2.
 
-### Table 4.3: Public-Sector Valuation Rates, National Accounts Classifications and Balance-Sheet Treatment Across Project DELTA (v0.5.1)
+### Table 4.3: Public-Sector Valuation Rates, National Accounts Classifications and Balance-Sheet Treatment Across Project DELTA (v0.5.2)
 
 | Analytical Channel / Instrument | Active Rate / Statutory Standard | ONS / ESA 2010 Flow Classification | Balance-Sheet Impact (PSND / PSNFL / PSNW) | Governance Rule and Market Disclosure | Badge |
 |---|---|---|---|---|:---:|
@@ -324,4 +324,4 @@ $$\text{TrackA}_t = \max\!\left(0,\; \text{PSNI}_t\right) + \max\!\left(0,\; F_{
 | **Track B Transition Gilt Bridge (Years 1–3 Only)** | Sovereign gilt financing rate; interest charged directly to PSCBD | Current financing gap covered via gilt issuance; **interest = D.41 inside PSCBD** | Enters **PSND, PSNFL, and PSNW** in Yrs 1–3; automatically retired by post-Yr-4 PSCBD surpluses | Hard-coded **£18.0bn/yr cap** (Yrs 1–3) and **strictly £0.00 from Year 4 onwards** (Fiscal Integrity Rule #6); Year 1 footprint 4.0%–4.1% of DMO's £250.6bn remit (Portfolio A+ / B). | [A/C] |
 | **Proposed Statistical Reform: Maintenance-Loan D.75 Disaggregation** | Proposed ONS–OBR methodological review (outside current Ledger 1 law) | Tuition write-offs remain **D.99 (PSNI)**; Living-cost maintenance write-offs reclassified to **D.75 (PSCBD)** | **PSNB / PSNFL unchanged**; eliminates artificial Stability Rule subsidy favouring loans over grants | Addresses £11.75bn (47.5%) FY 2025–26 SLC maintenance-loan asymmetry flagged by IFS (2024–25 Box 5.1) and unaddressed by HC 14, UN 2025 SNA, or IMF GFSM. | [A] |
 
-*Source and Provenance: Compiled directly from the accounting module, the tax model, the fiscal reconciler, and the Project DELTA Fiscal Model v0.5.1 Locked Tables.*
+*Source and Provenance: Compiled directly from the accounting module, the tax model, the fiscal reconciler, and the Project DELTA Fiscal Model v0.5.2 Locked Tables.*

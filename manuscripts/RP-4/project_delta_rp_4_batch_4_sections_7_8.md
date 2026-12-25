@@ -86,7 +86,7 @@
 <span class="para-num">7.11</span> Because the United Kingdom combines reserved macroeconomic taxation and social security with devolved higher education, housing, health, and property-tax powers, RP-4 embeds four explicit constitutional protocols:
 
 1. **Social Security and Mortgage Regulation (Reserved / Parity Perimeter):** RP-1 Universal Credit operates across Great Britain (6.7 million paid households, with Northern Ireland welfare parity funded via standard HM Treasury–NI Executive arrangements), while RP-3 Mortgage Arrears ICR operates within the UK-wide FCA MCOB 13 / PS24/2 regulatory perimeter, pairing English and Welsh HM Land Registry second charges under the Land Registration Act 2002 with Scottish **Standard Securities** registered at Registers of Scotland.
-2. **Higher Education and S.11001 SPTSA (Explicit UK RDEL Barnett Scored Inside Ledger 1):** Because RP-2's incremental English RDEL grants (Choice B Direct Uni Grants, net student living/utility grants, and Option T1-B admin) trigger formal Barnett consequentials, v0.5.1 scores **+19.86% explicit UK RDEL Barnett (+£0.7bn Yr 1; +£1.01bn Yr 5; +£1.0bn Yr 10–50)** directly inside consolidated Ledger 1 PSCBD. England's student-loan RAME savings and S.11001 PWLB capital sit strictly outside Barnett (**£0.00 negative clawback**), while Scotland, Wales, and Northern Ireland receive statutory opt-in PWLB access alongside Legislative Consent Motions for the summer planning clause. For RP-3, upfront RDEL admin (£5.0m/yr) generates a negligible £0.99m/yr (neg) Barnett consequential (£2.26m/yr / neg incl. servicing), while £0.126bn/yr ICR loan outlays (£0.097bn F.4 + £0.029bn D.99 RAME) sit strictly outside Barnett (£0.00 clawback).
+2. **Higher Education and S.11001 SPTSA (Explicit UK RDEL Barnett Scored Inside Ledger 1):** Because RP-2's incremental English RDEL grants (Choice B Direct Uni Grants, net student living/utility grants, and Option T1-B admin) trigger formal Barnett consequentials, v0.5.2 scores **+19.86% explicit UK RDEL Barnett (+£0.7bn Yr 1; +£1.01bn Yr 5; +£1.0bn Yr 10–50)** directly inside consolidated Ledger 1 PSCBD. England's student-loan RAME savings and S.11001 PWLB capital sit strictly outside Barnett (**£0.00 negative clawback**), while Scotland, Wales, and Northern Ireland receive statutory opt-in PWLB access alongside Legislative Consent Motions for the summer planning clause. For RP-3, upfront RDEL admin (£5.0m/yr) generates a negligible £0.99m/yr (neg) Barnett consequential (£2.26m/yr / neg incl. servicing), while £0.126bn/yr ICR loan outlays (£0.097bn F.4 + £0.029bn D.99 RAME) sit strictly outside Barnett (£0.00 clawback).
 3. **High-Value Residential Property Devolved Coordination:** While Finance Bill 2026–27's English HVCTS (£365m in 2028–29) applies exclusively to England, a UK-wide proportional high-value residential property surcharge (**Portfolio A Property Surcharge** £3.20bn or **Portfolio B Property Surcharge** £4.00bn) requires Joint Exchequer Committee agreement with the Scottish and Welsh Governments — either enacted as a reserved UK wealth/property surcharge (with HVCTS credited in England) or devolved via equivalent Scottish/Welsh property surcharges paired with symmetric Block Grant Adjustments.
 4. **Local Government Financial Protection:** RP-1 Component 5 (+£3.3bn housing security including Council Tax Reduction uplift) directly strengthens local authority collection funds, while RP-3's 10.3% whole-of-government (18.3% LA-only at £10,987) TA prevention hurdle relieves acute Section 114 homelessness pressures without pre-crediting local savings into central Whitehall budgets.
 
@@ -103,9 +103,9 @@
 
 # 8. Complete Technical and Provenance Appendix, Reproducibility Protocol and Project DELTA Series Synthesis
 
-## 8.1 Computational Architecture and Reproducible Analytical Pipeline (RAP) Audit (Project DELTA Fiscal Model v0.5.1)
+## 8.1 Computational Architecture and Reproducible Analytical Pipeline (RAP) Audit (Project DELTA Fiscal Model v0.5.2)
 
-In alignment with **HM Treasury Aqua Book** analytical assurance standards and UK Government Statistical Service **Reproducible Analytical Pipelines (RAP)** best practice, every Project DELTA fiscal figure across RP-1, RP-2, RP-3, and RP-4 is generated deterministically from version-controlled source code inside **delta-antigravity-engine tag v0.5.1** (governed by presentation_standards.yaml v1.3). Zero tables in the Project DELTA series are hand-typed, spreadsheet-patched, or adjusted with balancing plugs. *Configuration Key Mapping Note:* In tax_packages_2026.yaml, portfolio_a_plus maps 1:1 to **Portfolio A+ (£30.7bn, Active UK Consolidated Lead)**, portfolio_b to **Portfolio B (£29.6bn, Co-Lead)**, portfolio_a to **Portfolio A (£27.5bn, England-Only Lean Benchmark)**, and optional_iht_reserve to **Optional IHT Reserve**; these keys are analytical stress-test labels implying no party review or endorsement.
+In alignment with **HM Treasury Aqua Book** analytical assurance standards and UK Government Statistical Service **Reproducible Analytical Pipelines (RAP)** best practice, every Project DELTA fiscal figure across RP-1, RP-2, RP-3, and RP-4 is generated deterministically from version-controlled source code inside **delta-antigravity-engine tag v0.5.2** (governed by presentation_standards.yaml v1.3). Zero tables in the Project DELTA series are hand-typed, spreadsheet-patched, or adjusted with balancing plugs. *Configuration Key Mapping Note:* In tax_packages_2026.yaml, portfolio_a_plus maps 1:1 to **Portfolio A+ (£30.7bn, Active UK Consolidated Lead)**, portfolio_b to **Portfolio B (£29.6bn, Co-Lead)**, portfolio_a to **Portfolio A (£27.5bn, England-Only Lean Benchmark)**, and optional_iht_reserve to **Optional IHT Reserve**; these keys are analytical stress-test labels implying no party review or endorsement.
 
 ### 8.1.1 Numerical Precision and Display Discipline
 
@@ -114,9 +114,9 @@ In alignment with **HM Treasury Aqua Book** analytical assurance standards and U
 
 ### 8.1.2 Automated 62 of 62 pytest Verification Suite
 
-Release Edition v2.1 (Model v0.5.1) is gated on **62 of 62 automated pytest verification checks passing** without exception. Table 8.1 documents the modular codebase architecture, mathematical invariants, and automated test-suite coverage governing the locked v0.5.1 release.
+Document Suite v1.0 (Model v0.5.2) is gated on **62 of 62 automated pytest verification checks passing** without exception. Table 8.1 documents the modular codebase architecture, mathematical invariants, and automated test-suite coverage governing the locked v0.5.2 release.
 
-### Table 8.1: Project DELTA Fiscal Model v0.5.1 Module Inventory, Mathematical Invariants and 62-Check pytest Assurance Map
+### Table 8.1: Project DELTA Fiscal Model v0.5.2 Module Inventory, Mathematical Invariants and 62-Check pytest Assurance Map
 
 | Module / Config File | Primary Analytical Scope | Hard Mathematical and Statutory Invariants Enforced | Assurance Role in 62 of 62 pytest Suite |
 |---|---|---|---|
@@ -133,7 +133,7 @@ Release Edition v2.1 (Model v0.5.1) is gated on **62 of 62 automated pytest veri
 
 ## 8.2 Consolidated Master Mathematical Specification and Notation Reference
 
-For technical reviewers auditing RP-4 against the Project DELTA Fiscal Model v0.5.1 source modules, the complete governing system of equations linking upstream pillars to the 50-year Exchequer ledger is summarised below:
+For technical reviewers auditing RP-4 against the Project DELTA Fiscal Model v0.5.2 source modules, the complete governing system of equations linking upstream pillars to the 50-year Exchequer ledger is summarised below:
 
 1. **Annual Consolidated Pre-Tax and Post-Tax Fiscal Identities (Years $t = 1, \dots, 50$):**
    $$\text{PSCBD}_t^{\text{pre}} = \text{PSCBD}_t^{\text{RP1}} + \text{PSCBD}_t^{\text{RP2,SF}} + \text{PSCBD}_t^{\text{RP2,PBSA}} + \text{PSCBD}_t^{\text{RP3}} + I_t^{\text{mech}} + r_{\text{gilt}} B_{t-1}$$
@@ -157,11 +157,11 @@ For technical reviewers auditing RP-4 against the Project DELTA Fiscal Model v0.
 
 ---
 
-## 8.3 Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Release Edition v2.1)
+## 8.3 Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Document Suite v1.0)
 
-Table 8.2 compiles every verified statutory document, live macro-fiscal baseline, empirical dataset, and external research benchmark anchoring RP-4 v0.5.1.
+Table 8.2 compiles every verified statutory document, live macro-fiscal baseline, empirical dataset, and external research benchmark anchoring RP-4 v0.5.2.
 
-### Table 8.2: Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Release Edition v2.1)
+### Table 8.2: Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Document Suite v1.0)
 
 | Institutional Source and Document Title | Publication / Effective Date | Key Verified Quantitative Anchors Used in RP-4 | Evidence Badge |
 |---|---|---|:---:|
@@ -180,9 +180,9 @@ Table 8.2 compiles every verified statutory document, live macro-fiscal baseline
 
 ## 8.4 Project DELTA Series Synthesis (RP-1 + RP-2 + RP-3 + RP-4)
 
-Across four interlocking research papers and one unified Reproducible Analytical Pipeline (**the Project DELTA Fiscal Model v0.5.1**, 62 of 62 automated verification checks passing), **Project DELTA** has tested a demanding hypothesis: whether the United Kingdom can simultaneously erect a dignified, zero-destitution Universal Credit subsistence floor (**RP-1**), restore full domestic teaching solvency to English universities while slashing graduate debt and constructing 1.02 million affordable student homes without Compulsory Purchase Orders (**RP-2**), and install a pre-repossession mortgage-arrears liquidity backstop (**RP-3**) — while strictly obeying live post-Autumn Budget 2026 fiscal rules, explicit UK RDEL Barnett consequentials, gilt-market constraints, and honest tax-incidence standards (**RP-4**).
+Across four interlocking research papers and one unified Reproducible Analytical Pipeline (**the Project DELTA Fiscal Model v0.5.2**, 62 of 62 automated verification checks passing), **Project DELTA** has tested a demanding hypothesis: whether the United Kingdom can simultaneously erect a dignified, zero-destitution Universal Credit subsistence floor (**RP-1**), restore full domestic teaching solvency to English universities while slashing graduate debt and constructing 1.02 million affordable student homes without Compulsory Purchase Orders (**RP-2**), and install a pre-repossession mortgage-arrears liquidity backstop (**RP-3**) — while strictly obeying live post-Autumn Budget 2026 fiscal rules, explicit UK RDEL Barnett consequentials, gilt-market constraints, and honest tax-incidence standards (**RP-4**).
 
-The consolidated evidence from v0.5.1 demonstrates that this settlement is fiscally achievable, operationally auditable, and politically viable across two UK-compliant funding equilibria — provided policymakers uphold four non-negotiable standards of public-finance discipline:
+The consolidated evidence from v0.5.2 demonstrates that this settlement is fiscally achievable, operationally auditable, and politically viable across two UK-compliant funding equilibria — provided policymakers uphold four non-negotiable standards of public-finance discipline:
 
 1. **Zero-Residual Accounting Honesty:** Replacing £42.80bn of ordinary Universal Credit allowances inside DWP's reconciled £87.65bn spending perimeter (£0.00bn residual), collapsing the DfE–ONS student-loan accounting gap to 0.00pp under HM Treasury's floating 2.45% nominal PES (2025) 09 rail, asserting $\text{PSCBD} + \text{PSNI} = \text{PSNB}$ across all 50 years without balancing plugs, and isolating Green Book October 2026 real STPR strictly inside Economic CBA memos eliminates every accounting mirage that undermines Treasury trust.
 2. **Uncompromising UK-Wide Ledger 1 Solvency (£0.00 Unverified Offsets):** Both active UK lead **Portfolio A+** (£30.70bn mature; Year 5 Post-Tax PSCBD **-£2.05bn** after +£1.01bn explicit UK RDEL Barnett, surviving both a -5% uniform shock and a +10pp CGT shock strictly in surplus) and co-lead **Portfolio B** (£29.60bn mature; Year 5 Post-Tax PSCBD **-£0.95bn**), with **Portfolio A** (£27.50bn; +£1.34bn incl. Barnett) transparently documented as the England-only benchmark, clear the Year 5 Stability Rule while crediting **£0.00** of Ledger 2 prevention pathways (Central -£6.3bn Yr 5 → -£17.1bn Yr 50; TA strictly capped <=£2.93bn) and excluding **-£1.7bn/yr** of Mechanical VAT Net Drag. Track B transition borrowing stays bounded at 4.0%–4.1% of DMO's £250.6bn remit in Year 1 and hard-sunsets strictly to **£0.00** from Year 4 onwards.

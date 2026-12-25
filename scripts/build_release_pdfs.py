@@ -48,26 +48,26 @@ PB1_SPECS = [
     (
         "pb_1a_parliamentary_constituency_and_local_government_briefing.md",
         "PB-1A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
-        "Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Model v0.5.1)",
-        "Project DELTA Policy Brief 1A — Parliamentary and Constituency Briefing (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Model v0.5.2)",
+        "Project DELTA Policy Brief 1A — Parliamentary and Constituency Briefing (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_1b_delivery_local_government_and_third_sector_briefing.md",
         "PB-1B_Delivery_Local_Government_and_Third_Sector_Briefing.pdf",
-        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Model v0.5.1)",
-        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Model v0.5.2)",
+        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_1c_hm_treasury_obr_and_fiscal_governance_briefing.md",
         "PB-1C_HMT_OBR_and_Fiscal_Governance_Briefing.pdf",
-        "Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Model v0.5.1)",
-        "Project DELTA Policy Brief 1C — HMT, OBR and Fiscal Governance Briefing (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Model v0.5.2)",
+        "Project DELTA Policy Brief 1C — HMT, OBR and Fiscal Governance Briefing (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_1d_public_working_family_and_household_overview.md",
         "PB-1D_Public_Working_Family_and_Household_Overview.pdf",
-        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Model v0.5.1)",
-        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Model v0.5.2)",
+        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Document Suite v1.0; Model v0.5.2)",
     ),
 ]
 PB_FILES = [
@@ -86,53 +86,53 @@ PB4_SPECS = [
     (
         "pb_4a_parliamentary_and_political_economy_brief.md",
         "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf",
-        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy Brief (Model v0.5.1)",
-        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy Brief (Model v0.5.2)",
+        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_4b_hmt_obr_hmrc_and_dmo_technical_brief.md",
         "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf",
-        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Model v0.5.1)",
-        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Model v0.5.2)",
+        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Document Suite v1.0; Model v0.5.2)",
     ),
 ]
 EX1_SPECS = [
     (
         "project_delta_visual_explainer_ex_1_1.md",
         "EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf",
-        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_2.md",
         "EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf",
-        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes, Meter Matching and Fair Landlords (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes and Fair Landlords (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes, Meter Matching and Fair Landlords (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes and Fair Landlords (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_3.md",
         "EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf",
-        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry, Smooth Pay and Ending the Debt Trap (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry and Ending the Debt Trap (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry, Smooth Pay and Ending the Debt Trap (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry and Ending the Debt Trap (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_4.md",
         "EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf",
-        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_5.md",
         "EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf",
-        "Project DELTA Visual Explainer EX-1-5 — Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-5 — Voluntary Library Hubs and Reclaimed Time (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-5 — Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-5 — Voluntary Library Hubs and Reclaimed Time (Document Suite v1.0; Model v0.5.2)",
     ),
 ]
 EX4_SPEC = (
     "ex_4_1_who_pays_and_how_the_books_balance_explainer.md",
     "EX-4-1_Who_Pays_and_How_the_Books_Balance_Explainer.pdf",
-    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Model v0.5.1)",
-    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Release v2.1; Model v0.5.1)",
+    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Model v0.5.2)",
+    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Document Suite v1.0; Model v0.5.2)",
 )
 
 
@@ -581,12 +581,21 @@ def markdown_to_html_body(md_path: Path) -> str:
     return "\n".join(out)
 
 
-def build_paper_css(footer_label: str, body_pt: float = 10.2) -> str:
-    css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+def build_paper_css(footer_label: str, body_pt: float = 10.2, header_label: str = "") -> str:
+    from pdf_postprocess import FOOTER_TEXT  # type: ignore
+
+    css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
+    css_header = (header_label or "Project DELTA").replace("\\", "\\\\").replace('"', '\\"')
     return f"""
 @page {{
   size: A4 portrait;
   margin: 16mm 15mm 17mm 15mm;
+  @top-left {{
+    content: "{css_header}";
+    font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.0pt;
+    color: #505A5F;
+  }}
   @bottom-left {{
     content: "{css_footer}";
     font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
@@ -600,6 +609,26 @@ def build_paper_css(footer_label: str, body_pt: float = 10.2) -> str:
     color: #505A5F;
   }}
 }}
+@page :first {{
+  @top-left {{ content: none; }}
+  @top-right {{ content: none; }}
+}}
+.running-footer {{
+  display: none;
+  font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+  font-size: 8.0pt;
+  color: #505A5F;
+}}
+.brand-bar {{
+  font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+  font-size: 8.0pt;
+  line-height: 1.15;
+  color: #334155;
+  border-bottom: 0.75px solid #CBD5E1;
+  padding-bottom: 2.5pt;
+  margin: 0 0 6pt 0;
+}}
+.brand-bar a {{ color: #12436D; text-decoration: none; }}
 * {{ box-sizing: border-box; }}
 body {{
   margin: 0;
@@ -871,6 +900,18 @@ def render_pdf(html_content: str, pdf_path: Path) -> str:
     return "chrome"
 
 
+def _derive_doc_header(title: str) -> str:
+    m = re.search(r"(Research Paper|Policy Paper|Methodological Note)\s+([A-Z0-9-]+)\s*[—-]\s*(.*?)(?:\s*\(|$)", title)
+    if m:
+        kind, code, short = m.group(1), m.group(2), m.group(3).strip()
+        prefix = {"Research Paper": "RP", "Policy Paper": "PP", "Methodological Note": "MN"}[kind]
+        doc_code = code if code.startswith(("RP-", "PP-", "MN-")) else f"{prefix}-{code}"
+        if len(short) > 54:
+            short = short[:51].rstrip() + "…"
+        return f"Project DELTA  |  {doc_code} — {short}"
+    return "Project DELTA"
+
+
 def build_paper_pdf(
     md_path: Path,
     pdf_path: Path,
@@ -879,14 +920,19 @@ def build_paper_pdf(
     body_pt: float,
     extra_css: str = "",
 ) -> None:
+    from pdf_postprocess import BRAND_BAR_HTML, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
     body_html = markdown_to_html_body(md_path)
-    css_text = build_paper_css(footer_label, body_pt=body_pt) + ("\n" + extra_css if extra_css else "")
+    header_label = _derive_doc_header(title)
+    css_text = build_paper_css(footer_label, body_pt=body_pt, header_label=header_label) + ("\n" + extra_css if extra_css else "")
     doc_html = (
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
         f"<title>{html.escape(title)}</title><style>{css_text}</style></head>"
-        f"<body>{body_html}</body></html>"
+        f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
     )
     engine = render_pdf(doc_html, pdf_path)
+    if engine != "weasyprint":
+        stamp_footer_links(pdf_path)
     print(f"[PDF] {pdf_path.relative_to(ROOT)} ({pdf_path.stat().st_size:,} bytes; engine={engine})")
 
 
@@ -999,13 +1045,20 @@ def main(argv: List[str] | None = None) -> int:
             ),
         }
         ex1_common_css = "hr:has(+ h2) { display: none; }\n"
+        from pdf_postprocess import BRAND_BAR_HTML, FOOTER_TEXT, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
         for md_name, pdf_name, doc_title, footer_label in EX1_SPECS:
             md_path = EX1_DIR / md_name
             local_pdf = EX1_DIR / pdf_name
-            css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+            m_ex = re.search(r"(EX-\d+-\d+)\s*[—-]\s*(.*?)(?:\s*\(|$)", doc_title)
+            hdr_label = f"Project DELTA  |  {m_ex.group(1)} — {m_ex.group(2).strip()[:50]}" if m_ex else "Project DELTA  |  Visual Explainer"
+            css_header = hdr_label.replace("\\", "\\\\").replace('"', '\\"')
+            css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
             page_css = (
-                base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";')
-                + "\n"
+                base_css.replace('@top-left {\n    content: "";', f'@top-left {{\n    content: "{css_header}";')
+                .replace("content: element(docFooter);", f'content: "{css_footer}";')
+                .replace("content: string(doc-footer);", f'content: "{css_footer}";')
+                + "\n.running-footer { display: none; }\n"
                 + ex1_common_css
                 + ex1_extra_css_by_file[pdf_name]
             )
@@ -1013,9 +1066,11 @@ def main(argv: List[str] | None = None) -> int:
             doc_html = (
                 f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
                 f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
-                f"<body>{body_html}</body></html>"
+                f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
             )
             engine_used = render_explainer_pdf(doc_html, local_pdf, engine_pref="auto")
+            if engine_used != "weasyprint":
+                stamp_footer_links(local_pdf)
             dst = out_dir / pdf_name
             shutil.copy2(local_pdf, dst)
             metrics = inspect_pdf_metrics(dst)
@@ -1149,7 +1204,7 @@ def main(argv: List[str] | None = None) -> int:
             MN2_MD,
             mn2_pdf,
             title="Project DELTA Methodological Note MN-2 — ESA 2010 Classification of Partitioned Student Maintenance Loans",
-            footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Release v2.1; Model v0.5.1)",
+            footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Document Suite v1.0; Model v0.5.2)",
             body_pt=8.9,
             extra_css=mn2_extra_css,
         )
@@ -1172,8 +1227,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             PP2_MD,
             out_dir / "PP-2_Higher_Education_Policy_Paper.pdf",
-            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.5.1)",
-            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.5.2)",
+            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Document Suite v1.0; Model v0.5.2)",
             body_pt=10.2,
         )
 
@@ -1182,8 +1237,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP2_MD,
             out_dir / "RP-2_Higher_Education_Research_Paper.pdf",
-            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.5.1)",
-            footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.5.2)",
+            footer_label="Project DELTA Research Paper 2 — Technical Specification (Document Suite v1.0; Model v0.5.2)",
             body_pt=9.6,
         )
 
@@ -1227,27 +1282,38 @@ def main(argv: List[str] | None = None) -> int:
             render_pdf as render_explainer_pdf,
         )
 
+        from pdf_postprocess import BRAND_BAR_HTML, FOOTER_TEXT, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
         md_name, pdf_name, doc_title, footer_label = EX4_SPEC
         md_path = EX4_DIR / md_name
         local_pdf = EX4_DIR / pdf_name
         base_css = EXPLAINER_CSS_PATH.read_text(encoding="utf-8")
-        css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+        css_header = "Project DELTA  |  EX-4-1 — Who Pays and How the Books Balance"
+        css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
         ex4_extra_css = (
-            "@page { margin: 16.5mm 12.5mm 20.5mm 12.5mm; }\n"
-            "body { font-size: 9.4pt; line-height: 1.22; }\n"
-            "h2.sec-heading { margin: 4pt 0 2pt 0; }\n"
-            "p { margin: 0 0 2.8pt 0; }\n"
-            "figure.chart-figure { margin: 2.5pt 0 3.5pt 0; padding: 2.5pt; }\n"
-            "figure.chart-figure img { max-height: 100mm; }\n"
+            "@page { margin: 15.5mm 12.5mm 19.5mm 12.5mm; }\n"
+            "body { font-size: 9.4pt; line-height: 1.21; }\n"
+            "h2.sec-heading { margin: 3.5pt 0 2pt 0; }\n"
+            "p { margin: 0 0 2.6pt 0; }\n"
+            "figure.chart-figure { margin: 2.5pt 0 3pt 0; padding: 2.5pt; }\n"
+            "figure.chart-figure img { max-height: 98mm; }\n"
         )
-        page_css = base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";') + "\n" + ex4_extra_css
+        page_css = (
+            base_css.replace('@top-left {\n    content: "";', f'@top-left {{\n    content: "{css_header}";')
+            .replace("content: element(docFooter);", f'content: "{css_footer}";')
+            .replace("content: string(doc-footer);", f'content: "{css_footer}";')
+            + "\n.running-footer { display: none; }\n"
+            + ex4_extra_css
+        )
         body_html = markdown_to_explainer_html(md_path, footer_label=footer_label)
         doc_html = (
             f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
             f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
-            f"<body>{body_html}</body></html>"
+            f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
         )
         engine_used = render_explainer_pdf(doc_html, local_pdf, engine_pref="auto")
+        if engine_used != "weasyprint":
+            stamp_footer_links(local_pdf)
         dst = out_dir / pdf_name
         shutil.copy2(local_pdf, dst)
         print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes; engine={engine_used})")
@@ -1264,36 +1330,36 @@ def main(argv: List[str] | None = None) -> int:
 
         pb4_extra_css_by_file: Dict[str, str] = {
             "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf": (
-                "@page { margin: 20.5mm 12mm 23.5mm 12mm; }\n"
-                "body { font-size: 10.0pt; line-height: 1.23; }\n"
-                "h1.doc-title { font-size: 13.6pt; margin-bottom: 2.2pt; }\n"
-                "h2.sec-heading { font-size: 10.6pt; margin: 4.5pt 0 2.2pt 0; }\n"
-                "h3.sub-heading { font-size: 9.6pt; margin: 3.5pt 0 1.6pt 0; }\n"
-                "p { margin: 0 0 2.8pt 0; }\n"
-                "ul, ol { margin: 0 0 2.8pt 0; }\n"
-                "li { margin-bottom: 1.1pt; }\n"
-                "blockquote.commission-notice { font-size: 8.1pt; line-height: 1.18; padding: 2.5pt 6.5pt; margin: 2pt 0 3pt 0; }\n"
-                "table.data-table { font-size: 8.0pt; line-height: 1.17; margin: 2.5pt 0 3pt 0; }\n"
-                "figure.chart-figure { margin: 2.5pt 0 3pt 0; padding: 2.5pt; }\n"
-                "figure.chart-figure img { max-height: 100mm; }\n"
+                "@page { margin: 19mm 12mm 21.5mm 12mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.21; }\n"
+                "h1.doc-title { font-size: 13.5pt; margin-bottom: 2pt; }\n"
+                "h2.sec-heading { font-size: 10.5pt; margin: 4pt 0 2pt 0; }\n"
+                "h3.sub-heading { font-size: 9.5pt; margin: 3pt 0 1.4pt 0; }\n"
+                "p { margin: 0 0 2.5pt 0; }\n"
+                "ul, ol { margin: 0 0 2.5pt 0; }\n"
+                "li { margin-bottom: 0.9pt; }\n"
+                "blockquote.commission-notice { font-size: 8.0pt; line-height: 1.16; padding: 2.2pt 6pt; margin: 1.8pt 0 2.5pt 0; }\n"
+                "table.data-table { font-size: 8.0pt; line-height: 1.16; margin: 2pt 0 2.5pt 0; }\n"
+                "figure.chart-figure { margin: 2.2pt 0 2.8pt 0; padding: 2.5pt; }\n"
+                "figure.chart-figure img { max-height: 98mm; }\n"
             ),
             "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf": (
-                "@page { margin: 20.5mm 11.5mm 23.5mm 11.5mm; }\n"
-                "body { font-size: 10.0pt; line-height: 1.16; }\n"
+                "@page { margin: 19.5mm 11.5mm 22mm 11.5mm; }\n"
+                "body { font-size: 10.0pt; line-height: 1.15; }\n"
                 "h1.doc-title { font-size: 13.3pt; margin-bottom: 1.6pt; }\n"
-                "h2.sec-heading { font-size: 10.4pt; margin: 3.2pt 0 1.6pt 0; }\n"
-                "h3.sub-heading { font-size: 9.4pt; margin: 2.4pt 0 1.2pt 0; }\n"
-                "p { margin: 0 0 1.8pt 0; }\n"
-                "ul, ol { margin: 0 0 1.8pt 0; }\n"
-                "li { margin-bottom: 0.7pt; }\n"
-                "blockquote.commission-notice { font-size: 8.0pt; line-height: 1.14; padding: 2.2pt 5.5pt; margin: 1.6pt 0 2.2pt 0; }\n"
+                "h2.sec-heading { font-size: 10.4pt; margin: 3pt 0 1.5pt 0; }\n"
+                "h3.sub-heading { font-size: 9.4pt; margin: 2.2pt 0 1.1pt 0; }\n"
+                "p { margin: 0 0 1.7pt 0; }\n"
+                "ul, ol { margin: 0 0 1.7pt 0; }\n"
+                "li { margin-bottom: 0.6pt; }\n"
+                "blockquote.commission-notice { font-size: 8.0pt; line-height: 1.14; padding: 2.2pt 5.5pt; margin: 1.6pt 0 2pt 0; }\n"
                 ".table-wrap { break-inside: auto; page-break-inside: auto; }\n"
                 "thead { display: table-header-group; }\n"
                 "tr { break-inside: avoid; page-break-inside: avoid; }\n"
-                "table.data-table { font-size: 8.0pt; line-height: 1.12; margin: 1.6pt 0 2.2pt 0; }\n"
+                "table.data-table { font-size: 8.0pt; line-height: 1.12; margin: 1.5pt 0 2pt 0; }\n"
                 "table.data-table th, table.data-table td { padding: 1.2pt 3.0pt; }\n"
-                "figure.chart-figure { margin: 1.8pt 0 2.2pt 0; padding: 2pt; }\n"
-                "figure.chart-figure img { max-height: 90mm; }\n"
+                "figure.chart-figure { margin: 1.8pt 0 2pt 0; padding: 2pt; }\n"
+                "figure.chart-figure img { max-height: 89mm; }\n"
             ),
         }
         for md_name, pdf_name, doc_title, footer_label in PB4_SPECS:
@@ -1316,8 +1382,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP4_MD,
             out_dir / "RP-4_Unified_Fiscal_Envelope_Research_Paper.pdf",
-            title="Project DELTA Research Paper 4 — Unified Fiscal Envelope and Portfolio Stress Technical Paper (Model v0.5.1)",
-            footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Research Paper 4 — Unified Fiscal Envelope and Portfolio Stress Technical Paper (Model v0.5.2)",
+            footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Document Suite v1.0; Model v0.5.2)",
             body_pt=9.6,
         )
 
@@ -1326,8 +1392,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             PP1_MD,
             out_dir / "PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf",
-            title="Project DELTA Policy Paper 1 — Ending Deep Material Destitution (Model v0.5.1)",
-            footer_label="Project DELTA Policy Paper 1 — Universal Credit Subsistence Floor (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Policy Paper 1 — Ending Deep Material Destitution (Model v0.5.2)",
+            footer_label="Project DELTA Policy Paper 1 — Universal Credit Subsistence Floor (Document Suite v1.0; Model v0.5.2)",
             body_pt=10.2,
         )
 
@@ -1336,8 +1402,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP1_MD,
             out_dir / "RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf",
-            title="Project DELTA Research Paper 1 — Universal Credit and Essential Living Standards Technical Paper (Model v0.5.1)",
-            footer_label="Project DELTA Research Paper 1 — Universal Credit Subsistence Floor (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Research Paper 1 — Universal Credit and Essential Living Standards Technical Paper (Model v0.5.2)",
+            footer_label="Project DELTA Research Paper 1 — Universal Credit Subsistence Floor (Document Suite v1.0; Model v0.5.2)",
             body_pt=9.6,
         )
     return 0

@@ -1,7 +1,7 @@
-# Project DELTA — Open-Source UK Public Finance & Multi-Pillar Policy RAP (`delta-antigravity-engine` v0.5.1)
+# Project DELTA — Open-Source UK Public Finance & Multi-Pillar Policy RAP (`delta-antigravity-engine` v0.5.2)
 
-**Zenodo Archival DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107772.svg)](https://doi.org/10.5281/zenodo.25107772)  
-**Model Tag:** `v0.5.1` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `62/62 pytest checks passing` *(44/44 consolidated Model v0.5.1 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
+**Website:** [https://deltapolicy.org.uk](https://deltapolicy.org.uk) | **Contact:** `contact@deltapolicy.org.uk` | **Zenodo Archival DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107772.svg)](https://doi.org/10.5281/zenodo.25107772)  
+**Document Suite:** `v1.0` *(First Public Release, December 2026)* | **Engine Tag:** `Model v0.5.2` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `62/62 pytest checks passing` *(44/44 consolidated Model v0.5.2 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -13,27 +13,29 @@
 
 Every scorecard across all four Project DELTA pillars reconciles deterministically from single-source YAML parameters (`config/`) and Python simulation modules (`src/delta_engine/`) directly to three locked Markdown output packs:
 
-- **Active UK Lead (`portfolio_a_plus`, £30.7bn mature):** [`outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md)
-- **Co-Lead (`portfolio_b`, £29.6bn mature):** [`outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md)
+- **Active UK Lead (`portfolio_a_plus`, £30.7bn mature):** [`outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md)
+- **Co-Lead (`portfolio_b`, £29.6bn mature):** [`outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md)
 - **Pillar 3 Option 2B Scorecard (`Tables 5–5F`):** [`outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md`](outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md)
 
 ---
 
-## Four-Pillar Publication Suite (28 Release PDFs in `outputs/release_pdfs/`)
+## Four-Pillar Publication Suite (32 Release PDFs in `outputs/release_pdfs/`)
 
-### Pillar 1 — Universal Credit & Essential Living Standards (`7` Release PDFs)
+### Pillar 1 — Universal Credit & Essential Living Standards (`11` Release PDFs)
 
 | Document | Audience and Focus | Canonical Markdown | Release PDF |
 |---|---|---|---|
 | **RP-1** | Technical Research Paper — zero-residual `£87.65bn` DWP perimeter reconciliation, Components 1–7, `19°C` dwelling physics, Green Book OB, and Dual-Ledger firewall | [`RP-1.md`](manuscripts/RP-1/RP-1.md) | [`RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf`](outputs/release_pdfs/RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf) |
 | **PP-1** | Flagship Policy Paper (23 pages) — Essential Living Standards floor, Explicit Stopping Point, Four-Group Impact Walkthrough, personas, and 6 native charts | [`PP-1.md`](manuscripts/PP-1/PP-1.md) | [`PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf`](outputs/release_pdfs/PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf) |
+| **PB-1A** | Parliamentary, Constituency and Local Government Brief (4 pages) | [`PB-1A`](manuscripts/PB-1/pb_1a_parliamentary_constituency_and_local_government_briefing.md) | [`PB-1A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf`](outputs/release_pdfs/PB-1A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf) |
+| **PB-1B** | Delivery, Local Government and Third Sector Brief (4 pages) | [`PB-1B`](manuscripts/PB-1/pb_1b_delivery_local_government_and_third_sector_briefing.md) | [`PB-1B_Delivery_Local_Government_and_Third_Sector_Briefing.pdf`](outputs/release_pdfs/PB-1B_Delivery_Local_Government_and_Third_Sector_Briefing.pdf) |
+| **PB-1C** | HM Treasury, OBR and Fiscal Governance Brief (4 pages) | [`PB-1C`](manuscripts/PB-1/pb_1c_hm_treasury_obr_and_fiscal_governance_briefing.md) | [`PB-1C_HMT_OBR_and_Fiscal_Governance_Briefing.pdf`](outputs/release_pdfs/PB-1C_HMT_OBR_and_Fiscal_Governance_Briefing.pdf) |
+| **PB-1D** | Public, Working Family and Household Overview Brief (4 pages) | [`PB-1D`](manuscripts/PB-1/pb_1d_public_working_family_and_household_overview.md) | [`PB-1D_Public_Working_Family_and_Household_Overview.pdf`](outputs/release_pdfs/PB-1D_Public_Working_Family_and_Household_Overview.pdf) |
 | **EX-1-1** | Visual Explainer (3 pages) — The Physical Floor and Strict Delivery Neutrality | [`EX-1-1`](manuscripts/EX-1/project_delta_visual_explainer_ex_1_1.md) | [`EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf`](outputs/release_pdfs/EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf) |
 | **EX-1-2** | Visual Explainer (3 pages) — `19°C` Warm Homes, Meter Matching and Fair Landlords | [`EX-1-2`](manuscripts/EX-1/project_delta_visual_explainer_ex_1_2.md) | [`EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf`](outputs/release_pdfs/EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf) |
 | **EX-1-3** | Visual Explainer (3 pages) — 48-Hour Entry, Smooth Pay and Ending the Debt Trap | [`EX-1-3`](manuscripts/EX-1/project_delta_visual_explainer_ex_1_3.md) | [`EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf`](outputs/release_pdfs/EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf) |
 | **EX-1-4** | Visual Explainer (3 pages) — 48-Hour Right-to-Repair and Circular Appliances | [`EX-1-4`](manuscripts/EX-1/project_delta_visual_explainer_ex_1_4.md) | [`EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf`](outputs/release_pdfs/EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf) |
 | **EX-1-5** | Visual Explainer (3 pages) — Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time | [`EX-1-5`](manuscripts/EX-1/project_delta_visual_explainer_ex_1_5.md) | [`EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf`](outputs/release_pdfs/EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf) |
-
-*(Pillar 1 Policy Brief drafts `PB-1A` through `PB-1D` are staged in Markdown under [`manuscripts/PB-1/`](manuscripts/PB-1/).)*
 
 ### Pillar 2 — Higher Education, Student Living & Public Trust Housing (`11` Release PDFs)
 
@@ -73,7 +75,7 @@ Every scorecard across all four Project DELTA pillars reconciles deterministical
 
 ---
 
-## Core Accounting & Anti-Defect Guarantees (Model v0.5.1)
+## Core Accounting & Anti-Defect Guarantees (Model v0.5.2)
 
 1. **Zero Hard-Coded Scorecards or Plugs:** Every cell across Years 1, 5, 10, 15, 20, 25, and 50 is computed dynamically from YAML configuration (`config/`) and Python modules (`src/delta_engine/`), asserting `PSCBD + PSNI == PSNB` across all 50 years.
 2. **Pillar 1 — Physical Adequacy Floor (`£87.65bn` Zero-Residual DWP Reconciliation):** Replaces `£42.80bn` of ordinary UC allowances with `£59.4bn` in gross modular essentials (`£60.00/wk` single food/care/cleaning cash, `19°C` UPRN-matched utilities with automated Band D–G landlord penalty, hybrid circular clothing, RUC21 transport + deduplicated 5–18 passes), carries `£26.20bn` housing symmetrically inside Component 5 (`+£3.3bn` net), keeps `£18.65bn` of disability/carer/childcare/transitional protections 100% untouched, eliminates 5-week advances via `T+48h` onboarding, funds 48h Right-to-Repair, and shifts Jobcentres to sanction-free Voluntary Employment Hubs (`+£23.1bn/yr` steady-state net day-to-day investment; `+£0.4bn/yr` Years 1–4 capital).
@@ -93,7 +95,7 @@ venv/bin/pip install -e ".[dev]"
 
 ### 2. Run Full Automated Verification Suite (`pytest`)
 ```bash
-# Run all 62 automated checks (44 consolidated Model v0.5.1 invariants + 18 Pillar 3 Model v0.5.0 checks)
+# Run all 62 automated checks (44 consolidated Model v0.5.2 invariants + 18 Pillar 3 Model v0.5.0 checks)
 MPLCONFIGDIR=/tmp/mpl_cache venv/bin/pytest -q
 ```
 
@@ -136,7 +138,7 @@ venv/bin/python scripts/build_release_pdfs.py --only EX-1 PP-1 RP-1 EX-2 MN-2 PB
 ├── scripts/                    # Deterministic manuscript compiler, sanitiser, polish verifier, chart builders (P1/EX-1/P4), and PDF builders
 ├── templates/                  # Print CSS stylesheets (UK Parliament / GOV.UK accessible typography)
 ├── manuscripts/                # Canonical source batches & compiled/explainer editions (EX-1, EX-2, EX-4, MN-2, PB-1..4, PP-1..3, RP-1..4)
-└── outputs/                    # Locked tables (DELTA_v0.5.1_Locked_Tables.md, DELTA_v0.5.0_RP3_Tables.md), 300/400 DPI charts, Chart.js specs & 28 release_pdfs/
+└── outputs/                    # Locked tables (DELTA_v0.5.2_Locked_Tables.md, DELTA_v0.5.0_RP3_Tables.md), 300/400 DPI charts, Chart.js specs & 32 release_pdfs/
 ```
 
 ---

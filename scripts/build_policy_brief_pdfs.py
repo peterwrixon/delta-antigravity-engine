@@ -35,22 +35,22 @@ BRIEF_SPECS: List[Tuple[str, str, str]] = [
     (
         "policy_brief_2a_parliamentary_and_constituency_briefing.md",
         "PB-2A_Parliamentary_and_Constituency_Briefing.pdf",
-        "Project DELTA Policy Brief 2A — Parliamentary and Constituency Briefing (Model v0.5.1)",
+        "Project DELTA Policy Brief 2A — Parliamentary and Constituency Briefing (Model v0.5.2)",
     ),
     (
         "policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md",
         "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf",
-        "Project DELTA Policy Brief 2B — Sector Solvency and OfS 2026.63 Consultation (Model v0.5.1)",
+        "Project DELTA Policy Brief 2B — Sector Solvency and OfS 2026.63 Consultation (Model v0.5.2)",
     ),
     (
         "policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md",
         "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf",
-        "Project DELTA Policy Brief 2C — Fiscal Rules, Public Accounting and S.11001 Capital Delivery (Model v0.5.1)",
+        "Project DELTA Policy Brief 2C — Fiscal Rules, Public Accounting and S.11001 Capital Delivery (Model v0.5.2)",
     ),
     (
         "policy_brief_2d_public_student_and_family_overview.md",
         "PB-2D_Public_Student_and_Family_Overview.pdf",
-        "Project DELTA Policy Brief 2D — A Fairer Deal for Students, Families, and Universities (Model v0.5.1)",
+        "Project DELTA Policy Brief 2D — A Fairer Deal for Students, Families, and Universities (Model v0.5.2)",
     ),
 ]
 
@@ -431,13 +431,30 @@ def markdown_to_html_body(md_path: Path, chart_mode: str = "a4") -> str:
     return "\n".join(out)
 
 
-def load_policy_brief_css(footer_label: str, *, for_chrome: bool = False) -> str:
-    """Load canonical UK Parliament / GOV.UK 10.5pt stylesheet from `templates/policy_brief.css`."""
+def load_policy_brief_css(footer_label: str, *, for_chrome: bool = False, header_label: str = "") -> str:
+    """Load canonical UK Parliament / GOV.UK stylesheet from `templates/policy_brief.css`."""
     css_text = POLICY_BRIEF_CSS_PATH.read_text(encoding="utf-8")
+    if header_label:
+        css_header = header_label.replace("\\", "\\\\").replace('"', '\\"')
+        css_text = css_text.replace('@top-left {\n    content: "";', f'@top-left {{\n    content: "{css_header}";')
     if for_chrome:
-        css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+        from pdf_postprocess import FOOTER_TEXT  # type: ignore
+
+        css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
+        css_text = css_text.replace("content: element(docFooter);", f'content: "{css_footer}";')
         css_text = css_text.replace("content: string(doc-footer);", f'content: "{css_footer}";')
+        css_text = css_text + "\n.running-footer { display: none; }\n"
     return css_text
+
+
+def _derive_pb_header(title: str) -> str:
+    m = re.search(r"Policy Brief\s+([1-4][A-D])\s*[—-]\s*(.*?)(?:\s*\(|$)", title)
+    if m:
+        code, short = m.group(1), m.group(2).strip()
+        if len(short) > 54:
+            short = short[:51].rstrip() + "…"
+        return f"Project DELTA  |  PB-{code} — {short}"
+    return "Project DELTA  |  Policy Brief"
 
 
 def build_html_document(
@@ -447,9 +464,13 @@ def build_html_document(
     *,
     for_chrome: bool = False,
     extra_css: str = "",
+    header_label: str = "",
 ) -> str:
     """Wrap HTML body in publication-grade A4 CSS Paged Media template backed by `templates/policy_brief.css`."""
-    css_text = load_policy_brief_css(footer_label, for_chrome=for_chrome)
+    from pdf_postprocess import BRAND_BAR_HTML, RUNNING_FOOTER_HTML  # type: ignore
+
+    resolved_header = header_label or _derive_pb_header(title)
+    css_text = load_policy_brief_css(footer_label, for_chrome=for_chrome, header_label=resolved_header)
     if extra_css:
         css_text = css_text + "\n" + extra_css
     footer_attr = html.escape(footer_label, quote=True)
@@ -463,7 +484,9 @@ def build_html_document(
 </style>
 </head>
 <body>
+{RUNNING_FOOTER_HTML}
 <div class="doc-footer-source" data-footer="{footer_attr}"></div>
+{BRAND_BAR_HTML}
 {body_html}
 </body>
 </html>
@@ -506,6 +529,9 @@ def render_pdf_with_chrome(html_content: str, pdf_path: Path) -> None:
         res = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if res.returncode != 0 or not pdf_path.exists():
             raise RuntimeError(f"Chrome PDF print failed ({res.returncode}): {res.stderr.strip()}")
+    from pdf_postprocess import stamp_footer_links  # type: ignore
+
+    stamp_footer_links(pdf_path)
 
 
 def build_all_pdfs(chart_mode: str = "a4", engine: str = "auto", pillar: int = 2) -> List[Path]:

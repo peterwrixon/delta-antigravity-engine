@@ -13,7 +13,7 @@
 * **Main Title:** 13.5 pt bold, `#0F2942` (Project DELTA Navy), left-aligned at `x=0.0`, `y=0.98`
   * Text: `Fairness, fiscal discipline, and concrete annual relief for local households`
 * **Subtitle:** 9.5 pt regular, `#4A5568` (Slate Grey), left-aligned directly below title
-  * Text: `Policy Brief 1D Figure 2 — Model v0.5.1 central estimates (constant 2026 prices); unified £/year household scale`
+  * Text: `Policy Brief 1D Figure 2 — Model v0.5.2 central estimates (constant 2026 prices); unified £/year household scale`
 * **Panel Titles:** 10.5 pt bold, `#0F2942`, left-aligned (`loc='left'`, `pad=8`)
 * **Y-Axis Category Labels:** 9.2 pt bold, `#1A202C`, right-aligned with clean two-line wrapping (<= 28 chars/line)
 * **Data Value Annotations:** 9.2 pt bold, placed strictly to the right of each bar (`x + offset`, `va='center'`, `ha='left'`) with generous `xlim` headroom so no label ever clips the right border
@@ -68,7 +68,7 @@ Use `gridspec_kw={'height_ratios': [1.0, 1.35], 'hspace': 0.52}` via `plt.subplo
 
 Place at bottom-left (`fig.text(0.01, 0.01, ...)`), 8.0 pt italic `#4A5568`, wrapped cleanly across two lines:
 ```text
-Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1, 1A, 2 and 2A; PP-1).
+Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1, 1A, 2 and 2A; PP-1).
 Constant 2026 prices; Panel B uses a single unified £/year denominator across all household measures.
 ```
 
@@ -106,7 +106,7 @@ fig.text(
 )
 fig.text(
     0.02, 0.925,
-    "Policy Brief 1D Figure 2 — Model v0.5.1 central estimates (constant 2026 prices); unified £/year household scale",
+    "Policy Brief 1D Figure 2 — Model v0.5.2 central estimates (constant 2026 prices); unified £/year household scale",
     fontsize=9.3, color="#4A5568", ha="left", va="top"
 )
 
@@ -194,7 +194,7 @@ ax2.spines["right"].set_visible(False)
 # Source footer
 fig.text(
     0.02, 0.015,
-    "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1, 1A, 2 and 2A; PP-1).\n"
+    "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1, 1A, 2 and 2A; PP-1).\n"
     "Constant 2026 prices; Panel B uses a single unified £/year denominator across all household measures.",
     fontsize=7.8, style="italic", color="#4A5568", ha="left", va="bottom"
 )

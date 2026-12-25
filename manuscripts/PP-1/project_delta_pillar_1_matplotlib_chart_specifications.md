@@ -43,7 +43,7 @@
     * Box 2 (`#28A197`): `Ledger 1 Funding (Portfolio A+)` / `Yr 5 Post-Tax PSCBD: -£2.1bn` (`£0.0bn prevention credited`)
     * Box 3 (`#F46A25`): `Four Hard Red Lines` / `£0.00bn residual | £18.65bn untouched | £0.0bn L2 in L1 | £0.0bn time monetised`
 * **Anti-Overlap Notes:** Use `FancyBboxPatch` with `boxstyle="round,pad=0.015"` and explicit vertical spacing (`dy >= 0.095` in figure coordinates). Keep arrows horizontal or gently curved (`rad=0.08`) between column edges so zero text overlaps lines.
-* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 2 and 2A) and RP-1 Section 1.4. Constant 2026 prices.`
+* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 2 and 2A) and RP-1 Section 1.4. Constant 2026 prices.`
 
 ---
 
@@ -60,7 +60,7 @@
   * `colors = ["#12436D", "#801650", "#3D3D3D", "#28A197", "#28A197", "#F46A25"]`
 * **Axis Labels:** Y-axis: `£ billion (constant 2026 prices)`, `ylim=(0, 100)`.
 * **Callouts and Anti-Overlap Notes:** Place exact value labels (`£87.65bn`, `-£42.80bn`, `-£26.20bn`, `-£14.50bn`, `-£4.15bn`, `£0.00bn`) 2.0 units above the top of each bar. Add a subtle dashed connector line (`#9CA3AF`, `lw=0.8`) between consecutive step levels. Add a bracket or text callout above bars 4–5: `Ringfenced Specialist Tier: £18.65bn (£0.0bn net marginal)` at `y=26`, well clear of bar tops.
-* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.1 locked tables (Table 2A) and RP-1 Table 1.1. OBR Oct 2026 memo: £87.95bn.`
+* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.2 locked tables (Table 2A) and RP-1 Table 1.1. OBR Oct 2026 memo: £87.95bn.`
 
 ---
 
@@ -75,7 +75,7 @@
   * `colors = ["#12436D"]*9 + ["#9CA3AF", "#801650", "#28A197"]`
 * **Axis Labels:** X-axis: `Net Marginal PSCBD Impact (£ billion per year)`, `xlim=(-48, 35)`. Vertical zero line at `x=0` (`#1F2937`, `lw=1.0`).
 * **Callouts and Anti-Overlap Notes:** Place value labels `0.6` units right of positive bars (`+£28.6bn`, etc.) and `0.6` units left of the negative bar (`-£42.8bn`, `ha='right'`). Add a small footer note box inside bottom-right whitespace: `Excluded PSNI (Years 1–4): Comp 6B £0.1bn + Comp 7B £0.3bn = +£0.4bn/yr`.
-* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.1 locked tables (Table 2) and RP-1 Table 1.2. 6.70 million paid UC households.`
+* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.2 locked tables (Table 2) and RP-1 Table 1.2. 6.70 million paid UC households.`
 
 ---
 
@@ -100,7 +100,7 @@
     * `colors = ["#12436D", "#28A197", "#F46A25", "#5B84B1", "#7FC8C2"]`
   * **Axis:** X-axis `Annual Outlay (£ billion)`, `xlim=(0, 7.6)`.
   * **Anti-Overlap Notes:** Label each bar cleanly to the right (`£6.37bn (67.2%)`, etc.). Add compact note in bottom-right: `5–15 age sensitivity: £9.36bn (-£0.12bn)`.
-* **Source Footer:** `Source: MHCLG EHS 2024–25 Ch. 2, Project DELTA Fiscal Model v0.5.1 (Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.`
+* **Source Footer:** `Source: MHCLG EHS 2024–25 Ch. 2, Project DELTA Fiscal Model v0.5.2 (Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.`
 
 ---
 
@@ -125,7 +125,7 @@
     * `high_deltas = [3.4, 3.1, 2.0, 1.8, 1.6, 1.4, 1.15, 0.9, 0.5, 0.0]` (`#801650`)
   * **Axis:** X-axis `Delta vs Central Baseline (£ billion/yr)`, `xlim=(-4.0, 4.2)`. Vertical zero line at `x=0`.
   * **Anti-Overlap Notes:** Place exact end-labels outside each bar (`+£3.1bn`, `-£3.1bn`, etc.) with `0.12` horizontal padding.
-* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1 and 1A) and RP-1 Table 8.1. Constant 2026 prices.`
+* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 1 and 1A) and RP-1 Table 8.1. Constant 2026 prices.`
 
 ---
 
@@ -151,4 +151,4 @@
     * `high_hrs = [1600.0, 6.8, 2.1]`
   * **Visual:** Horizontal range bars (`#A285D1`, `lw=6`, `alpha=0.45`) from `low_hrs` to `high_hrs`, with solid `#12436D` diamond marker at `central_hrs` and crisp label above each marker (`980m hrs/yr`, `3.5m hrs/yr`, `1.2m hrs/yr`).
   * **Axis:** X-axis `Annual Hours Reclaimed (log scale, millions — never summed)`, `xlim=(0.2, 3500)`.
-* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1. Strictly excluded from Ledger 1.`
+* **Source Footer:** `Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1. Strictly excluded from Ledger 1.`

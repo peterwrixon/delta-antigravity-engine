@@ -1,36 +1,35 @@
 cff-version: 1.2.0
 message: "If you use the Project DELTA fiscal microsimulation engine, locked output tables, charts, or accompanying policy and research papers, please cite this release as below. Dual-licensed under MIT (code/scripts/config) and CC BY 4.0 (papers/briefs/charts/tables); see LICENSE."
 type: software
-title: "Project DELTA: UK Higher Education Finance and Preventative Two-Tier Mortgage Protection (Model v0.5.1)"
+title: "Project DELTA: Document Suite v1.0 — UK Public Finance, Higher Education, Universal Credit and Mortgage Protection (Engine: Model v0.5.2)"
 authors:
   - family-names: "Wrixon"
     given-names: "Peter"
-version: "0.5.1"
-date-released: "2026-12-15"
+    email: "contact@deltapolicy.org.uk"
+version: "0.5.2"
+date-released: "2026-12-25"
+url: "https://deltapolicy.org.uk"
+repository-code: "https://github.com/peterwrixon/delta-antigravity-engine"
 license: MIT
 abstract: >-
-  Project DELTA Model v0.5.1 is an open-source Python reproducible analytical
-  pipeline (RAP) spanning UK Higher Education reform (Pillar 2, Model v0.5.1)
-  and Preventative Two-Tier Mortgage Protection (Pillar 3, Model v0.5.0).
-  Pillar 3 evaluates RP-3 Option 2B across a stratified 10-decile Monte Carlo
-  microsimulation (N = 40,000, CRN seed 20261211, 8.70 million UK mortgaged
-  households): a voluntary 18-month full capital-and-interest mortgage bridge
-  with earnings-linked HMRC RTI repayment, cliff-free Architecture C liquid
-  savings gate, floating 2.45% HM Treasury PES (2025) 09 interest capped at
-  UK CPI (1.79% nominal mean), £10,000 non-recourse borrower equity floor,
-  £0 UK-wide automatic remortgage postponement, 36-month SPV-isolated bank
-  principal clawback, and a Day-1 Urgent Interim Bridge plus One-Off 12-Month
-  Transitional Legacy Arrears Cure Window calibrated to Q3 2026 UK Finance and
-  MoJ stock data. All Pillar 2 and Pillar 3 numerical scorecards, charts, and
-  publication PDFs are verified end-to-end by 62/62 automated pytest invariants
-  with £0.0 billion in unverified prevention offsets in Ledger 1.
+  Project DELTA Document Suite v1.0 (First Public Release, December 2026) is
+  backed by the open-source Python reproducible analytical pipeline (RAP)
+  Model v0.5.2 spanning four integrated UK policy pillars: Universal Credit
+  subsistence reform (Pillar 1), Higher Education finance and Zero-CPO S.11001
+  student housing (Pillar 2), Preventative Two-Tier Mortgage Protection
+  (Pillar 3, Option 2B across a stratified 10-decile Monte Carlo simulation,
+  N = 40,000), and the consolidated 50-year UK fiscal envelope and tax
+  portfolios (Pillar 4). All 32 publication PDFs, locked tables, and charts
+  are verified end-to-end by 62/62 automated pytest invariants with £0.0
+  billion in unverified prevention offsets in Ledger 1.
 keywords:
+  - UK public policy
   - UK housing policy
   - mortgage protection
   - UK higher education
+  - universal credit
   - student finance
   - public sector finances
   - ESA 2010
   - Basel 3.1
   - microsimulation
-  - public policy

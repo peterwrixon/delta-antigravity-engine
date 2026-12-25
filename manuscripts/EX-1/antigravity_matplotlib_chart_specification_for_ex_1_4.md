@@ -1,8 +1,8 @@
 # Antigravity Matplotlib Chart Specification — EX-1-4 (`48-Hour Right-to-Repair and Circular Appliances`)
 
 **Target Explainer:** `EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.md`  
-**Provenance:** `Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)`  
-**Data Sources:** `DELTA_v0.5.1_Locked_Tables.md`, `PP-1.md`, and `RP-1.md` (Sections 3.2 and 4.3; Table 4.1)
+**Provenance:** `Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)`  
+**Data Sources:** `DELTA_v0.5.2_Locked_Tables.md`, `PP-1.md`, and `RP-1.md` (Sections 3.2 and 4.3; Table 4.1)
 
 ---
 
@@ -18,7 +18,7 @@
   * Slate Grey: `#64748B` (Neutral dividers, secondary annotations, threshold lines)
   * Soft Tint Fills: Navy Tint `#EEF2F7`, Teal Tint `#E6F4F4`, Burgundy Tint `#F9ECEF`, Amber Tint `#FEF5E7`.
 * **Anti-Overlap and Wrapping Rules:**
-  * Every `Source:` line MUST wrap cleanly to **<= 110 characters per line**, referencing strictly `DELTA_v0.5.1_Locked_Tables.md` and `RP-1 Sections 3.2 and 4.3` (zero raw repo file paths).
+  * Every `Source:` line MUST wrap cleanly to **<= 110 characters per line**, referencing strictly `DELTA_v0.5.2_Locked_Tables.md` and `RP-1 Sections 3.2 and 4.3` (zero raw repo file paths).
   * Minimum `0.15` axes-fraction padding between text callouts and bar edges or threshold lines.
   * Clean UTF-8 symbols (`£`, `°C`, `–`, `→`) everywhere; zero raw LaTeX `$...$`.
   * Always use `and` instead of `&` across all titles, labels, legends, and footnotes.
@@ -78,7 +78,7 @@ A clean, horizontal 3-stage process and circular-flow diagram for **Page 1** ill
      `Built on Live CCS Framework RM6213  |  Zero In-Benefit Debt Deductions  |  ~4,500–4,900 UK Technician and Logistics Roles`
 
 8. **Wrapped Source Footer (`y=0.03`, `x=0.02`, <= 110 chars/line):**
-   * Line 1: `Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3.`
+   * Line 1: `Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3.`
    * Line 2: `Notes: Constant 2026 prices. BER = Beyond Economic Repair. WEEE = Waste Electrical and Electronic Equipment.`
 
 ---
@@ -124,5 +124,5 @@ A side-by-side two-panel analytical chart for **Page 2** proving (Panel A) deliv
 * **Spines and Grid:** Remove top and right spines; light vertical gridlines (`#E2E8F0`, `ls='--'`, `lw=0.7`, `zorder=0`); `ax2.set_ylim(-0.55, 2.75)` to guarantee zero overlap with the threshold callout.
 
 ### Wrapped Source Footer (Figure-level, `y=0.03`, `x=0.07`, <= 110 chars/line)
-* Line 1: `Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3.`
+* Line 1: `Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3.`
 * Line 2: `Notes: International public accounting recoverability rules require >50% expected PV recovery for F.4 assets.`

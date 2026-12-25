@@ -75,25 +75,25 @@ EX2_SPECS: List[Tuple[str, str, str, str]] = [
         "EX-2-1 why_public_trust_student_housing_two_page_explainer.md",
         "EX-2-1_Why_Public_Trust_Student_Housing_Explainer.pdf",
         "Project DELTA Explainer EX-2-1 — Why Public Trust Student Housing?",
-        "Project DELTA Explainer EX-2-1 - Public Trust Student Housing (Model v0.5.1)",
+        "Project DELTA Explainer EX-2-1 - Public Trust Student Housing (Model v0.5.2)",
     ),
     (
         "EX-2-2 why_maintenance_grants_beat_living_cost_loans_two_page_explainer.md",
         "EX-2-2_Why_Maintenance_Grants_Beat_Living_Cost_Loans_Explainer.pdf",
         "Project DELTA Explainer EX-2-2 — Why Maintenance Grants Beat Living-Cost Loans",
-        "Project DELTA Explainer EX-2-2 - Universal Maintenance Grants (Model v0.5.1)",
+        "Project DELTA Explainer EX-2-2 - Universal Maintenance Grants (Model v0.5.2)",
     ),
     (
         "EX-2-3 why_tuition_fees_should_track_true_teaching_costs_two_page_explainer.md",
         "EX-2-3_Why_Tuition_Fees_Should_Track_True_Teaching_Costs_Explainer.pdf",
         "Project DELTA Explainer EX-2-3 — Why Tuition Fees Should Track True Teaching Costs",
-        "Project DELTA Explainer EX-2-3 - Audited Net TRAC Teaching Fees (Model v0.5.1)",
+        "Project DELTA Explainer EX-2-3 - Audited Net TRAC Teaching Fees (Model v0.5.2)",
     ),
     (
         "EX-2-4 why_student_loan_interest_should_track_hm_treasury_s_pes_rate_two_page_explainer.md",
         "EX-2-4_Why_Student_Loan_Interest_Should_Track_PES_Rate_Explainer.pdf",
         "Project DELTA Explainer EX-2-4 — Why Student Loan Interest Should Track HM Treasury's PES Rate",
-        "Project DELTA Explainer EX-2-4 - Floating PES Interest Alignment (Model v0.5.1)",
+        "Project DELTA Explainer EX-2-4 - Floating PES Interest Alignment (Model v0.5.2)",
     ),
 ]
 
@@ -530,12 +530,18 @@ def build_all_explainers(
             raise FileNotFoundError(f"Missing Explainer Markdown: {md_path}")
         local_pdf = EX2_DIR / pdf_name
 
-        # Inline footer text directly into @bottom-left for Chrome compatibility (Chrome ignores CSS string-set)
-        css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+        from pdf_postprocess import BRAND_BAR_HTML, FOOTER_TEXT, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
+        m_code = re.search(r"(EX-\d+-\d+)\s*[—-]\s*(.*)", doc_title)
+        hdr_label = f"Project DELTA  |  {m_code.group(1)} — {m_code.group(2).strip()[:50]}" if m_code else "Project DELTA  |  Visual Explainer"
+        css_header = hdr_label.replace("\\", "\\\\").replace('"', '\\"')
+        css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
         per_doc_css = PER_EXPLAINER_EXTRA_CSS.get(pdf_name, "")
         page_css = (
-            base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";')
-            + "\n"
+            base_css.replace('@top-left {\n    content: "";', f'@top-left {{\n    content: "{css_header}";')
+            .replace("content: element(docFooter);", f'content: "{css_footer}";')
+            .replace("content: string(doc-footer);", f'content: "{css_footer}";')
+            + "\n.running-footer { display: none; }\n"
             + per_doc_css
             + extra_css
         )
@@ -544,9 +550,11 @@ def build_all_explainers(
         doc_html = (
             f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
             f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
-            f"<body>{body_html}</body></html>"
+            f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
         )
         engine_used = render_pdf(doc_html, local_pdf, engine_pref=engine_pref)
+        if engine_used != "weasyprint":
+            stamp_footer_links(local_pdf)
         metrics = inspect_pdf_metrics(local_pdf)
         pages = int(metrics.get("page_count", 0))
         fills = metrics.get("page_fill_pcts", [])

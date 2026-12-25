@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 3C: Fiscal Rules, Public Accounting and Green Book Delivery Briefing — ESA 2010 Partitioning, Optimism Bias and Stress Testing
 
 **Functional Brief 3C of 4 (HM Treasury, OBR, ONS, IPA, NAO, and Independent Fiscal Think Tanks)**  
-**Release Edition v3.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
 
 ## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
 
@@ -54,7 +54,7 @@ Primary Ledger 1 credits £0.0 million in unverified Temporary Accommodation or 
 | Stress Test: 100% Eligible Capacity Ceiling | — | +141.3 | 188,382 claims (£967.5m gross) |
 | One-Off Legacy Arrears Rescue (36,196 households) | — | +53.3 | 8.00% stressed RAB; £0.0m TA credit |
 
-*Source: Project DELTA Model v0.5.0-dev Tables 5, 5B, 5C, and 5F (N = 40,000, seed 20261211). Reconciles 1:1 with RP-3 and PP-3.*
+*Source: Project DELTA Model v0.5.0 Tables 5, 5B, 5C, and 5F (N = 40,000, seed 20261211). Reconciles 1:1 with RP-3 and PP-3.*
 
 ## Pre-Enactment Verification and Open-Audit Governance
 

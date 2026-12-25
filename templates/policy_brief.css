@@ -1,8 +1,16 @@
 @page {
   size: A4 portrait;
   margin: 12mm 13mm 13.5mm 13mm;
+  @top-left {
+    content: "";
+    font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.0pt;
+    color: #505A5F;
+    vertical-align: top;
+    padding-top: 4.5mm;
+  }
   @bottom-left {
-    content: string(doc-footer);
+    content: element(docFooter);
     font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
     font-size: 8.0pt;
     color: #505A5F;
@@ -13,6 +21,38 @@
     font-size: 8.0pt;
     color: #505A5F;
   }
+}
+
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+.running-footer {
+  position: running(docFooter);
+  font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+  font-size: 8.0pt;
+  color: #505A5F;
+}
+
+.running-footer a {
+  color: #12436D;
+  text-decoration: none;
+}
+
+.brand-bar {
+  font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+  font-size: 8.0pt;
+  line-height: 1.15;
+  color: #334155;
+  border-bottom: 0.75px solid #CBD5E1;
+  padding-bottom: 2pt;
+  margin: 0 0 3.5pt 0;
+}
+
+.brand-bar a {
+  color: #12436D;
+  text-decoration: none;
 }
 
 * {

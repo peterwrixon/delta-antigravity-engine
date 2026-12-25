@@ -6,7 +6,7 @@
 
 ## 5.1 Six-Persona Microeconomic Financial, Debt, Taxpayer-Incidence and Cognitive-Bandwidth Audit
 
-<span class="para-num">5.3</span> To evaluate heterogeneous household outcomes across parental income tiers, verified DfE Longitudinal Education Outcomes (LEO) 2023–24 degree disciplines, residential tenures, and taxpayer groups in constant 2026 prices, RP-2 audits six core stakeholder persona groups encompassing eleven representative archetypes (synthesised in Table 5.1). Every debt principal, unified RAB and `D.99` metric, utility grant, and taxpayer incidence figure reconciles directly to the Project DELTA Fiscal Model `v0.5.1` (Layer 3 Choice B, `REF-FREM-40`, floating 2.45% nominal PES rail, `S.11001` Split-Spec SPTSA at £83,059 per bed).
+<span class="para-num">5.3</span> To evaluate heterogeneous household outcomes across parental income tiers, verified DfE Longitudinal Education Outcomes (LEO) 2023–24 degree disciplines, residential tenures, and taxpayer groups in constant 2026 prices, RP-2 audits six core stakeholder persona groups encompassing eleven representative archetypes (synthesised in Table 5.1). Every debt principal, unified RAB and `D.99` metric, utility grant, and taxpayer incidence figure reconciles directly to the Project DELTA Fiscal Model `v0.5.2` (Layer 3 Choice B, `REF-FREM-40`, floating 2.45% nominal PES rail, `S.11001` Split-Spec SPTSA at £83,059 per bed).
 
 ### 1. Persona Group 1 — Parents of University-Age Students Across Three Income Tiers
 
@@ -18,9 +18,9 @@
 
 * **Persona 1C — Higher-Income Parental Household (£110,000 Combined Income):** Tapered down to the minimum maintenance loan under Plan 5, higher-income parents currently transfer £7,200 to £9,500 per year out-of-pocket to shield children from commercial rents. Under RP-2, universal living and utility grants paired with 40-week SPTSA rents reduce required out-of-pocket family transfers by £6,700 to £9,700 per year, while adult graduates borrow strictly at HM Treasury's 2.45% nominal PES cost of capital with 0.00% surviving full-repayer RAB and £0.00 estate recovery at death **[B, C]**.
 
-### 2. Persona Group 2 — Four Worked Student and Graduate Trajectories Under Layer 3 (`v0.5.1`)
+### 2. Persona Group 2 — Four Worked Student and Graduate Trajectories Under Layer 3 (`v0.5.2`)
 
-<span class="para-num">5.5</span> Tracing four representative students through the unified 14-subject cohort demonstrates how Layers 1, 2, and 3—including the `v0.5.1` Hybrid `Option T1-B` transition bridge, £3,200 turnkey FF&E, and 1:18 in-house heat-pump laundry hubs—interact directly on student liquidity and graduation debt:
+<span class="para-num">5.5</span> Tracing four representative students through the unified 14-subject cohort demonstrates how Layers 1, 2, and 3—including the `v0.5.2` Hybrid `Option T1-B` transition bridge, £3,200 turnkey FF&E, and 1:18 in-house heat-pump laundry hubs—interact directly on student liquidity and graduation debt:
 
 * **Persona 2A — Low-Income 3-Year Engineering Student (Bucket 2A BEng):** In Year 1 during the SPTSA ramp, this regional BEng student rents in a modal EPC Band D private HMO. Under RP-2, the student receives universal living grants, an automated £842 per year Band D net utility grant sustaining a 19°C study temperature (while the Clearinghouse recoups £109 per year above the £733 Band C cap from the landlord's PRS ledger), and—if unplaced in SPTSA during Year 1—an automatic ex-post **Hybrid `Option T1-B` Plan 5 principal credit** equalising their private rent back to SPTSA's £127.50 per week benchmark (up to the £170 per week VOA Student-BRMA 30th-percentile ceiling) **[B, C]**. In Years 2 and 3, the student moves into a turnkey-equipped (£3,200 per bed FF&E) `S.11001` SPTSA cluster flat on a 40-week fixed-term academic lease at £127.50 per week (£5,100 per year), saving £240 to £300 per year via the free fair-use 1:18 heat-pump laundry hub while their utility grant steps down to £446 per year **[B, C]**. Even with Choice B's £12,000 per year Engineering fee (backed by £3,440 in Priority grants to fund 100% of the £15,440 Net TRAC cost), blended BEng debt settles at **£39,011** (£6,179 below Plan 5's £45,190 average) with a 18.1% unified RAB and 69.5% full repayment share **[B, C]**.
 
@@ -34,9 +34,9 @@
 
 <span class="para-num">5.6</span> For English universities and ~240,000 academic and technical staff, Layer 3 Choice B funds 100% of audited 2026–27 Net TRAC (£13,110 per FTE weighted; £2.77 billion Direct University Grants; £0.00 domestic deficit) governed by five anti-inflation guardrails (Section 5.2) **[A, B, C]**. For the 36.5 million UK Non-Graduate Adults (paying an estimated 46.5% of core household taxes against graduates' 53.5% share), graduates self-fund 81.8% of core HE financing, placing the static Non-GraT tax bill at **£3.69 billion (£101 per adult per year)**—just £6 per adult per year above broken Plan 5 (£95) and £24 below Plan 2 (£125)—while SPTSA PWLB debt amortises to £0.0 billion by Year 50 and consolidated Project DELTA achieves a £2.05 billion Year 5 current-budget surplus under `portfolio_a_plus` **[B, C]**. Finally, strictly inside **Ledger 2** (credited at £0.0 billion in Ledger 1), migrating 840,000 living-away students out of private terraces into SPTSA releases 190,000 family homes back to local communities, easing municipal Temporary Accommodation pressures capped at or below MHCLG RO4's £2.93 billion ceiling **[A, D]**.
 
-### Table 5.1: Six-Persona Microeconomic, Debt, Taxpayer and Wellbeing Impact Matrix (Locked v0.5.1 Parameters, Constant 2026 Prices)
+### Table 5.1: Six-Persona Microeconomic, Debt, Taxpayer and Wellbeing Impact Matrix (Locked v0.5.2 Parameters, Constant 2026 Prices)
 
-| Stakeholder Persona | December 2026 Baseline (Plan 5 or Plan 2) | RP-2 Layer 3 Reform Position (`v0.5.1` Lead) | Net Financial, Debt or Taxpayer Impact | Ledger Scope and Badge |
+| Stakeholder Persona | December 2026 Baseline (Plan 5 or Plan 2) | RP-2 Layer 3 Reform Position (`v0.5.2` Lead) | Net Financial, Debt or Taxpayer Impact | Ledger Scope and Badge |
 |---|---|---|---|---|
 | **1A. Low-Income Parents (£22k)** | Max loan eroded by commercial rents and £959 gross HMO utilities; £1,200/yr parental cash drain. | Universal living grants, £399 Home (or £863 PRS / £446 SPTSA) utility grant and capped 40-wk SPTSA rent. | Protects £1,200 to £1,700/yr parental cash (£3.6k to £5.0k over 3-yr degree). | Ledger 1 [B] |
 | **1B. Squeezed Middle Parents (£55k)** | Frozen £25,000 threshold imposes £4,500/yr unlegislated post-tax parental contribution. | Parental means-test abolished at age 18 (s.1 Family Law Reform Act 1969). | Restores £4,500/yr parental cashflow (£13.5k to £14.0k over 3-yr degree). | Ledger 1 [A, B] |
@@ -49,7 +49,7 @@
 | **5. Non-Graduate Taxpayers (36.5m Adults)** | Pays 46.5% of £7.42bn Plan 5 (£3.45bn / £95/adult) or £9.82bn Plan 2 (£4.57bn / £125/adult). | 81.8% Grad-Funded Share; static Non-GraT bill £3.69bn (£101/adult); SPTSA PWLB debt hits £0.0bn Yr 50. | Just £6/adult/yr above Plan 5 (£24 below Plan 2) to end insolvency; IFS £75k mean dynamic return. | Ledger 1 [B, C] |
 | **6. Rehoused Municipal TA Families** | Trapped in nightly-paid B&Bs costing £19,500/yr whole-of-government net TA (MHCLG RO4). | 190,000 released former student HMOs leased or acquired voluntarily by councils. | £0.0 billion credited in Ledger 1; Ledger 2 High TA strictly capped at or below £2.93bn RO4 ceiling. | Ledger 2 Only [D] |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`, Tables 1, 3, 3A, 3B, 3C, 4 and 6).*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`, Tables 1, 3, 3A, 3B, 3C, 4 and 6).*
 
 ## 5.2 Stabilising English Universities Under the December 2026 OfS 2026.64 and NAO Solvency Shock
 
@@ -73,7 +73,7 @@
 | Ledger 2 Year 50 Conditional Central Pathway (£bn, uncredited) | 17.1 | NHS, justice, labour hubs, child poverty and capped TA |
 | Ledger 2 Year 50 Capped High TA Component (£bn, cap 2.93) | 2.87 | Strictly capped at or below MHCLG RO4 £2.93bn English ceiling |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`, Table F3). Financial budgeting (HMT PES 2025 09) and Economic CBA (Green Book Oct 2026 real STPR) are strictly separated.*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`, Table F3). Financial budgeting (HMT PES 2025 09) and Economic CBA (Green Book Oct 2026 real STPR) are strictly separated.*
 
 ---
 
@@ -114,7 +114,7 @@
 | **Total Standalone HE PSNB ex (PSCBD ex + PSNI ex)** | PSNB ex | +7.7 | +11.4 | +15.4 | +16.9 | +17.5 | +68.9 |
 | Memo: Ledger 1 Unverified Prevention or HMO Credits | Firewall | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£5.17bn) saves £1.41bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's 2.03 percentage point DfE-ONS gap), the ONS PSNI saving is £0.99bn/cohort.*
+*Source: Project DELTA Fiscal Model v0.5.2 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£5.17bn) saves £1.41bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's 2.03 percentage point DfE-ONS gap), the ONS PSNI saving is £0.99bn/cohort.*
 
 ### Table F2: Standalone Higher Education Pillar ONS PSF and OBR Multi-Horizon Scorecard (Years 1 to 50)
 
@@ -142,7 +142,7 @@
 | Memo: OBR October 2026 Investment Rule Headroom (£bn level) | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 |
 | Memo: Ledger 1 Unverified Prevention or HMO Credits | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*
+*Source: Project DELTA Fiscal Model v0.5.2 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*
 
 ## 6.2 Consolidated Project DELTA Fiscal Envelope (`Table 1`, `Table 1A`) and Strict Ledger 2 Quarantine (`Table 6`, `Table 7`)
 
@@ -168,13 +168,13 @@
 
 **Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ billion, constant 2026 prices unless stated.
 
-| Tax Portfolio (v0.5.1 Consolidated) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD excl. Barnett (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB incl. Barnett (£bn) | Yr 10 Post-Tax PSNB incl. Barnett (£bn) | Yr 5 PSNFL Delta (% GDP) | Yr 10 PSNFL Delta (% GDP) |
+| Tax Portfolio (v0.5.2 Consolidated) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD excl. Barnett (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB incl. Barnett (£bn) | Yr 10 Post-Tax PSNB incl. Barnett (£bn) | Yr 5 PSNFL Delta (% GDP) | Yr 10 PSNFL Delta (% GDP) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Portfolio A+ (Active UK Consolidated Lead — Headroom and High-Basket Reserve) | 30.7 | -3.1 | -2.1 | +10.2 | -4.7 | +1.78 | +2.19 |
 | Portfolio B (Co-Lead — Broad-Base Wealth and Fairness Option) | 29.6 | -2.0 | -0.9 | +11.3 | -3.4 | +1.82 | +2.40 |
 | Portfolio A (England-Only Lean Benchmark — requires £1.3bn top-up for UK Barnett) | 27.5 | +0.3 | +1.3 | +13.6 | -1.0 | +2.24 | +3.14 |
 
-*Barnett and v0.5.1 Year 5 PSCBD Driver Audit:* Explicit UK RDEL Barnett (19.86%) adds £1.01 billion (of which Choice B Direct University Grants account for £0.382 billion, net student living, utility and Rail 1 Starter Pack grants £0.630 billion [including £0.032 billion Barnett on £0.160 billion Rail 1 RDEL], and Option T1-B administration £0.003 billion); Option T1-B adds £0.103 billion to PSCBD (£0.014 billion administration and £0.089 billion trailing D.41 drag) and £0.57 billion to D.99 PSNI; S.11001 Year 5 PIM P.51c wedge equals £0.215 billion versus £0.118 billion from the 40 basis point NLF consolidation margin.
+*Barnett and v0.5.2 Year 5 PSCBD Driver Audit:* Explicit UK RDEL Barnett (19.86%) adds £1.01 billion (of which Choice B Direct University Grants account for £0.382 billion, net student living, utility and Rail 1 Starter Pack grants £0.630 billion [including £0.032 billion Barnett on £0.160 billion Rail 1 RDEL], and Option T1-B administration £0.003 billion); Option T1-B adds £0.103 billion to PSCBD (£0.014 billion administration and £0.089 billion trailing D.41 drag) and £0.57 billion to D.99 PSNI; S.11001 Year 5 PIM P.51c wedge equals £0.215 billion versus £0.118 billion from the 40 basis point NLF consolidation margin.
 
 ### Table 6: Ledger 2 — Conditional Prevention Pathways (Not Credited in Ledger 1; TA Capped at £2.93bn MHCLG RO4)
 
@@ -190,7 +190,7 @@
 | Year 25 | -5.6 | -16.1 | -24.9 | 2.82 | 0.0 |
 | Year 50 | -6.0 | -17.1 | -26.5 | 2.87 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`, Table 6). Cross-programme High TA savings remain strictly capped at or below MHCLG RO4's £2.93bn English ceiling.*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`, Table 6). Cross-programme High TA savings remain strictly capped at or below MHCLG RO4's £2.93bn English ceiling.*
 
 ### Table 7: Non-Monetised Time-Poverty and Civic-Capacity Streams (Unaggregated)
 
@@ -200,11 +200,11 @@
 | Food Bank & Voluntary Sector Volunteer / Paid Staff Effort | 1.2 | 3.5 | 6.8 | 0.0 |
 | MPs & Constituency Office Welfare/Housing Casework Hours | 0.45 | 1.2 | 2.1 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`, Table 7).*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`, Table 7).*
 
 ## 6.3 Devolved Administration Barnett Formula Consequentials (19.86% Explicit UK RDEL)
 
-<span class="para-num">6.5</span> Under HM Treasury's *Statement of Funding Policy*, higher education teaching funding, student maintenance grants, and housing policy are fully devolved with a 100% comparability factor across DfE and MHCLG, yielding a combined devolved Barnett multiplier of **19.86%** (Scotland 9.5%, Wales 6.3% including the 1.15 Holtham needs floor, and Northern Ireland 4.0% including the 1.24 needs factor and VAT abatement) **[A]**. Version `v0.5.1` scores these Barnett consequentials explicitly inside Tables F1, F2, 1, and 1A rather than leaving them as an off-ledger footnote, distinguishing sharply between flows inside and outside the Barnett perimeter:
+<span class="para-num">6.5</span> Under HM Treasury's *Statement of Funding Policy*, higher education teaching funding, student maintenance grants, and housing policy are fully devolved with a 100% comparability factor across DfE and MHCLG, yielding a combined devolved Barnett multiplier of **19.86%** (Scotland 9.5%, Wales 6.3% including the 1.15 Holtham needs floor, and Northern Ireland 4.0% including the 1.24 needs factor and VAT abatement) **[A]**. Version `v0.5.2` scores these Barnett consequentials explicitly inside Tables F1, F2, 1, and 1A rather than leaving them as an off-ledger footnote, distinguishing sharply between flows inside and outside the Barnett perimeter:
 
 1. **Flows Triggering 19.86% Positive `RDEL` Barnett Consequentials (£1.01 Billion in Year 5):** Every pound of English `RDEL` grant spending—Choice B incremental Direct University Teaching Grants (£0.382 billion Year 5 Barnett), net universal student living, 19°C utility, and Rail 1 Starter Pack grants (£0.630 billion Year 5 Barnett, including £0.032 billion on Rail 1), and Hybrid `Option T1-B` `RDEL` administration (£0.003 billion Year 5 Barnett)—automatically generates **£1.01 billion in Year 5** (£4.7 billion over Years 1 to 5; £1.0 billion per year steady-state) in unconditional positive `RDEL` block grants for Edinburgh, Cardiff, and Belfast **[A, C]**.
 
@@ -212,9 +212,9 @@
 
 ## 6.4 Endogenous Behavioural Elasticity, Non-CPO PBSA Pathways, Floating PES Drift and Macroeconomic Stress-Testing
 
-<span class="para-num">6.6</span> Table 6.4 synthesises ten structured sensitivity channels anchored directly to the Project DELTA Fiscal Model `v0.5.1` (Tables 3C, 4A, F0C, and F1–F2), confirming fiscal resilience across behavioural elasticities, non-CPO land pathways, summer planning overrides, energy tariff shocks, and a 100 basis point upward floating PES nominal rate drift.
+<span class="para-num">6.6</span> Table 6.4 synthesises ten structured sensitivity channels anchored directly to the Project DELTA Fiscal Model `v0.5.2` (Tables 3C, 4A, F0C, and F1–F2), confirming fiscal resilience across behavioural elasticities, non-CPO land pathways, summer planning overrides, energy tariff shocks, and a 100 basis point upward floating PES nominal rate drift.
 
-### Table 6.4: OBR and IFS Behavioural, Non-CPO PBSA, Accounting and Macroeconomic Sensitivity Matrix (Anchored to Locked v0.5.1 Baselines, Constant 2026 Prices)
+### Table 6.4: Behavioural, Non-CPO PBSA, Accounting and Macroeconomic Sensitivity Matrix (Anchored to Locked v0.5.2 Baselines, Constant 2026 Prices)
 
 | Sensitivity Channel | Perturbed Parameter Range | PSCBD Delta (Low, Central and High) | PSNI, Cohort RAB or CapEx Delta | Total PSNB or Subsidy Delta | Structural Mitigation or Governing Rule | Badge |
 |---|---|---|---|---|---|---|
@@ -229,4 +229,4 @@
 | **7. Macro Shock: 20% Ofgem Tariff Swing** | 20% fall to 20% rise on Q4 2026 Ofgem unit and standing rates | -£0.1bn / 0.0 / +£0.1bn | neg / neg / neg | -£0.1bn / 0.0 / +£0.1bn | Dampened by 0.90 CCS bulk discount, Band C cap and 70% SPTSA heating cut. | [B, E] |
 | **8. Macro Shock: 100 bps Floating PES Drift** | 100 bps rolling PES reset (2.45% to 3.45% nom.) plus 100 bps PWLB spread | Existing loans: £0.0bn PSNB (ONS Sec. 5.4); SPTSA covered by NOI | Prospective new-cohort D.99: +£0.5bn to +£0.6bn/cohort | Existing stock £0.0bn PSNB; new cohorts +£0.5bn to +£0.6bn/cohort | Floating PES immunises full repayers at par, routes stock shifts to PSNFL revaluations and RAME. | [A, B, E] |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`, Tables F0C, F1, F2, 3C and 4A). Note: `neg` denotes fiscal variance with absolute magnitude below £0.05 billion per year.*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`, Tables F0C, F1, F2, 3C and 4A). Note: `neg` denotes fiscal variance with absolute magnitude below £0.05 billion per year.*

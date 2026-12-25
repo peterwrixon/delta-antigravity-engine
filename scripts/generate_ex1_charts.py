@@ -6,7 +6,7 @@ ensuring every axis tick, bar label, and process card reads cleanly at caption s
 (~8.0-8.6pt on paper) with crisp 400 DPI anti-aliased detail.
 
 Reads and verifies locked numerical series directly from:
-  - `outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md` (Tables 2, 6, 7)
+  - `outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md` (Tables 2, 6, 7)
   - `manuscripts/RP-1/RP-1.md` (Tables 2.2B and 3.2)
 
 Generates 10 PNGs in `outputs/locked_tables/charts/`:
@@ -37,7 +37,7 @@ import numpy as np
 from matplotlib.ticker import StrMethodFormatter
 
 ROOT = Path(__file__).resolve().parent.parent
-LOCKED_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.1_Locked_Tables.md"
+LOCKED_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.2_Locked_Tables.md"
 RP1_MD = ROOT / "manuscripts" / "RP-1" / "RP-1.md"
 CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 
@@ -105,7 +105,7 @@ def _clean_int(cell: str) -> int:
 
 
 def load_locked_data() -> Dict[str, object]:
-    """Load and assert all locked series from DELTA_v0.5.1_Locked_Tables.md and RP-1.md."""
+    """Load and assert all locked series from DELTA_v0.5.2_Locked_Tables.md and RP-1.md."""
     locked_txt = LOCKED_MD.read_text(encoding="utf-8")
     rp1_txt = RP1_MD.read_text(encoding="utf-8")
 
@@ -256,7 +256,7 @@ def render_ex1_1_flow(out_path: Path) -> None:
 
     ax.text(
         1.0, 0.8,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and Policy Paper 1. Constant 2026 prices.",
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md) and Policy Paper 1. Constant 2026 prices.",
         fontsize=7.3, style="italic", color=MUTED, ha="left", va="bottom",
     )
     _save(fig, out_path)
@@ -349,7 +349,7 @@ def render_ex1_1_waterfall(d: Dict[str, object], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.015,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 2) and RP-1 Table 1.2.",
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Table 2) and RP-1 Table 1.2.",
         fontsize=7.3, style="italic", color=MUTED, ha="left", va="bottom",
     )
     _save(fig, out_path)
@@ -392,7 +392,7 @@ def render_ex1_2_loop(out_path: Path) -> None:
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#FEF5E7", edgecolor=AMBER_BRIGHT, lw=1.2), zorder=5,
     )
 
-    ax.text(0.15, 0.14, "Source: Project DELTA Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md), MHCLG EHS 2024–25, and RP-1 Table 2.2B.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")
+    ax.text(0.15, 0.14, "Source: Project DELTA Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md), MHCLG EHS 2024–25, and RP-1 Table 2.2B.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")
     _save(fig, out_path)
 
 
@@ -459,7 +459,7 @@ def render_ex1_2_epc(d: Dict[str, object], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.015,
-        "Source: Project DELTA Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md), MHCLG EHS 2024–25, and RP-1 Table 2.2B.",
+        "Source: Project DELTA Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md), MHCLG EHS 2024–25, and RP-1 Table 2.2B.",
         fontsize=7.3, style="italic", color=MUTED, ha="left", va="bottom",
     )
     _save(fig, out_path)
@@ -624,7 +624,7 @@ def render_ex1_4_portal(out_path: Path) -> None:
     ax.add_patch(mpatches.FancyBboxPatch((1.0, 5.2), 98.0, 5.0, boxstyle="round,pad=0.2,rounding_size=0.6", facecolor="#F8FAFC", edgecolor=BORDER, lw=1.0, zorder=2))
     ax.text(50.0, 7.7, "Live CCS Framework RM6213   |   Zero In-Benefit Debt Deductions   |   ~4,500–4,900 UK Technician and Logistics Roles", fontsize=7.2, fontweight="bold", color=NAVY_ALT, ha="center", va="center", zorder=4)
 
-    ax.text(1.0, 1.0, "Source: Project DELTA Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3. BER = Beyond Economic Repair.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")
+    ax.text(1.0, 1.0, "Source: Project DELTA Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3. BER = Beyond Economic Repair.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")
     _save(fig, out_path)
 
 
@@ -685,7 +685,7 @@ def render_ex1_4_recovery(out_path: Path) -> None:
 
     fig.text(
         0.02, 0.015,
-        "Source: Project DELTA Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3 (recoverable asset rule).",
+        "Source: Project DELTA Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md) and RP-1 Sections 3.2 and 4.3 (recoverable asset rule).",
         fontsize=7.3, style="italic", color=MUTED, ha="left", va="bottom",
     )
     _save(fig, out_path)
@@ -757,7 +757,7 @@ def render_ex1_5_ledger2(d: Dict[str, object], out_path: Path) -> None:
     fig.text(0.11, 0.045, "Annual Hours Reclaimed (millions — independent physical scales, never summed)", fontsize=7.6, color=SLATE, ha="left", va="bottom")
     fig.text(
         0.02, 0.010,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.",
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.",
         fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom",
     )
     _save(fig, out_path)
@@ -840,7 +840,7 @@ def render_ex1_5_hubs(out_path: Path) -> None:
     ax2.annotate("Yr 7: Flex £0", xy=(6, 182), xytext=(6.2, 216), ha="center", va="center", fontsize=7.8, fontweight="bold", color="#B45309", arrowprops=dict(arrowstyle="-|>,head_width=0.3,head_length=0.4", lw=1.2, color=AMBER_BRIGHT))
     ax2.annotate("Yr 10: 150k +\n30k Civic/FE", xy=(9, 182), xytext=(8.5, 228), ha="center", va="center", fontsize=7.8, fontweight="bold", color="#008080", arrowprops=dict(arrowstyle="-|>,head_width=0.3,head_length=0.4", lw=1.2, color="#008080"))
 
-    fig.text(0.02, 0.012, "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Section 3.3 and Table 3.2.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")
+    fig.text(0.02, 0.012, "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md) and RP-1 Section 3.3 and Table 3.2.", fontsize=7.2, style="italic", color=MUTED, ha="left", va="bottom")
     _save(fig, out_path)
 
 

@@ -2,11 +2,11 @@
 
 <span class="para-num">3.1</span> Evaluating a structural overhaul of English higher education finance requires a microsimulation engine capable of replicating official Department for Education (DfE) statutory forecasts while isolating the exact fiscal, accounting, and distributional effects of floating nominal interest alignment, non-CPO Public Trust housing, and subject-tiered Net TRAC pricing. Deterministic models relying on average graduate salaries systematically understate Resource Accounting and Budgeting (RAB) write-offs because income-contingent repayment (ICR) payoffs are non-linear and concave in annual earnings. Accurate valuation therefore demands longitudinal, borrower-level stochastic simulation calibrated directly to linked administrative tax and educational records.
 
-<span class="para-num">3.2</span> All student finance outputs in RP-2 `v0.5.1` are generated deterministically by the Project DELTA Fiscal Model `v0.5.1` (43 of 43 automated pytest verification checks passing), executing one unified bottom-up 75,000-borrower production Monte Carlo cohort stratified proportionally across 14 verified DfE Longitudinal Education Outcomes (LEO) 2023–24 subject buckets (representing England's 450,000 annual domestic full-time undergraduate entrants at an exact 1:6 sampling ratio). This unified architecture guarantees an exact 0.00 percentage point residual between subject-level Table 3B and headline Table 3 Layer 3. This section sets out the econometric and nominal accounting specification of the engine (Section 3.1), verifies out-of-sample calibration against DfE July 2026 Plan 5 and live Plan 2 forecasts alongside exact DfE to ONS convergence (Section 3.2), presents the full 4-layer cumulative waterfall, decile-by-decile incidence, and explored sensitivities (Section 3.3), audits the unified 14-subject Choice B matrix and Graduate versus Non-Graduate Taxpayer (GraT and Non-GraT) fairness scorecard (Section 3.4), and establishes the evidence-backed Years 1 to 9 living-away transition architecture under Hybrid `Option T1-B` plus `Option T3` (Section 3.5).
+<span class="para-num">3.2</span> All student finance outputs in RP-2 `v0.5.2` are generated deterministically by the Project DELTA Fiscal Model `v0.5.2` (43 of 43 automated pytest verification checks passing), executing one unified bottom-up 75,000-borrower production Monte Carlo cohort stratified proportionally across 14 verified DfE Longitudinal Education Outcomes (LEO) 2023–24 subject buckets (representing England's 450,000 annual domestic full-time undergraduate entrants at an exact 1:6 sampling ratio). This unified architecture guarantees an exact 0.00 percentage point residual between subject-level Table 3B and headline Table 3 Layer 3. This section sets out the econometric and nominal accounting specification of the engine (Section 3.1), verifies out-of-sample calibration against DfE July 2026 Plan 5 and live Plan 2 forecasts alongside exact DfE to ONS convergence (Section 3.2), presents the full 4-layer cumulative waterfall, decile-by-decile incidence, and explored sensitivities (Section 3.3), audits the unified 14-subject Choice B matrix and Graduate versus Non-Graduate Taxpayer (GraT and Non-GraT) fairness scorecard (Section 3.4), and establishes the evidence-backed Years 1 to 9 living-away transition architecture under Hybrid `Option T1-B` plus `Option T3` (Section 3.5).
 
-## 3.1 Econometric and Nominal Accounting Specification of the Project DELTA Fiscal Model v0.5.1
+## 3.1 Econometric and Nominal Accounting Specification of the Project DELTA Fiscal Model v0.5.2
 
-<span class="para-num">3.3</span> Within the Project DELTA Fiscal Model `v0.5.1`, every simulation is initialised from an immutable deterministic pseudo-random number generator seed, guaranteeing bit-for-bit analytical reproducibility under UK Government Analysis Function Reproducible Analytical Pipelines (RAP) and HM Treasury AQuA Book standards.
+<span class="para-num">3.3</span> Within the Project DELTA Fiscal Model `v0.5.2`, every simulation is initialised from an immutable deterministic pseudo-random number generator seed, guaranteeing bit-for-bit analytical reproducibility under UK Government Analysis Function Reproducible Analytical Pipelines (RAP) and HM Treasury AQuA Book standards.
 
 ### 1. Disaggregating the 450,000-Entrant Cohort into 14 Verified DfE LEO 2023–24 Subject Buckets
 
@@ -40,7 +40,7 @@ $$
 q(x) = \begin{cases} \text{clip}\!\left(0.00035 + 0.000018 \cdot \exp\!\left(0.094(x - 20)\right),\; 0.0003,\; 0.35\right) & \text{if } x < 95 \\ 1.0 & \text{if } x \ge 95 \end{cases}
 $$
 
-<span class="para-num">3.9</span> Across every policy layer and explored sensitivity in `v0.5.1`, UK statutory law governs death unconditionally: at $t = D_i$, any remaining unpaid student loan balance cancels immediately with **£0.00 estate recovery**, permanently excluding Lifelong Probate by design **[A, B]**.
+<span class="para-num">3.9</span> Across every policy layer and explored sensitivity in `v0.5.2`, UK statutory law governs death unconditionally: at $t = D_i$, any remaining unpaid student loan balance cancels immediately with **£0.00 estate recovery**, permanently excluding Lifelong Probate by design **[A, B]**.
 
 ### 4. Exact Nominal Cash-Flow Evolution and HM Treasury Indicative Inflation Path
 
@@ -56,9 +56,9 @@ $$
 
 <span class="para-num">3.11</span> Executing this recursion directly in nominal sterling enables exact side-by-side computation of both DfE FReM RAB (discounting $\{R^{\text{nom}}_{i,t}\}$ at $\max(\text{intrinsic IRR}, 2.45\%\text{ nominal PES})$) and ONS ESA 2010 `D.99` Capital Transfers (discounting the identical stream at contractual nominal interest $\{i^{\text{nom}}_{i,t}\}$) on every simulated borrower **[A, B]**.
 
-### Table 3.1: Core Empirical, Demographic, Accounting and Simulation Parameters of the Project DELTA Fiscal Model v0.5.1
+### Table 3.1: Core Empirical, Demographic, Accounting and Simulation Parameters of the Project DELTA Fiscal Model v0.5.2
 
-| Parameter Domain | Locked v0.5.1 Production Specification | Statutory, Administrative or Empirical Source | Badge |
+| Parameter Domain | Locked v0.5.2 Production Specification | Statutory, Administrative or Empirical Source | Badge |
 |---|---|---|---|
 | **Cohort Architecture and Scale** | One unified bottom-up 75,000-borrower cohort across 14 verified LEO subject buckets (450,000 English FT UG entrants; 1:6 proportional weighting). | Eliminates legacy reconciliation seams (0.00pp Table 3B to Table 3 residual); 43 of 43 pytest checks passing. | [B] |
 | **Subject Earnings and Dispersion** | Subject-calibrated Mincer trajectories matching DfE LEO 2023–24 Yr 1, Yr 5 and Yr 10 medians, IQRs and work or study rates. | DfE *Graduate labour market outcomes (LEO): 2023 to 2024* (25 June 2026) and HESA SB273 2024/25 entrant weights. | [A, B] |
@@ -69,7 +69,7 @@ $$
 | **Net TRAC Unit Costs and Clinical Isolation** | KPMG RR1641 2023–24 weighted fEC £12,317/FTE uprated 6.5% to £13,110/FTE (2026–27); Choice B = £11,240 fee plus £1,870 Uni grant (£2.77bn/cohort). | DfE and KPMG RR1641 (17 Sept 2026); OfS Annual TRAC 2024–25 (OfS 2026.40); NHS LSF (£0.68bn) and DHSC tariffs (£1.75bn) isolated outside Uni TRAC. | [A, B, C] |
 | **Active Non-CPO SPTSA and Transition Bridge** | Split-Spec `S.11001` SPTSA: £83,059/bed (£84.72bn CapEx across 800k/180k/40k); Hybrid Option T1-B plus T3 Years 1 to 9 transition bridge. | Strictly zero LURA 2023 hope-value CPOs; decoupled 9-year ramp; £5.19bn 9-yr T1-B D.99 England lead (£0.130bn RDEL admin). | [A, B, C] |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`).*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`).*
 
 ## 3.2 DfE July 2026 Calibration, Exact Nominal DfE to ONS Convergence and the ESA 2010 Maintenance-Loan Fiscal Illusion
 
@@ -79,7 +79,7 @@ $$
 
 * **Live Plan 2 Baseline Calibration:** Simulated mean borrowing matches DfE's £52,000 target (gross outlay £23.40 billion), generating a DfE FReM RAB of 38.33% (within 0.67 percentage points of DfE July 2026's 39% target) and a 19.3% full repayment share (80.7% write-off rate) **[B]**. Because Plan 2's contractual nominal interest rate sits well above 2.45% nominal, ONS's contractual discounting produces a 52.80% ONS `D.99` transfer share, opening a 14.47 percentage point DfE to ONS accounting wedge **[B]**.
 
-<span class="para-num">3.13</span> Binding reformed contractual nominal interest to HM Treasury's floating annual PES nominal discount rate ($i^{\text{nom}}_t \equiv d^{\text{PES}}_t = 2.45\%$ nominal) forces ONS's contractual discount factor and DfE's PES discount factor into exact mathematical identity across all periods. Automated pytest verification in `v0.5.1` confirms three properties: (i) an exact **0.00 percentage point DfE to ONS gap** across Layers 1 (31.29%), 2 (27.28%), and 3 (29.50%); (ii) an exact **0.00% RAB and 0.00% `D.99` transfer** for 100% of surviving full repayers; and (iii) **zero-PSNB balance-sheet revaluation treatment (`PSNFL` only)** for routine annual PES resets under ONS Methodological Guide Section 5.4 and ESA 2010 paragraph 6.61, mirroring CBG 2026–27 `RAME` ringfencing **[A, B]**.
+<span class="para-num">3.13</span> Binding reformed contractual nominal interest to HM Treasury's floating annual PES nominal discount rate ($i^{\text{nom}}_t \equiv d^{\text{PES}}_t = 2.45\%$ nominal) forces ONS's contractual discount factor and DfE's PES discount factor into exact mathematical identity across all periods. Automated pytest verification in `v0.5.2` confirms three properties: (i) an exact **0.00 percentage point DfE to ONS gap** across Layers 1 (31.29%), 2 (27.28%), and 3 (29.50%); (ii) an exact **0.00% RAB and 0.00% `D.99` transfer** for 100% of surviving full repayers; and (iii) **zero-PSNB balance-sheet revaluation treatment (`PSNFL` only)** for routine annual PES resets under ONS Methodological Guide Section 5.4 and ESA 2010 paragraph 6.61, mirroring CBG 2026–27 `RAME` ringfencing **[A, B]**.
 
 <span class="para-num">3.14</span> While floating PES alignment unifies the magnitude of DfE RAB and ONS `D.99`, UK National Accounts still embed the ESA 2010 Maintenance-Loan Fiscal Illusion: 100% of expected write-offs on SLC's £11.75 billion of living-cost maintenance loans score as capital transfers (`D.99`) inside PSNI, whereas equivalent direct maintenance grants score as current transfers (`D.759`) inside PSCBD **[A]**. RP-2 scores every direct student living and utility grant transparently inside PSCBD—still achieving a consolidated Year 5 Post-Tax PSCBD surplus of £2.05 billion under `portfolio_a_plus`—while advancing a two-track institutional recommendation: an immediate domestic OBR Maintenance-Loan `D.99` PSCBD Memorandum Line and UK leadership in the IMF GFSM and post-2025 SNA/ESA/MGDD cycle to reclassify maintenance-loan write-offs as `D.75` Current transfers **[A]**.
 
@@ -102,7 +102,7 @@ $$
 | Decile 9 | 2,956,654 | 1.5 | 0.5 | 0.5 | 0.5 |
 | Decile 10 | 4,498,430 | 0.2 | 0.3 | 0.3 | 0.3 |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`, Table 3A). Surviving full-repayer RAB under `REF-FREM-40` is 0.00%; the 0.3% to 0.7% residual in Deciles 7 to 10 reflects strictly statutory premature-mortality cancellation at death with £0.00 estate recovery.*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`, Table 3A). Surviving full-repayer RAB under `REF-FREM-40` is 0.00%; the 0.3% to 0.7% residual in Deciles 7 to 10 reflects strictly statutory premature-mortality cancellation at death with £0.00 estate recovery.*
 
 <span class="para-num">3.16</span> Four distributional findings stand out from Table 3A: (i) middle-income graduates achieve the sharpest amortisation gains, with Decile 5 RAB falling by 7.3 percentage points (23.0% to 15.7%) and Decile 4 falling by 5.0 percentage points (58.1% to 53.1%) without any increase in monthly 9.0% payroll deductions; (ii) Decile 1 downside credit insurance remains fully protected at 92.2%; (iii) Deciles 7 to 10 collapse to pure premature-mortality residuals (0.3% to 0.7%), eliminating Plan 5's hidden post-2030 interest wedge; and (iv) `REF-FREM-SPA` (State Pension Age 68 locked at entry) grants mature entrants aged 29 and over shorter repayment horizons while saving £0.59 billion per cohort **[B]**.
 
@@ -121,7 +121,7 @@ $$
 | GraT/Non-GraT Tax-Mix Sensitivity — Central (46.5% Non-GraT / 53.5% GraT) | 38,925 | 29.50 | 5.17 | 2.77 | 7.94 | 0.00 | 3.69 | 101 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.94bn) |
 | GraT/Non-GraT Tax-Mix Sensitivity — High Non-GraT (51.2% Non-GraT / 48.8% GraT) | 38,925 | 29.50 | 5.17 | 2.77 | 7.94 | 0.00 | 4.06 | 111 | HMRC/LFS tax-incidence sensitivity on Layer 3 subsidy (£7.94bn) |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`DELTA_v0.5.1_Locked_Tables.md`, Table 3C). Upper-Bound Health Co-Investment Memo: `REF-FREM-SPA` saves £0.59 billion per cohort versus `REF-FREM-40` (earmarked for ages 60+ preventative NHS and occupational health).*
+*Source: Project DELTA Fiscal Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`, Table 3C). Upper-Bound Health Co-Investment Memo: `REF-FREM-SPA` saves £0.59 billion per cohort versus `REF-FREM-40` (earmarked for ages 60+ preventative NHS and occupational health).*
 
 ## 3.4 Unified 14-Subject LEO and Choice B Reconciliation, GraT Incidence and Post-16 FE Parity Diagnostics
 
@@ -131,7 +131,7 @@ $$
 
 ## 3.5 Years 1 to 9 Living-Away Student Transition Fairness (Hybrid Option T1-B and Option T3)
 
-<span class="para-num">3.19</span> A decisive operational upgrade in `v0.5.1` is resolving horizontal fairness during the 9-year SPTSA construction ramp. Under the decoupled ramp (Table F0A-2 in Section 4), 150,000 active SPTSA beds open in Year 1—leaving **870,000 unplaced living-away students in Year 1**, tapering across 775,000 in Year 2, 667,000 in Year 3, 549,000 in Year 4, and 417,000 in Year 5 to zero in Year 9 (**3.792 million cumulative unplaced student-years**) **[B, C]**. Without a disciplined transition bridge, unplaced students paying commercial private rents face thousands of pounds of higher graduation debt than peers allocated to £127.50 per week National or £172.50 per week London SPTSA flats.
+<span class="para-num">3.19</span> A decisive operational upgrade in `v0.5.2` is resolving horizontal fairness during the 9-year SPTSA construction ramp. Under the decoupled ramp (Table F0A-2 in Section 4), 150,000 active SPTSA beds open in Year 1—leaving **870,000 unplaced living-away students in Year 1**, tapering across 775,000 in Year 2, 667,000 in Year 3, 549,000 in Year 4, and 417,000 in Year 5 to zero in Year 9 (**3.792 million cumulative unplaced student-years**) **[B, C]**. Without a disciplined transition bridge, unplaced students paying commercial private rents face thousands of pounds of higher graduation debt than peers allocated to £127.50 per week National or £172.50 per week London SPTSA flats.
 
 ### Why Frozen VOA 2026/27 LHA SAR Fails as a Transition Ceiling
 
@@ -176,4 +176,4 @@ $$
 | Rail 2 Optional Study and Essentials ICR Cap (£/yr at 60% take-up) | 1,000 | Universal opt-in on floating 2.45% PES rail (£750/yr comparator in Table 3C) |
 | Rail 2 Cohort Gross Lending (£bn/yr, F.4 + D.99 RAME) | 0.660 | Mean increment £1,466/borrower (marginal D.99 RAB £0.295bn; £0 RDEL Barnett) |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (`student_finance.py` and `pbsa_capital.py`).*
+*Source: Project DELTA Fiscal Model v0.5.2 (`student_finance.py` and `pbsa_capital.py`).*

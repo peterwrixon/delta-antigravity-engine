@@ -1,8 +1,8 @@
 # Project DELTA Pillar 4: Deterministic Matplotlib Chart Specifications for Antigravity
 
-**Pipeline Target:** `delta-antigravity-engine` (Model v0.5.1; Target Publication Tag v0.5.2; `presentation_standards.yaml` v1.3)  
+**Pipeline Target:** `delta-antigravity-engine` (Model v0.5.2; Target Publication Tag v0.5.2; `presentation_standards.yaml` v1.3)  
 **Deliverables:** `fig_p4_who_pays.png`, `fig_p4_50yr_trajectory.png`, and `fig_p4_stress_matrix.png`  
-**Global Rendering Contract:** Plain `#FFFFFF` background; 300 DPI PNG output; strictly single-axis panels (zero dual-axis charts); UK English with `and` instead of `&` throughout; wrapped `Source:` lines strictly `<= 110` characters per line referencing `DELTA_v0.5.1_Locked_Tables.md` (zero raw directory prefixes).
+**Global Rendering Contract:** Plain `#FFFFFF` background; 300 DPI PNG output; strictly single-axis panels (zero dual-axis charts); UK English with `and` instead of `&` throughout; wrapped `Source:` lines strictly `<= 110` characters per line referencing `DELTA_v0.5.2_Locked_Tables.md` (zero raw directory prefixes).
 
 ---
 
@@ -44,7 +44,7 @@ All three figures share the Project DELTA Pillar 4 visual family:
 * **Panel B X-Axis:** `Mature Net Annual Revenue (£ billion, 2026 prices)` | Limits: `[0, 36.0]` | Ticks: `[0, 5, 10, 15, 20, 25, 30, 35]` formatted as `£0bn` to `£35bn`.
 * **Wrapped Source Line (`x=0.04, y=0.03`, `<= 110` chars/line):**
   ```text
-  Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1, 1A and F1; RP-4 Tables 2.2
+  Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1, 1A and F1; RP-4 Tables 2.2
   and 3.1) and HMRC Table 2.1 (July 2026). Full DELTA range reflects the 30% pension relief cap (~4.3m to 4.6m HHs).
   ```
 
@@ -113,7 +113,7 @@ panel_b_totals = [6.10, 29.60, 30.70]
 * **Shared X-Axis (Categorical Milestone Spacing):** `["Yr 1", "Yr 5", "Yr 10", "Yr 15", "Yr 20", "Yr 25", "Yr 50"]` (`x = [0, 1, 2, 3, 4, 5, 6]`).
 * **Wrapped Source Line (`x=0.04, y=0.03`, `<= 110` chars/line):**
   ```text
-  Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 4; Portfolio B from RP-4
+  Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1 and 4; Portfolio B from RP-4
   Table 1.1). Sign convention: (+) increases borrowing; (-) reduces borrowing (surplus). £0.0bn Ledger 1 offsets.
   ```
 
@@ -169,7 +169,7 @@ spts_pwlb_debt = [3.0, 41.9, 75.2, 68.0, 60.0, 50.8, 0.0]     # Area + line #007
 * **Panel B X-Axis:** `Herfindahl-Hirschman Index (HHI)` | Limits: `[0, 2900]` | Ticks: `[0, 500, 1000, 1500, 2000, 2500]`.
 * **Wrapped Source Line (`x=0.04, y=0.03`, `<= 110` chars/line):**
   ```text
-  Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 1A; RP-4 ¶3.6 and Table 5.1).
+  Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Table 1A; RP-4 ¶3.6 and Table 5.1).
   Uniform shocks report full endogenous runs incl. Track B interest; +10pp CGT shock reports first-order swing.
   ```
 
