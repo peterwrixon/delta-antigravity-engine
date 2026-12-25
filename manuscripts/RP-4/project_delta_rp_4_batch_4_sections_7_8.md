@@ -114,7 +114,7 @@ In alignment with **HM Treasury Aqua Book** analytical assurance standards and U
 
 ### 8.1.2 Automated 62 of 62 pytest Verification Suite
 
-Release Edition v2.1 (Model v0.5.1) is gated on **62 of 62 automated pytest verification checks passing** without exception. Table 8.1 documents the modular codebase architecture, mathematical invariants, and automated test-suite coverage governing the locked v0.5.1 release.
+Document Suite v1.0 (Model v0.5.1) is gated on **62 of 62 automated pytest verification checks passing** without exception. Table 8.1 documents the modular codebase architecture, mathematical invariants, and automated test-suite coverage governing the locked v0.5.1 release.
 
 ### Table 8.1: Project DELTA Fiscal Model v0.5.1 Module Inventory, Mathematical Invariants and 62-Check pytest Assurance Map
 
@@ -157,11 +157,11 @@ For technical reviewers auditing RP-4 against the Project DELTA Fiscal Model v0.
 
 ---
 
-## 8.3 Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Release Edition v2.1)
+## 8.3 Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Document Suite v1.0)
 
 Table 8.2 compiles every verified statutory document, live macro-fiscal baseline, empirical dataset, and external research benchmark anchoring RP-4 v0.5.1.
 
-### Table 8.2: Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Release Edition v2.1)
+### Table 8.2: Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Document Suite v1.0)
 
 | Institutional Source and Document Title | Publication / Effective Date | Key Verified Quantitative Anchors Used in RP-4 | Evidence Badge |
 |---|---|---|:---:|

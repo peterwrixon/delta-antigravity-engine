@@ -1,8 +1,8 @@
 # Project DELTA Policy Paper 1: Ending Deep Material Destitution — A Reconciled Universal Credit Subsistence Floor, Adequacy Guardrails and Voluntary Routes Into Work
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
 
-**Companion Technical Paper:** Project DELTA Research Paper 1 (RP-1, Release Edition v2.1)
+**Companion Technical Paper:** Project DELTA Research Paper 1 (RP-1, Document Suite v1.0)
 
 **Cross-References:** Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Policy Paper 3 (Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity), Research Paper 4 (RP-4: Unified Fiscal Envelope, Non-Double-Counted Tax Portfolios and Macroeconomic Governance) and Policy Briefs PB-4A and PB-4B
 
@@ -422,4 +422,4 @@ All four Project DELTA papers share one coherent civic philosophy: a verified, n
 
 *For broader national-accounts and public-finance definitions (PSCBD, PSNI, PSNB, PSNFL, RDEL, CDEL, RAME and ESA 2010 codes), see the website's Plain-English Fiscal Terms Guide at /fiscal-terms.*
 
-*Project DELTA Pillar 1 Pack: Policy Briefs PB-1A to PB-1D | Visual Explainers EX-1-1 to EX-1-5 | Policy Paper PP-1 (Release Edition v2.1, Model v0.5.1, 62/62 automated verification checks passing) | Companion Technical Paper: RP-1 | Locked Tables: DELTA_v0.5.1_Locked_Tables.md | December 2026.*
+*Project DELTA Pillar 1 Pack: Policy Briefs PB-1A to PB-1D | Visual Explainers EX-1-1 to EX-1-5 | Policy Paper PP-1 (Document Suite v1.0, Model v0.5.1, 62/62 automated verification checks passing) | Companion Technical Paper: RP-1 | Locked Tables: DELTA_v0.5.1_Locked_Tables.md | December 2026.*

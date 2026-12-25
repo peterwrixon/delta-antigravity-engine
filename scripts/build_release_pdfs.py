@@ -581,12 +581,21 @@ def markdown_to_html_body(md_path: Path) -> str:
     return "\n".join(out)
 
 
-def build_paper_css(footer_label: str, body_pt: float = 10.2) -> str:
-    css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+def build_paper_css(footer_label: str, body_pt: float = 10.2, header_label: str = "") -> str:
+    from pdf_postprocess import FOOTER_TEXT  # type: ignore
+
+    css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
+    css_header = (header_label or "Project DELTA").replace("\\", "\\\\").replace('"', '\\"')
     return f"""
 @page {{
   size: A4 portrait;
   margin: 16mm 15mm 17mm 15mm;
+  @top-left {{
+    content: "{css_header}";
+    font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.0pt;
+    color: #505A5F;
+  }}
   @bottom-left {{
     content: "{css_footer}";
     font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
@@ -600,6 +609,26 @@ def build_paper_css(footer_label: str, body_pt: float = 10.2) -> str:
     color: #505A5F;
   }}
 }}
+@page :first {{
+  @top-left {{ content: none; }}
+  @top-right {{ content: none; }}
+}}
+.running-footer {{
+  display: none;
+  font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+  font-size: 8.0pt;
+  color: #505A5F;
+}}
+.brand-bar {{
+  font-family: "Arial", "Liberation Sans", "Helvetica Neue", sans-serif;
+  font-size: 8.0pt;
+  line-height: 1.15;
+  color: #334155;
+  border-bottom: 0.75px solid #CBD5E1;
+  padding-bottom: 2.5pt;
+  margin: 0 0 6pt 0;
+}}
+.brand-bar a {{ color: #12436D; text-decoration: none; }}
 * {{ box-sizing: border-box; }}
 body {{
   margin: 0;
@@ -871,6 +900,18 @@ def render_pdf(html_content: str, pdf_path: Path) -> str:
     return "chrome"
 
 
+def _derive_doc_header(title: str) -> str:
+    m = re.search(r"(Research Paper|Policy Paper|Methodological Note)\s+([A-Z0-9-]+)\s*[—-]\s*(.*?)(?:\s*\(|$)", title)
+    if m:
+        kind, code, short = m.group(1), m.group(2), m.group(3).strip()
+        prefix = {"Research Paper": "RP", "Policy Paper": "PP", "Methodological Note": "MN"}[kind]
+        doc_code = code if code.startswith(("RP-", "PP-", "MN-")) else f"{prefix}-{code}"
+        if len(short) > 54:
+            short = short[:51].rstrip() + "…"
+        return f"Project DELTA  |  {doc_code} — {short}"
+    return "Project DELTA"
+
+
 def build_paper_pdf(
     md_path: Path,
     pdf_path: Path,
@@ -879,14 +920,19 @@ def build_paper_pdf(
     body_pt: float,
     extra_css: str = "",
 ) -> None:
+    from pdf_postprocess import BRAND_BAR_HTML, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
     body_html = markdown_to_html_body(md_path)
-    css_text = build_paper_css(footer_label, body_pt=body_pt) + ("\n" + extra_css if extra_css else "")
+    header_label = _derive_doc_header(title)
+    css_text = build_paper_css(footer_label, body_pt=body_pt, header_label=header_label) + ("\n" + extra_css if extra_css else "")
     doc_html = (
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
         f"<title>{html.escape(title)}</title><style>{css_text}</style></head>"
-        f"<body>{body_html}</body></html>"
+        f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
     )
     engine = render_pdf(doc_html, pdf_path)
+    if engine != "weasyprint":
+        stamp_footer_links(pdf_path)
     print(f"[PDF] {pdf_path.relative_to(ROOT)} ({pdf_path.stat().st_size:,} bytes; engine={engine})")
 
 
@@ -999,13 +1045,20 @@ def main(argv: List[str] | None = None) -> int:
             ),
         }
         ex1_common_css = "hr:has(+ h2) { display: none; }\n"
+        from pdf_postprocess import BRAND_BAR_HTML, FOOTER_TEXT, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
         for md_name, pdf_name, doc_title, footer_label in EX1_SPECS:
             md_path = EX1_DIR / md_name
             local_pdf = EX1_DIR / pdf_name
-            css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+            m_ex = re.search(r"(EX-\d+-\d+)\s*[—-]\s*(.*?)(?:\s*\(|$)", doc_title)
+            hdr_label = f"Project DELTA  |  {m_ex.group(1)} — {m_ex.group(2).strip()[:50]}" if m_ex else "Project DELTA  |  Visual Explainer"
+            css_header = hdr_label.replace("\\", "\\\\").replace('"', '\\"')
+            css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
             page_css = (
-                base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";')
-                + "\n"
+                base_css.replace('@top-left {\n    content: "";', f'@top-left {{\n    content: "{css_header}";')
+                .replace("content: element(docFooter);", f'content: "{css_footer}";')
+                .replace("content: string(doc-footer);", f'content: "{css_footer}";')
+                + "\n.running-footer { display: none; }\n"
                 + ex1_common_css
                 + ex1_extra_css_by_file[pdf_name]
             )
@@ -1013,9 +1066,11 @@ def main(argv: List[str] | None = None) -> int:
             doc_html = (
                 f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
                 f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
-                f"<body>{body_html}</body></html>"
+                f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
             )
             engine_used = render_explainer_pdf(doc_html, local_pdf, engine_pref="auto")
+            if engine_used != "weasyprint":
+                stamp_footer_links(local_pdf)
             dst = out_dir / pdf_name
             shutil.copy2(local_pdf, dst)
             metrics = inspect_pdf_metrics(dst)
@@ -1227,27 +1282,38 @@ def main(argv: List[str] | None = None) -> int:
             render_pdf as render_explainer_pdf,
         )
 
+        from pdf_postprocess import BRAND_BAR_HTML, FOOTER_TEXT, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
         md_name, pdf_name, doc_title, footer_label = EX4_SPEC
         md_path = EX4_DIR / md_name
         local_pdf = EX4_DIR / pdf_name
         base_css = EXPLAINER_CSS_PATH.read_text(encoding="utf-8")
-        css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+        css_header = "Project DELTA  |  EX-4-1 — Who Pays and How the Books Balance"
+        css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
         ex4_extra_css = (
-            "@page { margin: 16.5mm 12.5mm 20.5mm 12.5mm; }\n"
-            "body { font-size: 9.4pt; line-height: 1.22; }\n"
-            "h2.sec-heading { margin: 4pt 0 2pt 0; }\n"
-            "p { margin: 0 0 2.8pt 0; }\n"
-            "figure.chart-figure { margin: 2.5pt 0 3.5pt 0; padding: 2.5pt; }\n"
-            "figure.chart-figure img { max-height: 100mm; }\n"
+            "@page { margin: 15.5mm 12.5mm 19.5mm 12.5mm; }\n"
+            "body { font-size: 9.4pt; line-height: 1.21; }\n"
+            "h2.sec-heading { margin: 3.5pt 0 2pt 0; }\n"
+            "p { margin: 0 0 2.6pt 0; }\n"
+            "figure.chart-figure { margin: 2.5pt 0 3pt 0; padding: 2.5pt; }\n"
+            "figure.chart-figure img { max-height: 98mm; }\n"
         )
-        page_css = base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";') + "\n" + ex4_extra_css
+        page_css = (
+            base_css.replace('@top-left {\n    content: "";', f'@top-left {{\n    content: "{css_header}";')
+            .replace("content: element(docFooter);", f'content: "{css_footer}";')
+            .replace("content: string(doc-footer);", f'content: "{css_footer}";')
+            + "\n.running-footer { display: none; }\n"
+            + ex4_extra_css
+        )
         body_html = markdown_to_explainer_html(md_path, footer_label=footer_label)
         doc_html = (
             f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
             f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
-            f"<body>{body_html}</body></html>"
+            f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
         )
         engine_used = render_explainer_pdf(doc_html, local_pdf, engine_pref="auto")
+        if engine_used != "weasyprint":
+            stamp_footer_links(local_pdf)
         dst = out_dir / pdf_name
         shutil.copy2(local_pdf, dst)
         print(f"[STAGE] {dst.relative_to(ROOT)} ({dst.stat().st_size:,} bytes; engine={engine_used})")

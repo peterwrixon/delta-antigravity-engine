@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 2B: Sector Solvency, Student Protection and Response to OfS 2026.63
 
 **Functional Brief 2B of 4 (Universities, OfS 2026.63 Consultation, DfE, Clinical Workforce and Student Unions)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (Independently Auditable) | Priority Submission Ahead of 4 February 2027 OfS 2026.63 Deadline**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (Independently Auditable) | Priority Submission Ahead of 4 February 2027 OfS 2026.63 Deadline**
 
 ## Page 1 Shared Spine: The Two-Pockets Higher Education Settlement
 

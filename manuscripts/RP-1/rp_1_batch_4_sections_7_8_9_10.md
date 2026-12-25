@@ -262,7 +262,7 @@ Analytical integrity requires documenting clearly what late-2026 published offic
 | **Mortgage Arrears, Forbearance and TA** | *Mortgage Arrears and Possessions Q3 2026*, *MoJ Possession Stats*, *FCA Charter Sep 2026* and *MHCLG RO4* | UK Finance (12 Nov 2026), MoJ, FCA (8 Sep 2026) and MHCLG (17 Sep and 26 Nov 2026) | 76,080 arrears ≥2.5%; 20,489 E&W claims; ~4,750 UK repos; £2.93bn gross / £1.47bn net TA | Locks RP-3 20,000 lead cohort, 55% MCOB 13/PS24/2 cure gate, £19,500 net TA cost (10.3% PES hurdle) and Ledger 2 TA cap |
 | **Post-Oct 2026 Tax Baseline (RP-4)** | *Policy Costings* (AB24, SS25, AB25, AB26), *Measuring Tax Gaps 2026*, *CenTax*, *IFS* and *NEF* | HM Treasury (2024–2026), HMRC (23 Jun 2026), CenTax, IFS and NEF | £59.2bn (6.4%) UK tax gap; enacted AB24–AB26 tax overlaps; CenTax RRA and LLP NICs | Eliminates tax double-counting and locks *portfolio_a_plus* (£30.70bn mature; £8.54bn Yr 1), *portfolio_b* (£29.60bn), and England-only benchmark *portfolio_a* (£27.50bn) |
 
-*Derivation Note (Table 10.1):* Documents every primary statutory and regulatory dataset anchoring the Project DELTA Fiscal Model v0.5.1 as of the December 2026 Release Edition v2.1.
+*Derivation Note (Table 10.1):* Documents every primary statutory and regulatory dataset anchoring the Project DELTA Fiscal Model v0.5.1 as of the December 2026 Document Suite v1.0.
 
 ### Table 10.2: Locked Core Parameter Schedule in the Project DELTA Fiscal Model v0.5.1 (Constant 2026 £) [A–D]
 

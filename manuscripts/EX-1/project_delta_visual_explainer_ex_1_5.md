@@ -1,7 +1,7 @@
 # Project DELTA Visual Explainer EX-1-5: Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time
 *How Relieving Survival Firefighting Frees Focus for Work and Parenting — And Turns Jobcentres Into Quiet, Library-Standard Career Hubs Without Sanctions*
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 

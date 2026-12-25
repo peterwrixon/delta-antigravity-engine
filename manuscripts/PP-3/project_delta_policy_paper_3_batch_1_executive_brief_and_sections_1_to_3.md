@@ -1,8 +1,8 @@
 # Project DELTA Policy Paper 3: Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity
 
-**Release Edition v3.0 | Model v0.5.0 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.0 (62 of 62 Automated Verification Checks Passing)**
 
-**Companion Technical Paper:** Project DELTA Research Paper 3 (RP-3, Release Edition v3.0)
+**Companion Technical Paper:** Project DELTA Research Paper 3 (RP-3, Document Suite v1.0)
 
 **Cross-References:** Policy Paper 1 (Universal Credit and Household Subsistence Floor), Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Policy Paper 4 (Consolidated UK Fiscal Envelope and Tax Portfolios)
 

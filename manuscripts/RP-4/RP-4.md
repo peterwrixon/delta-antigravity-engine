@@ -6,7 +6,7 @@
 
 ## v0.5.1 Provenance Stamp
 
-- **Document Identifier and Series Position:** Project DELTA Research Paper 4 (RP-4), Paper 4 of 4 (Capstone Fiscal Synthesis), Release Edition v2.1 (Model v0.5.1) (December 2026).
+- **Document Identifier and Series Position:** Project DELTA Research Paper 4 (RP-4), Paper 4 of 4 (Capstone Fiscal Synthesis), Document Suite v1.0 (Model v0.5.1) (December 2026).
 - **Computational Single Source of Truth:** Generated strictly from the locked Reproducible Analytical Pipeline (RAP) inside the Project DELTA Fiscal Model tag v0.5.1 (**62 of 62 automated verification checks passing**; zero hand-edited tables, zero hard-coded scorecards, zero balancing plugs; governed by presentation_standards.yaml v1.3). Public repository release of the Project DELTA Fiscal Model v0.5.1 accompanies final series publication; all locked analytical outputs, parameter registries, and core engine modules (catalogued in Section 8 Technical Appendix) are audited to exact float64 and penny-level Decimal precision in *DELTA_v0.5.1_Locked_Tables.md*.
 - **Macro-Fiscal and Statutory Baseline:** Anchored live to the Office for Budget Responsibility (OBR) *Economic and fiscal outlook – October 2026* (published 28 October 2026; Stability Rule headroom **£15.0bn**, Investment Rule headroom **£24.0bn**), House of Commons Library briefings CBP-12252 (29 October 2026), CBP-9329 (3 December 2026), CBP-10869, and CBP-10934, the Debt Management Office (DMO) revised 2026–27 Financing Remit (28 October 2026), Autumn Budget 2026 Finance Bill 2026–27 enactments, and HM Revenue and Customs (HMRC) *Measuring tax gaps 2026 edition* (23 June 2026) and Table 2.1 (July 2026).
 - **Accounting and Accounting-Identity Guarantees:** Enforces the exact Office for National Statistics (ONS) European System of Accounts 2010 (ESA 2010) identity $\text{PSCBD}_t + \text{PSNI}_t = \text{PSNB}_t$ at every annual step from Year 1 through Year 50. Primary financial-instrument valuations apply the HM Treasury PES (2025) 09 financial instruments nominal discount rate (**2.45% nominal** across all years), with HM Treasury Green Book October 2026 real Social Time Preference Rates (**3.00% / 2.50% / 2.25% real**) strictly quarantined as an Economic and Social Cost-Benefit Analysis (CBA) memo.
@@ -1079,7 +1079,7 @@ In alignment with **HM Treasury Aqua Book** analytical assurance standards and U
 
 ### 8.1.2 Automated 62 of 62 pytest Verification Suite
 
-Release Edition v2.1 (Model v0.5.1) is gated on **62 of 62 automated pytest verification checks passing** without exception. Table 8.1 documents the modular codebase architecture, mathematical invariants, and automated test-suite coverage governing the locked v0.5.1 release.
+Document Suite v1.0 (Model v0.5.1) is gated on **62 of 62 automated pytest verification checks passing** without exception. Table 8.1 documents the modular codebase architecture, mathematical invariants, and automated test-suite coverage governing the locked v0.5.1 release.
 
 ### Table 8.1: Project DELTA Fiscal Model v0.5.1 Module Inventory, Mathematical Invariants and 62-Check pytest Assurance Map
 
@@ -1122,11 +1122,11 @@ For technical reviewers auditing RP-4 against the Project DELTA Fiscal Model v0.
 
 ---
 
-## 8.3 Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Release Edition v2.1)
+## 8.3 Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Document Suite v1.0)
 
 Table 8.2 compiles every verified statutory document, live macro-fiscal baseline, empirical dataset, and external research benchmark anchoring RP-4 v0.5.1.
 
-### Table 8.2: Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Release Edition v2.1)
+### Table 8.2: Master Live-Verified Empirical and Statutory Provenance Register (December 2026 Document Suite v1.0)
 
 | Institutional Source and Document Title | Publication / Effective Date | Key Verified Quantitative Anchors Used in RP-4 | Evidence Badge |
 |---|---|---|---|

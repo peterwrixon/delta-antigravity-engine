@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1C: Zero-Residual Perimeter Accounting, Delivery Neutrality and Macroeconomic Stress Tests
 
 **Functional Brief 1C of 4 (HM Treasury, Office for Budget Responsibility, Institute for Fiscal Studies, Resolution Foundation, Treasury Committee, and Public Accounts Committee Clerks)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -91,4 +91,4 @@ Static steady-state scoring is insufficient for robust fiscal stress-testing. Mo
 3. **How does the 65%/85%/95%/100% staged ramp align with 100% Day-1 household protection?** Phase 0 protects **100% of 6.70 million paid households on Day 1** via live DWP rails (0% debt freeze, Bedroom Tax repeal, live LHA, Comp 1 cash, and interim proxies). The 65% → 85% → 95% → 100% macro expenditure ramp reflects the multi-year cutover of Section 36 utility pipes, ITSO transit contracts, Component 6 repair networks, and the 180,000-space Hub estate across Years 1 to 4 (RP-1, para. 9.11).
 
 ---
-*Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Release Edition v2.1 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Document Suite v1.0 | Model v0.5.1) | Page 4 of 4*

@@ -530,12 +530,18 @@ def build_all_explainers(
             raise FileNotFoundError(f"Missing Explainer Markdown: {md_path}")
         local_pdf = EX2_DIR / pdf_name
 
-        # Inline footer text directly into @bottom-left for Chrome compatibility (Chrome ignores CSS string-set)
-        css_footer = footer_label.replace("\\", "\\\\").replace('"', '\\"')
+        from pdf_postprocess import BRAND_BAR_HTML, FOOTER_TEXT, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+
+        m_code = re.search(r"(EX-\d+-\d+)\s*[—-]\s*(.*)", doc_title)
+        hdr_label = f"Project DELTA  |  {m_code.group(1)} — {m_code.group(2).strip()[:50]}" if m_code else "Project DELTA  |  Visual Explainer"
+        css_header = hdr_label.replace("\\", "\\\\").replace('"', '\\"')
+        css_footer = FOOTER_TEXT.replace("\\", "\\\\").replace('"', '\\"')
         per_doc_css = PER_EXPLAINER_EXTRA_CSS.get(pdf_name, "")
         page_css = (
-            base_css.replace("content: string(doc-footer);", f'content: "{css_footer}";')
-            + "\n"
+            base_css.replace('@top-left {\n    content: "";', f'@top-left {{\n    content: "{css_header}";')
+            .replace("content: element(docFooter);", f'content: "{css_footer}";')
+            .replace("content: string(doc-footer);", f'content: "{css_footer}";')
+            + "\n.running-footer { display: none; }\n"
             + per_doc_css
             + extra_css
         )
@@ -544,9 +550,11 @@ def build_all_explainers(
         doc_html = (
             f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />'
             f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
-            f"<body>{body_html}</body></html>"
+            f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
         )
         engine_used = render_pdf(doc_html, local_pdf, engine_pref=engine_pref)
+        if engine_used != "weasyprint":
+            stamp_footer_links(local_pdf)
         metrics = inspect_pdf_metrics(local_pdf)
         pages = int(metrics.get("page_count", 0))
         fills = metrics.get("page_fill_pcts", [])

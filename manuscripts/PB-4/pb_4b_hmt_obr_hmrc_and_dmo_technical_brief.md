@@ -3,7 +3,7 @@
 **Exchequer Accounting, Post-Autumn Budget 2026 Tax-Base Scrubbing, Sovereign Financing and Stress-Testing Audit**
 
 **Audience:** HM Treasury, OBR, HMRC, DMO, IFS, CenTax and House of Commons Treasury Committee Clerks  
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 
@@ -36,7 +36,7 @@ Project DELTA Research Paper 4 (RP-4) synthesises RP-1 (Universal Credit subsist
 
 *Source: DELTA_v0.5.1_Locked_Tables.md (Tables 1 and 1A, active UK lead Portfolio A+ and Portfolio B co-lead). Explicit 19.86% UK RDEL Barnett adds +£1.01bn Yr 5 (+£0.382bn Choice B Uni Grants, +£0.630bn net living/utility incl. Rail 1 [+£0.032bn], +£0.003bn Option T1-B admin). Exact Yr 5 PSCBD incl. Barnett: Portfolio A+ -£2.05bn; Portfolio B -£0.95bn; Portfolio A +£1.34bn. Note on modularity: Standalone Pillar 2 (£5.3bn Yr 5 PSCBD) can be funded separately by £6.1bn across three corporate levies (8% Bank Surcharge £2.8bn, LLP Employer NICs £1.9bn, 4% Share-Buyback Levy £1.4bn), leaving >98% of UK households paying £0 extra direct tax versus ~80% to 84% under Full 3-Pillar DELTA (RP-4, para. 1.7, 3.10).*
 
-> **RP-3 Reconciler Boundary Note (v0.5.1 to v0.6.0):** These Release Edition v2.1 consolidated tables hold the locked v0.5.1 reconciler baseline (preserving 100% parity with published Pillars 1 and 2, scoring RP-3 on its £40.3 million PV financial gap and £5.0 million upfront administration baseline), with Pillar 3's upgraded Option 2B (£90.7 million per year, under 0.2% of consolidated pre-tax PSCBD) scheduled for unified reconciler integration in v0.6.0.
+> **RP-3 Reconciler Boundary Note (v0.5.1 to v0.6.0):** These Document Suite v1.0 consolidated tables hold the locked v0.5.1 reconciler baseline (preserving 100% parity with published Pillars 1 and 2, scoring RP-3 on its £40.3 million PV financial gap and £5.0 million upfront administration baseline), with Pillar 3's upgraded Option 2B (£90.7 million per year, under 0.2% of consolidated pre-tax PSCBD) scheduled for unified reconciler integration in v0.6.0.
 
 ---
 
@@ -117,4 +117,4 @@ While Ledger 1 scores RP-2 strictly under current ONS law, RP-4 and companion Me
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (Release Edition v2.1, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*
+*Project DELTA Pillar 4 Pack (Document Suite v1.0, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*

@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1D: A Fairer Basic Floor for Working Families, Children, and Households — Plain-English Overview
 
 **Functional Brief 1D of 4 (General Public, Working Non-Universal Credit and Non-Graduate Households, and Universal Credit Claimants)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -85,4 +85,4 @@ Four everyday household scenarios illustrate the concrete annual impact (**all t
 *Figure 2: Fairness and strict fiscal discipline on Ledger 1 (Panel A) paired with concrete annual relief for local households expressed on one identical £/year scale (Panel B; Model v0.5.1, constant 2026 prices).*
 
 ---
-*Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Release Edition v2.1 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Document Suite v1.0 | Model v0.5.1) | Page 4 of 4*

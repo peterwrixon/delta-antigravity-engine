@@ -1,7 +1,7 @@
 # Project DELTA Methodological Note MN-2: Open Methodological Inquiry on ESA 2010 Classification of Partitioned Student Maintenance Loans
 
 **Technical Discussion Note and Invitation to Peer Review (ESA 2010, MGDD, and Post-2025 SNA)**  
-**Release Edition v2.1 | Companion to Research Paper 2 (RP-2) and Policy Brief 2C (Model v0.5.1) | December 2026**
+**Document Suite v1.0 | Companion to Research Paper 2 (RP-2) and Policy Brief 2C (Model v0.5.1) | December 2026**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed this methodological note. All citations of ONS methodological guides, the European System of Accounts 2010 (ESA 2010), the Manual on Government Deficit and Debt (MGDD), and public Student Loans Company outturns reflect independent analysis of publicly available documents as of December 2026.
 

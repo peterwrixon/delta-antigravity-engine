@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 2C: Fiscal Rules, Public Accounting and S.11001 Capital Delivery
 
 **Functional Brief 2C of 4 (HM Treasury, OBR, ONS, NAO, IFS, Resolution Foundation, MHCLG and GLA)**  
-**Release Edition v2.1 | Model v0.5.1 (43 of 43 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.1 (43 of 43 Automated Verification Checks Passing)**
 
 ## Page 1 Shared Spine: The Two-Pockets Higher Education Settlement
 

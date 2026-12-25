@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 2A: Parliamentary and Constituency Briefing on Higher Education Reform
 
 **Functional Brief 2A of 4 (MPs, Peers, Select Committees, Devolved Legislators and Parliamentary Researchers)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (Independently Auditable)**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (Independently Auditable)**
 
 ## Page 1 Shared Spine: The Two-Pockets Higher Education Settlement
 

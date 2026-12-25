@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1A: Ending Deep Poverty and Work Traps — A Reconciled Subsistence Floor With a Clear Stopping Point
 
 **Functional Brief 1A of 4 (MPs, Peers, Select Committees, Devolved Legislators, Local Councillors, and Political Editors)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -83,4 +83,4 @@ Under Project DELTA's **two separate ledgers**, **£0.0 billion** of conditional
 3. **Automated PRS Thermal Accountability:** *To ask the Secretary of State for Energy Security and Net Zero and the Secretary of State for Work and Pensions whether they have assessed using Section 36 of the Digital Economy Act 2017 and the MHCLG Private Rented Sector Database to pair direct 19°C tenant meter payments with an automated landlord LHA adjustment on EPC Band D to G properties.*
 
 ---
-*Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Release Edition v2.1 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Document Suite v1.0 | Model v0.5.1) | Page 4 of 4*

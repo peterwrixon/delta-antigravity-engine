@@ -1,7 +1,7 @@
 # Project DELTA Policy Paper 2: Ending University Insolvency, Student Poverty and Broken Student Finance
 
-**Release Edition v2.1 | Model v0.5.1 (43 of 43 Automated Verification Checks Passing)**  
-**Companion Technical Paper:** Project DELTA Research Paper 2 (RP-2, Release Edition v2.1)  
+**Document Suite v1.0 | Model v0.5.1 (43 of 43 Automated Verification Checks Passing)**  
+**Companion Technical Paper:** Project DELTA Research Paper 2 (RP-2, Document Suite v1.0)  
 **Cross-References:** Policy Paper 1 (Universal Credit and Household Subsistence Floor), Policy Paper 3 (Mortgage Arrears and Housing Liquidity), Policy Paper 4 (Consolidated UK Fiscal Envelope and Tax Portfolios)  
 **Active Fiscal and Delivery Architecture:** UK Consolidated Tax Lead Portfolio A+ (£30.7 billion mature yield; £2.1 billion Year 5 current-budget surplus after explicit UK RDEL Barnett consequentials and Rail 1 Starter Pack preloaded retail card) with Portfolio B (£29.6 billion mature yield; £0.9 billion surplus) as co-lead; Zero-CPO S.11001 Split-Spec Statutory Public Trust for Student Accommodation (£84.7 billion capital across 800,000 new builds, 180,000 legacy hall retrofits, and 40,000 Option T3 voluntary turnkey commercial acquisitions); Student Living-Essentials Rails 1 and 2 (£350 universal entry Starter Pack preloaded retail card plus optional £1,000 per year capped study and personal essentials ICR loan, with £1,080 per year pure commuter transport deduplicated); Hybrid Option T1-B plus Option T3 Years 1 to 9 transition bridge.
 

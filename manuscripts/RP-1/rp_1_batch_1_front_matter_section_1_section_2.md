@@ -2,9 +2,9 @@
 # Reimagining Universal Credit and Essential Living Standards: An Outcome-Based, Delivery-Neutral Architecture for Working-Age and Child Social Security
 
 **Series:** Project DELTA Full Research Paper Series (RP-1 of RP-1–RP-4; concise Policy Paper PP-1 derived separately)  
-**Version and Codebase Provenance:** Release Edition v2.1 (Model **v0.5.1**) — Single Source of Truth: the Project DELTA Fiscal Model tag **v0.5.1** (62 of 62 automated pytest verification checks passing; 75,000-borrower production cohort for cross-programme income-contingent loan valuation; Reproducible Analytical Pipeline outputs locked in *DELTA_v0.5.1_Locked_Tables.md*)  
+**Version and Codebase Provenance:** Document Suite v1.0 (Model **v0.5.1**) — Single Source of Truth: the Project DELTA Fiscal Model tag **v0.5.1** (62 of 62 automated pytest verification checks passing; 75,000-borrower production cohort for cross-programme income-contingent loan valuation; Reproducible Analytical Pipeline outputs locked in *DELTA_v0.5.1_Locked_Tables.md*)  
 **Price Base and Geographic Perimeter:** Constant 2026 £ (2026/27 statutory baseline); Great Britain Paid-UC Lead Cohort = **6.70 million households** (7.20 million all-household nil-award sensitivity carried throughout)  
-**Publication Scope:** Complete Compiled Edition — Release Edition v2.1 (Model v0.5.1, December 2026)
+**Publication Scope:** Complete Compiled Edition — Document Suite v1.0 (Model v0.5.1, December 2026)
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 

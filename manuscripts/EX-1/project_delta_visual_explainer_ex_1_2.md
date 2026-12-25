@@ -2,7 +2,7 @@
 
 *How Building-Physics Energy Quotas and an Automated Landlord Efficiency Charge Deliver Warm, Dry Homes Without Waiting on Council Inspectors*
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 

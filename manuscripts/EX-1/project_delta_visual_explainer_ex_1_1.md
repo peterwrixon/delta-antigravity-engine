@@ -1,7 +1,7 @@
 # Project DELTA Visual Explainer EX-1-1: The Physical Floor and Delivery Neutrality
 *How Building Support From Real Physical Needs — And Testing Cash Against Bulk Buying — Solves Adequacy With a Clear Stopping Point*
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 

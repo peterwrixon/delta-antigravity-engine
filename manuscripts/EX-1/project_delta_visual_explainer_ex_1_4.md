@@ -2,7 +2,7 @@
 
 *How Accredited Local Engineers, Wholesale A-Rated Replacements and Post-Employment Repayment End Appliance Poverty and Predatory Debt*
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 

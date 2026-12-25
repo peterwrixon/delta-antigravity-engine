@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 2D: A Fairer Deal for Students, Families, and Universities — Plain-English Overview
 
 **Functional Brief 2D of 4 (Prospective Students, Current Students, Graduates, Parents, and Taxpayers — Independent Plain-English Overview)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (Independently Auditable) | Companion to Policy Paper 2, Research Paper 2, and Explainers EX-2-1 to EX-2-4**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (Independently Auditable) | Companion to Policy Paper 2, Research Paper 2, and Explainers EX-2-1 to EX-2-4**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 

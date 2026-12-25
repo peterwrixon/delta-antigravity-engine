@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1B: Operational Delivery, Council Relief and Ringfenced Specialist Protections
 
 **Functional Brief 1B of 4 (DWP, DESNZ, DfT, MHCLG, DHSC, Local Government Association, Local Councils, JRF, Citizens Advice, Disability Charities, and Food-Bank Networks)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -69,4 +69,4 @@ Before Second Reading, five bounded empirical cross-checks will be completed dir
 3. **Does this protect disabled claimants—and what about April 2026's new-LCWRA cut?** Yes: 100% of the £18.65 billion statutory specialist tier is ringfenced untouched, reinforced by 21°C daytime heating, 650 kWh/year medical electricity uplifts, and free appliance grants. Reversing the *Universal Credit Act 2025* freeze that halved new post-April 2026 LCWRA awards (£217.26 vs. £429.80/month) is transparently flagged as a separate optional parliamentary upgrade outside the £18.65 billion statutory baseline (RP-1, para. 1.10, 3.38).
 
 ---
-*Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Release Edition v2.1 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Document Suite v1.0 | Model v0.5.1) | Page 4 of 4*

@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 3A: Parliamentary, Constituency and Local Government Briefing — Preventative Two-Tier Mortgage Protection
 
 **Functional Brief 3A of 4 (MPs, Peers, Select Committees, Devolved Legislators, Local Councillors, Housing and Debt-Advice Charities)**  
-**Release Edition v3.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
 
 ## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
 
@@ -53,7 +53,7 @@ Primary Ledger 1 enforces a hard Dual-Ledger Firewall crediting £0.0 million in
 | One-Off Legacy Arrears Rescue | 36,196 | +53.3 | Central 12-month window |
 | Ledger 1 Unverified TA Credit | — | 0.0 | Dual-Ledger Firewall |
 
-*Source: Model v0.5.0-dev Tables 5 and 5F (N = 40,000). Reconciles 1:1 with RP-3 and PP-3.*
+*Source: Model v0.5.0 Tables 5 and 5F (N = 40,000). Reconciles 1:1 with RP-3 and PP-3.*
 
 ## Five Key Constituency and Policy Scrutiny Questions
 

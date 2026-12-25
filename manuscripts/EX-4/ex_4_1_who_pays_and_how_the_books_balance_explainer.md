@@ -2,7 +2,7 @@
 
 **A Plain-English Guide to Funding Major Reforms Without Everyday Tax Hikes or Speculative Savings**
 
-**Release Edition v2.1 | Open-Source Model v0.5.1 (62 of 62 Automated Checks Passing)**
+**Document Suite v1.0 | Open-Source Model v0.5.1 (62 of 62 Automated Checks Passing)**
 
 ## How Do You Fund Major Reforms Without Raising Everyday Taxes or Relying on Speculative Savings?
 
@@ -66,4 +66,4 @@ Most big policy plans fail the credibility test in one of two ways: they either 
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (Release Edition v2.1, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing).*
+*Project DELTA Pillar 4 Pack (Document Suite v1.0, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing).*
