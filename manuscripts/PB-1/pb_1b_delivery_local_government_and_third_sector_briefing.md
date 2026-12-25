@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1B: Operational Delivery, Council Relief and Ringfenced Specialist Protections
 
 **Functional Brief 1B of 4 (DWP, DESNZ, DfT, MHCLG, DHSC, Local Government Association, Local Councils, JRF, Citizens Advice, Disability Charities, and Food-Bank Networks)**  
-**Document Suite v1.0 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.2 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -26,7 +26,7 @@ Policy Paper 1 executes across existing statutory data-sharing powers rather tha
 * **Rural Fairness and Deduplicated Youth Transit (*EX-1-1: The Physical Floor and Delivery Neutrality*):** Across the **12% ONS RUC21 rural Universal Credit cohort** (804,000 paid households), urban transit passes are replaced with **£1,680/year** unrestricted rural mobility cash (£1,092/year second adult), paired with a **CCS £0-delivery-fee rural and disabled supermarket covenant**, a **+£35 rural appliance engineer callout uplift**, and mobile rural Hub vans. Nationally, Component 4 funds **2,935,652 net eligible ages 5–18 school bus passes** (£320/year = £0.94 billion) after excluding 24% aged 0–4 and 27.8% covered by London Zip Oyster, Scotland Under-22s, and Greater Manchester Our Pass—explicitly retaining Wales's £1 fare-cap regime (RP-1, para. 2.8, 2.30–2.32, 3.17).
 
 ![Component 4 urban and rural transport split and Component 2 EPC Band A to G heating energy and landlord efficiency charges](../../outputs/locked_tables/charts/pp1_fig3_transport_and_epc.png)
-*Figure 1: Verified English Housing Survey 2024–25 tenure-specific EPC distributions and PRS landlord energy-efficiency charges (Panel A), paired with Component 4's £9.48 billion RUC21 urban, rural, and filtered 5–18 child bus pass allocation (Panel B). Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.*
+*Figure 1: Verified English Housing Survey 2024–25 tenure-specific EPC distributions and PRS landlord energy-efficiency charges (Panel A), paired with Component 4's £9.48 billion RUC21 urban, rural, and filtered 5–18 child bus pass allocation (Panel B). Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.*
 
 ---
 
@@ -38,7 +38,7 @@ Policy Paper 1 executes across existing statutory data-sharing powers rather tha
 * **DHSC Health and Maternity Passporting (+£0.5 billion per year):** Extends walk-in **NHS Pharmacy First** consultations (free acute medicines across seven clinical pathways), free NHS prescriptions, dental treatment, and optical vouchers across **100% of the active Universal Credit earnings taper**, alongside an uprated **Sure Start Maternity Grant (£1,400 first child; £850 subsequent)** (RP-1, para. 2.4, 3.38).
 
 ![Steady-state gross outlays and net marginal composition across Universal Credit Components 1 to 7](../../outputs/locked_tables/charts/pp1_fig2_components_breakdown.png)
-*Figure 2: Steady-state gross and net marginal current-budget composition across Components 1 to 7, DHSC passporting, delivery administration, and untouched specialist protections (£87.65 billion baseline to £110.8 billion reformed gross = +£23.1 billion net marginal). Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 2) and RP-1 Table 1.2.*
+*Figure 2: Steady-state gross and net marginal current-budget composition across Components 1 to 7, DHSC passporting, delivery administration, and untouched specialist protections (£87.65 billion baseline to £110.8 billion reformed gross = +£23.1 billion net marginal). Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Table 2) and RP-1 Table 1.2.*
 
 ---
 
@@ -69,4 +69,4 @@ Before Second Reading, five bounded empirical cross-checks will be completed dir
 3. **Does this protect disabled claimants—and what about April 2026's new-LCWRA cut?** Yes: 100% of the £18.65 billion statutory specialist tier is ringfenced untouched, reinforced by 21°C daytime heating, 650 kWh/year medical electricity uplifts, and free appliance grants. Reversing the *Universal Credit Act 2025* freeze that halved new post-April 2026 LCWRA awards (£217.26 vs. £429.80/month) is transparently flagged as a separate optional parliamentary upgrade outside the £18.65 billion statutory baseline (RP-1, para. 1.10, 3.38).
 
 ---
-*Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Document Suite v1.0 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Document Suite v1.0 | Model v0.5.2) | Page 4 of 4*

@@ -2,8 +2,8 @@
 """Deterministic 300-DPI Matplotlib & Chart.js Spec Generator for Project DELTA Pillar 4 (RP-4, PB-4A, PB-4B, EX-4-1).
 
 Reads exact locked series from:
-  - `outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md` (`portfolio_a_plus`)
-  - `outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md` (`portfolio_b`)
+  - `outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md` (`portfolio_a_plus`)
+  - `outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md` (`portfolio_b`)
   - `config/tax_packages_2026.yaml`
   - Live `fiscal_reconciler.py` stress runs (`theta=0.95`, `theta=0.90`, `+10pp` CGT)
 
@@ -53,8 +53,8 @@ P4_PALETTE: Dict[str, str] = {
     "bg": "#FFFFFF",
 }
 
-DEFAULT_PA_PLUS_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.1_Locked_Tables.md"
-DEFAULT_PB_MD = ROOT / "outputs" / "portfolio_b" / "DELTA_v0.5.1_Locked_Tables.md"
+DEFAULT_PA_PLUS_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.2_Locked_Tables.md"
+DEFAULT_PB_MD = ROOT / "outputs" / "portfolio_b" / "DELTA_v0.5.2_Locked_Tables.md"
 DEFAULT_TAX_YAML = ROOT / "config" / "tax_packages_2026.yaml"
 DEFAULT_CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 DEFAULT_A4_CHARTS_DIR = DEFAULT_CHARTS_DIR / "a4_print"
@@ -345,7 +345,7 @@ def render_who_pays(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.015,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1, 1A and F1; RP-4 Tables 2.2\n"
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1, 1A and F1; RP-4 Tables 2.2\n"
         "and 3.1) and HMRC Table 2.1 (July 2026). Full DELTA range reflects the 30% pension relief cap (~4.3m to 4.6m HHs).",
         fontsize=7.5, style="italic", color=P4_PALETTE["slate"], linespacing=1.28,
     )
@@ -448,7 +448,7 @@ def render_50yr_trajectory(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.018,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 4; Portfolio B from RP-4\n"
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1 and 4; Portfolio B from RP-4\n"
         "Table 1.1). Sign convention: (+) increases borrowing; (-) reduces borrowing (surplus). £0.0bn Ledger 1 offsets.",
         fontsize=7.5, style="italic", color=P4_PALETTE["slate"], linespacing=1.28,
     )
@@ -521,7 +521,7 @@ def render_stress_matrix(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.04, 0.015,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 1A; RP-4, para. 3.6 and Table 5.1).\n"
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Table 1A; RP-4, para. 3.6 and Table 5.1).\n"
         "Uniform shocks report full endogenous runs incl. Track B interest; +10pp CGT shock reports first-order swing.",
         fontsize=7.5, style="italic", color=P4_PALETTE["slate"], linespacing=1.28,
     )
@@ -598,7 +598,7 @@ def render_a4_who_pays(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.010,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1, 1A and F1; RP-4 Tables 2.2 and 3.1)\n"
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1, 1A and F1; RP-4 Tables 2.2 and 3.1)\n"
         "and HMRC Table 2.1 (July 2026). Full DELTA range reflects the 30% pension relief cap (~4.3m to 4.6m households).",
         fontsize=7.8, style="italic", color=P4_PALETTE["slate"], linespacing=1.24,
     )
@@ -702,7 +702,7 @@ def render_a4_50yr_trajectory(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.010,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 4; Portfolio B from RP-4 Table 1.1).\n"
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1 and 4; Portfolio B from RP-4 Table 1.1).\n"
         "Sign convention: (+) increases borrowing; (-) reduces borrowing (surplus). £0.0bn Ledger 1 offsets.",
         fontsize=7.8, style="italic", color=P4_PALETTE["slate"], linespacing=1.24,
     )
@@ -777,7 +777,7 @@ def render_a4_stress_matrix(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.008,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 1A; RP-4, para. 3.6 and Table 5.1).\n"
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Table 1A; RP-4, para. 3.6 and Table 5.1).\n"
         "Uniform shocks report full endogenous runs incl. Track B interest; +10pp CGT shock reports first-order swing.",
         fontsize=7.8, style="italic", color=P4_PALETTE["slate"], linespacing=1.24,
     )
@@ -810,7 +810,7 @@ def generate_p4_charts(
 
     spec_payload = {
         "schema_version": "1.0",
-        "engine_version": "0.5.1",
+        "engine_version": "0.5.2",
         "publication_tag": "v0.5.2",
         "palette": P4_PALETTE,
         "charts": {

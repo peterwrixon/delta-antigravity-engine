@@ -1,7 +1,7 @@
 # Project DELTA Research Paper 3 (RP-3)
 ## Preventative Two-Tier Mortgage Protection with Income-Contingent Repayment, Statutory Subordination and Priority Household Liquidity
 
-**Release Edition:** v3.0 (Ground-Up Rewrite, December 2026)  
+**Document Suite:** v1.0 (First Public Release, December 2026)  
 **Model Engine:** Project DELTA Model v0.5.0 (`src/delta_engine/mortgage_arrears.py`, configuration `config/rp3_mortgage_v050.yaml`)  
 **Appraisal and Statistical Standards:** HM Treasury Aqua Book, HM Treasury Green Book (October 2026), HM Treasury Consolidated Budgeting Guidance (CBG 2026-27), HM Treasury PES (2025) 09, and Office for National Statistics Government Analysis Function Service Manual Standard
 

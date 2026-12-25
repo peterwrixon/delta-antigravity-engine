@@ -1,7 +1,7 @@
 # Project DELTA — Antigravity Matplotlib Chart Specification (`EX-1-2`)
 
 **Target Explainer:** `EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.md`  
-**Provenance:** `Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)`  
+**Provenance:** `Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)`  
 **Rendering Engine:** Python 3.11+ / Matplotlib 3.8+ (Agg backend, 300 DPI static PNGs on pure `#FFFFFF` background)
 
 ---
@@ -33,7 +33,7 @@ FONT_CONFIG = {
 
 **Global Anti-Overlap and Source-Line Rules:**
 1. **Zero Dual-Axis Charts:** Never plot two different units on left/right y-axes of the same subplot. Use side-by-side panels (`1x2`) instead.
-2. **Wrapped Source Lines:** Every `Source:` footer must be wrapped to `<= 110` characters per line, referencing `DELTA_v0.5.1_Locked_Tables.md`, `MHCLG EHS 2024-25`, and `RP-1 Table 2.2B` with **zero raw repository file paths**.
+2. **Wrapped Source Lines:** Every `Source:` footer must be wrapped to `<= 110` characters per line, referencing `DELTA_v0.5.2_Locked_Tables.md`, `MHCLG EHS 2024-25`, and `RP-1 Table 2.2B` with **zero raw repository file paths**.
 3. **Clean UTF-8:** Use `19°C`, `£`, `m²`, and `and` (never `&` or raw LaTeX `$...$`).
 4. **Margins:** Reserve `top=0.84` for title/subtitle and `bottom=0.14` for wrapped source text; run `fig.savefig(..., dpi=300, facecolor="#FFFFFF")` without clipping annotations.
 
@@ -70,7 +70,7 @@ Use `matplotlib.patches.FancyBboxPatch` (`boxstyle="round,pad=0.15,rounding_size
 - **Subtitle (`x=0.35, y=3.92`, 9.5pt regular, Slate `#475569`):**  
   `Automated four-step loop protecting tenants upfront while disciplining cold Band D to G private rentals`
 - **Source Footer (`x=0.35, y=0.12`, 8.0pt italic, Slate `#475569`, <= 110 chars):**  
-  `Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md), MHCLG EHS 2024-25, and RP-1 Table 2.2B.`
+  `Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md), MHCLG EHS 2024-25, and RP-1 Table 2.2B.`
 
 ---
 
@@ -123,4 +123,4 @@ landlord_charge_gbp = [0, 0, 0, 230, 510, 850, 1200]
 - **Figure Subtitle (`x=0.06, y=0.895`, ha=`left`, 9.5pt regular, Slate `#475569`):**  
   `Delivered 19°C heating demand, blended net utility cost (including water and broadband), and PRS Band D to G charges`
 - **Source Footer (`x=0.06, y=0.03`, ha=`left`, 8.0pt italic, Slate `#475569`, wrapped <= 110 chars):**  
-  `Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md), MHCLG EHS 2024-25, and RP-1 Table 2.2B.` `\n` `Notes: Blended net utility cost reflects 82% dual-fuel and 18% electric-only homes, 67 m² mean floor area, water, and broadband.`
+  `Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md), MHCLG EHS 2024-25, and RP-1 Table 2.2B.` `\n` `Notes: Blended net utility cost reflects 82% dual-fuel and 18% electric-only homes, 67 m² mean floor area, water, and broadband.`

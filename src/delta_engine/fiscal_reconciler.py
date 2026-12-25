@@ -1,4 +1,4 @@
-"""Dual-Ledger Fiscal Reconciler, Standalone HE F1/F2 Scorecards & Cross-Pillar Engine (v0.5.1).
+"""Dual-Ledger Fiscal Reconciler, Standalone HE F1/F2 Scorecards & Cross-Pillar Engine (v0.5.2).
 
 Dynamically computes Years 1, 5, 10, 15, 20, 25, and 50 directly from upstream engines
 (RP-1 UC, RP-2 Student Finance + Option T1-B + S.11001 SPTSA, RP-3 Mortgage Arrears, RP-4 Tax):

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use the Project DELTA fiscal microsimulation engine, locked output tables, charts, or accompanying policy and research papers, please cite this release as below. Dual-licensed under MIT (code/scripts/config) and CC BY 4.0 (papers/briefs/charts/tables); see LICENSE."
 type: software
-title: "Project DELTA: Document Suite v1.0 — UK Public Finance, Higher Education, Universal Credit and Mortgage Protection (Engine: Model v0.5.1)"
+title: "Project DELTA: Document Suite v1.0 — UK Public Finance, Higher Education, Universal Credit and Mortgage Protection (Engine: Model v0.5.2)"
 authors:
   - family-names: "Wrixon"
     given-names: "Peter"
     email: "contact@deltapolicy.org.uk"
-version: "0.5.1"
+version: "0.5.2"
 date-released: "2026-12-25"
 url: "https://deltapolicy.org.uk"
 repository-code: "https://github.com/peterwrixon/delta-antigravity-engine"
@@ -14,7 +14,7 @@ license: MIT
 abstract: >-
   Project DELTA Document Suite v1.0 (First Public Release, December 2026) is
   backed by the open-source Python reproducible analytical pipeline (RAP)
-  Model v0.5.1 spanning four integrated UK policy pillars: Universal Credit
+  Model v0.5.2 spanning four integrated UK policy pillars: Universal Credit
   subsistence reform (Pillar 1), Higher Education finance and Zero-CPO S.11001
   student housing (Pillar 2), Preventative Two-Tier Mortgage Protection
   (Pillar 3, Option 2B across a stratified 10-decile Monte Carlo simulation,

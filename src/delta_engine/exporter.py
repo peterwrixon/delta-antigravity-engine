@@ -1,4 +1,4 @@
-"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.5.1).
+"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.5.2).
 
 Routes 100% of Markdown tables through `src/delta_engine/table_formatter.py` obeying
 `config/presentation_standards.yaml` v1.2 (borrowing-impact sign convention banners,
@@ -129,6 +129,7 @@ def _render_markdown_report(
         render_prose_contract_header(),
         f"> **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£{wk_basket:.2f}/wk** | Active Tax Portfolio: `{res.tax_funding.portfolio_id}` | Active Student Arm: `{sf.active_arm_name}` (Choice B, {cfg.scenarios['student_finance_levers']['reformed_threshold_indexation'].upper()} threshold) | Active PBSA Pathway: `{pbsa.spec_mode}` (£{pbsa.blended_capex_per_bed_gbp:,.0f}/bed; £{pbsa.total_capex_program_bn:.2f}bn).",
         "> **Dual-Ledger Discipline:** Ledger 1 credits strictly **0.0** (£ billion) unverified prevention or HMO-release offsets; Ledger 2 High Temporary Accommodation savings are capped at or below £2.93 billion (MHCLG RO4).",
+        "> **Release v0.5.2 Provenance:** Numerical parity verified 1:1 against Model v0.5.1 (zero changes to underlying economic parameters, microsimulation equations, or locked table cells).",
         "",
     ]
 

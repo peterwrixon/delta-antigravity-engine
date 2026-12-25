@@ -1,7 +1,7 @@
 # Project DELTA — Antigravity Matplotlib Chart Specification (`EX-1-3`)
 
 **Target Explainer:** `EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.md`  
-**Provenance:** Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)  
+**Provenance:** Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)  
 **Output Format:** 300 DPI static PNGs on plain `#FFFFFF` background, single-axis panels, strict anti-overlap text placement, UK Government Analysis Function accessible palette alignment.
 
 ---

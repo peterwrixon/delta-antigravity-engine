@@ -1,5 +1,5 @@
 # Antigravity Matplotlib Chart Specification — `EX-1-5`
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)**
 
 ## Asset Inventory for `EX-1-5`
 1. **Page 1 Visual (Reused Existing Asset):** `pp1_fig5_ledger2_prevention.png` — **Do not regenerate.** Reuse directly from `outputs/locked_tables/charts/pp1_fig5_ledger2_prevention.png`.
@@ -32,7 +32,7 @@
 - **Subtitle (`x=0.04, y=0.915`, regular 9.5 pt, `SLATE`):**
   `Three 4-hour daily waves with Two-Tier booking (Panel A) and Core-and-Flex spaces with zero stranded buildings (Panel B)`
 - **Footer Source Line (`x=0.04, y=0.02`, regular 8 pt, `SLATE`, wrapped <= 110 chars per line, zero raw repo paths):**
-  `Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md) and RP-1 Section 3.3 and Table 3.2.`
+  `Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md) and RP-1 Section 3.3 and Table 3.2.`
 
 ---
 

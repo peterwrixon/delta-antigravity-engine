@@ -8,7 +8,7 @@ footer on every page via macOS PDFKit so every page carries an active clickable
 hyperlink alongside the Page-1 `.brand-bar` links.
 
 `inspect_pdf_branding()` audits compiled PDFs for clickable URI annotations,
-Option A version strings (`v1.0` and `Model v0.5.1`), `contact@deltapolicy.org.uk`,
+Option A version strings (`v1.0` and `Model v0.5.2`), `contact@deltapolicy.org.uk`,
 and zero stale URLs / emails / draft release tags.
 """
 
@@ -23,10 +23,10 @@ from typing import Dict, List
 CANONICAL_URL = "https://deltapolicy.org.uk"
 FOOTER_DOMAIN = "deltapolicy.org.uk"
 CONTACT_EMAIL = "contact@deltapolicy.org.uk"
-FOOTER_TEXT = "Project DELTA v1.0  •  deltapolicy.org.uk  •  Model v0.5.1"
+FOOTER_TEXT = "Project DELTA v1.0  •  deltapolicy.org.uk  •  Model v0.5.2"
 BRAND_BAR_HTML = (
     '<div class="brand-bar">'
-    "Document Suite v1.0 — December 2026 &nbsp;•&nbsp; Engine: Model v0.5.1 &nbsp;•&nbsp; "
+    "Document Suite v1.0 — December 2026 &nbsp;•&nbsp; Engine: Model v0.5.2 &nbsp;•&nbsp; "
     '<a href="https://deltapolicy.org.uk">https://deltapolicy.org.uk</a> &nbsp;•&nbsp; '
     '<a href="mailto:contact@deltapolicy.org.uk">contact@deltapolicy.org.uk</a>'
     "</div>"
@@ -34,11 +34,13 @@ BRAND_BAR_HTML = (
 RUNNING_FOOTER_HTML = (
     '<div class="running-footer">'
     "Project DELTA v1.0 &nbsp;•&nbsp; "
-    '<a href="https://deltapolicy.org.uk">deltapolicy.org.uk</a> &nbsp;•&nbsp; Model v0.5.1'
+    '<a href="https://deltapolicy.org.uk">deltapolicy.org.uk</a> &nbsp;•&nbsp; Model v0.5.2'
     "</div>"
 )
 
 STALE_PATTERNS = [
+    ("v0.5.1", re.compile(r"\bv0\.5\.1\b", re.I)),
+    ("DELTA_v0.5.1_Locked_Tables", re.compile(r"DELTA_v0\.5\.1_Locked_Tables", re.I)),
     ("peterwrixon.github.io", re.compile(r"peterwrixon\.github\.io", re.I)),
     ("http://deltapolicy.org.uk", re.compile(r"http://deltapolicy\.org\.uk", re.I)),
     ("Release Edition v2.1", re.compile(r"Release Edition v2\.1", re.I)),
@@ -168,7 +170,7 @@ console.log("JSON_START" + JSON.stringify(payload) + "JSON_END");
         if rx.search(txt):
             stale_hits.append(label)
     data["has_v1_0"] = "v1.0" in txt
-    data["has_model_v051"] = "Model v0.5.1" in txt
+    data["has_model_v052"] = "Model v0.5.2" in txt
     data["has_contact_email"] = CONTACT_EMAIL in txt
     data["stale_hits"] = stale_hits
     return data

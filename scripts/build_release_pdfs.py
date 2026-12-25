@@ -48,26 +48,26 @@ PB1_SPECS = [
     (
         "pb_1a_parliamentary_constituency_and_local_government_briefing.md",
         "PB-1A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
-        "Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Model v0.5.1)",
-        "Project DELTA Policy Brief 1A — Parliamentary and Constituency Briefing (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Model v0.5.2)",
+        "Project DELTA Policy Brief 1A — Parliamentary and Constituency Briefing (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_1b_delivery_local_government_and_third_sector_briefing.md",
         "PB-1B_Delivery_Local_Government_and_Third_Sector_Briefing.pdf",
-        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Model v0.5.1)",
-        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector Briefing (Model v0.5.2)",
+        "Project DELTA Policy Brief 1B — Delivery, Local Government and Third Sector (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_1c_hm_treasury_obr_and_fiscal_governance_briefing.md",
         "PB-1C_HMT_OBR_and_Fiscal_Governance_Briefing.pdf",
-        "Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Model v0.5.1)",
-        "Project DELTA Policy Brief 1C — HMT, OBR and Fiscal Governance Briefing (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Model v0.5.2)",
+        "Project DELTA Policy Brief 1C — HMT, OBR and Fiscal Governance Briefing (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_1d_public_working_family_and_household_overview.md",
         "PB-1D_Public_Working_Family_and_Household_Overview.pdf",
-        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Model v0.5.1)",
-        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Model v0.5.2)",
+        "Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Document Suite v1.0; Model v0.5.2)",
     ),
 ]
 PB_FILES = [
@@ -86,53 +86,53 @@ PB4_SPECS = [
     (
         "pb_4a_parliamentary_and_political_economy_brief.md",
         "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf",
-        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy Brief (Model v0.5.1)",
-        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy Brief (Model v0.5.2)",
+        "Project DELTA Policy Brief 4A — Parliamentary and Political Economy (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "pb_4b_hmt_obr_hmrc_and_dmo_technical_brief.md",
         "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf",
-        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Model v0.5.1)",
-        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Release v2.1; Model v0.5.1)",
+        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Model v0.5.2)",
+        "Project DELTA Policy Brief 4B — HMT, OBR, HMRC and DMO Technical Brief (Document Suite v1.0; Model v0.5.2)",
     ),
 ]
 EX1_SPECS = [
     (
         "project_delta_visual_explainer_ex_1_1.md",
         "EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf",
-        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-1 — The Physical Floor and Delivery Neutrality (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_2.md",
         "EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf",
-        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes, Meter Matching and Fair Landlords (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes and Fair Landlords (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes, Meter Matching and Fair Landlords (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-2 — 19°C Warm Homes and Fair Landlords (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_3.md",
         "EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf",
-        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry, Smooth Pay and Ending the Debt Trap (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry and Ending the Debt Trap (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry, Smooth Pay and Ending the Debt Trap (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-3 — 48-Hour Entry and Ending the Debt Trap (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_4.md",
         "EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf",
-        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-4 — 48-Hour Right-to-Repair and Circular Appliances (Document Suite v1.0; Model v0.5.2)",
     ),
     (
         "project_delta_visual_explainer_ex_1_5.md",
         "EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf",
-        "Project DELTA Visual Explainer EX-1-5 — Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time (Model v0.5.1)",
-        "Project DELTA Visual Explainer EX-1-5 — Voluntary Library Hubs and Reclaimed Time (Release v2.1; Model v0.5.1)",
+        "Project DELTA Visual Explainer EX-1-5 — Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time (Model v0.5.2)",
+        "Project DELTA Visual Explainer EX-1-5 — Voluntary Library Hubs and Reclaimed Time (Document Suite v1.0; Model v0.5.2)",
     ),
 ]
 EX4_SPEC = (
     "ex_4_1_who_pays_and_how_the_books_balance_explainer.md",
     "EX-4-1_Who_Pays_and_How_the_Books_Balance_Explainer.pdf",
-    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Model v0.5.1)",
-    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Release v2.1; Model v0.5.1)",
+    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Model v0.5.2)",
+    "Project DELTA Visual Explainer EX-4-1 — Who Pays and How the Books Balance (Document Suite v1.0; Model v0.5.2)",
 )
 
 
@@ -1204,7 +1204,7 @@ def main(argv: List[str] | None = None) -> int:
             MN2_MD,
             mn2_pdf,
             title="Project DELTA Methodological Note MN-2 — ESA 2010 Classification of Partitioned Student Maintenance Loans",
-            footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Release v2.1; Model v0.5.1)",
+            footer_label="Project DELTA Methodological Note MN-2 — ESA 2010 Classification Inquiry (Document Suite v1.0; Model v0.5.2)",
             body_pt=8.9,
             extra_css=mn2_extra_css,
         )
@@ -1227,8 +1227,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             PP2_MD,
             out_dir / "PP-2_Higher_Education_Policy_Paper.pdf",
-            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.5.1)",
-            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Policy Paper 2 — Higher Education Reform (Model v0.5.2)",
+            footer_label="Project DELTA Policy Paper 2 — Higher Education Reform (Document Suite v1.0; Model v0.5.2)",
             body_pt=10.2,
         )
 
@@ -1237,8 +1237,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP2_MD,
             out_dir / "RP-2_Higher_Education_Research_Paper.pdf",
-            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.5.1)",
-            footer_label="Project DELTA Research Paper 2 — Technical Specification (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Research Paper 2 — Higher Education Technical Paper (Model v0.5.2)",
+            footer_label="Project DELTA Research Paper 2 — Technical Specification (Document Suite v1.0; Model v0.5.2)",
             body_pt=9.6,
         )
 
@@ -1382,8 +1382,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP4_MD,
             out_dir / "RP-4_Unified_Fiscal_Envelope_Research_Paper.pdf",
-            title="Project DELTA Research Paper 4 — Unified Fiscal Envelope and Portfolio Stress Technical Paper (Model v0.5.1)",
-            footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Research Paper 4 — Unified Fiscal Envelope and Portfolio Stress Technical Paper (Model v0.5.2)",
+            footer_label="Project DELTA Research Paper 4 — Unified Fiscal Envelope (Document Suite v1.0; Model v0.5.2)",
             body_pt=9.6,
         )
 
@@ -1392,8 +1392,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             PP1_MD,
             out_dir / "PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf",
-            title="Project DELTA Policy Paper 1 — Ending Deep Material Destitution (Model v0.5.1)",
-            footer_label="Project DELTA Policy Paper 1 — Universal Credit Subsistence Floor (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Policy Paper 1 — Ending Deep Material Destitution (Model v0.5.2)",
+            footer_label="Project DELTA Policy Paper 1 — Universal Credit Subsistence Floor (Document Suite v1.0; Model v0.5.2)",
             body_pt=10.2,
         )
 
@@ -1402,8 +1402,8 @@ def main(argv: List[str] | None = None) -> int:
         build_paper_pdf(
             RP1_MD,
             out_dir / "RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf",
-            title="Project DELTA Research Paper 1 — Universal Credit and Essential Living Standards Technical Paper (Model v0.5.1)",
-            footer_label="Project DELTA Research Paper 1 — Universal Credit Subsistence Floor (Release v2.1; Model v0.5.1)",
+            title="Project DELTA Research Paper 1 — Universal Credit and Essential Living Standards Technical Paper (Model v0.5.2)",
+            footer_label="Project DELTA Research Paper 1 — Universal Credit Subsistence Floor (Document Suite v1.0; Model v0.5.2)",
             body_pt=9.6,
         )
     return 0

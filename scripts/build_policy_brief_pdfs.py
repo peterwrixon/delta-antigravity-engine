@@ -35,22 +35,22 @@ BRIEF_SPECS: List[Tuple[str, str, str]] = [
     (
         "policy_brief_2a_parliamentary_and_constituency_briefing.md",
         "PB-2A_Parliamentary_and_Constituency_Briefing.pdf",
-        "Project DELTA Policy Brief 2A — Parliamentary and Constituency Briefing (Model v0.5.1)",
+        "Project DELTA Policy Brief 2A — Parliamentary and Constituency Briefing (Model v0.5.2)",
     ),
     (
         "policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md",
         "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf",
-        "Project DELTA Policy Brief 2B — Sector Solvency and OfS 2026.63 Consultation (Model v0.5.1)",
+        "Project DELTA Policy Brief 2B — Sector Solvency and OfS 2026.63 Consultation (Model v0.5.2)",
     ),
     (
         "policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md",
         "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf",
-        "Project DELTA Policy Brief 2C — Fiscal Rules, Public Accounting and S.11001 Capital Delivery (Model v0.5.1)",
+        "Project DELTA Policy Brief 2C — Fiscal Rules, Public Accounting and S.11001 Capital Delivery (Model v0.5.2)",
     ),
     (
         "policy_brief_2d_public_student_and_family_overview.md",
         "PB-2D_Public_Student_and_Family_Overview.pdf",
-        "Project DELTA Policy Brief 2D — A Fairer Deal for Students, Families, and Universities (Model v0.5.1)",
+        "Project DELTA Policy Brief 2D — A Fairer Deal for Students, Families, and Universities (Model v0.5.2)",
     ),
 ]
 

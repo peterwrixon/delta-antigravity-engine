@@ -67,7 +67,7 @@ def generate_pb1d_fig2(out_path: Path = OUT_PATH) -> Path:
     fig.text(
         0.02,
         0.928,
-        "Policy Brief 1D Figure 2 — Model v0.5.1 central estimates (constant 2026 prices); unified £/year scale",
+        "Policy Brief 1D Figure 2 — Model v0.5.2 central estimates (constant 2026 prices); unified £/year scale",
         fontsize=8.8,
         color="#4A5568",
         ha="left",
@@ -170,7 +170,7 @@ def generate_pb1d_fig2(out_path: Path = OUT_PATH) -> Path:
     fig.text(
         0.02,
         0.012,
-        "Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1, 1A, 2 and 2A; PP-1).\n"
+        "Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1, 1A, 2 and 2A; PP-1).\n"
         "Constant 2026 prices; Panel B uses a single unified £/year denominator across all household measures.",
         fontsize=7.6,
         style="italic",

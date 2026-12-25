@@ -1,7 +1,7 @@
-# Project DELTA — Open-Source UK Public Finance & Multi-Pillar Policy RAP (`delta-antigravity-engine` v0.5.1)
+# Project DELTA — Open-Source UK Public Finance & Multi-Pillar Policy RAP (`delta-antigravity-engine` v0.5.2)
 
 **Website:** [https://deltapolicy.org.uk](https://deltapolicy.org.uk) | **Contact:** `contact@deltapolicy.org.uk` | **Zenodo Archival DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107772.svg)](https://doi.org/10.5281/zenodo.25107772)  
-**Document Suite:** `v1.0` *(First Public Release, December 2026)* | **Engine Tag:** `Model v0.5.1` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `62/62 pytest checks passing` *(44/44 consolidated Model v0.5.1 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
+**Document Suite:** `v1.0` *(First Public Release, December 2026)* | **Engine Tag:** `Model v0.5.2` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `62/62 pytest checks passing` *(44/44 consolidated Model v0.5.2 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -13,8 +13,8 @@
 
 Every scorecard across all four Project DELTA pillars reconciles deterministically from single-source YAML parameters (`config/`) and Python simulation modules (`src/delta_engine/`) directly to three locked Markdown output packs:
 
-- **Active UK Lead (`portfolio_a_plus`, £30.7bn mature):** [`outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md)
-- **Co-Lead (`portfolio_b`, £29.6bn mature):** [`outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md)
+- **Active UK Lead (`portfolio_a_plus`, £30.7bn mature):** [`outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md)
+- **Co-Lead (`portfolio_b`, £29.6bn mature):** [`outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md)
 - **Pillar 3 Option 2B Scorecard (`Tables 5–5F`):** [`outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md`](outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md)
 
 ---
@@ -75,7 +75,7 @@ Every scorecard across all four Project DELTA pillars reconciles deterministical
 
 ---
 
-## Core Accounting & Anti-Defect Guarantees (Model v0.5.1)
+## Core Accounting & Anti-Defect Guarantees (Model v0.5.2)
 
 1. **Zero Hard-Coded Scorecards or Plugs:** Every cell across Years 1, 5, 10, 15, 20, 25, and 50 is computed dynamically from YAML configuration (`config/`) and Python modules (`src/delta_engine/`), asserting `PSCBD + PSNI == PSNB` across all 50 years.
 2. **Pillar 1 — Physical Adequacy Floor (`£87.65bn` Zero-Residual DWP Reconciliation):** Replaces `£42.80bn` of ordinary UC allowances with `£59.4bn` in gross modular essentials (`£60.00/wk` single food/care/cleaning cash, `19°C` UPRN-matched utilities with automated Band D–G landlord penalty, hybrid circular clothing, RUC21 transport + deduplicated 5–18 passes), carries `£26.20bn` housing symmetrically inside Component 5 (`+£3.3bn` net), keeps `£18.65bn` of disability/carer/childcare/transitional protections 100% untouched, eliminates 5-week advances via `T+48h` onboarding, funds 48h Right-to-Repair, and shifts Jobcentres to sanction-free Voluntary Employment Hubs (`+£23.1bn/yr` steady-state net day-to-day investment; `+£0.4bn/yr` Years 1–4 capital).
@@ -95,7 +95,7 @@ venv/bin/pip install -e ".[dev]"
 
 ### 2. Run Full Automated Verification Suite (`pytest`)
 ```bash
-# Run all 62 automated checks (44 consolidated Model v0.5.1 invariants + 18 Pillar 3 Model v0.5.0 checks)
+# Run all 62 automated checks (44 consolidated Model v0.5.2 invariants + 18 Pillar 3 Model v0.5.0 checks)
 MPLCONFIGDIR=/tmp/mpl_cache venv/bin/pytest -q
 ```
 
@@ -138,7 +138,7 @@ venv/bin/python scripts/build_release_pdfs.py --only EX-1 PP-1 RP-1 EX-2 MN-2 PB
 ├── scripts/                    # Deterministic manuscript compiler, sanitiser, polish verifier, chart builders (P1/EX-1/P4), and PDF builders
 ├── templates/                  # Print CSS stylesheets (UK Parliament / GOV.UK accessible typography)
 ├── manuscripts/                # Canonical source batches & compiled/explainer editions (EX-1, EX-2, EX-4, MN-2, PB-1..4, PP-1..3, RP-1..4)
-└── outputs/                    # Locked tables (DELTA_v0.5.1_Locked_Tables.md, DELTA_v0.5.0_RP3_Tables.md), 300/400 DPI charts, Chart.js specs & 32 release_pdfs/
+└── outputs/                    # Locked tables (DELTA_v0.5.2_Locked_Tables.md, DELTA_v0.5.0_RP3_Tables.md), 300/400 DPI charts, Chart.js specs & 32 release_pdfs/
 ```
 
 ---
