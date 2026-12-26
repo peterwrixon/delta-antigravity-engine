@@ -675,109 +675,43 @@
     "doc": "RP-1",
     "section": 4,
     "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Social security systems that rely purely on current-account cash transfers struggle to resolve acute capital and balance"
+    "preview": "Social security systems that rely purely on current-account cash transfers struggle to resolve acute capital shocks such"
   },
   "RP-1 ¶4.2": {
     "doc": "RP-1",
     "section": 4,
     "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Section 4 sets out the unified actuarial, operational, and National Accounts architecture governing Project DELTA's two "
+    "preview": "Section 4 sets out the actuarial, repayment, and National Accounts architecture governing RP-1 Component 6B — the Deferr"
   },
   "RP-1 ¶4.3": {
     "doc": "RP-1",
     "section": 4,
     "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "A rigorous appraisal of UK homeowner safety nets must reflect enacted statutory law accurately rather than citing supers"
+    "preview": "To prevent the Component 6B Appliance ICR Micro-Loan (£310 wholesale A-rated mean unit cost; ~350,000–380,000 borrowers/"
   },
   "RP-1 ¶4.4": {
     "doc": "RP-1",
     "section": 4,
     "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Reconciling **UK Finance's Mortgage Arrears and Possessions Update: Q3 2026 (published 12 November 2026, UK) with four c"
+    "preview": "Under ESA 2010 (paragraphs 4.165 and 5.118) and the **Eurostat and ONS Manual on Government Deficit and Debt (MGDD) Part"
   },
   "RP-1 ¶4.5": {
     "doc": "RP-1",
     "section": 4,
     "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Because UK-wide homeowner possessions total only ~4,750/yr, targeting 35,000 borrowers/yr at a 19% break-even hurdle wou"
+    "preview": "Evaluating the unsecured Component 6B Deferred Essential Goods ICR Micro-Loan (~350,000–380,000 borrowers/yr at £310 who"
   },
   "RP-1 ¶4.6": {
     "doc": "RP-1",
     "section": 4,
     "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Empirical verification of the FCA's Mortgage Charter uptake data – September 2026 (published 8 September 2026, covering "
+    "preview": "Table 4.1 consolidates the locked Component 6B actuarial valuation and MGDD F.4 compliance matrix."
   },
   "RP-1 ¶4.7": {
     "doc": "RP-1",
     "section": 4,
     "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Because RP-3 intercepts a significantly more distressed cohort already facing court claims or >10% severe arrears—subjec"
-  },
-  "RP-1 ¶4.8": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Enacted via statutory amendments to the Welfare Reform and Work Act 2016, the Land Registration Act 2002, and FCA MCOB 1"
-  },
-  "RP-1 ¶4.9": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "To prevent both the RP-1 Component 6B Appliance ICR Micro-Loan and the RP-3 Mortgage Arrears ICR Loan from creating in-w"
-  },
-  "RP-1 ¶4.10": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "where $L_0$ is initial gross principal outlay and $r_{\\text{PES}} = 2.45\\%$ nominal for RP-3."
-  },
-  "RP-1 ¶4.11": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Under ESA 2010 (paragraphs 4.165 and 5.118) and the **Eurostat and ONS Manual on Government Deficit and Debt (MGDD) Part"
-  },
-  "RP-1 ¶4.12": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Evaluated across v0.6.0's production simulation (Locked Table 5; synchronised identically with RP-3), lending a mean adv"
-  },
-  "RP-1 ¶4.13": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "To test whether RP-3 justifies its £40.3m/cohort financial cost strictly on avoided statutory homelessness expenditure—w"
-  },
-  "RP-1 ¶4.14": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Crucially, for whole-of-government HM Treasury appraisal, an owner-occupier remaining in their own home receives £0 UC H"
-  },
-  "RP-1 ¶4.15": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "For the unsecured Component 6B Deferred Essential Goods ICR Micro-Loan (~350,000–380,000 borrowers/yr at £310 wholesale "
-  },
-  "RP-1 ¶4.16": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Table 4.1 consolidates the locked valuation and MGDD F.4 compliance matrix across both ICR facilities, and Table 4.2 doc"
-  },
-  "RP-1 ¶4.17": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Derivation Note (Table 4.1): Reproduces Locked Table 5 (the Project DELTA Fiscal Model v0.6.0) identically for RP-3 Mort"
-  },
-  "RP-1 ¶4.18": {
-    "doc": "RP-1",
-    "section": 4,
-    "file": "manuscripts/RP-1/rp_1_batch_2_section_3_section_4.md",
-    "preview": "Derivation Note (Table 4.2): Consolidates late-2026 primary UK Finance, Ministry of Justice, and MHCLG RO4 outturns veri"
+    "preview": "Derivation Note (Table 4.1): Reconciles Component 6B Appliance ICR to Locked Table 2 (£0.1bn PSNI; Project DELTA Fiscal "
   },
   "RP-1 ¶5.1": {
     "doc": "RP-1",
@@ -939,7 +873,7 @@
     "doc": "RP-1",
     "section": 6,
     "file": "manuscripts/RP-1/rp_1_batch_3_section_5_section_6.md",
-    "preview": "Derivation Note (Table 6.2): Combines Locked Table 5 RP-3 break-even hurdles (the Project DELTA Fiscal Model v0.6.0) wit"
+    "preview": "Derivation Note (Table 6.2): Combines Locked Table 5 RP-3 Option 2B break-even hurdles (DELTA_v0.5.0_RP3_Tables.md, Mode"
   },
   "RP-1 ¶6.9": {
     "doc": "RP-1",
@@ -1989,13 +1923,13 @@
     "doc": "RP-4",
     "section": 1,
     "file": "manuscripts/RP-4/project_delta_rp_4_batch_1_front_matter_sections_1_2.md",
-    "preview": "RP-3 provides a targeted, fiscally lightweight liquidity backstop for owner-occupiers facing severe repossession risk, c"
+    "preview": "RP-3 (Option 2B Primary Lead, Model v0.5.0) provides a preventative, fiscally lightweight liquidity bridge for owner-occ"
   },
   "RP-4 ¶1.22": {
     "doc": "RP-4",
     "section": 1,
     "file": "manuscripts/RP-4/project_delta_rp_4_batch_1_front_matter_sections_1_2.md",
-    "preview": "Under the mandatory primary financial valuation (2.45% nominal HM Treasury PES (2025) 09), PV Recovery reaches 77.0% — i"
+    "preview": "Under the mandatory primary financial valuation (2.45% nominal HM Treasury PES (2025) 09, capped stochastically at UK CP"
   },
   "RP-4 ¶1.23": {
     "doc": "RP-4",
@@ -2499,7 +2433,7 @@
     "doc": "RP-4",
     "section": 5,
     "file": "manuscripts/RP-4/project_delta_rp_4_batch_3_sections_5_6.md",
-    "preview": "For RP-3 (20,000 severe-arrears borrowers/yr, £6,300 mean advance, £0.1bn/yr gross lending), the Project DELTA Fiscal Mo"
+    "preview": "For RP-3 (Option 2B Primary Lead, 116,797 Gate 1 / 123,397 Dual-Gate claims, £5,136 mean advance, £599.8m/yr Gate 1 gros"
   },
   "RP-4 ¶5.15": {
     "doc": "RP-4",
@@ -2523,7 +2457,7 @@
     "doc": "RP-4",
     "section": 5,
     "file": "manuscripts/RP-4/project_delta_rp_4_batch_3_sections_5_6.md",
-    "preview": "Under a severe housing-market downturn or mortgage-refinancing shock that expands severe arrears (>10% / court-claim thr"
+    "preview": "Under RP-3 Option 2B's Joint Recession stress test (DELTA_v0.5.0_RP3_Tables.md, Table 5C: 1.5x involuntary shock inflow "
   },
   "RP-4 ¶5.19": {
     "doc": "RP-4",

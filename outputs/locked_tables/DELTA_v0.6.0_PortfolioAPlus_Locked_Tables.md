@@ -143,8 +143,8 @@
 |---|---:|---|
 | Student Loan Financial Budgeting RAB (HMT PES 2025 09, 2.45% nominal) | 29.50 | 0.00pp DfE to ONS convergence; 0.00% surviving full-repayer RAB |
 | Student Loan Economic CBA NPV Gap Memo (Green Book Oct 2026 STPR) | 55.17 | 3.0% Yrs 1 to 30 and 2.5% Yrs 31 to 75 real STPR memo only |
-| Mortgage Arrears ICR Break-Even Hurdle (PES 2.45% nominal, £19,500 RO4 TA) | 10.3 | Financial break-even share of prevented repossessions (%) |
-| Mortgage Arrears Economic CBA Hurdle Memo (Green Book Real STPR) | 14.2 | Economic CBA break-even hurdle memo (%) |
+| Mortgage Arrears ICR Break-Even Hurdle (Option 2B, PES 2.45% nominal, £19,500 RO4 TA) | 3.98 | Gate 1 Managed OBC £90.7m (4,650 cases; 7.07% LA-only; 1.99% 2-yr modal family) |
+| Mortgage Arrears Economic CBA Hurdle Memo (Option 2B, Green Book Real STPR) | 8.44 | Economic CBA break-even hurdle memo on £192.3m all-in STPR cost (%) |
 | Ledger 1 Unverified Prevention or HMO-Release Credits (£bn) | 0.0 | Hard structural zero across all Years 1 to 50 |
 | Ledger 2 Year 50 Conditional Central Pathway (£bn, uncredited) | 17.1 | NHS, justice, labour hubs, child poverty and capped TA |
 | Ledger 2 Year 50 Capped High TA Component (£bn, cap 2.93) | 2.87 | Strictly capped at or below MHCLG RO4 £2.93bn English ceiling |
@@ -368,11 +368,14 @@
 | 4. Voluntary Open-Market Brownfield (80% Reg / 20% Lon — Mandatory Sensitivity) | 20,800 | 82,200 | 103,000 | 105.06 | 3.79 | 95.5 | -1.6 | 0.0 | Clears 2.45% PWLB interest comfortably; modest GLA grant or 45-50yr term closes principal gap. |
 | 3. Standalone London Open-Market HRB Memo (>=18m, G2/3 + 2nd Staircase) | 42,000 | 113,000 | 155,000 | 158.10 | 2.52 | 155.3 | -0.2 | 143.2 | YoC < 3.95% 40-yr PWLB annuity — requires public/TfL land transfer or GLA capital grant. |
 
-## 5. RP-3 Mortgage Arrears ICR Summary (FCA MCOB 13 / PS24/2 Tailored Forbearance Gate and PES FReM)
+## 5. RP-3 Mortgage Protection ICR Summary (Option 2B Primary Lead — Model v0.5.0)
 
-- Eligible Borrowers/yr: **20,000** court-claim / >10% severe-arrears lead cohort (Tranche 1 cured at Month-6 FCA MCOB 13 / PS24/2 Gate [55%]: 11,000; Tranche 2 [45%]: 9,000; upper sensitivity: 35,000 borrowers)
-- Mean Advance: **£6,300** | Gross Lending: **£0.1bn/yr** | Upfront Admin: **£5.0m/yr** | PV Ongoing Servicing (PES): **£6.4m/cohort**
-- **Primary Financial Valuation (`PES (2025) 09 Nominal 2.45%`):** PV Recovery = **77.0%** (PES FReM RAB = **23.0%**); Break-Even Prevention Hurdle (£19,500 MHCLG RO4 TA) = **10.3%** (LA-Only £10,987: **18.3%**; 2-Yr Modal £39,000: **5.2%**)
+- **Volume:** **116,797** Gate 1 annual claims (1-month wait, cliff-free Architecture C savings gate, 62% voluntary opt-in take-up; 100% eligible cap: 188,382 / £967.5m) plus **6,600** Gate 2 refinancing-shock backstop claims (£33.9m gross) = **123,397 Dual-Gate claims** (£633.7m gross). Separate one-off 12-month transitional legacy arrears rescue window: **36,196 to 47,608** households (£426.8m to £567.1m gross; £53.3m to £70.5m Managed OBC).
+- **Outlay and Recovery (`PES (2025) 09` 2.45% nominal capped stochastically at UK CPI; 1.79% mean effective rate):** Mean advance **£5,136** over **6.6** months | Gate 1 gross lending: **£599.8m/yr** | Recoverable F.4 asset: **£566.4m** (**94.43%** PV) | Ex-admin RAME D.99 impairment: **£33.4m** (**5.57%** ex-admin RAB) | Full nominal repayment: **99.9%**.
+- **All-In Net Fiscal Cost (incl. Lean Civic Infrastructure — £49.3m Managed OBC PV RDEL admin plus £8.0m 10-yr IT CDEL amortisation):** Gate 1 **£78.5m Base / £90.7m Managed OBC** (15.12% all-in Managed OBC RAB); Dual-Gate **£82.7m Base / £95.3m Managed OBC**. Green Book Oct 2026 STPR CBA memo (3.0% real / 5.06% nominal): **£192.3m** all-in CBA equivalent (77.49% PV / 22.51% ex-admin RAB / **8.44%** 1-yr whole-of-gov TA hurdle).
+- **Ledger 2 TA Break-Even Hurdles (Gate 1 Managed OBC £90.7m):** **3.98%** (4,650 cases at £19,500 1-yr whole-of-gov net TA) | **7.07%** (8,252 cases at £10,987 LA-only) | **1.99%** (2,325 cases at £39,000 2-yr modal family stay).
+- **Workflow and Repayment Rail:** 48-hour GOV.UK One Login digital workflow using a neutral **Lender Verification Token**, uninterrupted Months 1 to 18 full C&I (`Status 0` CRA reporting; 30-month combined Mortgage Charter stacking), HMRC RTI-verified variable Direct Debit (3% on £24,500 to £45,000, 6% above £45,000, DWP DEA backstop only) with an **11% Combined Undergraduate-ICR Stacking Cap**, £10,000 protected borrower equity floor, and 36-month senior-bank principal clawback.
+- **Reconciler Boundary and Modular Funding Note:** Consolidated Tables 1 and 1A retain the legacy £0.04bn reconciler placeholder to preserve exact parity with `RP-3` Table 4.2's modular funding pathways (6.0% of Incremental HMRC Tax-Gap Compliance or absorption inside Portfolio A+ £830.0m / Portfolio B £570.0m Year 5 surpluses). Absorbing the incremental +£0.05bn directly into Table 1 leaves Portfolio A+ (-£0.79bn, still -£0.8bn rounded) and Portfolio B (-£0.53bn) firmly in Year 5 current-budget surplus.
 
 ## 6. Ledger 2 — Conditional Prevention Pathways (Not Credited in Ledger 1; TA Capped at £2.93bn MHCLG RO4)
 

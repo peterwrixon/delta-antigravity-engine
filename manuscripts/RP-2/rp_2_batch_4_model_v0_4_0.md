@@ -67,8 +67,8 @@
 |---|---:|---|
 | Student Loan Financial Budgeting RAB (HMT PES 2025 09, 2.45% nominal) | 29.50 | 0.00pp DfE to ONS convergence; 0.00% surviving full-repayer RAB |
 | Student Loan Economic CBA NPV Gap Memo (Green Book Oct 2026 STPR) | 55.17 | 3.0% Yrs 1 to 30 and 2.5% Yrs 31 to 75 real STPR memo only |
-| Mortgage Arrears ICR Break-Even Hurdle (PES 2.45% nominal, £19,500 RO4 TA) | 10.3 | Financial break-even share of prevented repossessions (%) |
-| Mortgage Arrears Economic CBA Hurdle Memo (Green Book Real STPR) | 14.2 | Economic CBA break-even hurdle memo (%) |
+| Mortgage Arrears ICR Break-Even Hurdle (Option 2B, PES 2.45% nominal, £19,500 RO4 TA) | 3.98 | Gate 1 Managed OBC £90.7m (4,650 cases; 7.07% LA-only; 1.99% 2-yr modal family) |
+| Mortgage Arrears Economic CBA Hurdle Memo (Option 2B, Green Book Real STPR) | 8.44 | Economic CBA break-even hurdle memo on £192.3m all-in STPR cost (%) |
 | Ledger 1 Unverified Prevention or HMO-Release Credits (£bn) | 0.0 | Hard structural zero across all Years 1 to 50 |
 | Ledger 2 Year 50 Conditional Central Pathway (£bn, uncredited) | 17.1 | NHS, justice, labour hubs, child poverty and capped TA |
 | Ledger 2 Year 50 Capped High TA Component (£bn, cap 2.93) | 2.87 | Strictly capped at or below MHCLG RO4 £2.93bn English ceiling |

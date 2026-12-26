@@ -218,3 +218,43 @@ def test_v060_zero_forbidden_chat_shorthand_in_code_configs_and_locked_tables() 
         for m in banned_re.finditer(text):
             hits.append(f"{p.relative_to(ROOT)}: {m.group(0)!r}")
     assert not hits, f"Forbidden internal chat shorthand found: {hits}"
+
+
+def test_v060_locked_tables_f3_and_section5_sync_rp3_option_2b() -> None:
+    expected_tokens = (
+        "116,797",
+        "123,397",
+        "599.8",
+        "94.43%",
+        "5.57%",
+        "90.7",
+        "95.3",
+        "3.98",
+        "7.07",
+        "1.99",
+        "8.44",
+        "Lender Verification Token",
+    )
+    banned_tokens = (
+        "Arrears Debt Code",
+        "77.0%",
+        "10.3%",
+        "14.2%",
+        "40.3m",
+        "20,000",
+    )
+    for rel in (
+        "outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md",
+        "outputs/portfolio_b/DELTA_v0.6.0_PortfolioB_Locked_Tables.md",
+    ):
+        txt = (ROOT / rel).read_text(encoding="utf-8")
+        # Extract Table F3 and Section 5 slices
+        f3_start = txt.index("## Table F3:")
+        f3_end = txt.index("## 1. Ledger 1")
+        s5_start = txt.index("## 5. RP-3")
+        s5_end = txt.index("## 6. Ledger 2")
+        slice_txt = txt[f3_start:f3_end] + "\n" + txt[s5_start:s5_end]
+        for tok in expected_tokens:
+            assert tok in slice_txt, f"Missing RP-3 Option 2B token {tok!r} in {rel} Table F3 / Section 5"
+        for tok in banned_tokens:
+            assert tok not in slice_txt, f"Stale legacy RP-3 token {tok!r} found in {rel} Table F3 / Section 5"

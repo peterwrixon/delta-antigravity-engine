@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import functools
 import hashlib
 import json
 from pathlib import Path
@@ -28,6 +29,7 @@ from delta_engine.accounting import (
     ledger1_unverified_offset_credit,
 )
 from delta_engine.fiscal_reconciler import FullDeltaPipelineResult, run_full_delta_pipeline
+from delta_engine.mortgage_arrears import run_rp3_v050_suite
 from delta_engine.pbsa_capital import (
     CUMULATIVE_ACTIVE_BEDS_Y1_Y9_K,
     TIER1A_ACTIVE_TRANSFER_RAMP_Y1_Y9,
@@ -66,6 +68,12 @@ def locked_tables_filename(portfolio_id: str, version: str = __version__) -> str
     if portfolio_id not in PORTFOLIO_FILENAME_SLUGS:
         raise KeyError(f"Unknown portfolio_id for locked tables filename: {portfolio_id!r}")
     return f"DELTA_v{version}_{PORTFOLIO_FILENAME_SLUGS[portfolio_id]}_Locked_Tables.md"
+
+
+@functools.lru_cache(maxsize=1)
+def _get_rp3_v050_suite() -> Dict[str, Any]:
+    """Cached authoritative RP-3 Option 2B (Model v0.5.0) simulation suite."""
+    return run_rp3_v050_suite()
 
 
 def _sha256_file(path: Path) -> str:
@@ -472,12 +480,19 @@ def _render_markdown_report(
     # ==========================================================================
     # TABLE F3: GREEN BOOK 2026 VFM & DUAL-LEDGER SUMMARY
     # ==========================================================================
+    rp3_suite = _get_rp3_v050_suite()
+    opt2b = rp3_suite["option_2b"]
+    ob2b = rp3_suite["ob_2b"]
+    opt2b_100 = rp3_suite["option_2b_100pct"]
+    opt2b_stpr = rp3_suite["option_2b_stpr"]
+    ob2b_stpr = rp3_suite["ob_2b_stpr"]
+    trans = rp3_suite["transitional_legacy"]
     l2_yr50 = res.ledger2_horizons_df.loc[res.ledger2_horizons_df["year"] == 50].iloc[0]
     f3_rows = [
         ["Student Loan Financial Budgeting RAB (HMT PES 2025 09, 2.45% nominal)", f"{sf.active_arm_rab_ifrs9 * 100.0:.2f}", "0.00pp DfE to ONS convergence; 0.00% surviving full-repayer RAB"],
         ["Student Loan Economic CBA NPV Gap Memo (Green Book Oct 2026 STPR)", f"{sf.active_arm_social_cba_npv_gap_stpr * 100.0:.2f}", "3.0% Yrs 1 to 30 and 2.5% Yrs 31 to 75 real STPR memo only"],
-        ["Mortgage Arrears ICR Break-Even Hurdle (PES 2.45% nominal, £19,500 RO4 TA)", f"{res.mortgage.breakeven_prevention_share_pes_frem * 100.0:.1f}", "Financial break-even share of prevented repossessions (%)"],
-        ["Mortgage Arrears Economic CBA Hurdle Memo (Green Book Real STPR)", f"{res.mortgage.breakeven_prevention_share_stpr_cba_memo * 100.0:.1f}", "Economic CBA break-even hurdle memo (%)"],
+        ["Mortgage Arrears ICR Break-Even Hurdle (Option 2B, PES 2.45% nominal, £19,500 RO4 TA)", f"{ob2b.breakeven_pct_1yr_wog:.2f}", f"Gate 1 Managed OBC £{ob2b.all_in_managed_m:.1f}m ({int(round(ob2b.breakeven_cases_1yr_wog)):,} cases; {ob2b.breakeven_pct_1yr_la:.2f}% LA-only; {ob2b.breakeven_pct_2yr_modal:.2f}% 2-yr modal family)"],
+        ["Mortgage Arrears Economic CBA Hurdle Memo (Option 2B, Green Book Real STPR)", f"{ob2b_stpr.breakeven_pct_1yr_wog:.2f}", f"Economic CBA break-even hurdle memo on £{ob2b_stpr.all_in_managed_m:.1f}m all-in STPR cost (%)"],
         ["Ledger 1 Unverified Prevention or HMO-Release Credits (£bn)", "0.0", "Hard structural zero across all Years 1 to 50"],
         ["Ledger 2 Year 50 Conditional Central Pathway (£bn, uncredited)", f"{float(l2_yr50['total_conditional_central_bn']):.1f}", "NHS, justice, labour hubs, child poverty and capped TA"],
         ["Ledger 2 Year 50 Capped High TA Component (£bn, cap 2.93)", f"{float(l2_yr50['la_ta_homelessness_high_capped_bn']):.2f}", "Strictly capped at or below MHCLG RO4 £2.93bn English ceiling"],
@@ -1057,22 +1072,19 @@ def _render_markdown_report(
     # ==========================================================================
     # SECTION 5, TABLE 6, TABLE 7: RP-3 MORTGAGE, LEDGER 2 & D041 STREAMS
     # ==========================================================================
+    dual_gate_claims = int(round(opt2b.annual_claims + ob2b.gate2_net_claims))
+    dual_gate_gross_m = opt2b.gross_outlay_m + ob2b.gate2_gross_outlay_m
+    dual_gate_base_m = ob2b.all_in_base_m + (ob2b.gate2_all_in_managed_m - (ob2b.gate2_managed_admin_m * (0.20 / 1.20)))
     sections.extend(
         [
-            "## 5. RP-3 Mortgage Arrears ICR Summary (FCA MCOB 13 / PS24/2 Tailored Forbearance Gate and PES FReM)",
+            "## 5. RP-3 Mortgage Protection ICR Summary (Option 2B Primary Lead — Model v0.5.0)",
             "",
-            f"- Eligible Borrowers/yr: **{res.mortgage.annual_eligible_borrowers:,}** court-claim / >10% severe-arrears lead cohort "
-            f"(Tranche 1 cured at Month-6 FCA MCOB 13 / PS24/2 Gate [55%]: {int(round(res.mortgage.tranche1_only_borrowers)):,}; "
-            f"Tranche 2 [45%]: {int(round(res.mortgage.tranche2_borrowers)):,}; upper sensitivity: 35,000 borrowers)",
-            f"- Mean Advance: **£{format_sig_figs(res.mortgage.mean_advance_per_borrower_gbp, 2)}** | "
-            f"Gross Lending: **{format_gbp_bn(res.mortgage.gross_annual_lending_bn, signed=False)}/yr** | "
-            f"Upfront Admin: **{format_gbp_bn(res.mortgage.upfront_admin_cost_bn, signed=False)}/yr** | "
-            f"PV Ongoing Servicing (PES): **£{res.mortgage.pv_servicing_cost_pes_frem_m:.1f}m/cohort**",
-            f"- **Primary Financial Valuation (`{res.mortgage.pes_frem_rate_label}`):** "
-            f"PV Recovery = **{res.mortgage.pv_recovery_rate_pes_frem * 100.0:.1f}%** "
-            f"(PES FReM RAB = **{res.mortgage.rab_rate_pes_frem * 100.0:.1f}%**); "
-            f"Break-Even Prevention Hurdle (£19,500 MHCLG RO4 TA) = **{res.mortgage.breakeven_prevention_share_pes_frem * 100.0:.1f}%** "
-            f"(LA-Only £10,987: **{res.mortgage.breakeven_prevention_share_la_only_pes_frem * 100.0:.1f}%**; 2-Yr Modal £39,000: **{res.mortgage.breakeven_prevention_share_2yr_modal_pes_frem * 100.0:.1f}%**)",
+            f"- **Volume:** **{int(round(opt2b.annual_claims)):,}** Gate 1 annual claims (1-month wait, cliff-free Architecture C savings gate, 62% voluntary opt-in take-up; 100% eligible cap: {int(round(opt2b_100.annual_claims)):,} / £{opt2b_100.gross_outlay_m:.1f}m) plus **{int(round(ob2b.gate2_net_claims)):,}** Gate 2 refinancing-shock backstop claims (£{ob2b.gate2_gross_outlay_m:.1f}m gross) = **{dual_gate_claims:,} Dual-Gate claims** (£{dual_gate_gross_m:.1f}m gross). Separate one-off 12-month transitional legacy arrears rescue window: **{trans.central.total_rescued_households:,} to {trans.upper_stress.total_rescued_households:,}** households (£{trans.central.gross_outlay_m:.1f}m to £{trans.upper_stress.gross_outlay_m:.1f}m gross; £{trans.central.total_one_off_net_fiscal_cost_m:.1f}m to £{trans.upper_stress.total_one_off_net_fiscal_cost_m:.1f}m Managed OBC).",
+            f"- **Outlay and Recovery (`PES (2025) 09` 2.45% nominal capped stochastically at UK CPI; {opt2b.mean_effective_core_rate * 100.0:.2f}% mean effective rate):** Mean advance **£{opt2b.mean_advance_gbp:,.0f}** over **{opt2b.mean_paid_months:.1f}** months | Gate 1 gross lending: **£{opt2b.gross_outlay_m:.1f}m/yr** | Recoverable F.4 asset: **£{opt2b.pv_total_recovery_m:.1f}m** (**{opt2b.total_pv_pct:.2f}%** PV) | Ex-admin RAME D.99 impairment: **£{opt2b.ex_admin_rab_cost_m:.1f}m** (**{opt2b.frem_rab_pct:.2f}%** ex-admin RAB) | Full nominal repayment: **{opt2b.full_nominal_repay_pct:.1f}%**.",
+            f"- **All-In Net Fiscal Cost (incl. Lean Civic Infrastructure — £{ob2b.admin_pv_managed_m:.1f}m Managed OBC PV RDEL admin plus £{ob2b.it_amort_managed_m_yr:.1f}m 10-yr IT CDEL amortisation):** Gate 1 **£{ob2b.all_in_base_m:.1f}m Base / £{ob2b.all_in_managed_m:.1f}m Managed OBC** ({ob2b.all_in_managed_rab_pct:.2f}% all-in Managed OBC RAB); Dual-Gate **£{dual_gate_base_m:.1f}m Base / £{ob2b.all_in_managed_m + ob2b.gate2_all_in_managed_m:.1f}m Managed OBC**. Green Book Oct 2026 STPR CBA memo (3.0% real / 5.06% nominal): **£{ob2b_stpr.all_in_managed_m:.1f}m** all-in CBA equivalent ({opt2b_stpr.total_pv_pct:.2f}% PV / {opt2b_stpr.frem_rab_pct:.2f}% ex-admin RAB / **{ob2b_stpr.breakeven_pct_1yr_wog:.2f}%** 1-yr whole-of-gov TA hurdle).",
+            f"- **Ledger 2 TA Break-Even Hurdles (Gate 1 Managed OBC £{ob2b.all_in_managed_m:.1f}m):** **{ob2b.breakeven_pct_1yr_wog:.2f}%** ({int(round(ob2b.breakeven_cases_1yr_wog)):,} cases at £19,500 1-yr whole-of-gov net TA) | **{ob2b.breakeven_pct_1yr_la:.2f}%** ({int(round(ob2b.breakeven_cases_1yr_la)):,} cases at £10,987 LA-only) | **{ob2b.breakeven_pct_2yr_modal:.2f}%** ({int(round(ob2b.breakeven_cases_2yr_modal)):,} cases at £39,000 2-yr modal family stay).",
+            "- **Workflow and Repayment Rail:** 48-hour GOV.UK One Login digital workflow using a neutral **Lender Verification Token**, uninterrupted Months 1 to 18 full C&I (`Status 0` CRA reporting; 30-month combined Mortgage Charter stacking), HMRC RTI-verified variable Direct Debit (3% on £24,500 to £45,000, 6% above £45,000, DWP DEA backstop only) with an **11% Combined Undergraduate-ICR Stacking Cap**, £10,000 protected borrower equity floor, and 36-month senior-bank principal clawback.",
+            "- **Reconciler Boundary and Modular Funding Note:** Consolidated Tables 1 and 1A retain the legacy £0.04bn reconciler placeholder to preserve exact parity with `RP-3` Table 4.2's modular funding pathways (6.0% of Incremental HMRC Tax-Gap Compliance or absorption inside Portfolio A+ £830.0m / Portfolio B £570.0m Year 5 surpluses). Absorbing the incremental +£0.05bn directly into Table 1 leaves Portfolio A+ (-£0.79bn, still -£0.8bn rounded) and Portfolio B (-£0.53bn) firmly in Year 5 current-budget surplus.",
             "",
         ]
     )
@@ -1277,17 +1289,47 @@ def export_locked_outputs(
             "london_40wk_rent_gbp_yr": res.pbsa.london_40wk_annual_rent_gbp,
         },
         "mortgage_summary": {
-            "month6_gate_name": "FCA MCOB 13 / PS24/2 Tailored Forbearance Gate",
-            "eligible_borrowers": res.mortgage.annual_eligible_borrowers,
-            "valuation_basis": res.mortgage.pes_frem_rate_label,
-            "gross_annual_lending_bn": round(res.mortgage.gross_annual_lending_bn, 6),
-            "pv_recovery_pes_frem_pct": round(res.mortgage.pv_recovery_rate_pes_frem * 100.0, 2),
-            "pv_fiscal_gap_pes_frem_m": round(res.mortgage.pv_fiscal_gap_pes_frem_m, 2),
-            "breakeven_prevention_19500_pes_frem_pct": round(res.mortgage.breakeven_prevention_share_pes_frem * 100.0, 2),
-            "breakeven_prevention_10987_la_only_pct": round(res.mortgage.breakeven_prevention_share_la_only_pes_frem * 100.0, 2),
-            "breakeven_prevention_39000_2yr_modal_pct": round(res.mortgage.breakeven_prevention_share_2yr_modal_pes_frem * 100.0, 2),
-            "stpr_social_cba_memo_recovery_pct": round(res.mortgage.pv_recovery_rate_stpr_cba_memo * 100.0, 2),
-            "stpr_social_cba_memo_breakeven_pct": round(res.mortgage.breakeven_prevention_share_stpr_cba_memo * 100.0, 2),
+            "model_basis": "RP-3 Option 2B Primary Lead (Model v0.5.0)",
+            "gate1_annual_claims": int(round(_get_rp3_v050_suite()["option_2b"].annual_claims)),
+            "dual_gate_annual_claims": int(
+                round(
+                    _get_rp3_v050_suite()["option_2b"].annual_claims
+                    + _get_rp3_v050_suite()["ob_2b"].gate2_net_claims
+                )
+            ),
+            "valuation_basis": _get_rp3_v050_suite()["option_2b"].discount_rate_label,
+            "mean_effective_core_rate_pct": round(
+                _get_rp3_v050_suite()["option_2b"].mean_effective_core_rate * 100.0, 2
+            ),
+            "gate1_gross_outlay_m": round(_get_rp3_v050_suite()["option_2b"].gross_outlay_m, 1),
+            "pv_recovery_pes_frem_pct": round(_get_rp3_v050_suite()["option_2b"].total_pv_pct, 2),
+            "ex_admin_frem_rab_pct": round(_get_rp3_v050_suite()["option_2b"].frem_rab_pct, 2),
+            "gate1_all_in_base_m": round(_get_rp3_v050_suite()["ob_2b"].all_in_base_m, 1),
+            "gate1_all_in_managed_obc_m": round(_get_rp3_v050_suite()["ob_2b"].all_in_managed_m, 1),
+            "dual_gate_all_in_managed_obc_m": round(
+                _get_rp3_v050_suite()["ob_2b"].all_in_managed_m
+                + _get_rp3_v050_suite()["ob_2b"].gate2_all_in_managed_m,
+                1,
+            ),
+            "breakeven_prevention_19500_pes_frem_pct": round(
+                _get_rp3_v050_suite()["ob_2b"].breakeven_pct_1yr_wog, 2
+            ),
+            "breakeven_prevention_10987_la_only_pct": round(
+                _get_rp3_v050_suite()["ob_2b"].breakeven_pct_1yr_la, 2
+            ),
+            "breakeven_prevention_39000_2yr_modal_pct": round(
+                _get_rp3_v050_suite()["ob_2b"].breakeven_pct_2yr_modal, 2
+            ),
+            "stpr_social_cba_memo_recovery_pct": round(
+                _get_rp3_v050_suite()["option_2b_stpr"].total_pv_pct, 2
+            ),
+            "stpr_social_cba_memo_all_in_m": round(
+                _get_rp3_v050_suite()["ob_2b_stpr"].all_in_managed_m, 1
+            ),
+            "stpr_social_cba_memo_breakeven_pct": round(
+                _get_rp3_v050_suite()["ob_2b_stpr"].breakeven_pct_1yr_wog, 2
+            ),
+            "reconciler_table1_legacy_placeholder_bn": 0.04,
         },
         "fiscal_rules": {
             "stability_rule_met": res.tax_funding.fiscal_rules.stability_rule_met,
