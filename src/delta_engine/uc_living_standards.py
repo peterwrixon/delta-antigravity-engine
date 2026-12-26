@@ -492,8 +492,13 @@ def _build_monthly_entitlement_table_2c(
         return total_wk * wk_to_mo * (1.0 - proc_disc)
 
     band_c_annual = float(epc_df.loc["C", "blended_total_net_gbp"])
-    cloth_adult_mo = float(levers["comp3_clothing_adult_annual_gbp"]) / 12.0
-    cloth_child_mo = float(levers["comp3_clothing_child_annual_gbp"]) / 12.0
+    cloth_adult_annual = float(levers["comp3_clothing_adult_annual_gbp"])
+    cloth_child_annual = float(levers["comp3_clothing_child_annual_gbp"])
+    cloth_adult_mo = cloth_adult_annual / 12.0
+    cloth_child_mo = cloth_child_annual / 12.0
+    cloth_circular_cash_pp_mo = 200.0 / 12.0
+    cloth_card_adult_mo = (cloth_adult_annual - 200.0) / 12.0
+    cloth_card_child_mo = (cloth_child_annual - 200.0) / 12.0
     t_urban_mo = float(levers["comp4_transport_urban_annual_gbp"]) / 12.0
     t_rural_mo = float(levers["comp4_transport_rural_annual_gbp"]) / 12.0
     school_bus_mo = float(levers["comp4_school_bus_pass_child_annual_gbp"]) / 12.0
@@ -531,6 +536,8 @@ def _build_monthly_entitlement_table_2c(
         comp1_mo = adult_comp1_mo + _child_comp1_mo(child_ages)
         comp2_mo = band_c_annual * (0.55 + 0.45 * (floor_m2 / mean_floor_m2)) / 12.0
         comp3_mo = adults * cloth_adult_mo + n_ch * cloth_child_mo
+        comp3_circular_cash_mo = (adults + n_ch) * cloth_circular_cash_pp_mo
+        comp3_card_mo = adults * cloth_card_adult_mo + n_ch * cloth_card_child_mo
         adult_trans_mult = 1.0 + 0.65 * (adults - 1)
         c4_urban_adult_mo = t_urban_mo * adult_trans_mult
         c4_rural_adult_mo = t_rural_mo * adult_trans_mult
@@ -538,11 +545,11 @@ def _build_monthly_entitlement_table_2c(
         c4_urban_mo = c4_urban_adult_mo + c4_child_pass_mo
         c4_rural_mo = c4_rural_adult_mo + c4_child_pass_mo
 
-        urb_cash_3b = comp1_mo
+        urb_cash_3b = comp1_mo + comp3_circular_cash_mo
         urb_cash_3c = comp1_mo + comp3_mo
-        urb_direct_3b = comp2_mo + comp3_mo + c4_urban_mo
+        urb_direct_3b = comp2_mo + comp3_card_mo + c4_urban_mo
         urb_total = comp1_mo + comp2_mo + comp3_mo + c4_urban_mo
-        rur_raw_cash = comp1_mo + c4_rural_adult_mo
+        rur_raw_cash = comp1_mo + comp3_circular_cash_mo + c4_rural_adult_mo
         rur_total = comp1_mo + comp2_mo + comp3_mo + c4_rural_mo
 
         rows_a.append(
@@ -581,26 +588,36 @@ def _build_monthly_entitlement_table_2c(
     single_25_rp1_mo = float(part_a_df.loc[part_a_df["archetype"] == "Single adult, 25+", "rp1_urban_total_mo"].iloc[0])
     c2_7_12_rp1_mo = float(part_a_df.loc[part_a_df["archetype"] == "Couple + 2 children (ages 7 and 12)", "rp1_urban_total_mo"].iloc[0])
 
+    # Component 5 Central CTR (English Band C: £120/mo single 25% discount; £160/mo couple/family)
+    # and GB caseload-mean live 34th-percentile LHA uplift (+£24/mo on PRS rows)
+    prs_lha_uplift_mo = 24.0
     archetypes_part_b = [
-        ("Single 25+, FT NLW (£24,500/yr, PRS £750/mo rent)", 24_500.0, sa_single_25p, single_25_rp1_mo, 750.0, 0.0, rp1_wa_std),
-        ("Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950/mo rent)", 24_500.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 950.0, sq_wa_with_he, rp1_wa_std),
-        ("Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950/mo rent)", 32_000.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 950.0, sq_wa_with_he, rp1_wa_std),
-        ("Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element)", 24_500.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 0.0, sq_wa_no_he, rp1_wa_high),
+        ("Single 25+, FT NLW (£24,500/yr, PRS £750 to £774/mo LHA)", 24_500.0, sa_single_25p, single_25_rp1_mo, 750.0, 750.0 + prs_lha_uplift_mo, 120.0, 0.0, rp1_wa_std),
+        ("Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950 to £974/mo LHA)", 24_500.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 950.0, 950.0 + prs_lha_uplift_mo, 160.0, sq_wa_with_he, rp1_wa_std),
+        ("Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950 to £974/mo LHA)", 32_000.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 950.0, 950.0 + prs_lha_uplift_mo, 160.0, sq_wa_with_he, rp1_wa_std),
+        ("Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element)", 24_500.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 0.0, 0.0, 160.0, sq_wa_no_he, rp1_wa_high),
     ]
 
     rows_b: List[Dict[str, Any]] = []
-    for label, gross_yr, sq_core_mo, rp1_core_mo, housing_mo, sq_wa, rp1_wa in archetypes_part_b:
+    for label, gross_yr, sq_core_mo, rp1_core_mo, sq_housing_mo, rp1_housing_mo, ctr_mo, sq_wa, rp1_wa in archetypes_part_b:
         net_pay = _net_pay_mo(gross_yr)
         sq_ded = max(0.0, net_pay - sq_wa) * taper
         rp1_ded = max(0.0, net_pay - rp1_wa) * taper
-        sq_award = max(0.0, (sq_core_mo + housing_mo) - sq_ded)
-        rp1_ent = max(0.0, (rp1_core_mo + housing_mo) - rp1_ded)
+        sq_uc = max(0.0, (sq_core_mo + sq_housing_mo) - sq_ded)
+        # Legacy English local CTR benchmark: 20% minimum-payment floor (max 80% of Band C)
+        # less 20% municipal taper on total assessed net income (net pay + UC) above applicable threshold.
+        sq_local_ctr = max(0.0, 0.80 * ctr_mo - 0.20 * max(0.0, (net_pay + sq_uc) - sq_core_mo))
+        sq_award = sq_uc + sq_local_ctr
+        # RP-1 unified assessment integrates 100% Band C Central CTR + live 34th-pct LHA under single 55% taper
+        rp1_ent = max(0.0, (rp1_core_mo + rp1_housing_mo + ctr_mo) - rp1_ded)
         rows_b.append(
             {
                 "archetype": label,
                 "net_pay_mo": net_pay,
                 "sq_work_allowance_mo": sq_wa,
                 "rp1_work_allowance_mo": rp1_wa,
+                "sq_local_ctr_mo": sq_local_ctr,
+                "rp1_central_ctr_mo": ctr_mo,
                 "sq_uc_award_mo": sq_award,
                 "rp1_net_entitlement_mo": rp1_ent,
                 "net_monthly_gain_mo": rp1_ent - sq_award,
@@ -1087,7 +1104,7 @@ def run_uc_living_standards(
             "badge": "D",
         },
         {
-            "component": "Comp 2: 19C EHS Tenure-EPC Utilities & Digital (net PRS penalty)",
+            "component": "Comp 2: 19°C EHS Tenure-EPC Utilities and Digital (net PRS penalty)",
             "reformed_gross_bn": comp2_net_exchequer_bn,
             "status_quo_matched_bn": 0.0,
             "net_marginal_bn": comp2_net_exchequer_bn,
@@ -1103,7 +1120,7 @@ def run_uc_living_standards(
             "badge": "D",
         },
         {
-            "component": "Comp 4: Geographically Responsive RUC21 Transport & 5-18 Passes",
+            "component": "Comp 4: Geographically Responsive RUC21 Transport and 5-18 Passes",
             "reformed_gross_bn": comp4_bn,
             "status_quo_matched_bn": 0.0,
             "net_marginal_bn": comp4_bn,
@@ -1119,7 +1136,7 @@ def run_uc_living_standards(
             "badge": "A",
         },
         {
-            "component": "Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR & Deposit Calls",
+            "component": "Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR and Deposit Calls",
             "reformed_gross_bn": comp5_gross_bn,
             "status_quo_matched_bn": housing_unchanged_base_bn,
             "net_marginal_bn": comp5_marginal_bn,
@@ -1143,7 +1160,7 @@ def run_uc_living_standards(
             "badge": "C",
         },
         {
-            "component": "Comp 7A: Voluntary Employment Hubs + D037 Residual Travel",
+            "component": "Comp 7A: Voluntary Employment Hubs + Residual Hub Travel",
             "reformed_gross_bn": comp7_recurrent_bn,
             "status_quo_matched_bn": 0.0,
             "net_marginal_bn": comp7_recurrent_bn,
@@ -1159,7 +1176,7 @@ def run_uc_living_standards(
             "badge": "C",
         },
         {
-            "component": "DHSC Pharmacy First & Maternity Passporting",
+            "component": "DHSC Pharmacy First and Maternity Passporting",
             "reformed_gross_bn": dhsc_transfer_bn,
             "status_quo_matched_bn": 0.0,
             "net_marginal_bn": dhsc_transfer_bn,
@@ -1167,7 +1184,7 @@ def run_uc_living_standards(
             "badge": "C",
         },
         {
-            "component": "Retained Specialist & Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn)",
+            "component": "Retained Specialist and Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn)",
             "reformed_gross_bn": retained_specialist_total_bn,
             "status_quo_matched_bn": retained_specialist_total_bn,
             "net_marginal_bn": 0.0,

@@ -127,19 +127,41 @@ def test_v060_two_tier_work_allowance_and_locked_table_2c() -> None:
         assert r["rp1_urban_cash_10_hub_shifts_mo"] - r["rp1_urban_cash_3b_mo"] == pytest.approx(150.0, abs=1e-9)
         assert r["rp1_urban_total_10_hub_shifts_mo"] - r["rp1_urban_total_mo"] == pytest.approx(150.0, abs=1e-9)
 
+    # Patch 1 exact Arm 3B Hybrid Circular Cash split checks (£200/yr/person circular cash)
+    s25 = part_a.loc[part_a["archetype"] == "Single adult, 25+"].iloc[0]
+    assert round(float(s25["rp1_urban_cash_3b_mo"])) == 277
+    assert round(float(s25["rp1_urban_direct_bills_card_pass_mo"])) == 273  # £273.50 exact (£277.38 + £273.50 = £550.88 -> £551)
+    assert round(float(s25["rp1_urban_total_mo"])) == 551
+    assert round(float(s25["rp1_urban_cash_10_hub_shifts_mo"])) == 427
+    c2_7_12 = part_a.loc[part_a["archetype"] == "Couple + 2 children (ages 7 and 12)"].iloc[0]
+    assert round(float(c2_7_12["rp1_urban_cash_3b_mo"])) == 745
+
     # Benefit-Capped 3-child family gains substantially over frozen-cap statutory UC
     capped_row = part_a.loc[part_a["archetype"].str.contains("Benefit-Capped")].iloc[0]
     assert float(capped_row["rp1_urban_delta_mo"]) > 200.0
 
-    # Part B: Non-housing homeowner family keeps £710 Protected Higher Work Allowance; single FT NLW gains £450 Standard
+    # Part B: All 4 in-work rows deliver clear positive net monthly gains with Component 5 CTR + live 34th-pct LHA
+    for _, r in part_b.iterrows():
+        assert float(r["sq_local_ctr_mo"]) == pytest.approx(0.0, abs=1e-9)
+        assert float(r["net_monthly_gain_mo"]) > 100.0, f"Expected >£100/mo gain on {r['archetype']}"
+
     single_row = part_b.loc[part_b["archetype"].str.contains("Single 25+")].iloc[0]
     assert single_row["sq_work_allowance_mo"] == pytest.approx(0.0, abs=1e-9)
     assert single_row["rp1_work_allowance_mo"] == pytest.approx(450.0, abs=1e-9)
-    assert single_row["net_monthly_gain_mo"] > 300.0
+    assert single_row["net_monthly_gain_mo"] > 500.0
 
     homeowner_row = part_b.loc[part_b["archetype"].str.contains("Homeowner")].iloc[0]
     assert homeowner_row["sq_work_allowance_mo"] == pytest.approx(710.0, abs=1e-9)
     assert homeowner_row["rp1_work_allowance_mo"] == pytest.approx(710.0, abs=1e-9)
+    assert homeowner_row["net_monthly_gain_mo"] > 100.0
+
+    # Patch 3 Table 2 hygiene checks (zero '&', uses '19°C', uses 'Residual Hub Travel')
+    comp_labels = uc.components_df["component"].tolist()
+    assert all("&" not in lbl for lbl in comp_labels)
+    assert any("19°C" in lbl for lbl in comp_labels)
+    assert all("19C" not in lbl for lbl in comp_labels)
+    assert any("Residual Hub Travel" in lbl for lbl in comp_labels)
+    assert all("D037 Residual Travel" not in lbl for lbl in comp_labels)
 
     # Locked Table 2C appears in both uniquely named Markdown locked table packs
     for rel in (
@@ -149,6 +171,7 @@ def test_v060_two_tier_work_allowance_and_locked_table_2c() -> None:
         txt = (ROOT / rel).read_text(encoding="utf-8")
         assert "### Table 2C (Part A):" in txt
         assert "### Table 2C (Part B):" in txt
+        assert "Current 2026-27 UC Cash" in txt
         assert "Lifecycle Child Consumables Schedule" in txt
 
 

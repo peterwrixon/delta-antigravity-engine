@@ -1,5 +1,5 @@
-archetype,net_pay_mo,sq_work_allowance_mo,rp1_work_allowance_mo,sq_uc_award_mo,rp1_net_entitlement_mo,net_monthly_gain_mo,sq_total_income_mo,rp1_total_income_mo
-"Single 25+, FT NLW (£24,500/yr, PRS £750/mo rent)",1763.3,0,450,205.085,578.5620027,373.4770027,1968.385,2341.862003
-"Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950/mo rent)",1763.3,427,450,1489.885,1483.032262,-6.852737998,3253.185,3246.332262
-"Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950/mo rent)",2213.3,427,450,1242.385,1235.532262,-6.852737998,3455.685,3448.832262
-"Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element)",1763.3,710,710,695.535,676.032262,-19.502738,2458.835,2439.332262
+archetype,net_pay_mo,sq_work_allowance_mo,rp1_work_allowance_mo,sq_local_ctr_mo,rp1_central_ctr_mo,sq_uc_award_mo,rp1_net_entitlement_mo,net_monthly_gain_mo,sq_total_income_mo,rp1_total_income_mo
+"Single 25+, FT NLW (£24,500/yr, PRS £750 to £774/mo LHA)",1763.3,0,450,0,120,205.085,722.5620027,517.4770027,1968.385,2485.862003
+"Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950 to £974/mo LHA)",1763.3,427,450,0,160,1489.885,1667.032262,177.147262,3253.185,3430.332262
+"Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950 to £974/mo LHA)",2213.3,427,450,0,160,1242.385,1419.532262,177.147262,3455.685,3632.832262
+"Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element)",1763.3,710,710,0,160,695.535,836.032262,140.497262,2458.835,2599.332262

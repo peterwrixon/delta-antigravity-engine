@@ -680,7 +680,7 @@ def _render_markdown_report(
         render_markdown_table(
             headers=[
                 "Out-of-Work Household Archetype",
-                "Current 2026/27 UC Cash",
+                "Current 2026-27 UC Cash",
                 "RP-1 Urban Cash Arm 3B",
                 "RP-1 Urban Cash Arm 3C",
                 "RP-1 Urban Direct Bills, Card and Pass",
@@ -702,7 +702,7 @@ def _render_markdown_report(
                 f"total Comp 1 £{res.uc.comp1_total_bn:.3f}bn/yr). Exact conversion: weekly x 365/84; annual / 12. "
                 f"Utilities use EPC Band C benchmark scaled by archetype floor area (0.55 + 0.45 x m² / mean m²) at occupancy 0.92. "
                 f"Benefit-Capped 3-child row applies DWP May 2026 mean monthly cap loss (£346/mo). "
-                f"Arm 3B pays clothing via card; Arm 3C pays clothing in seasonal cash parity (identical Total Value). "
+                f"Arm 3B pays £200/yr/person circular cash plus £250/adult or £280/child card; Arm 3C pays 100% clothing in seasonal cash parity (identical Total Value). "
                 f"Statutory child VAT mix = {res.uc.comp1_child_effective_vat_rate * 100.0:.2f}% effective (0% on food, formula, nappies and menstrual products)."
             ),
             standards=std,
@@ -742,9 +742,12 @@ def _render_markdown_report(
             is_impact_table=False,
             title="### Table 2C (Part B): In-Work Monthly Entitlement Comparison — Two-Tier Work Allowance (£450 Standard / £710 Non-Housing; £ per month)",
             footnote=(
-                "*Method:* 2026/27 PAYE (£12,570 Personal Allowance, 20% Income Tax, 8% employee NICs) and 55% sequential taper above applicable Work Allowance. "
-                "RP-1 Standard Work Allowance = £450/mo (£5,400/yr) for working households with housing costs and childless/non-disabled claimants; "
-                "Protected Higher Work Allowance = £710/mo (£8,520/yr) preserved identically to 2026/27 Regulation 22 for families with children and LCW/LCWRA without a housing element (£0.0bn Ledger 1 impact)."
+                "*Method:* 2026-27 PAYE (£12,570 Personal Allowance, 20% Income Tax, 8% employee NICs) and 55% sequential taper above applicable Work Allowance. "
+                "RP-1 integrates Component 5 Central 100% Council Tax Reduction (representative English Band C: £120/mo single 25% discount; £160/mo couple/family) "
+                "and GB caseload-mean live 34th-percentile LHA uplift (+£24/mo on PRS rows: £750 to £774/mo single, £950 to £974/mo couple+2; regional Croydon BRMA uplifts reach +£48 to +£85/mo) "
+                "inside one 55% tapered assessment with zero stacking municipal taper. "
+                "Legacy English local CTR benchmark applies a 20% minimum-payment floor (max 80% of Band C) minus a 20% municipal taper on total assessed net income (net pay + UC) above applicable threshold, yielding £0 across £24,500 to £32,000 gross pay (Scottish and Welsh 100% CTR schemes omit the 20% floor but retain a 20% municipal taper). "
+                "RP-1 Standard Work Allowance = £450/mo (£5,400/yr); Protected Higher Work Allowance = £710/mo (£8,520/yr) preserved identically to 2026-27 Regulation 22 for non-housing families (£0.0bn Ledger 1 impact)."
             ),
             standards=std,
         )

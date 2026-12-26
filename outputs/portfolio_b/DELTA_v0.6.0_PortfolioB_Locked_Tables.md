@@ -186,17 +186,17 @@
 | Component | Reformed Gross (£bn) | Status Quo Matched (£bn) | Net Marginal (£bn) | Fiscal Aggregate | Badge |
 |---|---:|---:|---:|---|---|
 | Comp 1: Food, Care and Cleaning (Lifecycle Child Consumables Schedule) | 31.9 | 0.0 | +31.9 | PSCBD | D |
-| Comp 2: 19C EHS Tenure-EPC Utilities & Digital (net PRS penalty) | 15.2 | 0.0 | +15.2 | PSCBD | B |
+| Comp 2: 19°C EHS Tenure-EPC Utilities and Digital (net PRS penalty) | 15.2 | 0.0 | +15.2 | PSCBD | B |
 | Comp 3: Hybrid Circular Clothing | 6.1 | 0.0 | +6.1 | PSCBD | D |
-| Comp 4: Geographically Responsive RUC21 Transport & 5-18 Passes | 9.5 | 0.0 | +9.5 | PSCBD | B |
+| Comp 4: Geographically Responsive RUC21 Transport and 5-18 Passes | 9.5 | 0.0 | +9.5 | PSCBD | B |
 | Less: Matched Status Quo Ordinary UC Allowances Replaced (SA £29.8bn + Child £13.0bn) | 0.0 | 42.8 | -42.8 | PSCBD | A |
-| Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR & Deposit Calls | 29.5 | 26.2 | +3.3 | PSCBD | C |
+| Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR and Deposit Calls | 29.5 | 26.2 | +3.3 | PSCBD | C |
 | Comp 6A: Essential Appliance Grants | 0.1 | 0.0 | +0.1 | PSCBD | C |
 | Comp 6B: Appliance ICR Micro-Loan (D.99 PSNI / F.4 Asset) | 0.1 | 0.0 | +0.1 | PSNI | C |
-| Comp 7A: Voluntary Employment Hubs + D037 Residual Travel | 2.3 | 0.0 | +2.3 | PSCBD | D |
+| Comp 7A: Voluntary Employment Hubs + Residual Hub Travel | 2.3 | 0.0 | +2.3 | PSCBD | D |
 | Comp 7B: Hub Estate Retrofit Capex (Years 1-4) | 0.3 | 0.0 | +0.3 | PSNI | C |
-| DHSC Pharmacy First & Maternity Passporting | 0.5 | 0.0 | +0.5 | PSCBD | C |
-| Retained Specialist & Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn) | 18.7 | 18.7 | 0.0 | PSCBD | A |
+| DHSC Pharmacy First and Maternity Passporting | 0.5 | 0.0 | +0.5 | PSCBD | C |
+| Retained Specialist and Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn) | 18.7 | 18.7 | 0.0 | PSCBD | A |
 | Delivery Administration Overhead | 0.3 | 0.0 | +0.3 | PSCBD | C |
 
 ### Table 2A: DWP 2026/27 GB UC Zero-Residual Spending Perimeter Bridge (£87.65bn Forecast)
@@ -229,32 +229,32 @@
 
 ### Table 2C (Part A): Monthly Cash vs. Total Package Entitlement Comparison — Out-of-Work Archetypes (£ per month, Excl. Housing and Specialist)
 
-| Out-of-Work Household Archetype | Current 2026/27 UC Cash | RP-1 Urban Cash Arm 3B | RP-1 Urban Cash Arm 3C | RP-1 Urban Direct Bills, Card and Pass | RP-1 Urban Total Value | RP-1 Urban Delta | RP-1 Rural Raw Cash | RP-1 Rural Total Value | RP-1 Rural Delta | RP-1 Urban Cash with 10 Hub Shifts | RP-1 Urban Total with 10 Hub Shifts |
+| Out-of-Work Household Archetype | Current 2026-27 UC Cash | RP-1 Urban Cash Arm 3B | RP-1 Urban Cash Arm 3C | RP-1 Urban Direct Bills, Card and Pass | RP-1 Urban Total Value | RP-1 Urban Delta | RP-1 Rural Raw Cash | RP-1 Rural Total Value | RP-1 Rural Delta | RP-1 Urban Cash with 10 Hub Shifts | RP-1 Urban Total with 10 Hub Shifts |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Single adult, under 25 | 339 | 261 | 298 | 290 | 551 | +212 | 401 | 601 | +262 | 411 | 701 |
-| Single adult, 25+ | 425 | 261 | 298 | 290 | 551 | +126 | 401 | 601 | +176 | 411 | 701 |
-| Couple, both under 25 | 528 | 391 | 466 | 401 | 792 | +264 | 622 | 875 | +347 | 541 | 942 |
-| Couple, 25+ | 667 | 391 | 466 | 401 | 792 | +125 | 622 | 875 | +208 | 541 | 942 |
-| Single + 1 infant (age 0-2) | 729 | 417 | 495 | 358 | 775 | +46 | 557 | 825 | +96 | 567 | 925 |
-| Single + 2 children (ages 1 and 7) | 1,033 | 534 | 652 | 442 | 977 | -56 | 674 | 1,027 | -6 | 684 | 1,127 |
-| Single + 2 children (ages 7 and 12) | 1,033 | 548 | 665 | 469 | 1,016 | -16 | 688 | 1,066 | +34 | 698 | 1,166 |
-| Single + 2 teens (ages 12 and 15) | 1,033 | 600 | 717 | 469 | 1,069 | +36 | 740 | 1,119 | +86 | 750 | 1,219 |
-| Couple + 2 children (ages 7 and 12) | 1,275 | 678 | 833 | 577 | 1,255 | -20 | 909 | 1,338 | +63 | 828 | 1,405 |
-| Couple + 3 children (ages 2, 7 and 12, uncapped) | 1,579 | 834 | 1,029 | 628 | 1,462 | -117 | 1,065 | 1,544 | -34 | 984 | 1,612 |
-| Couple + 3 children (ages 2, 7 and 12, Benefit-Capped) | 1,233 | 834 | 1,029 | 628 | 1,462 | +229 | 1,065 | 1,544 | +312 | 984 | 1,612 |
+| Single adult, under 25 | 339 | 277 | 298 | 273 | 551 | +212 | 417 | 601 | +262 | 427 | 701 |
+| Single adult, 25+ | 425 | 277 | 298 | 273 | 551 | +126 | 417 | 601 | +176 | 427 | 701 |
+| Couple, both under 25 | 528 | 424 | 466 | 368 | 792 | +264 | 655 | 875 | +347 | 574 | 942 |
+| Couple, 25+ | 667 | 424 | 466 | 368 | 792 | +125 | 655 | 875 | +208 | 574 | 942 |
+| Single + 1 infant (age 0-2) | 729 | 450 | 495 | 325 | 775 | +46 | 590 | 825 | +96 | 600 | 925 |
+| Single + 2 children (ages 1 and 7) | 1,033 | 584 | 652 | 392 | 977 | -56 | 724 | 1,027 | -6 | 734 | 1,127 |
+| Single + 2 children (ages 7 and 12) | 1,033 | 598 | 665 | 419 | 1,016 | -16 | 738 | 1,066 | +34 | 748 | 1,166 |
+| Single + 2 teens (ages 12 and 15) | 1,033 | 650 | 717 | 419 | 1,069 | +36 | 790 | 1,119 | +86 | 800 | 1,219 |
+| Couple + 2 children (ages 7 and 12) | 1,275 | 745 | 833 | 511 | 1,255 | -20 | 976 | 1,338 | +63 | 895 | 1,405 |
+| Couple + 3 children (ages 2, 7 and 12, uncapped) | 1,579 | 918 | 1,029 | 544 | 1,462 | -117 | 1,149 | 1,544 | -34 | 1,068 | 1,612 |
+| Couple + 3 children (ages 2, 7 and 12, Benefit-Capped) | 1,233 | 918 | 1,029 | 544 | 1,462 | +229 | 1,149 | 1,544 | +312 | 1,068 | 1,612 |
 
-*Lifecycle Child Consumables Schedule and Band C Occupancy Memo:* Child subtotal = **£9.233bn/yr** (Ages 0-2 £36.00/wk, 3-10 £27.00/wk, 11-18 £39.00/wk; adult subtotal £22.680bn/yr; total Comp 1 £31.913bn/yr). Exact conversion: weekly x 365/84; annual / 12. Utilities use EPC Band C benchmark scaled by archetype floor area (0.55 + 0.45 x m² / mean m²) at occupancy 0.92. Benefit-Capped 3-child row applies DWP May 2026 mean monthly cap loss (£346/mo). Arm 3B pays clothing via card; Arm 3C pays clothing in seasonal cash parity (identical Total Value). Statutory child VAT mix = 2.65% effective (0% on food, formula, nappies and menstrual products).
+*Lifecycle Child Consumables Schedule and Band C Occupancy Memo:* Child subtotal = **£9.233bn/yr** (Ages 0-2 £36.00/wk, 3-10 £27.00/wk, 11-18 £39.00/wk; adult subtotal £22.680bn/yr; total Comp 1 £31.913bn/yr). Exact conversion: weekly x 365/84; annual / 12. Utilities use EPC Band C benchmark scaled by archetype floor area (0.55 + 0.45 x m² / mean m²) at occupancy 0.92. Benefit-Capped 3-child row applies DWP May 2026 mean monthly cap loss (£346/mo). Arm 3B pays £200/yr/person circular cash plus £250/adult or £280/child card; Arm 3C pays 100% clothing in seasonal cash parity (identical Total Value). Statutory child VAT mix = 2.65% effective (0% on food, formula, nappies and menstrual products).
 
 ### Table 2C (Part B): In-Work Monthly Entitlement Comparison — Two-Tier Work Allowance (£450 Standard / £710 Non-Housing; £ per month)
 
 | In-Work Household Archetype | Net Monthly PAYE Pay | Status Quo Work Allowance | RP-1 Work Allowance | Status Quo UC Award | RP-1 Net Entitlement | Net Monthly Gain | Status Quo Total Income | RP-1 Total Income |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Single 25+, FT NLW (£24,500/yr, PRS £750/mo rent) | 1,763 | 0 | 450 | 205 | 579 | +373 | 1,968 | 2,342 |
-| Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950/mo rent) | 1,763 | 427 | 450 | 1,490 | 1,483 | -7 | 3,253 | 3,246 |
-| Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950/mo rent) | 2,213 | 427 | 450 | 1,242 | 1,236 | -7 | 3,456 | 3,449 |
-| Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element) | 1,763 | 710 | 710 | 696 | 676 | -20 | 2,459 | 2,439 |
+| Single 25+, FT NLW (£24,500/yr, PRS £750 to £774/mo LHA) | 1,763 | 0 | 450 | 205 | 723 | +517 | 1,968 | 2,486 |
+| Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950 to £974/mo LHA) | 1,763 | 427 | 450 | 1,490 | 1,667 | +177 | 3,253 | 3,430 |
+| Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950 to £974/mo LHA) | 2,213 | 427 | 450 | 1,242 | 1,420 | +177 | 3,456 | 3,633 |
+| Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element) | 1,763 | 710 | 710 | 696 | 836 | +140 | 2,459 | 2,599 |
 
-*Method:* 2026/27 PAYE (£12,570 Personal Allowance, 20% Income Tax, 8% employee NICs) and 55% sequential taper above applicable Work Allowance. RP-1 Standard Work Allowance = £450/mo (£5,400/yr) for working households with housing costs and childless/non-disabled claimants; Protected Higher Work Allowance = £710/mo (£8,520/yr) preserved identically to 2026/27 Regulation 22 for families with children and LCW/LCWRA without a housing element (£0.0bn Ledger 1 impact).
+*Method:* 2026-27 PAYE (£12,570 Personal Allowance, 20% Income Tax, 8% employee NICs) and 55% sequential taper above applicable Work Allowance. RP-1 integrates Component 5 Central 100% Council Tax Reduction (representative English Band C: £120/mo single 25% discount; £160/mo couple/family) and GB caseload-mean live 34th-percentile LHA uplift (+£24/mo on PRS rows: £750 to £774/mo single, £950 to £974/mo couple+2; regional Croydon BRMA uplifts reach +£48 to +£85/mo) inside one 55% tapered assessment with zero stacking municipal taper. Legacy English local CTR benchmark applies a 20% minimum-payment floor (max 80% of Band C) minus a 20% municipal taper on total assessed net income (net pay + UC) above applicable threshold, yielding £0 across £24,500 to £32,000 gross pay (Scottish and Welsh 100% CTR schemes omit the 20% floor but retain a 20% municipal taper). RP-1 Standard Work Allowance = £450/mo (£5,400/yr); Protected Higher Work Allowance = £710/mo (£8,520/yr) preserved identically to 2026-27 Regulation 22 for non-housing families (£0.0bn Ledger 1 impact).
 
 ## 3. RP-2 Student Finance — Central Recommended 4-Step Policy Waterfall and GraT Incidence Scorecard
 
