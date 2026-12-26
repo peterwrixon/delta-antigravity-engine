@@ -1,15 +1,15 @@
 {
-  "title": "Project DELTA: Document Suite v1.0 — UK Public Finance, Universal Credit, Higher Education and Mortgage Protection (Model v0.5.2)",
+  "title": "Project DELTA: Document Suite v1.0 — UK Public Finance, Universal Credit, Higher Education and Mortgage Protection (Model v0.6.0)",
   "upload_type": "software",
-  "version": "0.5.2",
-  "publication_date": "2026-12-25",
+  "version": "0.6.0",
+  "publication_date": "2026-12-26",
   "license": "MIT",
   "creators": [
     {
       "name": "Wrixon, Peter"
     }
   ],
-  "description": "Project DELTA Document Suite v1.0 (First Public Release, December 2026) powered by the open-source Python microsimulation engine Model v0.5.2. Includes all 32 release PDFs, locked analytical tables, charts, and 62/62 automated pytest verification checks across Pillars 1–4. Canonical website: https://deltapolicy.org.uk | Contact: contact@deltapolicy.org.uk",
+  "description": "Project DELTA Document Suite v1.0 (First Public Release, December 2026) powered by the open-source Python microsimulation engine Model v0.6.0. Includes all 32 release PDFs, locked analytical tables, charts, and automated pytest verification checks across Pillars 1–4. Canonical website: https://deltapolicy.org.uk | Contact: contact@deltapolicy.org.uk",
   "keywords": [
     "UK public policy",
     "UK housing policy",
@@ -34,5 +34,10 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Contact: contact@deltapolicy.org.uk | Website: https://deltapolicy.org.uk | Document Suite v1.0 (First Public Release, December 2026) | Engine: Model v0.5.2."
+  "communities": [
+    {
+      "identifier": "project-delta"
+    }
+  ],
+  "notes": "Contact: contact@deltapolicy.org.uk | Website: https://deltapolicy.org.uk | Document Suite v1.0 (First Public Release, December 2026) | Engine: Model v0.6.0."
 }

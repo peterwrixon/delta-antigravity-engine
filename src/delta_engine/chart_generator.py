@@ -1,7 +1,7 @@
 """Publication-Grade Chart & Chart.js Spec Generator for Project DELTA Policy Paper 2 (v0.5.2).
 
 Single Source of Truth for PP-2 Figures 0 through 5:
-  - Parses exact locked numerical values directly from `outputs/locked_tables/DELTA_v{__version__}_Locked_Tables.md`
+  - Parses exact locked numerical values directly from `outputs/locked_tables/DELTA_v{__version__}_PortfolioAPlus_Locked_Tables.md`
     (zero hard-coded drift from locked model outputs).
   - Exports Chart.js v4-compatible structured JSON (`outputs/locked_tables/pp2_charts_spec.json`)
     carrying BOTH exact locked underlying values and human-scale rounded display labels (preserving
@@ -30,9 +30,10 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 import numpy as np
 
 from delta_engine import __version__
+from delta_engine.exporter import locked_tables_filename
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_LOCKED_MD = ROOT / "outputs" / "locked_tables" / f"DELTA_v{__version__}_Locked_Tables.md"
+DEFAULT_LOCKED_MD = ROOT / "outputs" / "locked_tables" / locked_tables_filename("portfolio_a_plus")
 DEFAULT_SUMMARY_JSON = ROOT / "outputs" / "locked_tables" / "website_summary.json"
 DEFAULT_CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 DEFAULT_A4_CHARTS_DIR = DEFAULT_CHARTS_DIR / "a4_print"
@@ -148,14 +149,14 @@ def _find_table(tables: Dict[str, Tuple[List[str], List[List[str]]]], needle: st
     for heading, tbl in tables.items():
         if needle in heading:
             return tbl
-    raise KeyError(f"Locked table matching {needle!r} not found in DELTA_v{__version__}_Locked_Tables.md")
+    raise KeyError(f"Locked table matching {needle!r} not found in {locked_tables_filename('portfolio_a_plus')}")
 
 
 def load_locked_chart_data(
     locked_md_path: Path | str | None = None,
     summary_json_path: Path | str | None = None,
 ) -> Dict[str, Any]:
-    """Extract exact locked numerical datasets directly from `DELTA_v{__version__}_Locked_Tables.md`."""
+    """Extract exact locked numerical datasets directly from `DELTA_v{__version__}_PortfolioAPlus_Locked_Tables.md`."""
     md_path = Path(locked_md_path) if locked_md_path is not None else DEFAULT_LOCKED_MD
     sum_path = Path(summary_json_path) if summary_json_path is not None else DEFAULT_SUMMARY_JSON
 
@@ -240,10 +241,13 @@ def load_locked_chart_data(
 
     _, t1a_rows = _find_table(tables, "### Table 1A:")
     barnett_ports = summary.get("barnett_reconciliation_audit", {}).get("portfolios", {})
+    pa_plus_yield = float(barnett_ports.get("portfolio_a_plus", {}).get("mature_tax_yield_bn", 33.0))
+    pb_yield = float(barnett_ports.get("portfolio_b", {}).get("mature_tax_yield_bn", 32.7))
+    pa_yield = float(barnett_ports.get("portfolio_a", {}).get("mature_tax_yield_bn", 27.5))
     fig5_port_labels = [
-        "Portfolio A+\n(UK Lead, £30.7bn)",
-        "Portfolio B\n(Co-Lead, £29.6bn)",
-        "Portfolio A\n(England-Only, £27.5bn)",
+        f"Portfolio A+\n(UK Lead, £{pa_plus_yield:.1f}bn)",
+        f"Portfolio B\n(Co-Lead, £{pb_yield:.1f}bn)",
+        f"Portfolio A\n(England-Only, £{pa_yield:.1f}bn)",
     ]
     # Exact values from website_summary.json if present, verified against Table 1A rounded display
     t1a_rounded = [float(r[3]) for r in t1a_rows]

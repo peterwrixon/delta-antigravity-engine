@@ -1,4 +1,4 @@
-# Project DELTA — Post-October 2026 Unified Non-Double-Counted Tax Menu (RP-4, v0.3.0)
+# Project DELTA — Post-October 2026 Unified Non-Double-Counted Tax Menu (RP-4, v0.6.0)
 # Anti-Defect Rule #6: Every measure carries a unique `tax_base_id`.
 # No tax base may appear twice in any portfolio. Basic Rate Income Tax is NEVER raised.
 # TAX-PASSIVE-RENTAL-NICS DROPPED (AB25+AB26 already took property/savings IT to 24/44/49%).
@@ -25,9 +25,9 @@ tax_measures:
 
   - measure_id: "TAX-CGT-GRADUATED-PB"
     tax_base_id: "capital_gains_rates_and_death_uplift"
-    name: "Graduated Higher CGT Bands + Death-Uplift Removal & Exit Tax (Portfolio B)"
-    static_yield_bn: 8.50
-    behavioural_haircut: 0.20                   # Net mature yield = £6.80bn/yr
+    name: "Graduated Higher CGT Bands, Death-Uplift Removal and Exit Tax (Portfolio B)"
+    static_yield_bn: 9.50
+    behavioural_haircut: 0.20                   # Net mature yield = £7.60bn/yr (calibrated +£0.80bn/yr for v0.6.0 Stability Rule compliance; still £2.90bn below full CGT equalisation)
     ramp_profile_10yr: [0.15, 0.55, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
     basic_rate_it_impact: false
     source_url: "https://www.libdems.org.uk/"
@@ -45,16 +45,27 @@ tax_measures:
     badge: "C"
     notes: "Caps higher/additional-rate pension tax relief at 30%; Basic Rate remains 20%."
 
+  - measure_id: "TAX-IHT-LIFETIME-GIFTING"
+    tax_base_id: "iht_lifetime_gifting_and_surplus_income"
+    name: "IHT Lifetime Gifting and Surplus-Income Loophole Closure (Preserves 100% RNRB, APR and BPR)"
+    static_yield_bn: 2.875
+    behavioural_haircut: 0.20                   # Net mature yield = £2.30bn/yr
+    ramp_profile_10yr: [0.00, 0.35, 0.70, 0.90, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
+    basic_rate_it_impact: false
+    source_url: "https://www.gov.uk/guidance/work-out-inheritance-tax-due-on-gifts"
+    badge: "C"
+    notes: "Caps unlimited Section 21 IHTA 1984 normal expenditure out of income exemption and closes large lifetime PET avoidance while preserving 100% of primary-home RNRB, APR, and BPR untouched. Deducted cleanly from original £5.00bn Optional IHT Reserve (zero double-counting)."
+
   - measure_id: "TAX-IHT-REFORM"
-    tax_base_id: "inheritance_tax_reliefs_and_pensions"
-    name: "IHT Reserve: RNRB Abolition + APR/BPR £500k Cap + PET Cap (Optional Reserve)"
-    static_yield_bn: 6.25
-    behavioural_haircut: 0.20                   # Net mature yield = £5.00bn/yr
+    tax_base_id: "inheritance_tax_rnrb_apr_bpr_reserve"
+    name: "Remaining Optional IHT Reserve: RNRB Abolition and APR/BPR £500k Cap (Quarantined)"
+    static_yield_bn: 3.375
+    behavioural_haircut: 0.20                   # Net mature yield = £2.70bn/yr (£2.30bn + £2.70bn = £5.00bn original reserve capacity exact)
     ramp_profile_10yr: [0.10, 0.40, 0.70, 0.90, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
     basic_rate_it_impact: false
     source_url: "https://ifs.org.uk/"
     badge: "C"
-    notes: "Held in optional_iht_reserve — excluded from all default portfolios so neither default requires family-home RNRB abolition."
+    notes: "Held exclusively in optional_iht_reserve after deducting £2.30bn/yr for TAX-IHT-LIFETIME-GIFTING — excluded from all default portfolios so no default requires family-home RNRB abolition or APR/BPR caps."
 
   - measure_id: "TAX-HV-PROPERTY-PA"
     tax_base_id: "high_value_residential_property"
@@ -172,11 +183,12 @@ portfolios:
       - "TAX-HMRC-COMPLIANCE"
 
   portfolio_a_plus:
-    display_name: "Portfolio A+ — Headroom & High-Basket Reserve (£30.7bn Mature; Adds DST/Aviation)"
-    description: "Extends portfolio_a with TAX-DST-AVIATION-PA-PLUS (+£3.2bn) to finance £66/wk UC basket or wider fiscal headroom."
+    display_name: "Portfolio A+ — Headroom and High-Basket Reserve (£33.0bn Mature; Adds DST/Aviation and IHT Lifetime Gifting Closure)"
+    description: "Extends portfolio_a with TAX-DST-AVIATION-PA-PLUS (+£3.2bn) and IHT Lifetime Gifting and Surplus-Income Loophole Closure (+£2.3bn, preserving 100% RNRB/APR/BPR) to fund the Lifecycle Child Consumables Schedule while holding Year 5 Post-Tax PSCBD in surplus."
     measures:
       - "TAX-CGT-EQ-RRA"
       - "TAX-PENSION-CAP-30"
+      - "TAX-IHT-LIFETIME-GIFTING"
       - "TAX-HV-PROPERTY-PA"
       - "TAX-DST-AVIATION-PA-PLUS"
       - "TAX-BANK-SURCHARGE-PA"
@@ -185,11 +197,12 @@ portfolios:
       - "TAX-HMRC-COMPLIANCE"
 
   portfolio_b:
-    display_name: "Portfolio B — Broad-Base Wealth & Fairness Option (£29.6bn Mature; Drops RNRB Abolition)"
-    description: "Broad-base wealth-rebalancing package pairing graduated CGT bands+exit tax, 30% pension cap, property, banking, aviation/DST, LLP NICs, buybacks and HMRC compliance without Basic Rate IT or RNRB abolition."
+    display_name: "Portfolio B — Broad-Base Wealth and Fairness Option (£32.7bn Mature; Adds IHT Lifetime Gifting Closure, Zero RNRB Abolition)"
+    description: "Broad-base wealth-rebalancing package pairing graduated CGT bands and exit tax (£7.6bn), 30% pension cap, IHT Lifetime Gifting and Surplus-Income Loophole Closure (£2.3bn, preserving 100% RNRB/APR/BPR), property, banking, aviation/DST, LLP NICs, buybacks and HMRC compliance without Basic Rate IT or RNRB abolition."
     measures:
       - "TAX-CGT-GRADUATED-PB"
       - "TAX-PENSION-CAP-30"
+      - "TAX-IHT-LIFETIME-GIFTING"
       - "TAX-HV-PROPERTY-PB"
       - "TAX-DST-AVIATION-PB"
       - "TAX-BANK-SURCHARGE-PB"

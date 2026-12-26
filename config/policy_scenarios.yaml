@@ -1,4 +1,4 @@
-# Project DELTA — Policy Scenarios Configuration (v0.5.2)
+# Project DELTA — Policy Scenarios Configuration (v0.6.0)
 # Explicitly separates APPROVED FOUNDER DIRECTIONS (D017-D041) from
 # SWITCHABLE ILLUSTRATIVE POLICY LEVERS (none ratified by appearing in config).
 
@@ -29,7 +29,34 @@ simulation_controls:
 # RP-1: Universal Credit & Essential Living Standards Levers
 uc_levers:
   include_nil_award_households: false           # False = 6.7m paid UC baseline; True = 7.2m total caseload sensitivity
-  comp1_weekly_single_basket_gbp: 60.00         # Switchable: £60.00 (lead base) vs £66.00 (high-basket sensitivity)
+  comp1_weekly_single_basket_gbp: 60.00         # Switchable: £60.00 (lead base) vs £66.00 (high-basket sensitivity; scales adults and Lifecycle Child Consumables Schedule uniformly)
+  comp1_weekly_single_basket_base_gbp: 60.00    # Reference base anchor for uniform Lifecycle Child Consumables Schedule scaling
+  comp1_weeks_per_year: 52.142857142857146      # Exact 365 / 7 weeks per year
+  comp1_second_adult_weight: 0.50               # ONS LCFS-verified second-adult weight in Component 1
+  comp1_lifecycle_child_bands:
+    ages_0_2:
+      label: "Ages 0-2 (Infants and Toddlers)"
+      weekly_rate_gbp: 36.00
+      food_formula_gbp: 22.50
+      nappies_infant_care_gbp: 11.00
+      cleaning_laundry_gbp: 2.50
+      vat_standard_rated_gbp: 2.50              # 0% VAT food/formula/nappies; 20% VAT cleaning
+    ages_3_10:
+      label: "Ages 3-10 (Preschool and Primary)"
+      weekly_rate_gbp: 27.00
+      food_net_fsm_gbp: 21.50
+      personal_care_haircuts_gbp: 3.50
+      cleaning_gbp: 2.00
+      vat_standard_rated_gbp: 5.50              # 0% VAT food; 20% VAT personal care/haircuts and cleaning
+    ages_11_18:
+      label: "Ages 11-18 (Secondary and Post-16)"
+      weekly_rate_gbp: 39.00
+      food_net_fsm_gbp: 31.50
+      personal_menstrual_haircuts_gbp: 5.00
+      cleaning_gbp: 2.50
+      vat_standard_rated_gbp: 6.00              # 0% VAT food/menstrual products; 20% VAT non-exempt toiletries/haircuts (£3.50) and cleaning (£2.50)
+  work_allowance_standard_monthly_gbp: 450.00   # Two-Tier Work Allowance: Standard tier (£5,400/yr; working households with housing costs and childless/non-disabled claimants)
+  work_allowance_protected_higher_monthly_gbp: 710.00  # Two-Tier Work Allowance: Protected Higher tier (£8,520/yr; families with children and LCW/LCWRA with no housing element; £0.0bn Ledger 1 impact vs 2026/27 Reg 22)
   comp1_delivery_procurement_discount: 0.00     # 0.00 = cash neutral baseline; e.g. 0.05 net of admin
   comp2_target_temp_c: 19.0                     # 19°C reference buffer (WHO 18°C baseline + 1°C)
   comp2_ccs_energy_multiplier: 0.895            # 10.5% CCS bulk discount

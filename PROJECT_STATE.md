@@ -1,18 +1,22 @@
 # Project DELTA — Master Project State & Active Order of Play
 
-**Last Updated:** 25 December 2026  
-**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.5.2** (`release/v0.5.2`, Document Suite `v1.0` + `v0.5.0` Pillar 3) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **62/62 passing** (44 Pillar 2 `v0.5.2` + 18 Pillar 3 `v0.5.0`)  
-**Single Source of Numeric Truth:** `outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md` (active UK lead `portfolio_a_plus`) and `outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md` (co-lead `portfolio_b`). Both files auto-prepend the full **v1.2 PROSE AND TABLE DRAFTING CONTRACT**.
+**Last Updated:** 26 December 2026  
+**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.6.0** (`release/v0.6.0`, Document Suite `v1.0` + `v0.5.0` Pillar 3) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **66/66 passing** (48 Pillar 1/2/4 `v0.6.0` + 18 Pillar 3 `v0.5.0`)  
+**Single Source of Numeric Truth:** `outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md` (active UK lead `portfolio_a_plus`) and `outputs/portfolio_b/DELTA_v0.6.0_PortfolioB_Locked_Tables.md` (co-lead `portfolio_b`). Both files auto-prepend the full **v1.3 PROSE AND TABLE DRAFTING CONTRACT**.
 
 ---
 
-## 1. Locked Core Architecture & Fiscal Anchors (Model v0.5.2)
+## 1. Locked Core Architecture & Fiscal Anchors (Model v0.6.0)
 
 * **UK Consolidated Tax Envelope (`Table 1` & `Table 1A`):**
-  * **Active UK Lead — Portfolio A+ (£30.7bn mature):** Clears Year 5 Stability Rule with **-£2.05bn (-£2.1bn rounded) Post-Tax PSCBD surplus** after explicit UK RDEL Barnett (+£1.01bn incl. Rail 1); Year 10 Post-Tax PSNB **-£4.7bn**; PSNFL/GDP **+1.78% (Yr 5) to +2.19% (Yr 10)**.
-  * **Co-Lead — Portfolio B (£29.6bn mature):** Clears Year 5 Stability Rule with **-£0.95bn (-£0.9bn rounded) Post-Tax PSCBD surplus**; Year 10 PSNB **-£3.4bn**; PSNFL/GDP **+1.82% to +2.40%**.
-  * **England-Only Benchmark — Portfolio A (£27.5bn mature):** Shows **+£1.34bn (+£1.3bn) Year 5 PSCBD gap** once explicit UK RDEL Barnett is included; retained strictly as benchmark.
+  * **Active UK Lead — Portfolio A+ (£33.0bn mature):** Adds **IHT Lifetime Gifting and Surplus-Income Loophole Closure** (`+£2.30bn/yr`, deducted from the original `£5.00bn` Optional IHT Reserve; `£2.70bn` remaining quarantined) to fund the **Lifecycle Child Consumables Schedule** (`£31.913bn/yr` Comp 1). Clears Year 5 Stability Rule with **-£0.83bn (-£0.8bn rounded) Post-Tax PSCBD surplus** after explicit UK RDEL Barnett (+£1.01bn incl. Rail 1); Year 10 Post-Tax PSNB **-£3.3bn**; PSNFL/GDP **+2.05% (Yr 5) to +2.64% (Yr 10)**.
+  * **Co-Lead — Portfolio B (£32.7bn mature):** Adds **IHT Lifetime Gifting and Surplus-Income Loophole Closure** (`+£2.30bn/yr`) and calibrates `TAX-CGT-GRADUATED-PB` (`+£0.80bn` to `£7.60bn`, zero RNRB/APR/BPR abolition). Clears Year 5 Stability Rule with **-£0.57bn (-£0.6bn rounded) Post-Tax PSCBD surplus**; Year 10 PSNB **-£3.0bn**; PSNFL/GDP **+2.00% to +2.63%**.
+  * **England-Only Benchmark — Portfolio A (£27.5bn mature):** Unchanged benchmark showing **+£4.89bn (+£4.9bn) Year 5 PSCBD gap** incl. UK RDEL Barnett.
   * **OBR Oct 2026 Headroom Anchor:** **£15.0bn** Stability Rule / **£24.0bn** Investment Rule.
+* **RP-1 Upgrades Locked in `v0.6.0`:**
+  * **Lifecycle Child Consumables Schedule (`5,350,000` children, `365/7` wks/yr):** Ages 0–2 (`14.4%`, `£36/wk`, `£1.446bn`), Ages 3–10 (`45.6%`, `£27/wk`, `£3.435bn`), Ages 11–18 (`40.0%`, `£39/wk`, `£4.352bn`) → `£9.233bn` child + `£22.680bn` adult (`0.5` second-adult weight) = **`£31.913bn/yr`**. Modified OECD `oecd_eh` preserved in Component 2 utilities.
+  * **Two-Tier Work Allowance (`£450 Standard / £710 Non-Housing`):** Standard `£450/mo` (`£5,400/yr`) for working households with housing costs and childless/non-disabled claimants; Protected Higher `£710/mo` (`£8,520/yr`) preserved identically to 2026/27 Regulation 22 (`£0.0bn` Ledger 1 impact).
+  * **Locked Table 2C (Parts A & B):** Monthly cash vs. total package entitlement comparison across 11 out-of-work archetypes (incl. Benefit-Capped 3-child family) and 4 in-work archetypes.
 * **Devolved Barnett Boundaries (19.86% UK RDEL):**
   * **RP-2 (HE):** Explicit UK RDEL Barnett (+£1.01bn Yr 5; +£4.7bn 5-yr, including +£0.032bn/yr on Rail 1 Starter Pack) scored inside PSCBD. Loan savings (`RAME`), optional Rail 2 lending, and `S.11001` PWLB sit outside Barnett (**£0.00 negative clawback**; devolved PWLB opt-in + Legislative Consent Motions for summer clause).
   * **RP-3 (Mortgage Arrears ICR):** Pre-verified in `fiscal_reconciler.py`. Upfront RDEL admin (£5.0m/yr) triggers **£0.99m/yr (`neg`)** Barnett (£2.26m/yr incl. steady-state servicing, still `neg`). Annual ICR loan outlays (£0.126bn/yr: £0.097bn F.4 + £0.029bn D.99 RAME) sit strictly outside Barnett (£0.00 clawback; devolved opt-in).
@@ -31,7 +35,7 @@
 
 | Workstream / Deliverable | Status | Notes / Immediate Action |
 |---|---|---|
-| Engine v0.5.2 & Locked Tables | **LOCKED** | `44/44` Pillar 2 pytest checks passing (`62/62` repo-wide); Rail 1 (`£350` Starter Pack), Option A (`£1,080` commuter transport), Rail 2 (`£1,000/yr` optional Essentials ICR), and **Table 3D** (14-subject per-course-completer lifetime funding decomposition) locked; `v1.3` Drafting Contract auto-stamped in both `DELTA_v0.5.2_Locked_Tables.md` packs. |
+| Engine v0.6.0 & Locked Tables | **LOCKED** | `67/67` repo-wide pytest checks passing (`49` Pillar 1/2/4 + `18` Pillar 3); Lifecycle Child Consumables Schedule (`£31.913bn/yr`), IHT Lifetime Gifting and Surplus-Income Loophole Closure (`£2.30bn/yr`, `£2.70bn` remaining reserve), Two-Tier Work Allowance (`£450 / £710`), and **Locked Table 2C** locked in uniquely named `DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md` and `DELTA_v0.6.0_PortfolioB_Locked_Tables.md` packs; Pillar 2 & 3 standalone unchanged. |
 | Standards & QA Harness (`v1.3`) | **LOCKED** | `presentation_standards.yaml` v1.3 (adds `policy_brief` 10.5pt / 4-page profile), `templates/policy_brief.css` (UK Parliament / GOV.UK 10.5pt print CSS), `clean_manuscript_markdown.py`, `verify_manuscript_polish.py` (with `verify_pb_pdf_layout()` gate), dynamic `chart_generator.py` (8 web PNGs + 7 A4 print PNGs incl. `pb2_fig_course_funding_split.png`), updated `AGENTS.md`. |
 | **RP-2** (v0.5.2, 41,433 words) | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; 44/44 Pillar 2 invariants, paragraph-numbered `RP-2` + `MN-2` synced across all 5 canonical batches; 100% v1.3 compliant). |
 | **PP-2** (v0.5.2, 12,257 words) + Charts | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; Single-H1 verified; all PNG charts & `pp2_charts_spec.json` regenerated from `v0.5.2` locked tables). |

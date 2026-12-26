@@ -24,7 +24,7 @@ import pytest
 
 from delta_engine import __version__
 from delta_engine.chart_generator import CHART_FILENAMES, load_locked_chart_data
-from delta_engine.exporter import export_locked_outputs
+from delta_engine.exporter import export_locked_outputs, locked_tables_filename
 from delta_engine.fiscal_reconciler import run_full_delta_pipeline
 from delta_engine.schemas import load_config_bundle
 from delta_engine.table_formatter import (
@@ -133,8 +133,8 @@ def test_locked_tables_v040_markdown_passes_all_presentation_standards(tmp_path:
     res = run_full_delta_pipeline(cfg, fast_mode=True)
     export_locked_outputs(cfg, res, tmp_path)
 
-    md_path = tmp_path / f"DELTA_v{__version__}_Locked_Tables.md"
-    assert md_path.exists(), f"Expected DELTA_v{__version__}_Locked_Tables.md to be generated."
+    md_path = tmp_path / locked_tables_filename(res.tax_funding.portfolio_id)
+    assert md_path.exists(), f"Expected {md_path.name} to be generated."
     text = md_path.read_text(encoding="utf-8")
 
     # 1. Auto-generated PROSE AND TABLE DRAFTING CONTRACT header present
@@ -226,8 +226,8 @@ def test_locked_tables_v040_markdown_passes_all_presentation_standards(tmp_path:
             for r in rows:
                 assert r[-1] == "0.0", f"Table 6 Credited in Ledger 1 must be exact '0.0', got {r[-1]!r}"
 
-    assert found_f1, f"Table F1 not found in DELTA_v{__version__}_Locked_Tables.md"
-    assert found_f2, f"Table F2 not found in DELTA_v{__version__}_Locked_Tables.md"
+    assert found_f1, f"Table F1 not found in {md_path.name}"
+    assert found_f2, f"Table F2 not found in {md_path.name}"
     assert found_yr50_debt_zero, "Year 50 closing PWLB debt structural zero check not hit in Table F2"
     assert found_l1_prevention_zero, "Ledger 1 unverified prevention structural zero check not hit in Table F2"
 
@@ -255,7 +255,7 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
         assert len(raw) > 20_000, f"Chart PNG {png_path} unexpectedly small ({len(raw)} bytes)"
         assert raw.startswith(png_magic), f"Chart PNG {png_path} is not a valid PNG file"
 
-    # Reconcile exact locked values stored in JSON against live parse of DELTA_v{__version__}_Locked_Tables.md
+    # Reconcile exact locked values stored in JSON against live parse of DELTA_v{__version__}_PortfolioAPlus_Locked_Tables.md
     locked = load_locked_chart_data()
     figs = spec["figures"]
 
@@ -295,10 +295,10 @@ def test_pp2_charts_spec_pngs_and_manuscript_embeds_match_locked_tables() -> Non
     assert figs["figure_5"]["exact_data"] == locked["fig5"]
     assert locked["fig5"]["pwlb_debt_bn"][2] == pytest.approx(75.2, abs=1e-6)
     assert locked["fig5"]["pwlb_debt_bn"][-1] == pytest.approx(0.0, abs=1e-6)
-    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][0] == pytest.approx(-2.05, abs=1e-2)
-    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][1] == pytest.approx(-0.95, abs=1e-2)
+    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][0] == pytest.approx(-0.83, abs=1e-2)
+    assert locked["fig5"]["yr5_pscbd_incl_barnett_exact_bn"][1] == pytest.approx(-0.57, abs=1e-2)
 
-    # Reconcile PB-2A Figure 2 exact data against live parse of DELTA_v{__version__}_Locked_Tables.md
+    # Reconcile PB-2A Figure 2 exact data against live parse of DELTA_v{__version__}_PortfolioAPlus_Locked_Tables.md
     assert figs["pb2a_figure_2"]["exact_data"] == locked["pb2a_fig2"]
     assert locked["pb2a_fig2"]["grat_core_tax_share_pct"] == pytest.approx(53.5, abs=1e-6)
     assert locked["pb2a_fig2"]["non_grat_core_tax_share_pct"] == pytest.approx(46.5, abs=1e-6)

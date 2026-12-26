@@ -5,7 +5,7 @@
 
 metadata:
   vintage: "2026-12-09"
-  release: "v0.5.2"
+  release: "v0.6.0"
   price_year: 2026
   currency: "GBP"
   geography_primary: "GB"
@@ -222,6 +222,14 @@ universal_credit_baseline:
     source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
     badge: "A"
     notes: "2026/27 GB statutory UC single adult aged 25+ standard allowance (verified in Codex T01-T09)."
+  single_under25_standard_allowance_monthly:
+    value: 338.58
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
+    badge: "A"
+    notes: "2026/27 GB statutory UC single adult under 25 standard allowance."
   couple_25plus_standard_allowance_monthly:
     value: 666.97
     unit: "GBP_per_month"
@@ -230,6 +238,14 @@ universal_credit_baseline:
     source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
     badge: "A"
     notes: "2026/27 GB statutory UC couple aged 25+ standard allowance (verified in Codex T09)."
+  couple_under25_standard_allowance_monthly:
+    value: 528.34
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
+    badge: "A"
+    notes: "2026/27 GB statutory UC couple both under 25 standard allowance."
   child_element_monthly:
     value: 303.94
     unit: "GBP_per_month"
@@ -238,6 +254,14 @@ universal_credit_baseline:
     source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/36"
     badge: "A"
     notes: "2026/27 GB statutory UC ordinary child element (verified in Codex T04/T09)."
+  work_allowance_with_housing_monthly:
+    value: 427.00
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/22"
+    badge: "A"
+    notes: "2026/27 GB statutory UC lower work allowance (with housing costs)."
   work_allowance_no_housing_monthly:
     value: 710.00
     unit: "GBP_per_month"
@@ -246,6 +270,50 @@ universal_credit_baseline:
     source_url: "https://www.legislation.gov.uk/uksi/2013/376/regulation/22"
     badge: "A"
     notes: "2026/27 GB statutory UC higher work allowance (no housing costs)."
+  benefit_cap_outside_london_annual_gbp:
+    value: 22020.00
+    unit: "GBP_per_year"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/statistics/benefit-cap-number-of-households-capped-to-may-2026/benefit-cap-number-of-households-capped-to-may-2026"
+    badge: "A"
+    notes: "Frozen 2026/27 Benefit Cap outside London for couples and families (£1,835/month)."
+  benefit_cap_mean_monthly_loss_gbp:
+    value: 346.00
+    unit: "GBP_per_month"
+    price_year: 2026
+    geography: "GB"
+    source_url: "https://www.gov.uk/government/statistics/benefit-cap-number-of-households-capped-to-may-2026/benefit-cap-number-of-households-capped-to-may-2026"
+    badge: "A"
+    notes: "DWP May 2026 mean monthly Benefit Cap loss across 160,000 capped UC households."
+  paye_personal_allowance_2026_gbp:
+    value: 12570.00
+    unit: "GBP_per_year"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/income-tax-rates"
+    badge: "A"
+    notes: "2026/27 UK Personal Allowance for PAYE net earnings conversion."
+  paye_basic_it_rate:
+    value: 0.20
+    unit: "rate"
+    price_year: 2026
+    geography: "E_W_NI"
+    source_url: "https://www.gov.uk/income-tax-rates"
+    badge: "A"
+    notes: "2026/27 basic rate Income Tax."
+  paye_employee_nic_rate:
+    value: 0.08
+    unit: "rate"
+    price_year: 2026
+    geography: "UK"
+    source_url: "https://www.gov.uk/national-insurance-rates-letters"
+    badge: "A"
+    notes: "2026/27 Class 1 primary employee NICs rate."
+  child_age_band_shares_paid_uc:
+    ages_0_2: 0.144
+    ages_3_10: 0.456
+    ages_11_18: 0.400
   taper_rate:
     value: 0.55
     unit: "rate"

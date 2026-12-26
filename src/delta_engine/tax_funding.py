@@ -5,8 +5,8 @@ Implements:
     validation (Anti-Defect Rule #6: zero double-counting of any tax base).
   - Switchable fiscal-rules-compliant portfolios:
       * `portfolio_a`: Fiscal-Rules Lean Option (£27.5bn; zero Basic/Higher/Additional IT, Employee NICs or VAT rises).
-      * `portfolio_a_plus`: Headroom & High-Basket Reserve (£30.7bn; adds DST & Aviation reserve).
-      * `portfolio_b`: Broad-Base Wealth & Fairness Option (£29.6bn; zero Basic IT rise or RNRB abolition).
+      * `portfolio_a_plus`: Headroom and High-Basket Reserve (£33.0bn; adds DST/Aviation and IHT Lifetime Gifting and Surplus-Income Loophole Closure).
+      * `portfolio_b`: Broad-Base Wealth and Fairness Option (£32.7bn; zero Basic IT rise or RNRB abolition; includes IHT Lifetime Gifting and Surplus-Income Loophole Closure).
   - 10-year phased rollout ledger pooling net outlays across RP-1, RP-2, and RP-3
     into one Exchequer ledger.
   - Two-track sovereign financing:

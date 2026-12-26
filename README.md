@@ -13,8 +13,8 @@
 
 Every scorecard across all four Project DELTA pillars reconciles deterministically from single-source YAML parameters (`config/`) and Python simulation modules (`src/delta_engine/`) directly to three locked Markdown output packs:
 
-- **Active UK Lead (`portfolio_a_plus`, £30.7bn mature):** [`outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md)
-- **Co-Lead (`portfolio_b`, £29.6bn mature):** [`outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md)
+- **Active UK Lead (`portfolio_a_plus`, £33.0bn mature):** [`outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md`](outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md)
+- **Co-Lead (`portfolio_b`, £32.7bn mature):** [`outputs/portfolio_b/DELTA_v0.6.0_PortfolioB_Locked_Tables.md`](outputs/portfolio_b/DELTA_v0.6.0_PortfolioB_Locked_Tables.md)
 - **Pillar 3 Option 2B Scorecard (`Tables 5–5F`):** [`outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md`](outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md)
 
 ---
@@ -138,7 +138,7 @@ venv/bin/python scripts/build_release_pdfs.py --only EX-1 PP-1 RP-1 EX-2 MN-2 PB
 ├── scripts/                    # Deterministic manuscript compiler, sanitiser, polish verifier, chart builders (P1/EX-1/P4), and PDF builders
 ├── templates/                  # Print CSS stylesheets (UK Parliament / GOV.UK accessible typography)
 ├── manuscripts/                # Canonical source batches & compiled/explainer editions (EX-1, EX-2, EX-4, MN-2, PB-1..4, PP-1..3, RP-1..4)
-└── outputs/                    # Locked tables (DELTA_v0.5.2_Locked_Tables.md, DELTA_v0.5.0_RP3_Tables.md), 300/400 DPI charts, Chart.js specs & 32 release_pdfs/
+└── outputs/                    # Locked tables (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, DELTA_v0.6.0_PortfolioB_Locked_Tables.md, DELTA_v0.5.0_RP3_Tables.md), 300/400 DPI charts, Chart.js specs & 32 release_pdfs/
 ```
 
 ---

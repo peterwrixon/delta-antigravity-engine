@@ -1,6 +1,13 @@
-"""RP-1: Universal Credit & Essential Living Standards Framework (ELSF) Engine (v0.3.0).
+"""RP-1: Universal Credit & Essential Living Standards Framework (ELSF) Engine (v0.6.0).
 
-Empirical Writing-Freeze Lock:
+Empirical Lock:
+  - Component 1 Lifecycle Child Consumables Schedule (replaces legacy OECD child weights outright):
+      * 5,350,000 paid-UC dependent children across verified DWP age bands:
+        Ages 0-2 (14.4%, 770,400) @ £36.00/wk; Ages 3-10 (45.6%, 2,439,600) @ £27.00/wk;
+        Ages 11-18 (40.0%, 2,140,000) @ £39.00/wk (365/7 weeks/yr = 52.142857).
+      * Keeps ONS LCFS-verified 0.5 second-adult weight in Component 1 and modified OECD
+        household scaling (oecd_eh) in Component 2 (19°C utilities and hot water).
+  - Two-Tier Work Allowance (£450 Standard / £710 Non-Housing Protected Higher).
   - DWP £87.65bn Zero-Residual Perimeter Bridge (Table 2A):
       * Replaceable Ordinary Allowances: £42.80bn (SA £29.80bn + Child £13.00bn incl. £2.4bn 2CL abolition)
       * Status Quo Housing Element (UCHE): £26.20bn (Comp 5 Reformed Gross rebased symmetrically)
@@ -444,8 +451,166 @@ def compute_d041_time_streams(total_uc_households: float) -> pd.DataFrame:
 
 
 # ==============================================================================
-# MASTER RP-1 UNIVERSAL CREDIT & ELSF SIMULATION ENGINE (v0.3.0)
+# MASTER RP-1 UNIVERSAL CREDIT & ELSF SIMULATION ENGINE (v0.6.0)
 # ==============================================================================
+
+def _build_monthly_entitlement_table_2c(
+    cfg: DeltaConfigBundle,
+    epc_df: pd.DataFrame,
+    mean_floor_m2: float,
+) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """Build Locked Table 2C (Parts A and B): Monthly Cash vs. Total Package Entitlement Comparison.
+
+    Uses exact conversion factors: weekly x 365/84; annual / 12.
+    Band C blended net utility cost is scaled dynamically by archetype floor area:
+      (0.55 + 0.45 * floor_area_m2 / mean_floor_m2) / 12.
+    """
+    uc_base = cfg.baselines["universal_credit_baseline"]
+    levers = cfg.scenarios["uc_levers"]
+
+    wk_to_mo = 365.0 / 84.0
+    wk_basket = float(levers["comp1_weekly_single_basket_gbp"])
+    base_wk_basket = float(levers["comp1_weekly_single_basket_base_gbp"])
+    basket_scale = wk_basket / base_wk_basket
+    proc_disc = float(levers["comp1_delivery_procurement_discount"])
+    second_adult_w = float(levers["comp1_second_adult_weight"])
+
+    lc_bands = levers["comp1_lifecycle_child_bands"]
+    rate_0_2 = float(lc_bands["ages_0_2"]["weekly_rate_gbp"]) * basket_scale
+    rate_3_10 = float(lc_bands["ages_3_10"]["weekly_rate_gbp"]) * basket_scale
+    rate_11_18 = float(lc_bands["ages_11_18"]["weekly_rate_gbp"]) * basket_scale
+
+    def _child_comp1_mo(ages: Sequence[int]) -> float:
+        total_wk = 0.0
+        for age in ages:
+            if age <= 2:
+                total_wk += rate_0_2
+            elif age <= 10:
+                total_wk += rate_3_10
+            else:
+                total_wk += rate_11_18
+        return total_wk * wk_to_mo * (1.0 - proc_disc)
+
+    band_c_annual = float(epc_df.loc["C", "blended_total_net_gbp"])
+    cloth_adult_mo = float(levers["comp3_clothing_adult_annual_gbp"]) / 12.0
+    cloth_child_mo = float(levers["comp3_clothing_child_annual_gbp"]) / 12.0
+    t_urban_mo = float(levers["comp4_transport_urban_annual_gbp"]) / 12.0
+    t_rural_mo = float(levers["comp4_transport_rural_annual_gbp"]) / 12.0
+    school_bus_mo = float(levers["comp4_school_bus_pass_child_annual_gbp"]) / 12.0
+    hub_10_shifts_mo = min(
+        float(levers["comp7_hub_monthly_reward_cap_gbp"]),
+        10.0 * float(levers["comp7_hub_session_reward_gbp"]),
+    )
+
+    sa_single_u25 = float(uc_base["single_under25_standard_allowance_monthly"]["value"])
+    sa_single_25p = float(uc_base["single_25plus_standard_allowance_monthly"]["value"])
+    sa_couple_u25 = float(uc_base["couple_under25_standard_allowance_monthly"]["value"])
+    sa_couple_25p = float(uc_base["couple_25plus_standard_allowance_monthly"]["value"])
+    child_el = float(uc_base["child_element_monthly"]["value"])
+    cap_loss = float(uc_base["benefit_cap_mean_monthly_loss_gbp"]["value"])
+
+    archetypes_part_a = [
+        ("Single adult, under 25", 1, (), 50.0, sa_single_u25),
+        ("Single adult, 25+", 1, (), 50.0, sa_single_25p),
+        ("Couple, both under 25", 2, (), 62.0, sa_couple_u25),
+        ("Couple, 25+", 2, (), 62.0, sa_couple_25p),
+        ("Single + 1 infant (age 0-2)", 1, (1,), 72.0, sa_single_25p + child_el),
+        ("Single + 2 children (ages 1 and 7)", 1, (1, 7), 86.0, sa_single_25p + 2 * child_el),
+        ("Single + 2 children (ages 7 and 12)", 1, (7, 12), 86.0, sa_single_25p + 2 * child_el),
+        ("Single + 2 teens (ages 12 and 15)", 1, (12, 15), 86.0, sa_single_25p + 2 * child_el),
+        ("Couple + 2 children (ages 7 and 12)", 2, (7, 12), 96.0, sa_couple_25p + 2 * child_el),
+        ("Couple + 3 children (ages 2, 7 and 12, uncapped)", 2, (2, 7, 12), 104.0, sa_couple_25p + 3 * child_el),
+        ("Couple + 3 children (ages 2, 7 and 12, Benefit-Capped)", 2, (2, 7, 12), 104.0, sa_couple_25p + 3 * child_el - cap_loss),
+    ]
+
+    rows_a: List[Dict[str, Any]] = []
+    for label, adults, child_ages, floor_m2, cur_uc_mo in archetypes_part_a:
+        n_ch = len(child_ages)
+        n_school = sum(1 for a in child_ages if 5 <= a <= 18)
+        adult_comp1_mo = wk_basket * (1.0 + second_adult_w * (adults - 1)) * wk_to_mo * (1.0 - proc_disc)
+        comp1_mo = adult_comp1_mo + _child_comp1_mo(child_ages)
+        comp2_mo = band_c_annual * (0.55 + 0.45 * (floor_m2 / mean_floor_m2)) / 12.0
+        comp3_mo = adults * cloth_adult_mo + n_ch * cloth_child_mo
+        adult_trans_mult = 1.0 + 0.65 * (adults - 1)
+        c4_urban_adult_mo = t_urban_mo * adult_trans_mult
+        c4_rural_adult_mo = t_rural_mo * adult_trans_mult
+        c4_child_pass_mo = n_school * school_bus_mo
+        c4_urban_mo = c4_urban_adult_mo + c4_child_pass_mo
+        c4_rural_mo = c4_rural_adult_mo + c4_child_pass_mo
+
+        urb_cash_3b = comp1_mo
+        urb_cash_3c = comp1_mo + comp3_mo
+        urb_direct_3b = comp2_mo + comp3_mo + c4_urban_mo
+        urb_total = comp1_mo + comp2_mo + comp3_mo + c4_urban_mo
+        rur_raw_cash = comp1_mo + c4_rural_adult_mo
+        rur_total = comp1_mo + comp2_mo + comp3_mo + c4_rural_mo
+
+        rows_a.append(
+            {
+                "archetype": label,
+                "current_uc_cash_mo": cur_uc_mo,
+                "rp1_urban_cash_3b_mo": urb_cash_3b,
+                "rp1_urban_cash_3c_mo": urb_cash_3c,
+                "rp1_urban_direct_bills_card_pass_mo": urb_direct_3b,
+                "rp1_urban_total_mo": urb_total,
+                "rp1_urban_delta_mo": urb_total - cur_uc_mo,
+                "rp1_rural_raw_cash_mo": rur_raw_cash,
+                "rp1_rural_total_mo": rur_total,
+                "rp1_rural_delta_mo": rur_total - cur_uc_mo,
+                "rp1_urban_cash_10_hub_shifts_mo": urb_cash_3b + hub_10_shifts_mo,
+                "rp1_urban_total_10_hub_shifts_mo": urb_total + hub_10_shifts_mo,
+            }
+        )
+    part_a_df = pd.DataFrame(rows_a)
+
+    # Part B: In-Work Archetypes @ 2026/27 PAYE & 55% Sequential Taper
+    pa_gbp = float(uc_base["paye_personal_allowance_2026_gbp"]["value"])
+    it_rate = float(uc_base["paye_basic_it_rate"]["value"])
+    nic_rate = float(uc_base["paye_employee_nic_rate"]["value"])
+    taper = float(uc_base["taper_rate"]["value"])
+    sq_wa_with_he = float(uc_base["work_allowance_with_housing_monthly"]["value"])
+    sq_wa_no_he = float(uc_base["work_allowance_no_housing_monthly"]["value"])
+    rp1_wa_std = float(levers["work_allowance_standard_monthly_gbp"])
+    rp1_wa_high = float(levers["work_allowance_protected_higher_monthly_gbp"])
+
+    def _net_pay_mo(gross_yr: float) -> float:
+        taxable = max(0.0, gross_yr - pa_gbp)
+        return (gross_yr - taxable * (it_rate + nic_rate)) / 12.0
+
+    # Lookup corresponding out-of-work Urban Total Mandatory Values from Part A
+    single_25_rp1_mo = float(part_a_df.loc[part_a_df["archetype"] == "Single adult, 25+", "rp1_urban_total_mo"].iloc[0])
+    c2_7_12_rp1_mo = float(part_a_df.loc[part_a_df["archetype"] == "Couple + 2 children (ages 7 and 12)", "rp1_urban_total_mo"].iloc[0])
+
+    archetypes_part_b = [
+        ("Single 25+, FT NLW (£24,500/yr, PRS £750/mo rent)", 24_500.0, sa_single_25p, single_25_rp1_mo, 750.0, 0.0, rp1_wa_std),
+        ("Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950/mo rent)", 24_500.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 950.0, sq_wa_with_he, rp1_wa_std),
+        ("Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950/mo rent)", 32_000.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 950.0, sq_wa_with_he, rp1_wa_std),
+        ("Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element)", 24_500.0, sa_couple_25p + 2 * child_el, c2_7_12_rp1_mo, 0.0, sq_wa_no_he, rp1_wa_high),
+    ]
+
+    rows_b: List[Dict[str, Any]] = []
+    for label, gross_yr, sq_core_mo, rp1_core_mo, housing_mo, sq_wa, rp1_wa in archetypes_part_b:
+        net_pay = _net_pay_mo(gross_yr)
+        sq_ded = max(0.0, net_pay - sq_wa) * taper
+        rp1_ded = max(0.0, net_pay - rp1_wa) * taper
+        sq_award = max(0.0, (sq_core_mo + housing_mo) - sq_ded)
+        rp1_ent = max(0.0, (rp1_core_mo + housing_mo) - rp1_ded)
+        rows_b.append(
+            {
+                "archetype": label,
+                "net_pay_mo": net_pay,
+                "sq_work_allowance_mo": sq_wa,
+                "rp1_work_allowance_mo": rp1_wa,
+                "sq_uc_award_mo": sq_award,
+                "rp1_net_entitlement_mo": rp1_ent,
+                "net_monthly_gain_mo": rp1_ent - sq_award,
+                "sq_total_income_mo": net_pay + sq_award,
+                "rp1_total_income_mo": net_pay + rp1_ent,
+            }
+        )
+    part_b_df = pd.DataFrame(rows_b)
+    return part_a_df, part_b_df
+
 
 @dataclass(frozen=True)
 class UCLivingStandardsResult:
@@ -454,6 +619,9 @@ class UCLivingStandardsResult:
     components_df: pd.DataFrame
     dwp_perimeter_bridge_df: pd.DataFrame
     comp4_transport_audit_df: pd.DataFrame
+    lifecycle_child_schedule_df: pd.DataFrame
+    table_2c_part_a_df: pd.DataFrame
+    table_2c_part_b_df: pd.DataFrame
     d041_streams_df: pd.DataFrame
     appliance_icr: CohortICRResult
     repair_sensitivity: Dict[str, Decimal]
@@ -463,6 +631,13 @@ class UCLivingStandardsResult:
     total_households: int
     households_with_children: float
     total_dependent_children: float
+    comp1_adult_subtotal_bn: float
+    comp1_child_subtotal_bn: float
+    comp1_total_bn: float
+    comp1_legacy_oecd_comparator_bn: float
+    comp1_child_effective_vat_rate: float
+    work_allowance_standard_monthly_gbp: float
+    work_allowance_protected_higher_monthly_gbp: float
     comp4_eligible_5_18_passes: float
     comp4_total_outlay_bn: float
     comp4_5_15_sensitivity_total_bn: float
@@ -497,12 +672,68 @@ def run_uc_living_standards(
 
     strata = build_uc_strata_matrix(total_hhs)
 
-    # --- Component 1: Food, Personal Care & Cleaning ---
+    # --- Component 1: Food, Personal Care and Cleaning (Lifecycle Child Consumables Schedule) ---
+    # Replaces legacy v0.5.2 modified OECD child weights (0.3 / 0.5) outright as sole lead baseline.
+    # Preserves ONS LCFS-verified 0.5 second-adult weight in Component 1 and modified OECD oecd_eh in Component 2.
     wk_basket = float(levers["comp1_weekly_single_basket_gbp"])
+    base_wk_basket = float(levers["comp1_weekly_single_basket_base_gbp"])
+    basket_scale = wk_basket / base_wk_basket
+    weeks_per_yr = float(levers["comp1_weeks_per_year"])  # Exact 365 / 7 = 52.142857...
+    second_adult_w = float(levers["comp1_second_adult_weight"])  # 0.50
     proc_disc = float(levers["comp1_delivery_procurement_discount"])
-    strata["comp1_annual_per_hh_gbp"] = wk_basket * 52.0 * strata["oecd_eh"] * (1.0 - proc_disc)
+
+    age_shares = uc_base["child_age_band_shares_paid_uc"]
+    s_0_2 = float(age_shares["ages_0_2"])
+    s_3_10 = float(age_shares["ages_3_10"])
+    s_11_18 = float(age_shares["ages_11_18"])
+    assert abs((s_0_2 + s_3_10 + s_11_18) - 1.0) < 1e-12, "Child age-band shares must sum identically to 1.000"
+
+    lc_bands = levers["comp1_lifecycle_child_bands"]
+    band_specs = [
+        ("ages_0_2", s_0_2),
+        ("ages_3_10", s_3_10),
+        ("ages_11_18", s_11_18),
+    ]
+    total_children_check = float((strata["households"] * strata["children_per_hh"]).sum())
+    lc_rows: List[Dict[str, Any]] = []
+    blended_child_wk_gbp = 0.0
+    blended_child_vat_std_wk_gbp = 0.0
+    for band_key, b_share in band_specs:
+        b = lc_bands[band_key]
+        b_wk = float(b["weekly_rate_gbp"]) * basket_scale
+        b_vat_std_wk = float(b["vat_standard_rated_gbp"]) * basket_scale
+        b_children = total_children_check * b_share
+        b_outlay_bn = b_children * b_wk * weeks_per_yr * (1.0 - proc_disc) / 1e9
+        blended_child_wk_gbp += b_share * b_wk
+        blended_child_vat_std_wk_gbp += b_share * b_vat_std_wk
+        lc_rows.append(
+            {
+                "band_id": band_key,
+                "label": str(b["label"]),
+                "share": b_share,
+                "children_count": b_children,
+                "weekly_rate_gbp": b_wk,
+                "vat_standard_rated_wk_gbp": b_vat_std_wk,
+                "annual_outlay_bn": b_outlay_bn,
+            }
+        )
+    lifecycle_child_schedule_df = pd.DataFrame(lc_rows)
+    # Exact VAT-inclusive effective VAT rate on Lifecycle Child Consumables (20/120 on standard-rated lines; 0% on food/formula/nappies/menstrual)
+    child_eff_vat_rate = (20.0 / 120.0) * (blended_child_vat_std_wk_gbp / blended_child_wk_gbp) if blended_child_wk_gbp > 0 else 0.0
+
+    strata["comp1_adult_per_hh_gbp"] = (
+        wk_basket * weeks_per_yr * (1.0 + second_adult_w * (strata["adults_per_hh"] - 1)) * (1.0 - proc_disc)
+    )
+    strata["comp1_child_per_hh_gbp"] = (
+        blended_child_wk_gbp * weeks_per_yr * strata["children_per_hh"] * (1.0 - proc_disc)
+    )
+    strata["comp1_annual_per_hh_gbp"] = strata["comp1_adult_per_hh_gbp"] + strata["comp1_child_per_hh_gbp"]
     strata["comp1_outlay_bn"] = strata["comp1_annual_per_hh_gbp"] * strata["households"] / 1e9
-    comp1_core_bn = float(strata["comp1_outlay_bn"].sum())
+    comp1_adult_bn = float((strata["comp1_adult_per_hh_gbp"] * strata["households"]).sum() / 1e9)
+    comp1_child_bn = float((strata["comp1_child_per_hh_gbp"] * strata["households"]).sum() / 1e9)
+    comp1_core_bn = comp1_adult_bn + comp1_child_bn
+    comp1_legacy_oecd_bn = float((wk_basket * 52.0 * strata["oecd_eh"] * (1.0 - proc_disc) * strata["households"]).sum() / 1e9)
+    comp1_lifecycle_delta_bn = comp1_core_bn - comp1_legacy_oecd_bn
     dhsc_transfer_bn = float(levers["dhsc_pharmacy_maternity_transfer_bn"])
 
     # --- Component 2: 19°C EHS 2024-25 Tenure-Specific EPC Thermal Physics ---
@@ -837,14 +1068,18 @@ def run_uc_living_standards(
     net_marginal_psnb_bn = net_marginal_recurrent_pscbd_bn + net_marginal_psni_bn
 
     # Mechanical First-Round Indirect Tax (VAT net of financing drag) — MEMO LINE ONLY
+    # Applies statutory VAT mix on Lifecycle Child Consumables delta (0% food/formula/nappies/menstrual; 20% cleaning/non-exempt toiletries)
     vat_rate = float(levers["vat_first_round_effective_rate"])
     vat_drag = float(levers["vat_financing_drag_haircut"])
-    memo_vat_bn = max(0.0, net_marginal_recurrent_pscbd_bn) * vat_rate * (1.0 - vat_drag)
+    base_vat_base_bn = max(0.0, net_marginal_recurrent_pscbd_bn - comp1_lifecycle_delta_bn)
+    memo_vat_bn = (
+        base_vat_base_bn * vat_rate + max(0.0, comp1_lifecycle_delta_bn) * child_eff_vat_rate
+    ) * (1.0 - vat_drag)
 
     # Component Summary Table
     comp_rows = [
         {
-            "component": "Comp 1: Food, Care & Cleaning",
+            "component": "Comp 1: Food, Care and Cleaning (Lifecycle Child Consumables Schedule)",
             "reformed_gross_bn": comp1_core_bn,
             "status_quo_matched_bn": 0.0,
             "net_marginal_bn": comp1_core_bn,
@@ -1019,6 +1254,7 @@ def run_uc_living_standards(
 
     d041_df = compute_d041_time_streams(float(total_hhs))
     hhs_with_children = float(strata.loc[strata["has_children"], "households"].sum())
+    table_2c_part_a_df, table_2c_part_b_df = _build_monthly_entitlement_table_2c(cfg, epc_df, mean_floor_m2)
 
     return UCLivingStandardsResult(
         strata_df=strata,
@@ -1026,6 +1262,9 @@ def run_uc_living_standards(
         components_df=components_df,
         dwp_perimeter_bridge_df=dwp_perimeter_bridge_df,
         comp4_transport_audit_df=comp4_transport_audit_df,
+        lifecycle_child_schedule_df=lifecycle_child_schedule_df,
+        table_2c_part_a_df=table_2c_part_a_df,
+        table_2c_part_b_df=table_2c_part_b_df,
         d041_streams_df=d041_df,
         appliance_icr=appliance_icr,
         repair_sensitivity=repair_sens,
@@ -1035,6 +1274,13 @@ def run_uc_living_standards(
         total_households=total_hhs,
         households_with_children=hhs_with_children,
         total_dependent_children=total_children,
+        comp1_adult_subtotal_bn=comp1_adult_bn,
+        comp1_child_subtotal_bn=comp1_child_bn,
+        comp1_total_bn=comp1_core_bn,
+        comp1_legacy_oecd_comparator_bn=comp1_legacy_oecd_bn,
+        comp1_child_effective_vat_rate=child_eff_vat_rate,
+        work_allowance_standard_monthly_gbp=float(levers["work_allowance_standard_monthly_gbp"]),
+        work_allowance_protected_higher_monthly_gbp=float(levers["work_allowance_protected_higher_monthly_gbp"]),
         comp4_eligible_5_18_passes=eligible_5_18_passes,
         comp4_total_outlay_bn=comp4_bn,
         comp4_5_15_sensitivity_total_bn=c4_5_15_total_bn,

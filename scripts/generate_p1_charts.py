@@ -2,8 +2,8 @@
 """Deterministic 300-DPI Matplotlib & Chart.js Spec Generator for Project DELTA Pillar 1 (PP-1).
 
 Reads exact locked series from:
-  - `outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md` (Tables 1, 1A, 2, 2A, 2B, 6, 7)
-  - `outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md` (Table 1)
+  - `outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md` (Tables 1, 1A, 2, 2A, 2B, 6, 7)
+  - `outputs/portfolio_b/DELTA_v0.6.0_PortfolioB_Locked_Tables.md` (Table 1)
 
 Outputs 300-DPI `#FFFFFF` single-axis-per-panel PNGs following
 `manuscripts/PP-1/project_delta_pillar_1_matplotlib_chart_specifications.md` and
@@ -32,8 +32,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PA_PLUS_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.5.2_Locked_Tables.md"
-DEFAULT_PB_MD = ROOT / "outputs" / "portfolio_b" / "DELTA_v0.5.2_Locked_Tables.md"
+DEFAULT_PA_PLUS_MD = ROOT / "outputs" / "locked_tables" / "DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md"
+DEFAULT_PB_MD = ROOT / "outputs" / "portfolio_b" / "DELTA_v0.6.0_PortfolioB_Locked_Tables.md"
 DEFAULT_CHARTS_DIR = ROOT / "outputs" / "locked_tables" / "charts"
 DEFAULT_SPEC_JSON = ROOT / "outputs" / "locked_tables" / "pp1_charts_spec.json"
 

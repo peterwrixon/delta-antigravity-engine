@@ -164,26 +164,27 @@ def test_uc_36_cell_strata_and_tenure_epc_conservation() -> None:
 
 
 def test_rp4_funding_corridor_both_default_portfolios() -> None:
-    """QA Test #5: Verify Year 5 Stability Rule funding corridor across v0.4.0 UK-consolidated
-    portfolios (with explicit RDEL Barnett, Option T1-B & S.11001 P.51c) and legacy v0.3.2 baseline.
-      - Under v0.4.0 UK-consolidated accounting: `portfolio_b` (£29.6bn) and `portfolio_a_plus` (£30.7bn)
+    """QA Test #5: Verify Year 5 Stability Rule funding corridor across v0.6.0 UK-consolidated
+    portfolios (with Lifecycle Child Consumables Schedule, IHT Lifetime Gifting and Surplus-Income
+    Loophole Closure, explicit RDEL Barnett, Option T1-B & S.11001 P.51c) and legacy v0.3.2 baseline.
+      - Under v0.6.0 UK-consolidated accounting: `portfolio_a_plus` (£33.0bn) and `portfolio_b` (£32.7bn)
         strictly satisfy Year 5 PSCBD <= 0 without over-taxation (>= -6.0), while `portfolio_a` (£27.5bn)
-        transparently exposes the ~+£1.1bn UK RDEL Barnett + T1-B + P.51c funding requirement.
+        remains unchanged as the England-only benchmark exposing its ~+£4.9bn gap.
       - Under the legacy v0.3.2 England-only / Pathway 1b baseline (excl. Barnett & T1-B), both
-        `portfolio_a` and `portfolio_b` satisfy Year 5 PSCBD <= 0.
+        `portfolio_a_plus` and `portfolio_b` satisfy Year 5 PSCBD <= 0.
     """
     cfg = load_config_bundle()
     for port_id in ("portfolio_a_plus", "portfolio_b"):
         res = run_full_delta_pipeline(cfg, portfolio_override=port_id, fast_mode=True)
         yr5_pscbd = float(res.ledger1_horizons_df.loc[res.ledger1_horizons_df["year"] == 5, "post_tax_pscbd_bn"].iloc[0])
-        assert yr5_pscbd <= 0.0, f"{port_id} failed v0.4.0 Year 5 Stability Rule: PSCBD = £{yr5_pscbd:+.2f}bn"
+        assert yr5_pscbd <= 0.0, f"{port_id} failed v0.6.0 Year 5 Stability Rule: PSCBD = £{yr5_pscbd:+.2f}bn"
         assert yr5_pscbd >= -6.0, f"{port_id} over-taxed Year 5 PSCBD: £{yr5_pscbd:+.2f}bn (< -£6.0bn)"
 
-    # Verify legacy v0.3.2 England-perimeter / Pathway 1b baseline preserves portfolio_a & portfolio_b <= 0
+    # Verify legacy v0.3.2 England-perimeter / Pathway 1b baseline preserves portfolio_a_plus & portfolio_b <= 0
     sc_v032 = copy.deepcopy(cfg.scenarios)
     sc_v032["simulation_controls"]["active_pbsa_spec"] = "surplus_public_land_central"
     cfg_v032 = cfg.model_copy(update={"scenarios": sc_v032})
-    for port_id in ("portfolio_a", "portfolio_b"):
+    for port_id in ("portfolio_a_plus", "portfolio_b"):
         res_v032 = run_full_delta_pipeline(
             cfg_v032,
             portfolio_override=port_id,

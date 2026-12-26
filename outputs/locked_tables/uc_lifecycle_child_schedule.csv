@@ -1,0 +1,4 @@
+band_id,label,share,children_count,weekly_rate_gbp,vat_standard_rated_wk_gbp,annual_outlay_bn
+ages_0_2,Ages 0-2 (Infants and Toddlers),0.144,770400,36,2.5,1.446150857
+ages_3_10,Ages 3-10 (Preschool and Primary),0.456,2439600,27,5.5,3.434608286
+ages_11_18,Ages 11-18 (Secondary and Post-16),0.4,2140000,39,6,4.351842857

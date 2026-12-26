@@ -1,4 +1,4 @@
-"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.5.2).
+"""Locked Output Exporter, Formatted Markdown Generator (F0-F3 + Tables 1-7), Website JSON & Manifest (v0.6.0).
 
 Routes 100% of Markdown tables through `src/delta_engine/table_formatter.py` obeying
 `config/presentation_standards.yaml` v1.2 (borrowing-impact sign convention banners,
@@ -52,6 +52,20 @@ from delta_engine.table_formatter import (
     render_prose_contract_header,
 )
 from delta_engine.uc_living_standards import reproduce_t19_01_historical_reconciliation
+
+
+PORTFOLIO_FILENAME_SLUGS: Dict[str, str] = {
+    "portfolio_a_plus": "PortfolioAPlus",
+    "portfolio_b": "PortfolioB",
+    "portfolio_a": "PortfolioA",
+}
+
+
+def locked_tables_filename(portfolio_id: str, version: str = __version__) -> str:
+    """Return unique canonical locked-tables Markdown filename for a given tax portfolio."""
+    if portfolio_id not in PORTFOLIO_FILENAME_SLUGS:
+        raise KeyError(f"Unknown portfolio_id for locked tables filename: {portfolio_id!r}")
+    return f"DELTA_v{version}_{PORTFOLIO_FILENAME_SLUGS[portfolio_id]}_Locked_Tables.md"
 
 
 def _sha256_file(path: Path) -> str:
@@ -123,13 +137,14 @@ def _render_markdown_report(
     rec = sf.subject_reconciliation
     barnett_audit = res.barnett_reconciliation_audit
 
+    slug = PORTFOLIO_FILENAME_SLUGS.get(res.tax_funding.portfolio_id, res.tax_funding.portfolio_id)
     sections: List[str] = [
-        f"# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v{__version__})",
+        f"# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v{__version__}, {slug})",
         "",
         render_prose_contract_header(),
         f"> **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£{wk_basket:.2f}/wk** | Active Tax Portfolio: `{res.tax_funding.portfolio_id}` | Active Student Arm: `{sf.active_arm_name}` (Choice B, {cfg.scenarios['student_finance_levers']['reformed_threshold_indexation'].upper()} threshold) | Active PBSA Pathway: `{pbsa.spec_mode}` (£{pbsa.blended_capex_per_bed_gbp:,.0f}/bed; £{pbsa.total_capex_program_bn:.2f}bn).",
         "> **Dual-Ledger Discipline:** Ledger 1 credits strictly **0.0** (£ billion) unverified prevention or HMO-release offsets; Ledger 2 High Temporary Accommodation savings are capped at or below £2.93 billion (MHCLG RO4).",
-        "> **Release v0.5.2 Provenance:** Numerical parity verified 1:1 against Model v0.5.1 (zero changes to underlying economic parameters, microsimulation equations, or locked table cells).",
+        "> **Release v0.6.0 Provenance:** Upgrades Component 1 to the Lifecycle Child Consumables Schedule (£31.913bn/yr; +£3.28bn vs. v0.5.2), activates the £2.30bn/yr IHT Lifetime Gifting and Surplus-Income Loophole Closure (deducted from the Optional IHT Reserve with 100% RNRB, APR and BPR preserved), encodes the Two-Tier Work Allowance (£450 Standard / £710 Non-Housing), and adds Locked Table 2C.",
         "",
     ]
 
@@ -643,6 +658,99 @@ def _render_markdown_report(
     )
     sections.append("")
 
+    # Table 2C (Parts A & B): Monthly Cash vs. Total Package Entitlement Comparison
+    t2ca_rows = [
+        [
+            str(r["archetype"]),
+            format_int_cell(float(r["current_uc_cash_mo"])),
+            format_int_cell(float(r["rp1_urban_cash_3b_mo"])),
+            format_int_cell(float(r["rp1_urban_cash_3c_mo"])),
+            format_int_cell(float(r["rp1_urban_direct_bills_card_pass_mo"])),
+            format_int_cell(float(r["rp1_urban_total_mo"])),
+            format_signed_cell(round(float(r["rp1_urban_delta_mo"])), dp=0),
+            format_int_cell(float(r["rp1_rural_raw_cash_mo"])),
+            format_int_cell(float(r["rp1_rural_total_mo"])),
+            format_signed_cell(round(float(r["rp1_rural_delta_mo"])), dp=0),
+            format_int_cell(float(r["rp1_urban_cash_10_hub_shifts_mo"])),
+            format_int_cell(float(r["rp1_urban_total_10_hub_shifts_mo"])),
+        ]
+        for _, r in res.uc.table_2c_part_a_df.iterrows()
+    ]
+    sections.append(
+        render_markdown_table(
+            headers=[
+                "Out-of-Work Household Archetype",
+                "Current 2026/27 UC Cash",
+                "RP-1 Urban Cash Arm 3B",
+                "RP-1 Urban Cash Arm 3C",
+                "RP-1 Urban Direct Bills, Card and Pass",
+                "RP-1 Urban Total Value",
+                "RP-1 Urban Delta",
+                "RP-1 Rural Raw Cash",
+                "RP-1 Rural Total Value",
+                "RP-1 Rural Delta",
+                "RP-1 Urban Cash with 10 Hub Shifts",
+                "RP-1 Urban Total with 10 Hub Shifts",
+            ],
+            rows=t2ca_rows,
+            numeric_cols=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11),
+            is_impact_table=False,
+            title="### Table 2C (Part A): Monthly Cash vs. Total Package Entitlement Comparison — Out-of-Work Archetypes (£ per month, Excl. Housing and Specialist)",
+            footnote=(
+                f"*Lifecycle Child Consumables Schedule and Band C Occupancy Memo:* Child subtotal = **£{res.uc.comp1_child_subtotal_bn:.3f}bn/yr** "
+                f"(Ages 0-2 £36.00/wk, 3-10 £27.00/wk, 11-18 £39.00/wk; adult subtotal £{res.uc.comp1_adult_subtotal_bn:.3f}bn/yr; "
+                f"total Comp 1 £{res.uc.comp1_total_bn:.3f}bn/yr). Exact conversion: weekly x 365/84; annual / 12. "
+                f"Utilities use EPC Band C benchmark scaled by archetype floor area (0.55 + 0.45 x m² / mean m²) at occupancy 0.92. "
+                f"Benefit-Capped 3-child row applies DWP May 2026 mean monthly cap loss (£346/mo). "
+                f"Arm 3B pays clothing via card; Arm 3C pays clothing in seasonal cash parity (identical Total Value). "
+                f"Statutory child VAT mix = {res.uc.comp1_child_effective_vat_rate * 100.0:.2f}% effective (0% on food, formula, nappies and menstrual products)."
+            ),
+            standards=std,
+        )
+    )
+    sections.append("")
+
+    t2cb_rows = [
+        [
+            str(r["archetype"]),
+            format_int_cell(float(r["net_pay_mo"])),
+            format_int_cell(float(r["sq_work_allowance_mo"])),
+            format_int_cell(float(r["rp1_work_allowance_mo"])),
+            format_int_cell(float(r["sq_uc_award_mo"])),
+            format_int_cell(float(r["rp1_net_entitlement_mo"])),
+            format_signed_cell(round(float(r["net_monthly_gain_mo"])), dp=0),
+            format_int_cell(float(r["sq_total_income_mo"])),
+            format_int_cell(float(r["rp1_total_income_mo"])),
+        ]
+        for _, r in res.uc.table_2c_part_b_df.iterrows()
+    ]
+    sections.append(
+        render_markdown_table(
+            headers=[
+                "In-Work Household Archetype",
+                "Net Monthly PAYE Pay",
+                "Status Quo Work Allowance",
+                "RP-1 Work Allowance",
+                "Status Quo UC Award",
+                "RP-1 Net Entitlement",
+                "Net Monthly Gain",
+                "Status Quo Total Income",
+                "RP-1 Total Income",
+            ],
+            rows=t2cb_rows,
+            numeric_cols=(1, 2, 3, 4, 5, 6, 7, 8),
+            is_impact_table=False,
+            title="### Table 2C (Part B): In-Work Monthly Entitlement Comparison — Two-Tier Work Allowance (£450 Standard / £710 Non-Housing; £ per month)",
+            footnote=(
+                "*Method:* 2026/27 PAYE (£12,570 Personal Allowance, 20% Income Tax, 8% employee NICs) and 55% sequential taper above applicable Work Allowance. "
+                "RP-1 Standard Work Allowance = £450/mo (£5,400/yr) for working households with housing costs and childless/non-disabled claimants; "
+                "Protected Higher Work Allowance = £710/mo (£8,520/yr) preserved identically to 2026/27 Regulation 22 for families with children and LCW/LCWRA without a housing element (£0.0bn Ledger 1 impact)."
+            ),
+            standards=std,
+        )
+    )
+    sections.append("")
+
     # ==========================================================================
     # TABLE 3, 3A, 3B, 3C: RP-2 STUDENT FINANCE (STRICTLY 1 DATUM PER CELL!)
     # ==========================================================================
@@ -1051,6 +1159,9 @@ def export_locked_outputs(
         "uc_components_1_to_7.csv": res.uc.components_df,
         "uc_dwp_perimeter_bridge.csv": res.uc.dwp_perimeter_bridge_df,
         "uc_comp4_transport_audit.csv": res.uc.comp4_transport_audit_df,
+        "uc_lifecycle_child_schedule.csv": res.uc.lifecycle_child_schedule_df,
+        "uc_entitlement_comparison_2c_part_a.csv": res.uc.table_2c_part_a_df,
+        "uc_entitlement_comparison_2c_part_b.csv": res.uc.table_2c_part_b_df,
         "uc_epc_physics_matrix.csv": res.uc.epc_matrix_df.reset_index(),
         "student_finance_arms.csv": res.student_finance.arms_summary_df,
         "student_finance_waterfall.csv": res.student_finance.waterfall_df,
@@ -1074,7 +1185,7 @@ def export_locked_outputs(
         _write_csv_deterministic(df, p)
         written_paths.append(p)
 
-    md_path = out / f"DELTA_v{__version__}_Locked_Tables.md"
+    md_path = out / locked_tables_filename(res.tax_funding.portfolio_id)
     md_path.write_text(_render_markdown_report(cfg, res), encoding="utf-8")
     written_paths.append(md_path)
 
@@ -1105,6 +1216,13 @@ def export_locked_outputs(
             "dwp_perimeter_unallocated_residual_bn": res.uc.dwp_unallocated_residual_bn,
             "dwp_autumn_2026_implied_memo_bn": res.uc.dwp_autumn_2026_implied_memo_bn,
             "paid_dependent_children": int(round(res.uc.total_dependent_children)),
+            "comp1_adult_subtotal_bn": round(res.uc.comp1_adult_subtotal_bn, 6),
+            "comp1_child_subtotal_bn": round(res.uc.comp1_child_subtotal_bn, 6),
+            "comp1_total_bn": round(res.uc.comp1_total_bn, 6),
+            "comp1_legacy_oecd_comparator_bn": round(res.uc.comp1_legacy_oecd_comparator_bn, 6),
+            "comp1_child_effective_vat_rate_pct": round(res.uc.comp1_child_effective_vat_rate * 100.0, 4),
+            "work_allowance_standard_monthly_gbp": res.uc.work_allowance_standard_monthly_gbp,
+            "work_allowance_protected_higher_monthly_gbp": res.uc.work_allowance_protected_higher_monthly_gbp,
             "comp4_eligible_5_18_passes": int(round(res.uc.comp4_eligible_5_18_passes)),
             "comp4_total_outlay_bn": round(res.uc.comp4_total_outlay_bn, 4),
             "comp4_5_15_sensitivity_bn": round(res.uc.comp4_5_15_sensitivity_total_bn, 4),
