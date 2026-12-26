@@ -1,4 +1,4 @@
-"""Duck Book Verification Suite for RP-3 Model v0.5.0-dev (10-Decile Preventative ICR Engine).
+"""Duck Book Verification Suite for RP-3 Model v0.5.0 (10-Decile Preventative ICR Engine).
 
 Verifies:
   1. Decile `mort_share` and `ftb_share` sum to 1.0000 within 1e-9.

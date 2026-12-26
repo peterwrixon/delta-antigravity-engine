@@ -172,7 +172,7 @@
     "land_cost_per_bed_gbp": 5254.9,
     "london_40wk_rent_gbp_yr": 6900.0,
     "national_40wk_rent_gbp_yr": 5100.0,
-    "pathway_label": "v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)",
+    "pathway_label": "Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)",
     "total_beds": 1020000,
     "total_capex_program_bn": 84.72,
     "yield_on_cost_pct": 3.78

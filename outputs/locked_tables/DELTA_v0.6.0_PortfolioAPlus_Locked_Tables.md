@@ -356,13 +356,13 @@
 | Year 25 | 1,020,000 | 0.0 | 3.2 | 1.7 | 1.1 | 50.8 | -1.3 | -2.5 |
 | Year 50 | 1,020,000 | 0.0 | 3.2 | 1.7 | 0.0 | 0.0 | -2.4 | -3.7 |
 
-*Active Pathway:* `v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)` (1,020,000 beds @ £83,059/bed = £84.72bn; Year 50 closing debt = structural 0.0).
+*Active Pathway:* `Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)` (1,020,000 beds @ £83,059/bed = £84.72bn; Year 50 closing debt = structural 0.0).
 
 ### Table 4A: Strictly Non-CPO PBSA Delivery Pathway Sensitivity (1.02m Beds, 50-Year PWLB Engine)
 
 | Non-CPO Delivery Pathway (2026 Prices) | Land (£/bed) | Build Fees and BSA (£/bed) | Blended All-In (£/bed) | Total CapEx (£bn) | Yield-on-Cost (%) | Yr 10 Peak Debt (£bn) | Yr 10 PBSA PSCBD (£bn) | Yr 50 Closing Debt (£bn) | Viability and Policy Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
+| Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
 | 1a. Low-Rise (<18m) Campus MMC Floor | 3,600 | 67,390 | 70,990 | 72.41 | 5.50 | 58.8 | -2.5 | 0.0 | Best-case peppercorn public land + <=6-storey (<18m) MMC avoiding HRB Gateway 2/3. |
 | 1b. Surplus Public/NHS/LA Land — 2026 QS Central (v0.3.2 Reference) | 6,200 | 75,600 | 81,800 | 83.44 | 4.78 | 71.2 | -2.2 | 0.0 | Self-amortising (>3.95% 40-yr PWLB annuity); 80% Reg <18m MMC + 20% Lon HRB. |
 | 4. Voluntary Open-Market Brownfield (80% Reg / 20% Lon — Mandatory Sensitivity) | 20,800 | 82,200 | 103,000 | 105.06 | 3.79 | 95.5 | -1.6 | 0.0 | Clears 2.45% PWLB interest comfortably; modest GLA grant or 45-50yr term closes principal gap. |

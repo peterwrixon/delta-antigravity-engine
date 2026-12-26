@@ -60,7 +60,7 @@ Consistent with HM Treasury rules, this Resource Departmental Expenditure Limit 
 | Ex-Admin Loan RAB Impairment (RAME D.99 PSNI) | 33.4 | 33.4 | 33.4 | 5.57% of £599.8m gross outlay |
 | All-In Annual Net Fiscal Cost (Loan RAB plus PV Admin plus IT Amort) | 78.5 | 90.7 | 103.3 | 15.12% Managed OBC all-in RAB |
 | Memo: IT Build Works-Duration Optimism Bias | — | — | — | +54% upper duration bound (24m to 37m) |
-| Memo: DWP Live SMI Cash Outlay Comparator (2024-25 ARA) | 46.4 | 46.4 | 46.4 | ~14,500 active loans; £0.0m offset credited |
+| Memo: DWP Live SMI Cash Outlay Comparator (2024-25 ARA) | 46.4 | 46.4 | 46.4 | ≈14,500 active loans; £0.0m offset credited |
 | Memo: Unverified DWP SMI Admin Offset Credited in Ledger 1 | 0.0 | 0.0 | 0.0 | Hard Dual-Ledger Firewall |
 
 *Source: Project DELTA Model v0.5.0 locked tables (Table 5B), calibrated to HM Treasury Green Book (October 2026) Supplementary Optimism Bias Guidance, SLC Annual Report and Accounts 2025 to 2026, and DWP Annual Report and Accounts 2024 to 2025. Reconciles 1:1 with RP-3.md.*
@@ -133,7 +133,7 @@ Crucially, funding Option 2B requires zero double-counting of any tax measure al
 | Pathway 3B: Consolidated Project DELTA Active Lead Portfolio A+ Surplus (Year 5) | 830.0 | 90.7 | 10.9 | 95.3 | 11.5 | Absorbed inside £33.0bn mature envelope after £1.01bn UK Barnett |
 | Pathway 3C: Consolidated Project DELTA Co-Lead Portfolio B Surplus (Year 5) | 570.0 | 90.7 | 15.9 | 95.3 | 16.7 | Absorbed inside £32.7bn mature envelope with £0.0bn Ledger 1 credits |
 
-*Source: Project DELTA Model v0.5.0 locked tables (Table 5) reconciled against RP-3.md Table 4.2, RP-4 Table 3.1 revenue schedules, DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md and DELTA_v0.6.0_PortfolioB_Locked_Tables.md (Tables 1 and 1A), and OBR October 2026 fiscal-rule headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). All pathways enforce £0.0 million unverified Temporary Accommodation or DWP SMI offsets in Ledger 1.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5) reconciled against RP-3.md Table 4.2, RP-4 Table 3.1 revenue schedules, Model v0.6.0 Portfolio A+ and Portfolio B Locked Tables (Tables 1 and 1A), and OBR October 2026 fiscal-rule headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). Pathway 1 (Incremental HMRC Tax-Gap Compliance, £1.50 billion per year) applies strictly when Pillar 3 is enacted standalone; under integrated three-pillar Project DELTA, 100% of HMRC Tax-Gap Compliance is already committed inside RP-4 Portfolios A, A+, and B, and Pillar 3 is absorbed inside Pathway 3B/3C Year 5 surpluses (£830 million Portfolio A+ or £570 million Portfolio B) with zero double-counting. All pathways enforce £0.0 million unverified Temporary Accommodation or DWP SMI offsets in Ledger 1.*
 
 ---
 
@@ -271,7 +271,7 @@ Modelling prices this one-off transitional cohort conservatively at a stressed 8
 | Memo: Share of OBR October 2026 Stability Rule Headroom (£15.0bn) | — | — | 0.36% Central to 0.47% Upper (Investment headroom £24.0bn) |
 | Memo: Ledger 2 Break-Even vs 1-Year Whole-of-Gov TA (£19,500) | — | — | 2,731 cases (7.55%) Central; 3,616 cases (7.59%) Upper |
 | Memo: Ledger 2 Break-Even vs 2-Year Modal Family TA (£39,000) | — | — | 1,366 cases (3.77%) Central; 1,808 cases (3.80%) Upper |
-| Memo: Day-1 Urgent Interim Bridge Scope (Months 1 to 27) | — | — | 5,637 quarterly E&W claims; ~4,600 annual UK possessions via manual tokens |
+| Memo: Day-1 Urgent Interim Bridge Scope (Months 1 to 27) | — | — | 5,637 quarterly E&W claims; ≈4,600 annual UK possessions via manual tokens |
 
 *Source: Project DELTA Model v0.5.0 locked tables (Table 5F), calibrated to UK Finance Mortgage Arrears and Possessions Update Q3 2026 (12 November 2026) and Ministry of Justice Possession Statistics Q3 2026. Reconciles 1:1 with RP-3.md. Steady-state Tables 1 to 7 remain strictly isolated and unchanged.*
 
@@ -303,7 +303,7 @@ Before any Bill reaches Second Reading, transparent governance requires verifyin
 * **Microdata and administrative cross-checks:** Extracting regional payment quantiles from the late-2027 English Housing Survey microdata release, running a custom Family Resources Survey savings-by-income mortgagor cross-tabulation (replacing the suspended Wealth and Assets Survey), and linking HMRC RTI separation data to spell duration during Phase 0 Discovery.
 * **Formal fiscal and prudential confirmations:** Securing formal HM Treasury and ONS confirmation of the 2.45% PES financial-instrument discount curve, completing pre-enactment technical engagement with Fitch, Moody's, and S&P confirming zero RMBS stressed-LTV penalty on £0-payment income-contingent repayment charges, and publishing the joint HM Treasury and PRA Stage 2 Supervisory Statement.
 
-To support rigorous independent fiscal, prudential, and household-protection audit, every underlying assumption, Python simulation module, configuration file, and verification test in Model v0.5.0 is published openly with 67 of 67 automated checks passing.
+To support rigorous independent fiscal, prudential, and household-protection audit, every underlying assumption, Python simulation module, configuration file, and verification test in Model v0.5.0 is published openly with 69 of 69 automated checks passing.
 
 ---
 

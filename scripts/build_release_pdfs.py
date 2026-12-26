@@ -139,6 +139,10 @@ EX4_SPEC = (
 def _latex_to_html(expr: str) -> str:
     """Convert common inline/display LaTeX expressions into clean, readable HTML+Unicode math."""
     s = expr.strip()
+    # Clean degree Celsius and blackboard-bold E before general stripping
+    s = re.sub(r"\^?\{\s*\\circ\s*\}\s*(?:\\text\{C\}|C)", "°C", s)
+    s = re.sub(r"\^\\circ\s*(?:\\text\{C\}|C)", "°C", s)
+    s = re.sub(r"\\mathbb\{E\}", "𝔼", s)
     # Strip \text{...}, \mathrm{...}, \mathbf{...}, \mathcal{...} BEFORE \frac (run twice to clear nested braces)
     for _ in range(2):
         for cmd in (r"\\text", r"\\mathrm", r"\\mathbf", r"\\mathcal", r"\\operatorname"):
@@ -193,11 +197,19 @@ def _latex_to_html(expr: str) -> str:
         (r"\\:", " "),
         (r"\\left", ""),
         (r"\\right", ""),
+        (r"\\big[lrm]?\b", ""),
+        (r"\\Big[lrm]?\b", ""),
+        (r"\\forall\b", "∀"),
+        (r"\\ne\b", "≠"),
+        (r"\\circ", "°"),
         (r"\\\{", "{"),
         (r"\\\}", "}"),
+        (r"\\lvert", "|"),
+        (r"\\rvert", "|"),
+        (r"\\vert\b", "|"),
         (r"\\dots", "…"),
         (r"\\cdots", "⋯"),
-        (r"\\sim\b", "~"),
+        (r"\\sim\b", "≈"),
         (r"\\eta", "η"),
         (r"\\sum", "∑"),
         (r"\\prod", "∏"),
@@ -226,6 +238,7 @@ def _latex_to_html(expr: str) -> str:
         (r"\\gamma", "γ"),
         (r"\\delta", "δ"),
         (r"\\Delta", "Δ"),
+        (r"\\varepsilon", "ε"),
         (r"\\epsilon", "ε"),
         (r"\\theta", "θ"),
         (r"\\lambda", "λ"),
@@ -301,7 +314,7 @@ def _inline_md(text: str) -> str:
 
     # 4. Escape remaining HTML and apply bold / italic
     escaped = html.escape(work, quote=False)
-    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", escaped)
 
     # 5. Restore stashed HTML fragments
@@ -868,6 +881,9 @@ a {{ color: #12436D; text-decoration: none; }}
 
 def render_pdf(html_content: str, pdf_path: Path) -> str:
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    from pdf_postprocess import assert_clean_rendered_html  # type: ignore
+
+    assert_clean_rendered_html(html_content, pdf_path.name)
     try:
         import weasyprint  # type: ignore
 
@@ -920,7 +936,12 @@ def build_paper_pdf(
     body_pt: float,
     extra_css: str = "",
 ) -> None:
-    from pdf_postprocess import BRAND_BAR_HTML, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+    from pdf_postprocess import (  # type: ignore
+        BRAND_BAR_HTML,
+        RUNNING_FOOTER_HTML,
+        assert_clean_rendered_html,
+        stamp_footer_links,
+    )
 
     body_html = markdown_to_html_body(md_path)
     header_label = _derive_doc_header(title)
@@ -930,9 +951,11 @@ def build_paper_pdf(
         f"<title>{html.escape(title)}</title><style>{css_text}</style></head>"
         f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
     )
+    assert_clean_rendered_html(doc_html, pdf_path.name)
     engine = render_pdf(doc_html, pdf_path)
     if engine != "weasyprint":
-        stamp_footer_links(pdf_path)
+        add_pg_nums = pdf_path.name.startswith(("RP-", "PP-"))
+        stamp_footer_links(pdf_path, add_page_numbers=add_pg_nums)
     print(f"[PDF] {pdf_path.relative_to(ROOT)} ({pdf_path.stat().st_size:,} bytes; engine={engine})")
 
 

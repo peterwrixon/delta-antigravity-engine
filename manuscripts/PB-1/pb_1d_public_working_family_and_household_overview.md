@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1D: A Fairer Basic Floor for Working Families, Children, and Households — Plain-English Overview
 
 **Functional Brief 1D of 4 (General Public, Working Non-Universal Credit and Non-Graduate Households, and Universal Credit Claimants)**  
-**Document Suite v1.1 | Open-Source Analytical Model v0.6.0 (67 of 67 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.1 | Open-Source Analytical Model v0.6.0 (69 of 69 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -26,7 +26,7 @@ Yet today's Universal Credit system spends **£87.65 billion a year** while fail
 ## Page 2: How the Basic Floor Works for Real Families and Working Households
 
 ![How today's £87.65 billion Universal Credit budget is rebuilt into a protected Essential Living Standards floor](../../outputs/locked_tables/charts/pp1_fig0_subsistence_architecture.png)
-*Figure 1: Every pound of today's £87.65 billion Universal Credit budget accounted for—replacing £42.80 billion of flat cash with a verified physical floor while keeping £18.65 billion of disability, carer, childcare, and transitional support 100% ringfenced and untouched. Source: Project DELTA Fiscal Model v0.6.0 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 2 and 2A) and RP-1 Section 1.4.*
+*Figure 1: Every pound of today's £87.65 billion Universal Credit budget accounted for—replacing £42.80 billion of flat cash with a verified physical floor while keeping £18.65 billion of disability, carer, childcare, and transitional support 100% ringfenced and untouched. Source: Project DELTA Fiscal Model v0.6.0 (Model v0.6.0 Portfolio A+ Locked Tables, Tables 2 and 2A) and RP-1 Section 1.4.*
 
 > **Where Support Stops — And Why Paid Work Always Pays:** State support ends strictly at the verified basic floor (food, 19°C warmth, clothing, local transport, housing)—excluding luxuries, dining out, and alcohol. The floor **is exempt from the frozen Benefit Cap**, while centralising Council Tax cuts stacking 75% to 85% penalties to one **55% taper** above a **Two-Tier Work Allowance** (**£450** Standard; **£710** Protected Higher for non-housing families and homeowners)—delivering **£140 to £517 per month** in working gains (Locked Table 2C) while withdrawing 19°C utilities and free Pharmacy First last (RP-1, para. 1.5, 3.38, 5.15).
 

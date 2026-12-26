@@ -1,7 +1,7 @@
 # Project DELTA Visual Explainer EX-1-1: The Physical Floor and Delivery Neutrality
 *How Building Support From Real Physical Needs — And Testing Cash Against Bulk Buying — Solves Adequacy With a Clear Stopping Point*
 
-**Document Suite v1.1 | Model v0.6.0 (67 of 67 Automated Verification Checks Passing)**
+**Document Suite v1.1 | Model v0.6.0 (69 of 69 Automated Verification Checks Passing)**
 
 ---
 
@@ -38,7 +38,7 @@ UK welfare debates usually stall between two ideological camps: those insisting 
 ### 2. Hybrid Circular Clothing (£450 per year adult; £480 per year child; £6.1 billion gross)
 * **Why today's fix fails:** Legacy support ignores the fact that growing children outgrow school shoes, winter coats, and uniforms every six to twelve months—leaving parents short every autumn.
 * **How it works:** Project DELTA deliberately sets child rates higher than adult rates—**£480 a year** across **5.35 million children** and **£450 a year** across **7.80 million adults**. The central hybrid model pairs a zero-surcharge **Crown Commercial Service new-essentials card** (**£250 adult / £280 child**) for underwear, socks, shoes, and school uniforms with **£200 of circular cash**.
-* **The live UK proof:** Spending £200 of circular cash on **Vinted, Depop, eBay, and charity shops** unlocks **2.5x to 2.7x retail leverage**, saving **£1.7 billion a year** compared with 100% high-street vouchers (~£7.8 billion). Crucially, **100% bi-annual seasonal cash** (paid in August and November) sits in delivery-neutral parity as an even leaner Phase 1 rollout option.
+* **The live UK proof:** Spending £200 of circular cash on **Vinted, Depop, eBay, and charity shops** unlocks **2.5x to 2.7x retail leverage**, saving **£1.7 billion a year** compared with 100% high-street vouchers (≈£7.8 billion). Crucially, **100% bi-annual seasonal cash** (paid in August and November) sits in delivery-neutral parity as an even leaner Phase 1 rollout option.
 * **Human payoff and safeguard:** Children start term in warm coats and properly fitting shoes, while textile waste drops and high-street and circular retail both gain steady trade.
 
 ### 3. Geographically Responsive Mobility (£9.48 billion exact / £9.5 billion rounded)
@@ -50,7 +50,7 @@ UK welfare debates usually stall between two ideological camps: those insisting 
 | Essential Need | Flaw in Standard Fix | Winning Mode and Live UK Rail | Net Fiscal and Human Gain |
 |---|---|---|---|
 | **Food, Care and Cleaning** | Restricted cards lose money after 3%–4% policing fees and cause stigma | **Unrestricted Cash** via Faster Payments plus CCS £0-fee rural/disabled delivery covenant | **£31.9bn gross** (Lifecycle child schedule); lowest net cost per Eatwell meal; full dignity |
-| **Clothing and Uniforms** | 100% high-street vouchers cost ~£7.8bn and block second-hand bargains | **Hybrid Card + Circular Cash** (CCS zero-surcharge card + £200 for Vinted/charity; seasonal cash parity) | **£6.1bn gross**; saves **£1.7bn per year** via 2.5x–2.7x circular leverage; £480 per child |
+| **Clothing and Uniforms** | 100% high-street vouchers cost ≈£7.8bn and block second-hand bargains | **Hybrid Card + Circular Cash** (CCS zero-surcharge card + £200 for Vinted/charity; seasonal cash parity) | **£6.1bn gross**; saves **£1.7bn per year** via 2.5x–2.7x circular leverage; £480 per child |
 | **Urban Transit (88%)** | Retail monthly fares price unemployed residents out of regional jobs | **Direct Bulk Smart Pass** via Combined Authority ITSO rails (Oyster, Bee Network, Swift) | **20%–40% bulk discount**; **£1.32bn per year** saved via 2-stage child pass audit |
 | **Rural Mobility (12%) and 19°C Energy** | Urban vouchers fail without buses; flat cash fails in cold Band D–G homes | **Rural Cash (£1,680 per year)**; **Direct Meter Payments** via Section 36 Warm Home Discount pipe | Ends rural isolation; direct energy breaks even at 2%–3% discount + landlord charge |
 

@@ -1,6 +1,6 @@
 # Project DELTA Policy Paper 2: Ending University Insolvency, Student Poverty and Broken Student Finance
 
-**Document Suite v1.1 | Model v0.6.0 (67 of 67 Automated Verification Checks Passing)**  
+**Document Suite v1.1 | Model v0.6.0 (69 of 69 Automated Verification Checks Passing)**  
 **Companion Technical Paper:** Project DELTA Research Paper 2 (RP-2, Document Suite v1.1)  
 **Cross-References:** Policy Paper 1 (Universal Credit and Household Subsistence Floor), Policy Paper 3 (Mortgage Arrears and Housing Liquidity), Policy Paper 4 (Consolidated UK Fiscal Envelope and Tax Portfolios)  
 **Active Fiscal and Delivery Architecture:** UK Consolidated Tax Lead Portfolio A+ (£33.0 billion mature yield; £0.8 billion Year 5 current-budget surplus after explicit UK RDEL Barnett consequentials and Rail 1 Starter Pack preloaded retail card) with Portfolio B (£32.7 billion mature yield; £0.6 billion surplus) as co-lead; Zero-CPO S.11001 Split-Spec Statutory Public Trust for Student Accommodation (£84.7 billion capital across 800,000 new builds, 180,000 legacy hall retrofits, and 40,000 Option T3 voluntary turnkey commercial acquisitions); Student Living-Essentials Rails 1 and 2 (£350 universal entry Starter Pack preloaded retail card plus optional £1,000 per year capped study and personal essentials ICR loan, with £1,080 per year pure commuter transport deduplicated); Hybrid Option T1-B plus Option T3 Years 1 to 9 transition bridge.
@@ -19,7 +19,7 @@ This paper proposes an interlocking four-part reform package—modelled in Proje
 
 ![Conceptual loop diagram showing how Layer 1 accounting alignment and Pocket 1 affordable student housing lower student loan debt and write-offs, generating the fiscal headroom that funds Pocket 2 university solvency grants inside one self-contained package.](../../outputs/locked_tables/charts/pp2_fig0_two_pockets.png)
 
-*Figure 0: The Two Separate Pockets Architecture shows how Layer 1 accounting unity and Pocket 1 self-paying S.11001 public student housing (plus Living-Essentials Rails 1 and 2) cut loan write-offs by £2.2 billion per cohort to fund Pocket 2 university solvency grants. Rounded Policy Paper display basis (statutory anchors £4,500, £5,500, £127.50, £172.50, and 2.45% exact); exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Tables 3, 3B, 4, and 1A).*
+*Figure 0: The Two Separate Pockets Architecture shows how Layer 1 accounting unity and Pocket 1 self-paying S.11001 public student housing (plus Living-Essentials Rails 1 and 2) cut loan write-offs by £2.2 billion per cohort to fund Pocket 2 university solvency grants. Rounded Policy Paper display basis (statutory anchors £4,500, £5,500, £127.50, £172.50, and 2.45% exact); exact locked values in Model v0.6.0 Portfolio A+ Locked Tables (Tables 3, 3B, 4, and 1A).*
 
 ### At a Glance: What the Package Delivers
 
@@ -110,11 +110,11 @@ By sequencing **Accounting Unity (Layer 1)**, **Pocket 1 (Layer 2: Universal Liv
 | Layer 3 — Choice B Net TRAC Fees and Priority, Clinical and STEM Grants (Final Package) | 38,925 | 29.50 | 29.50 | 0.00 | 55.2 | 5.17 | 2.77 | 7.94 | 81.8 | 3.69 | 101 |
 | Memo — Live Plan 2 (2026–27 Frozen Thresholds to Apr 2030, 6.00% Nom. Cap) | 52,000 | 38.33 | 52.80 | +14.47 | 19.3 | 8.97 | 0.85 | 9.82 | 81.2 | 4.57 | 125 |
 
-*Source: Project DELTA Fiscal Model v0.6.0 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Table 3). Unified 14-subject 75,000-borrower cohort (450,000 entrants); floating 2.45% nominal PES (2025) 09 valuation; statutory £0.00 estate recovery at death; Option A commuter transport (£1,080 per year) deduplicated with Rail 2 (£1,000 per year cap at 60% take-up; £750 per year comparator yields £38,558 mean debt and 29.35% RAB in Table 3C). Surviving full-repayer RAB equals 0.00% in Layers 1 and 3. Constant NHS LSF (£0.68bn) and DHSC placement tariffs (£1.75bn) are held strictly outside Core HE Subsidy. Graduate core tax share equals 53.5% versus 46.5% Non-Graduate across 36.5 million non-graduate adults.*
+*Source: Project DELTA Fiscal Model v0.6.0 (Model v0.6.0 Portfolio A+ Locked Tables, Table 3). Unified 14-subject 75,000-borrower cohort (450,000 entrants); floating 2.45% nominal PES (2025) 09 valuation; statutory £0.00 estate recovery at death; Option A commuter transport (£1,080 per year) deduplicated with Rail 2 (£1,000 per year cap at 60% take-up; £750 per year comparator yields £38,558 mean debt and 29.35% RAB in Table 3C). Surviving full-repayer RAB equals 0.00% in Layers 1 and 3. Constant NHS LSF (£0.68bn) and DHSC placement tariffs (£1.75bn) are held strictly outside Core HE Subsidy. Graduate core tax share equals 53.5% versus 46.5% Non-Graduate across 36.5 million non-graduate adults.*
 
 ![Two-panel bar chart showing mean student debt dropping from £45,200 under Plan 5 to £35,200 with public student housing and living-essentials rails and settling at £38,900 after university solvency grants, alongside DfE and ONS subsidy rates converging identically to 30% in the final package.](../../outputs/locked_tables/charts/pp2_fig1_waterfall_debt_and_rab.png)
 
-*Figure 1: Public student housing cuts mean graduation debt by £10,000, generating the headroom to fund audited Net TRAC university solvency (Choice B in RP-2) while closing the DfE to ONS subsidy gap to 0.00 percentage points across Layers 1 to 3. Rounded Policy Paper display basis; exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Table 3).*
+*Figure 1: Public student housing cuts mean graduation debt by £10,000, generating the headroom to fund audited Net TRAC university solvency (Choice B in RP-2) while closing the DfE to ONS subsidy gap to 0.00 percentage points across Layers 1 to 3. Rounded Policy Paper display basis; exact locked values in Model v0.6.0 Portfolio A+ Locked Tables (Table 3).*
 
 ### Proposal 1: Floating 2.45% Nominal PES Interest Alignment (Layer 1)
 
@@ -173,7 +173,7 @@ Across a decoupled 9-year ramp, active SPTSA beds scale from 150,000 in Year 1 t
 
 ![Two-panel chart showing annual SPTSA bed additions across voluntary hall transfers, Option T3 turnkey buys, and new builds reaching 1.02 million beds by Year 9, alongside the unplaced living-away student queue falling smoothly from 870,000 in Year 1 to zero in Year 9.](../../outputs/locked_tables/charts/pp2_fig2_spts_ramp_and_queue.png)
 
-*Figure 2: A decoupled 9-year delivery ramp opens 150,000 affordable SPTSA beds in Year 1 and reaches 1.02 million beds in Year 9 while shrinking the Option T1-B unplaced student queue from 870,000 to zero. Display labels show rounded cohort milestones; exact locked annual ramp values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Table F0A-2).*
+*Figure 2: A decoupled 9-year delivery ramp opens 150,000 affordable SPTSA beds in Year 1 and reaches 1.02 million beds in Year 9 while shrinking the Option T1-B unplaced student queue from 870,000 to zero. Display labels show rounded cohort milestones; exact locked annual ramp values in Model v0.6.0 Portfolio A+ Locked Tables (Table F0A-2).*
 
 #### What Students Actually Get for £127.50 National and £172.50 London
 
@@ -237,15 +237,15 @@ Taxpayer co-funding is not a verdict on a subject's worth, but a practical way o
 | 11. Nursing and Midwifery | 29,250 | 3.0 | 13,470 | 4,500 | 8,970 | 21,507 | 21.9 | 34.3 | 925.2 |
 | 12. Allied Health Professions (ex-Nursing) | 24,750 | 3.0 | 13,685 | 5,500 | 8,185 | 23,729 | 22.5 | 35.6 | 740.2 |
 
-*Source: Project DELTA Fiscal Model v0.6.0 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Table 3B; Choice B specification). Entrants total 450,000. Weighted Net TRAC equals £13,110 per year (£11,240 fee plus £1,870 Direct University Grant; £0.00 domestic teaching deficit; England's separate £5.49 billion TRAC research deficit requires parallel UKRI and Quality-Related reform). Medicine and Dentistry's £72,155 debt is a conservative upper bound because existing Year 5 and Year 6 NHS Medical and Dental Bursaries remain intact. Access to full fee ceilings is gated by OfS Condition B3 applied under contextual assessment so widening-participation Post-1992 institutions are not penalised. Table 2 reconciles identically to Table 1 Layer 3 (29.50% unified RAB; 0.00 percentage point residual).*
+*Source: Project DELTA Fiscal Model v0.6.0 (Model v0.6.0 Portfolio A+ Locked Tables, Table 3B; Choice B specification). Entrants total 450,000. Weighted Net TRAC equals £13,110 per year (£11,240 fee plus £1,870 Direct University Grant; £0.00 domestic teaching deficit; England's separate £5.49 billion TRAC research deficit requires parallel UKRI and Quality-Related reform). Medicine and Dentistry's £72,155 debt is a conservative upper bound because existing Year 5 and Year 6 NHS Medical and Dental Bursaries remain intact. Access to full fee ceilings is gated by OfS Condition B3 applied under contextual assessment so widening-participation Post-1992 institutions are not penalised. Table 2 reconciles identically to Table 1 Layer 3 (29.50% unified RAB; 0.00 percentage point residual).*
 
 ![Horizontal stacked bar chart showing how graduate tuition fees and direct university teaching grants combine to cover 100% of audited Net TRAC costs across all 14 subject groups, from £21,300 in Medicine down to £10,100 in Law.](../../outputs/locked_tables/charts/pp2_fig3_choice_b_net_trac.png)
 
-*Figure 3: Audited 14-subject Net TRAC funding (Choice B in RP-2) covers 100% of audited 2026–27 Net TRAC teaching costs across all 14 subject groups while focusing £2.8 billion in direct grants on Clinical and STEM pipelines. Rounded Policy Paper display basis (statutory £4,500 Nursing and £5,500 Allied Health fees exact); exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Table 3B).*
+*Figure 3: Audited 14-subject Net TRAC funding (Choice B in RP-2) covers 100% of audited 2026–27 Net TRAC teaching costs across all 14 subject groups while focusing £2.8 billion in direct grants on Clinical and STEM pipelines. Rounded Policy Paper display basis (statutory £4,500 Nursing and £5,500 Allied Health fees exact); exact locked values in Model v0.6.0 Portfolio A+ Locked Tables (Table 3B).*
 
 ![Horizontal stacked bar chart across all 14 subject groups showing total lifetime course funding per course completer under Model v0.6.0 Layer 3, split into upfront non-repayable grants (teaching, living, 19°C utility, and £350 Starter Pack), expected Exchequer loan write-off subsidy, and expected graduate loan repayment, ranging from £137,000 total for five-year Medicine and Dentistry down to £48,000 total for three-year Law.](../../outputs/locked_tables/charts/pb2_fig_course_funding_split.png)
 
-*Figure 3A (Model v0.6.0 Table 3D): Total lifetime funding per course completer across all 14 subject groups, separating upfront non-repayable grants (direct teaching grants plus universal living, 19°C utility, and £350 Starter Pack grants), expected Exchequer loan write-off subsidy, and expected graduate loan repayment. Bars show cohort-mean lifetime funding under 9% income-contingent repayment; individual graduate repayments vary around the subject mean based on lifetime earnings, with lower earners protected up to 92% write-off and higher earners repaying in full (exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 3B and 3D).*
+*Figure 3A (Model v0.6.0 Table 3D): Total lifetime funding per course completer across all 14 subject groups, separating upfront non-repayable grants (direct teaching grants plus universal living, 19°C utility, and £350 Starter Pack grants), expected Exchequer loan write-off subsidy, and expected graduate loan repayment. Bars show cohort-mean lifetime funding under 9% income-contingent repayment; individual graduate repayments vary around the subject mean based on lifetime earnings, with lower earners protected up to 92% write-off and higher earners repaying in full (exact locked values in Model v0.6.0 Portfolio A+ Locked Tables, Tables 3B and 3D).*
 
 ### Five Anti-Inflation Regulatory Guardrails and the Student Credit-Portability Guarantee
 
@@ -277,7 +277,7 @@ Graduates leave university with £6,300 less debt than under Plan 5 (£38,900 ve
 
 ![Grouped bar chart across ten lifetime earnings deciles showing Layer 3 reform reducing RAB sharply for middle earners in Deciles 4 to 6 while preserving 92% downside protection for Decile 1.](../../outputs/locked_tables/charts/pp2_fig4_decile_rab_incidence.png)
 
-*Figure 4: Middle-income graduates experience the largest reduction in loan write-off rates—with Decile 5 dropping 7 percentage points from 23% to 16% on unchanged 9% monthly deductions—while Decile 1 remains protected at 92%. Display labels rounded to whole percentages; exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Table 3A).*
+*Figure 4: Middle-income graduates experience the largest reduction in loan write-off rates—with Decile 5 dropping 7 percentage points from 23% to 16% on unchanged 9% monthly deductions—while Decile 1 remains protected at 92%. Display labels rounded to whole percentages; exact locked values in Model v0.6.0 Portfolio A+ Locked Tables (Table 3A).*
 
 ### 5.3 Improvements for Universities and Public Services
 
@@ -306,7 +306,7 @@ Table 3 summarises how the combined Model v0.6.0 package lands across four repre
 | **3. Low-Income 3-Yr Engineering Student** | Flat £9,790 fee; Band D HMO heating stress; heavy shift work; Plan 5 mean £45,190 | Audited £12,000 fee (£3,440 grant); £350 Starter Pack card plus optional £1,000 Rail 2; Yr 1 T1-B parity; Years 2 to 3 £5,100 SPTSA | Blended debt cut to £39,011; saves £240 to £300 per year on laundry |
 | **4. Low- and Middle-Income Non-Graduate Family** | Pays 46.5% Non-GraT share of Plan 5 (£95 per adult) while 136 universities run deficits | 81.8% graduate self-funding; static Non-GraT bill £101 per adult; £0 extra direct tax under RP-4 | £0 extra direct tax for 80% to 84% of households under full DELTA (over 98% untouched under standalone HE funding); £0 SPTSA debt Year 50 |
 
-*Source: Project DELTA Fiscal Model v0.6.0 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 3 and 3B; RP-2 Section 5.1).*
+*Source: Project DELTA Fiscal Model v0.6.0 (Model v0.6.0 Portfolio A+ Locked Tables, Tables 3 and 3B; RP-2 Section 5.1).*
 
 ## Section 6: Public Finances, Delivery Roadmap and Candid Scrutiny Q&A
 
@@ -340,11 +340,11 @@ Anchored against the Office for Budget Responsibility's October 2026 £15.0 bill
 | **Consolidated Post-Tax PSCBD — Portfolio A England-Only (£27.5bn)** | — | +4.9 | — | — | — |
 | Memo: Ledger 1 Unverified Prevention or HMO-Release Credits | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.6.0 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables F1, F2, 1, 1A and 4). Year 1 Consolidated Portfolio A+ Post-Tax PSCBD (£12.5 billion) is covered by the Track B transition bridge, which sunsets structurally to 0.0 from Year 4 onwards. Against Plan 5's DfE FReM RAB (£6.57 billion), Layer 3 (£5.17 billion, including optional Rail 2) saves £1.41 billion per cohort, whereas against Plan 5's ONS D.99 capital transfer (£6.16 billion, reflecting Plan 5's 2.03 percentage point DfE to ONS gap), the ONS PSNI saving is £0.99 billion per cohort. Year 5 and Year 10 reconciliations for Portfolio B appear in DELTA_v0.6.0_PortfolioB_Locked_Tables.md; full 50-year series appear in Research Paper 4.*
+*Source: Project DELTA Fiscal Model v0.6.0 (Model v0.6.0 Portfolio A+ Locked Tables, Tables F1, F2, 1, 1A and 4). Year 1 Consolidated Portfolio A+ Post-Tax PSCBD (£12.5 billion) is covered by the Track B transition bridge, which sunsets structurally to 0.0 from Year 4 onwards. Against Plan 5's DfE FReM RAB (£6.57 billion), Layer 3 (£5.17 billion, including optional Rail 2) saves £1.41 billion per cohort, whereas against Plan 5's ONS D.99 capital transfer (£6.16 billion, reflecting Plan 5's 2.03 percentage point DfE to ONS gap), the ONS PSNI saving is £0.99 billion per cohort. Year 5 and Year 10 reconciliations for Portfolio B appear in Model v0.6.0 Portfolio B Locked Tables; full 50-year series appear in Research Paper 4.*
 
 ![Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, alongside Year 5 consolidated current-budget surpluses of £0.8 billion under Portfolio A+ and £0.6 billion under Portfolio B.](../../outputs/locked_tables/charts/pp2_fig5_debt_and_fiscal.png)
 
-*Figure 5: SPTSA PWLB debt peaks at £75 billion in Year 10 and amortises to £0 by Year 50 from student rents alone, while Portfolios A+ and B deliver Year 5 consolidated current-budget surpluses of £0.8 billion and £0.6 billion after explicit UK Barnett consequentials and Rail 1 Starter Pack preloaded retail cards. Rounded Policy Paper display basis; exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Tables 4 and 1A).*
+*Figure 5: SPTSA PWLB debt peaks at £75 billion in Year 10 and amortises to £0 by Year 50 from student rents alone, while Portfolios A+ and B deliver Year 5 consolidated current-budget surpluses of £0.8 billion and £0.6 billion after explicit UK Barnett consequentials and Rail 1 Starter Pack preloaded retail cards. Rounded Policy Paper display basis; exact locked values in Model v0.6.0 Portfolio A+ Locked Tables (Tables 4 and 1A).*
 
 ### Three-Phase Delivery Roadmap
 

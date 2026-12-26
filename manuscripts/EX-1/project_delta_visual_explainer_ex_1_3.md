@@ -2,7 +2,7 @@
 
 *How Existing Digital Gateways Replace the Five-Week Wait, Smooth Volatile Paydays and End State-Engineered Debt Deductions — Without an IT Fiasco*
 
-**Document Suite v1.1 | Model v0.6.0 (67 of 67 Automated Verification Checks Passing)**
+**Document Suite v1.1 | Model v0.6.0 (69 of 69 Automated Verification Checks Passing)**
 
 ---
 
@@ -68,7 +68,7 @@ For existing balances, primary legislation protects Components 1 to 5 as a **100
 
 | Everyday Friction | Legacy Universal Credit (Late 2026) | Project DELTA Solution |
 |---|---|---|
-| **Entry Wait** | Mandatory 5-week (35-day) wait pushing ~50% into repayable waiting-period loans | **T+48h non-repayable 14-day onboarding grant** via live statutory gateways |
+| **Entry Wait** | Mandatory 5-week (35-day) wait pushing ≈50% into repayable waiting-period loans | **T+48h non-repayable 14-day onboarding grant** via live statutory gateways |
 | **Monthly Debt Deductions** | 47% (3.3m families) lose £53 per month average (£2.10bn per year) under 15% limit | **0% in-benefit debt freeze** on Components 1–5; deferred 2.0% PAYE recovery above £24,500 per year |
 | **Weekly / Fortnightly Paydays** | Two paydays in one calendar month trigger artificial nil awards (0.50m cohort) | **Automated Accrual Pay Normalisation** apportions HMRC RTI wages to exact days worked |
 | **API / Data Delays** | Missing documents or system lags stall claims and delay food money | **30-second timeout safety net** pays T+48h provisional cash proxy with statutory zero clawback |

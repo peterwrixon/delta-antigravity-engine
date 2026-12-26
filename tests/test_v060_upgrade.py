@@ -258,3 +258,69 @@ def test_v060_locked_tables_f3_and_section5_sync_rp3_option_2b() -> None:
             assert tok in slice_txt, f"Missing RP-3 Option 2B token {tok!r} in {rel} Table F3 / Section 5"
         for tok in banned_tokens:
             assert tok not in slice_txt, f"Stale legacy RP-3 token {tok!r} found in {rel} Table F3 / Section 5"
+
+
+def test_all_paragraph_citations_resolve() -> None:
+    """Verify every (RP-X, para. ...) and RP-X ¶Y.Z citation across all 32 manuscripts resolves."""
+    import json
+    import re
+
+    index_path = ROOT / "outputs" / "paragraph_index.json"
+    idx = json.loads(index_path.read_text(encoding="utf-8"))
+    indexed_docs = {k.split(" ")[0] for k in idx}
+
+    canonical_files = sorted(
+        list((ROOT / "manuscripts").glob("RP-*/RP-*.md"))
+        + list((ROOT / "manuscripts").glob("PP-*/PP-*.md"))
+        + list((ROOT / "manuscripts").glob("PB-1/pb_1*.md"))
+        + list((ROOT / "manuscripts").glob("PB-2/policy_brief_2*.md"))
+        + list((ROOT / "manuscripts").glob("PB-3/policy_brief_3*.md"))
+        + list((ROOT / "manuscripts").glob("PB-4/pb_4*.md"))
+        + list((ROOT / "manuscripts").glob("EX-1/project_delta_visual_explainer_ex_1_*.md"))
+        + list((ROOT / "manuscripts").glob("EX-2/EX-2-*.md"))
+        + list((ROOT / "manuscripts").glob("EX-4/ex_4_*.md"))
+        + [ROOT / "manuscripts" / "MN-2" / "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md"]
+    )
+    assert len(canonical_files) == 32, f"Expected 32 canonical manuscripts, found {len(canonical_files)}"
+
+    def _expand_refs(spec: str) -> list[str]:
+        refs: list[str] = []
+        for part in spec.split(","):
+            part = part.strip()
+            m_rng = re.fullmatch(r"(\d+)\.(\d+)\s*[–\-]\s*(\d+)\.(\d+)", part)
+            if m_rng and m_rng.group(1) == m_rng.group(3):
+                sec = m_rng.group(1)
+                for pnum in range(int(m_rng.group(2)), int(m_rng.group(4)) + 1):
+                    refs.append(f"{sec}.{pnum}")
+                continue
+            m_single = re.fullmatch(r"(\d+)\.(\d+)", part)
+            if m_single:
+                refs.append(f"{m_single.group(1)}.{m_single.group(2)}")
+        return refs
+
+    pat_para = re.compile(r"\b(RP-[1-4]|MN-2),?\s+para(?:s)?\.?\s+((?:\d+\.\d+(?:\s*[–\-]\s*\d+\.\d+)?)(?:\s*,\s*\d+\.\d+(?:\s*[–\-]\s*\d+\.\d+)?)*)")
+    pat_pilcrow = re.compile(r"\b(RP-[1-4]|MN-2)\s+¶(\d+\.\d+)(?:\s*[–\-]\s*¶?(\d+\.\d+))?")
+
+    broken: list[str] = []
+    for fpath in canonical_files:
+        txt = fpath.read_text(encoding="utf-8")
+        rel = fpath.relative_to(ROOT)
+        for m in pat_para.finditer(txt):
+            doc = m.group(1)
+            if doc not in indexed_docs:
+                continue
+            for ref in _expand_refs(m.group(2)):
+                key = f"{doc} ¶{ref}"
+                if key not in idx:
+                    broken.append(f"{rel}: {key} (from {m.group(0)!r})")
+        for m in pat_pilcrow.finditer(txt):
+            doc = m.group(1)
+            if doc not in indexed_docs:
+                continue
+            spec = m.group(2) if not m.group(3) else f"{m.group(2)}–{m.group(3)}"
+            for ref in _expand_refs(spec):
+                key = f"{doc} ¶{ref}"
+                if key not in idx:
+                    broken.append(f"{rel}: {key} (from {m.group(0)!r})")
+
+    assert not broken, "Unresolved paragraph citations:\n" + "\n".join(broken)

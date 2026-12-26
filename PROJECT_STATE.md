@@ -1,7 +1,7 @@
 # Project DELTA — Master Project State & Active Order of Play
 
 **Last Updated:** 26 December 2026  
-**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.6.0** (`release/v0.6.0`, Document Suite `v1.1` + `v0.5.0` Pillar 3) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **67/67 passing** (49 Pillar 1/2/4 `v0.6.0` + 18 Pillar 3 `v0.5.0`)  
+**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.6.0** (`release/v0.6.0`, Document Suite `v1.1` + `v0.5.0` Pillar 3) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **69/69 passing** (51 Pillar 1/2/4 `v0.6.0` + 18 Pillar 3 `v0.5.0`)  
 **Single Source of Numeric Truth:** `outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md` (active UK lead `portfolio_a_plus`) and `outputs/portfolio_b/DELTA_v0.6.0_PortfolioB_Locked_Tables.md` (co-lead `portfolio_b`). Both files auto-prepend the full **v1.3 PROSE AND TABLE DRAFTING CONTRACT**.
 
 ---
@@ -35,7 +35,7 @@
 
 | Workstream / Deliverable | Status | Notes / Immediate Action |
 |---|---|---|
-| Engine v0.6.0 & Locked Tables | **LOCKED** | `67/67` repo-wide pytest checks passing (`49` Pillar 1/2/4 + `18` Pillar 3); Lifecycle Child Consumables Schedule (`£31.913bn/yr`), IHT Lifetime Gifting and Surplus-Income Loophole Closure (`£2.30bn/yr`, `£2.70bn` remaining reserve), Two-Tier Work Allowance (`£450 / £710`), and **Locked Table 2C** locked in uniquely named `DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md` and `DELTA_v0.6.0_PortfolioB_Locked_Tables.md` packs; Pillar 2 & 3 standalone unchanged. |
+| Engine v0.6.0 & Locked Tables | **LOCKED** | `69/69` repo-wide pytest checks passing (`51` Pillar 1/2/4 + `18` Pillar 3); Lifecycle Child Consumables Schedule (`£31.913bn/yr`), IHT Lifetime Gifting and Surplus-Income Loophole Closure (`£2.30bn/yr`, `£2.70bn` remaining reserve), Two-Tier Work Allowance (`£450 / £710`), and **Locked Table 2C** locked in uniquely named `DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md` and `DELTA_v0.6.0_PortfolioB_Locked_Tables.md` packs; Pillar 2 & 3 standalone unchanged. |
 | Standards & QA Harness (`v1.3`) | **LOCKED** | `presentation_standards.yaml` v1.3 (adds `policy_brief` 10.5pt / 4-page profile), `templates/policy_brief.css` (UK Parliament / GOV.UK 10.5pt print CSS), `clean_manuscript_markdown.py`, `verify_manuscript_polish.py` (with `verify_pb_pdf_layout()` gate), dynamic `chart_generator.py` (8 web PNGs + 7 A4 print PNGs incl. `pb2_fig_course_funding_split.png`), updated `AGENTS.md`. |
 | **RP-2** (v0.5.2, 41,433 words) | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; 44/44 Pillar 2 invariants, paragraph-numbered `RP-2` + `MN-2` synced across all 5 canonical batches; 100% v1.3 compliant). |
 | **PP-2** (v0.5.2, 12,257 words) + Charts | **LOCKED** | Passes `verify_manuscript_polish.py` (0 issues; Single-H1 verified; all PNG charts & `pp2_charts_spec.json` regenerated from `v0.5.2` locked tables). |

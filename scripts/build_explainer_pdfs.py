@@ -52,21 +52,29 @@ A4_CHART_MAP: Dict[str, str] = {
 # balanced Page 3 vertical fill (75%-95%) and readable typography (modal >= 9.6pt, min >= 8.0pt).
 PER_EXPLAINER_EXTRA_CSS: Dict[str, str] = {
     "EX-2-1_Why_Public_Trust_Student_Housing_Explainer.pdf": (
-        "figure.chart-figure img { max-height: 92mm; }\n"
+        "body { font-size: 9.4pt; line-height: 1.29; }\n"
+        "p { margin: 0 0 3.6pt 0; }\n"
+        "li { margin-bottom: 1.8pt; }\n"
+        "blockquote { font-size: 8.0pt; line-height: 1.22; padding: 3pt 6.5pt; margin: 3.5pt 0 3.5pt 0; }\n"
+        "figure.chart-figure { margin: 3.5pt 0 3.5pt 0; }\n"
+        "figure.chart-figure img { max-height: 62mm; }\n"
     ),
     "EX-2-2_Why_Maintenance_Grants_Beat_Living_Cost_Loans_Explainer.pdf": (
-        "body { font-size: 9.8pt; line-height: 1.34; }\n"
-        "figure.chart-figure img { max-height: 138mm; }\n"
+        "body { font-size: 9.6pt; line-height: 1.31; }\n"
+        "blockquote { font-size: 8.0pt; line-height: 1.25; padding: 3.5pt 7pt; margin: 4pt 0 4pt 0; }\n"
+        "figure.chart-figure img { max-height: 122mm; }\n"
     ),
     "EX-2-3_Why_Tuition_Fees_Should_Track_True_Teaching_Costs_Explainer.pdf": (
-        "body { font-size: 9.7pt; line-height: 1.33; }\n"
-        "figure.chart-figure img { max-height: 132mm; }\n"
+        "body { font-size: 9.5pt; line-height: 1.30; }\n"
+        "blockquote { font-size: 8.0pt; line-height: 1.25; padding: 3.5pt 7pt; margin: 4pt 0 4pt 0; }\n"
+        "figure.chart-figure img { max-height: 118mm; }\n"
     ),
     "EX-2-4_Why_Student_Loan_Interest_Should_Track_PES_Rate_Explainer.pdf": (
-        "body { font-size: 10.0pt; line-height: 1.37; }\n"
-        "p { margin: 0 0 5.2pt 0; }\n"
-        "li { margin-bottom: 3.0pt; }\n"
-        "figure.chart-figure img { max-height: 142mm; }\n"
+        "body { font-size: 9.8pt; line-height: 1.34; }\n"
+        "p { margin: 0 0 4.4pt 0; }\n"
+        "li { margin-bottom: 2.4pt; }\n"
+        "blockquote { font-size: 8.0pt; line-height: 1.25; padding: 3.5pt 7pt; margin: 4pt 0 4pt 0; }\n"
+        "figure.chart-figure img { max-height: 128mm; }\n"
     ),
 }
 
@@ -123,12 +131,18 @@ def _inline_md(text: str) -> str:
     work = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", _link_repl, work)
 
     escaped = html.escape(work, quote=False)
-    # Bold (**...**)
-    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    # Bold (**...**, supporting nested *italic* inside **bold**)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
     # Italic (*...*)
     escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", escaped)
-    # Italic (_..._) only at word/punctuation boundaries so snake_case is untouched
-    escaped = re.sub(r"(?<![A-Za-z0-9])_([^_\n]+)_(?![A-Za-z0-9])", r"<em>\1</em>", escaped)
+    # Italic (_..._) only at word/punctuation boundaries, skipping filenames with multiple underscores / .md
+    def _us_italic(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if "_" in inner or ".md" in inner or ".csv" in inner or ".py" in inner:
+            return m.group(0)
+        return f"<em>{inner}</em>"
+
+    escaped = re.sub(r"(?<![A-Za-z0-9])_([^_\n]+)_(?![A-Za-z0-9])", _us_italic, escaped)
 
     for idx, frag in enumerate(tokens):
         escaped = escaped.replace(f"\x00TOK{idx}\x00", frag)
@@ -530,7 +544,13 @@ def build_all_explainers(
             raise FileNotFoundError(f"Missing Explainer Markdown: {md_path}")
         local_pdf = EX2_DIR / pdf_name
 
-        from pdf_postprocess import BRAND_BAR_HTML, FOOTER_TEXT, RUNNING_FOOTER_HTML, stamp_footer_links  # type: ignore
+        from pdf_postprocess import (  # type: ignore
+            BRAND_BAR_HTML,
+            FOOTER_TEXT,
+            RUNNING_FOOTER_HTML,
+            assert_clean_rendered_html,
+            stamp_footer_links,
+        )
 
         m_code = re.search(r"(EX-\d+-\d+)\s*[—-]\s*(.*)", doc_title)
         hdr_label = f"Project DELTA  |  {m_code.group(1)} — {m_code.group(2).strip()[:50]}" if m_code else "Project DELTA  |  Visual Explainer"
@@ -552,6 +572,7 @@ def build_all_explainers(
             f"<title>{html.escape(doc_title)}</title><style>{page_css}</style></head>"
             f"<body>{RUNNING_FOOTER_HTML}{BRAND_BAR_HTML}{body_html}</body></html>"
         )
+        assert_clean_rendered_html(doc_html, pdf_name)
         engine_used = render_pdf(doc_html, local_pdf, engine_pref=engine_pref)
         if engine_used != "weasyprint":
             stamp_footer_links(local_pdf)

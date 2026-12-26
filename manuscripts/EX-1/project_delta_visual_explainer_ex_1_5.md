@@ -1,7 +1,7 @@
 # Project DELTA Visual Explainer EX-1-5: Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time
 *How Relieving Survival Firefighting Frees Focus for Work and Parenting — And Turns Jobcentres Into Quiet, Library-Standard Career Hubs Without Sanctions*
 
-**Document Suite v1.1 | Model v0.6.0 (67 of 67 Automated Verification Checks Passing)**
+**Document Suite v1.1 | Model v0.6.0 (69 of 69 Automated Verification Checks Passing)**
 
 ---
 
@@ -45,8 +45,8 @@ Two core fiscal-discipline challenges arise with sanction-free employment hubs: 
 
 ### Built-In Safeguards and Conditional Break-Even Speed
 * **Hard Limit on Shift Rewards:** Paid participation stops strictly at **10 sessions per month (£150/month limit)**. Learners who want extra study hours can still use Hubs free of charge through Tier 2 overflow: unbooked desks open via **T-24h standby release**, and any reserved desk not tapped via NFC turnstile within 15 minutes of wave start (**08:15, 13:15, or 18:15**) auto-releases to walk-in learners.
-* **Remarkably Low Conditional Break-Even Hurdle:** At **£2.3 billion per year** (~£1,440/year per unemployed claimant), standard DWP Working Paper 86 evaluation shows Component 7A breaks even if Hub access accelerates average job entry by just **1.3 weeks (9 days) in wider societal terms** or **5.8 weeks (41 days) in narrow Exchequer cash terms**. Yet Ledger 1 counts **£0.00** of accelerated re-employment upfront—so slower job-finding never creates a budget shortfall.
-* **Why Reclaimed Time Stays in Physical Hours (£0.0 Billion Counted Upfront):** Project DELTA refuses to multiply saved hours by arbitrary shadow wages to pad budget scorecards, and never sums non-comparable hours across different groups. Instead, it tracks three distinct human and civic gains transparently: **980 million household hours/year** returned to parenting, rest, and job search (~2.8 hours/week per paid household); **3.5 million voluntary-sector hours/year** shifted from emergency food parcels across more than 2,800 food banks toward preventative community mentoring; and **1.2 million MP constituency casework hours/year** freed across 650 constituencies from reactive crisis firefighting.
+* **Remarkably Low Conditional Break-Even Hurdle:** At **£2.3 billion per year** (≈£1,440/year per unemployed claimant), standard DWP Working Paper 86 evaluation shows Component 7A breaks even if Hub access accelerates average job entry by just **1.3 weeks (9 days) in wider societal terms** or **5.8 weeks (41 days) in narrow Exchequer cash terms**. Yet Ledger 1 counts **£0.00** of accelerated re-employment upfront—so slower job-finding never creates a budget shortfall.
+* **Why Reclaimed Time Stays in Physical Hours (£0.0 Billion Counted Upfront):** Project DELTA refuses to multiply saved hours by arbitrary shadow wages to pad budget scorecards, and never sums non-comparable hours across different groups. Instead, it tracks three distinct human and civic gains transparently: **980 million household hours/year** returned to parenting, rest, and job search (≈2.8 hours/week per paid household); **3.5 million voluntary-sector hours/year** shifted from emergency food parcels across more than 2,800 food banks toward preventative community mentoring; and **1.2 million MP constituency casework hours/year** freed across 650 constituencies from reactive crisis firefighting.
 
 ### Legacy Jobcentre Plus vs. Project DELTA Voluntary Hubs
 

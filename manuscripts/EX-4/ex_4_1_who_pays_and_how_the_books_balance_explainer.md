@@ -2,7 +2,7 @@
 
 **A Plain-English Guide to Funding Major Reforms Without Everyday Tax Hikes or Speculative Savings**
 
-**Document Suite v1.1 | Open-Source Model v0.6.0 (67 of 67 Automated Checks Passing)**
+**Document Suite v1.1 | Open-Source Model v0.6.0 (69 of 69 Automated Checks Passing)**
 
 ## How Do You Fund Major Reforms Without Raising Everyday Taxes or Relying on Speculative Savings?
 
@@ -16,7 +16,7 @@ Project DELTA is also **modular**, meaning Parliament does not have to take an a
 
 ![Two-panel horizontal bar chart comparing zero-extra-direct-tax UK household shares across Standalone Pillar 2 (over 98%) and Full 3-Pillar DELTA portfolios (80% to 84%) alongside mature annual tax yields by measure.](../../outputs/locked_tables/charts/fig_p4_who_pays.png)
 
-*Figure 1: Share of UK households paying £0 extra direct tax under Standalone Higher Education versus Full 3-Pillar DELTA, alongside mature Year 5+ revenue by measure (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md and DELTA_v0.6.0_PortfolioB_Locked_Tables.md, Tables F1, 1 and 1A).*
+*Figure 1: Share of UK households paying £0 extra direct tax under Standalone Higher Education versus Full 3-Pillar DELTA, alongside mature Year 5+ revenue by measure (Model v0.6.0 Portfolio A+ Locked Tables and Model v0.6.0 Portfolio B Locked Tables, Tables F1, 1 and 1A).*
 
 ### Two Clear Paths—and an Honest Answer on Who Pays
 
@@ -34,10 +34,10 @@ Earlier policy debates sometimes claimed that wealth-focused tax packages leave 
 
 | UK Household Group | Share of UK Households | Extra Direct Tax Bill | What Changes for This Group | What They Gain from Project DELTA |
 | :--- | :--- | :--- | :--- | :--- |
-| **Universal Credit and Lowest-Income Households** | ~23% to 25% | **£0** | 0% rise in Income Tax, Employee National Insurance, or VAT; basic 20% pension relief intact. | £26.4 billion per year in net essentials (with age-scaled child support), 19°C energy support, local and rural transport, school bus passes, and housing security; disability and carer protections untouched. |
-| **Basic-Rate Working Households** | ~55% to 59% | **£0** | 0% rise in Income Tax, Employee National Insurance, or VAT; basic 20% pension relief intact; first return flight per year exempt. | Lower student debt (average £6,300 cut), affordable public student housing, and a preventative 48-hour mortgage-arrears safety net if disaster strikes (see Policy Paper 3). |
-| **Higher-Rate Pension Savers (40% Band)** | ~13% to 15% | **Modest to Moderate** | Upfront pension tax relief capped at **30%** (down from 40%), affecting roughly 4.3 million to 4.6 million contributing households. | Keep a generous **30%** upfront pension subsidy (10 points above basic-rate savers); parents earning £55,000+ save £4,500 a year from ending university parental means-testing. |
-| **Top 2% to 5% Affluent, Asset-Rich and Partnership Households** | ~2% to 5% | **Primary Contributors** | Capital gains reform (with a normal-return shield), closing unlimited Inheritance Tax lifetime-gifting loopholes, charge on homes over £2 million (with deferral), partnership Employer NICs, and frequent-flyer levies. | Normal investment returns protected; cash-poor pensioners in homes over £2 million protected by deferral; 100% of family-home, farm, and business Inheritance Tax allowances untouched. |
+| **Universal Credit and Lowest-Income Households** | ≈23% to 25% | **£0** | 0% rise in Income Tax, Employee National Insurance, or VAT; basic 20% pension relief intact. | £26.4 billion per year in net essentials (with age-scaled child support), 19°C energy support, local and rural transport, school bus passes, and housing security; disability and carer protections untouched. |
+| **Basic-Rate Working Households** | ≈55% to 59% | **£0** | 0% rise in Income Tax, Employee National Insurance, or VAT; basic 20% pension relief intact; first return flight per year exempt. | Lower student debt (average £6,300 cut), affordable public student housing, and a preventative 48-hour mortgage-arrears safety net if disaster strikes (see Policy Paper 3). |
+| **Higher-Rate Pension Savers (40% Band)** | ≈13% to 15% | **Modest to Moderate** | Upfront pension tax relief capped at **30%** (down from 40%), affecting roughly 4.3 million to 4.6 million contributing households. | Keep a generous **30%** upfront pension subsidy (10 points above basic-rate savers); parents earning £55,000+ save £4,500 a year from ending university parental means-testing. |
+| **Top 2% to 5% Affluent, Asset-Rich and Partnership Households** | ≈2% to 5% | **Primary Contributors** | Capital gains reform (with a normal-return shield), closing unlimited Inheritance Tax lifetime-gifting loopholes, charge on homes over £2 million (with deferral), partnership Employer NICs, and frequent-flyer levies. | Normal investment returns protected; cash-poor pensioners in homes over £2 million protected by deferral; 100% of family-home, farm, and business Inheritance Tax allowances untouched. |
 | **Corporate Sectors and Tax Evaders** | Companies and Non-Compliant | **Targeted Levies and Enforcement** | Permanent 8% bank surcharge, 4% share-buyback levy, digital platform levy, and £1.5 billion incremental tax-gap enforcement. | Closes loopholes between big partnerships and companies; modest indirect pass-through shared widely, including with overseas shareholders. |
 
 ### Four Honest Details Behind the Table
@@ -56,7 +56,7 @@ Most big policy plans fail the credibility test in one of two ways: they either 
 
 ![Two-panel chart showing 50-year consolidated borrowing flipping permanently into surplus from Year 10 as Track B stops at Year 4, alongside initial public building loans for public student housing retiring from £75.2 billion peak to £0.0 billion by Year 50.](../../outputs/locked_tables/charts/fig_p4_50yr_trajectory.png)
 
-*Figure 2: 50-year consolidated public borrowing and self-amortising public student housing loans, showing temporary bridging stops at Year 4 and permanent surpluses from Year 10 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 1 and 4).*
+*Figure 2: 50-year consolidated public borrowing and self-amortising public student housing loans, showing temporary bridging stops at Year 4 and permanent surpluses from Year 10 (Model v0.6.0 Portfolio A+ Locked Tables, Tables 1 and 4).*
 
 ### Lock 1: Two Separate Ledgers (Zero Speculative Savings Upfront) | Lock 2: Two-Track Borrowing (Short Bridge Stops Dead at Year 4)
 
@@ -66,4 +66,4 @@ Most big policy plans fail the credibility test in one of two ways: they either 
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (Document Suite v1.1, Model v0.6.0): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.6.0; 67 of 67 automated checks passing).*
+*Project DELTA Pillar 4 Pack (Document Suite v1.1, Model v0.6.0): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.6.0; 69 of 69 automated checks passing).*

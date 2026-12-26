@@ -22,3 +22,6 @@ __pycache__/
 
 # Local red-team F-pattern skim packets (generated on demand)
 outputs/red_team_packets/
+
+# Internal QA audits & working specs (never stage or publish)
+docs/internal/

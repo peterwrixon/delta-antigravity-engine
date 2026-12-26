@@ -424,7 +424,7 @@ def run_mortgage_arrears_engine(
 
 
 # ==============================================================================
-# RP-3 MODEL v0.5.0-dev: 10-DECILE PREVENTATIVE TWO-TIER ICR ENGINE
+# RP-3 MODEL v0.5.0: 10-DECILE PREVENTATIVE TWO-TIER ICR ENGINE
 # ==============================================================================
 # Option 2B Primary Lead: 1-Month Wait, Smooth Architecture C Savings Gate,
 # Months 1-6 (100% C&I) + Months 7-18 (Equity-Backed / P85, Auto-IO if LTV>85%),
@@ -1785,6 +1785,14 @@ def compute_transitional_legacy_arrears_cohort(
     )
 
 
+import functools
+
+@functools.lru_cache(maxsize=1)
+def get_cached_rp3_v050_suite() -> Dict[str, Any]:
+    """Cached authoritative RP-3 Option 2B (Model v0.5.0) simulation suite."""
+    return run_rp3_v050_suite()
+
+
 def run_rp3_v050_suite(config_path: Path | str | None = None) -> Dict[str, Any]:
     """Run the complete RP-3 v0.5.0 primary lead, policy variants, sensitivities & incidence suite."""
     cfg = load_rp3_v050_config(config_path)
@@ -2042,7 +2050,7 @@ def export_rp3_v050_locked_tables(
     stock_carry: RP3SteadyStateStockAndGiltCarry = suite["stock_gilt_carry"]
 
     sections: List[str] = []
-    sections.append("# Project DELTA Model v0.5.0-dev — Locked RP-3 Mortgage Protection Tables")
+    sections.append("# Project DELTA Model v0.5.0 — Locked RP-3 Mortgage Protection Tables")
     sections.append("")
     sections.append(
         "> **Provenance:** Auto-generated deterministically by `src/delta_engine/mortgage_arrears.py` "
@@ -2170,7 +2178,7 @@ def export_rp3_v050_locked_tables(
             title="### Table 5: RP-3 Option 2B Headline Dual-Ledger Scorecard (Primary Lead)",
             unit_note="£ million per year, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal)",
             footnote=(
-                "*Source: Project DELTA Model v0.5.0-dev (RP-3 parameter registry, N = 40,000, seed 20261211). "
+                "*Source: Project DELTA Model v0.5.0 (RP-3 parameter registry, N = 40,000, seed 20261211). "
                 f"Option 2B applies a 1-month waiting period ({100.0 * opt_2b.takeup_rate:.0f}% voluntary opt-in take-up; "
                 f"100% eligible ceiling = {format_int_cell(opt_2b_100pct.annual_claims)} claims / £{opt_2b_100pct.gross_outlay_m:.1f}m), "
                 "cliff-free Architecture C savings gate, Months 1 to 6 full contractual C&I support, Months 7 to 18 equity-backed "
@@ -2257,7 +2265,7 @@ def export_rp3_v050_locked_tables(
         _render_decile_table(
             opt_2b,
             "### Table 5A (Part 1): 10-Decile Distributional Matrix — Option 2B Primary Lead (Full 2.45% PES Capped at CPI)",
-            "*Source: Project DELTA Model v0.5.0-dev (N = 40,000, 4,000 paths per decile). Equity Sale PV (%) includes "
+            "*Source: Project DELTA Model v0.5.0 (N = 40,000, 4,000 paths per decile). Equity Sale PV (%) includes "
             "36-month bank principal clawback recovery. FReM RAB (%) is ex-admin loan impairment discounted at 2.45% nominal PES (2025) 09.*",
         )
     )
@@ -2266,7 +2274,7 @@ def export_rp3_v050_locked_tables(
         _render_decile_table(
             opt_2a,
             "### Table 5A (Part 2): 10-Decile Distributional Matrix — Option 2A Sensitivity (Tiered 0.00% Core and 2.45% Upper)",
-            "*Source: Project DELTA Model v0.5.0-dev (exact Common Random Numbers against Part 1). Option 2A charges 0.00% nominal "
+            "*Source: Project DELTA Model v0.5.0 (exact Common Random Numbers against Part 1). Option 2A charges 0.00% nominal "
             "on advances up to the decile Regional P75 cap and 2.45% PES above P75; higher FReM RAB reflects the 2.45% real-time interest concession on core advances.*",
         )
     )
@@ -2351,7 +2359,7 @@ def export_rp3_v050_locked_tables(
             _fmt_m_level(ob_2b.smi_comparator_cash_m),
             _fmt_m_level(ob_2b.smi_comparator_cash_m),
             _fmt_m_level(ob_2b.smi_comparator_cash_m),
-            f"~{int(gb['smi_comparator_active_loans']):,} active loans; £0.0m offset credited",
+            f"≈{int(gb['smi_comparator_active_loans']):,} active loans; £0.0m offset credited",
         ],
         [
             "Memo: Unverified DWP SMI Admin Offset Credited in Ledger 1",
@@ -2441,7 +2449,7 @@ def export_rp3_v050_locked_tables(
             title="### Table 5C: Policy Architecture, Waiting-Period, Interest-Rate and Discount-Curve Sensitivity Matrix",
             unit_note="£ million per year, constant 2026 prices (Common Random Numbers, N = 40,000)",
             footnote=(
-                f"*Source: Project DELTA Model v0.5.0-dev. Nominal Rate (%) reports the mean effective core-tier accrual rate "
+                f"*Source: Project DELTA Model v0.5.0. Nominal Rate (%) reports the mean effective core-tier accrual rate "
                 f"(under Option 2B, the lower of 2.45% PES and annual UK CPI with stochastic UK CPI anchored to BoE/OBR 2.00% mean and 1.00pp SD "
                 f"averages {100.0 * opt_2b.mean_effective_core_rate:.2f}% nominal; Option 2A and Option 3 charge 0.00% on core "
                 f"advances up to P75 and the lower of 2.45% and annual UK CPI above P75). Voluntary opt-in take-up is calibrated to 55% (0-day wait), "
@@ -2540,7 +2548,7 @@ def export_rp3_v050_locked_tables(
             is_impact_table=False,
             title="### Table 5D: Where Does the Subsidy End Up? — Economic Incidence and Counterfactual Comparison",
             footnote=(
-                "*Source: Project DELTA Model v0.5.0-dev and MHCLG 2025/26 RO4 Temporary Accommodation statistics. "
+                "*Source: Project DELTA Model v0.5.0 and MHCLG 2025/26 RO4 Temporary Accommodation statistics. "
                 "RDEL administration is scored strictly as lean non-profit public civic infrastructure required to operate "
                 "repayable household liquidity (never framed as an employment or job-creation stimulus). Under Option 2B, "
                 f"per-household Exchequer net fiscal cost is {inc_2b.ta_cost_multiple_1yr:.1f}x lower than 1 year in English "
@@ -2679,7 +2687,7 @@ def export_rp3_v050_locked_tables(
             is_impact_table=False,
             title="### Table 5E: Rejected Interest-Only Switch Audit — Borrower Lifetime Bank-Interest Penalty and Macro Fiscal Trade-Off",
             footnote=(
-                "*Source: Project DELTA Model v0.5.0-dev (Model v0.5.0 borrower amortisation audit and Table 5C Common Random Numbers, "
+                "*Source: Project DELTA Model v0.5.0 (Model v0.5.0 borrower amortisation audit and Table 5C Common Random Numbers, "
                 "N = 40,000, seed 20261211). Compares Option 2B Primary Lead (uninterrupted full C&I across Months 1 to 18) against "
                 "a 12-month forced Interest-Only switch in Months 7 to 18 on 95% LTV First-Time Buyer mortgages at 5.88% over 30 years. "
                 "Row 2 reports exact contractual monthly C&I payments (£1,574.34 UK / £2,620.15 London). Under forced IO, the borrower "
@@ -2799,7 +2807,7 @@ def export_rp3_v050_locked_tables(
             "Memo: Day-1 Urgent Interim Bridge Scope (Months 1 to 27)",
             "—",
             "—",
-            f"{format_int_cell(trans.moj_ew_claims_q3)} quarterly E&W claims; ~{format_int_cell(trans.uk_possessions_annualised)} annual UK possessions via manual tokens",
+            f"{format_int_cell(trans.moj_ew_claims_q3)} quarterly E&W claims; ≈{format_int_cell(trans.uk_possessions_annualised)} annual UK possessions via manual tokens",
         ],
     ]
     sections.append(
@@ -2811,7 +2819,7 @@ def export_rp3_v050_locked_tables(
             title="### Table 5F: One-Off Transitional Legacy Arrears Rescue Window and Day-1 Interim Bridge (Q3 2026 Stock Calibration)",
             unit_note="£ million one-off cohort cost, constant 2026 prices (HM Treasury PES (2025) 09 FReM 2.45% nominal)",
             footnote=(
-                "*Source: Project DELTA Model v0.5.0-dev (transitional legacy arrears cohort module), calibrated to "
+                "*Source: Project DELTA Model v0.5.0 (transitional legacy arrears cohort module), calibrated to "
                 "UK Finance Mortgage Arrears and Possessions Update Q3 2026 (12 November 2026: 76,080 homeowner mortgages in 2.5% or "
                 "more arrears across 8.71m stock; 1,150 quarterly homeowner possessions; 690 BTL possessions excluded) and MoJ Mortgage "
                 "and Landlord Possession Statistics Q3 2026 (5,637 E&W claims, 4,096 orders, 3,459 warrants, 1,122 bailiff repossessions, "

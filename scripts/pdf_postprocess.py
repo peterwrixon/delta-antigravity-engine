@@ -65,12 +65,38 @@ STALE_PATTERNS = [
 ]
 
 
-def stamp_footer_links(pdf_path: Path, uri: str = CANONICAL_URL) -> int:
-    """Attach clickable PDF URI annotations to every bottom-margin footer occurrence of deltapolicy.org.uk."""
+def assert_clean_rendered_html(html_doc: str, doc_label: str) -> None:
+    """Hard build gate: fail if rendered HTML contains strikethrough tags, raw '**', or raw LaTeX commands."""
+    body_only = re.sub(r"<style\b.*?</style>", "", html_doc, flags=re.I | re.S)
+    body_only = re.sub(r"<script\b.*?</script>", "", body_only, flags=re.I | re.S)
+    body_only = re.sub(r"<pre\b.*?</pre>", "", body_only, flags=re.I | re.S)
+    body_only = re.sub(r"<code\b.*?</code>", "", body_only, flags=re.I | re.S)
+    m_del = re.search(r"<del\b|<s(?:\s|>)", body_only, flags=re.I)
+    if m_del:
+        raise RuntimeError(f"HTML gate failed for {doc_label}: forbidden strikethrough tag {m_del.group(0)!r}")
+    visible = re.sub(r"<[^>]+>", " ", body_only)
+    if "**" in visible:
+        idx = visible.index("**")
+        snippet = visible[max(0, idx - 40) : idx + 60].replace("\n", " ")
+        raise RuntimeError(f"HTML gate failed for {doc_label}: raw '**' in visible text near {snippet!r}")
+    m_tex = re.search(r"\\[a-zA-Z]{2,}", visible)
+    if m_tex:
+        idx = m_tex.start()
+        snippet = visible[max(0, idx - 30) : idx + 50].replace("\n", " ")
+        raise RuntimeError(f"HTML gate failed for {doc_label}: raw LaTeX command {m_tex.group(0)!r} near {snippet!r}")
+
+
+def stamp_footer_links(pdf_path: Path, uri: str = CANONICAL_URL, add_page_numbers: bool = False) -> int:
+    """Attach clickable PDF URI annotations to every bottom-margin footer occurrence of deltapolicy.org.uk.
+
+    When `add_page_numbers=True`, also stamps a muted right-aligned `Page X of Y` FreeText
+    label in the bottom-right margin on every page (for long-form RP/PP PDFs).
+    """
     resolved = str(pdf_path.resolve())
     js = f"""
 ObjC.import("PDFKit");
 ObjC.import("Foundation");
+ObjC.import("AppKit");
 var path = {json.dumps(resolved)};
 var doc = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(path));
 if (!doc) {{
@@ -79,13 +105,16 @@ if (!doc) {{
 var targetURL = $.NSURL.URLWithString({json.dumps(uri)});
 var sels = doc.findStringWithOptions({json.dumps(FOOTER_DOMAIN)}, 0);
 var stamped = 0;
+var footerBoundsByPage = {{}};
 for (var i = 0; i < sels.count; i++) {{
     var sel = sels.objectAtIndex(i);
     var pages = sel.pages;
     if (pages.count > 0) {{
         var page = pages.objectAtIndex(0);
+        var pIdx = doc.indexForPage(page);
         var bounds = sel.boundsForPage(page);
         if (bounds.origin.y < 60) {{
+            footerBoundsByPage[pIdx] = bounds;
             var exists = false;
             var annots = page.annotations;
             for (var a = 0; a < annots.count; a++) {{
@@ -110,11 +139,46 @@ for (var i = 0; i < sels.count; i++) {{
         }}
     }}
 }}
+var pgNumsStamped = 0;
+if ({json.dumps(bool(add_page_numbers))}) {{
+    var totalPages = doc.pageCount;
+    var font = $.NSFont.fontWithNameSize("Helvetica", 7.5);
+    var color = $.NSColor.colorWithCalibratedRedGreenBlueAlpha(0.392, 0.455, 0.545, 1.0);
+    var clearColor = $.NSColor.clearColor;
+    for (var p = 0; p < totalPages; p++) {{
+        var pg = doc.pageAtIndex(p);
+        var mediaBox = pg.boundsForBox($.kPDFDisplayBoxMediaBox);
+        var yPos = footerBoundsByPage[p] ? (footerBoundsByPage[p].origin.y - 2.0) : 14.0;
+        var label = "Page " + (p + 1) + " of " + totalPages;
+        var w = 78.0;
+        var h = 12.0;
+        var xPos = mediaBox.size.width - 34.0 - w;
+        var fRight = footerBoundsByPage[p] ? (footerBoundsByPage[p].origin.x + footerBoundsByPage[p].size.width) : 0;
+        if (xPos > fRight + 8.0) {{
+            var b = $.NSMakeRect(xPos, yPos, w, h);
+            var ft = $.PDFAnnotation.alloc.initWithBoundsForTypeWithProperties(
+                b,
+                $.PDFAnnotationSubtypeFreeText,
+                $.NSDictionary.dictionary
+            );
+            ft.contents = label;
+            ft.font = font;
+            ft.fontColor = color;
+            ft.color = clearColor;
+            ft.alignment = 2;
+            var brd = $.PDFBorder.alloc.init;
+            brd.lineWidth = 0.0;
+            ft.border = brd;
+            pg.addAnnotation(ft);
+            pgNumsStamped++;
+        }}
+    }}
+}}
 var ok = doc.writeToFile(path);
 if (!ok) {{
     throw new Error("Failed writing stamped PDF: " + path);
 }}
-console.log("STAMPED=" + stamped + " PAGES=" + doc.pageCount);
+console.log("STAMPED=" + stamped + " PAGES=" + doc.pageCount + " PGNUMS=" + pgNumsStamped);
 """
     res = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True, check=False)
     out = (res.stderr or "") + "\n" + (res.stdout or "")
@@ -130,6 +194,7 @@ def inspect_pdf_branding(pdf_path: Path) -> Dict[str, object]:
     js = f"""
 ObjC.import("PDFKit");
 ObjC.import("Foundation");
+ObjC.import("AppKit");
 var doc = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath({json.dumps(resolved)}));
 var pageCount = doc.pageCount;
 var footerPages = 0;

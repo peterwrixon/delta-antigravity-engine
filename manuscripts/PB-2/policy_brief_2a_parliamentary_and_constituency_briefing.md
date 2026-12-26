@@ -25,7 +25,7 @@ In December 2026, watchdogs confirmed that 136 English universities face operati
 
 **Four Hard Red Lines:** Zero estate recovery after death (no lifelong probate); zero forced land seizures (compulsory purchase orders); £0.0 billion in unverified future savings in the core budget (Ledger 1); and zero double-counting of £0.7 billion NHS Learning Support Fund grants or £1.8 billion DHSC clinical placement tariffs.
 
-*Transparency Routing: Briefs 2A, 2B, and 2C share this identical Page 1 spine and reconcile to Policy Paper 2, Research Paper 2, and Model v0.6.0 technical tables (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md; 67 of 67 automated verification checks passing).*
+*Transparency Routing: Briefs 2A, 2B, and 2C share this identical Page 1 spine and reconcile to Policy Paper 2, Research Paper 2, and Model v0.6.0 technical tables (Model v0.6.0 Portfolio A+ Locked Tables; 69 of 69 automated verification checks passing).*
 
 ## How the Two Separate Pockets Work for Constituents
 
@@ -33,7 +33,7 @@ Constituency casework across university cities, coastal towns, and suburban comm
 
 ![Conceptual loop diagram showing how Layer 1 accounting alignment and Pocket 1 affordable student housing lower student loan debt and write-offs, generating the fiscal headroom that funds Pocket 2 audited Net TRAC university solvency grants inside one self-contained package.](../../outputs/locked_tables/charts/pb2a_fig1_two_pockets.png)
 
-*Figure 1: The Two Separate Pockets Architecture connects interest-rate alignment, self-funded public student housing and living-essentials support, and audited Net TRAC university solvency grants (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 3, 3B, 4 and 1A).*
+*Figure 1: The Two Separate Pockets Architecture connects interest-rate alignment, self-funded public student housing and living-essentials support, and audited Net TRAC university solvency grants (Model v0.6.0 Portfolio A+ Locked Tables, Tables 3, 3B, 4 and 1A).*
 
 > **Why Self-Funded Public Housing Cuts Debt Fairly:** Today, publicly financed maintenance loans flow straight to commercial developers and private landlords charging £190 to £462 per week—meaning either graduates spend decades paying off a private landlord's asset, or taxpayers absorb the write-off. Replacing those inflated private rents with a smaller, self-funding **Housing Loan** paid into a non-profit public trust gives domestic students fair at-cost accommodation while keeping the resulting housing asset in public hands.
 
@@ -54,7 +54,7 @@ Every major constituent group receives concrete statutory relief without forced 
 | **3. Low-Income 3-Year Engineering Student** | Flat £9,790 fee; Band D HMO heating stress; heavy shift work; Plan 5 mean £45,190 | Subject-tiered £12,000 fee (£3,440 grant); £350 Starter Pack plus optional £1,000 essentials loan; Year 1 rent-credit parity; Years 2 to 3 £5,100 public housing | Blended debt cut to £39,011 (even with £12,000 fee); saves £240 to £300 per year on laundry |
 | **4. Low- and Middle-Income Non-Graduate Family** | Pays 46.5% non-graduate tax share of Plan 5 (£95 per adult) while 136 universities run deficits | 81.8% graduate self-funding; statistical average non-graduate cost £101 per adult; £0 extra direct tax under RP-4 | £0 extra direct tax for 80% to 84% of households; £0 public housing debt Year 50 |
 
-*Source: Project DELTA Fiscal Model v0.6.0 technical tables (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 3 and 3B). Cross-basis reconciliation: against Plan 5 DfE departmental budgets (£6.57 billion), Layer 3 (£5.17 billion, including optional essentials borrowing) saves £1.41 billion per cohort; against Plan 5 ONS national accounts (£6.16 billion), the ONS net investment saving is £0.99 billion per cohort. Audited Net TRAC tuition funding eliminates England's £1.67 billion domestic teaching deficit; universities' separate £5.49 billion publicly funded research deficit sits outside tuition fees and requires parallel UKRI and Quality-Related research reform.*
+*Source: Project DELTA Fiscal Model v0.6.0 technical tables (Model v0.6.0 Portfolio A+ Locked Tables, Tables 3 and 3B). Cross-basis reconciliation: against Plan 5 DfE departmental budgets (£6.57 billion), Layer 3 (£5.17 billion, including optional essentials borrowing) saves £1.41 billion per cohort; against Plan 5 ONS national accounts (£6.16 billion), the ONS net investment saving is £0.99 billion per cohort. Audited Net TRAC tuition funding eliminates England's £1.67 billion domestic teaching deficit; universities' separate £5.49 billion publicly funded research deficit sits outside tuition fees and requires parallel UKRI and Quality-Related research reform.*
 
 ## Non-Graduate Fairness, Further Education Parity and Devolved Symmetry
 
@@ -64,7 +64,7 @@ Every major constituent group receives concrete statutory relief without forced 
 
 ![Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, 46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). Panel B titled Concrete Relief for Local Families compares four horizontal bars on a £0 to £25,000 axis: £23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, £13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, £7,500 Three-Year Away-from-Home Housing Loan Saving versus £190 per week regional commercial rents, and £6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900.](../../outputs/locked_tables/charts/pb2a_fig2_fairness_and_family_relief.png)
 
-*Figure 2: Panel A separates adult headcount (67% non-graduate) from actual progressive tax incidence (53.5% graduate versus 46.5% non-graduate) and 81.8% graduate self-funding, while Panel B summarises concrete household cashflow, Housing Loan, and debt relief (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 3 and 3B).*
+*Figure 2: Panel A separates adult headcount (67% non-graduate) from actual progressive tax incidence (53.5% graduate versus 46.5% non-graduate) and 81.8% graduate self-funding, while Panel B summarises concrete household cashflow, Housing Loan, and debt relief (Model v0.6.0 Portfolio A+ Locked Tables, Tables 3 and 3B).*
 
 ## Constituency Scrutiny Q&A
 

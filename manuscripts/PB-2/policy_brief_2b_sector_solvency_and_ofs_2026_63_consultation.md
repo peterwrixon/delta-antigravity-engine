@@ -25,7 +25,7 @@ In December 2026, watchdogs confirmed that 136 English universities face operati
 
 **Four Hard Red Lines:** Zero estate recovery after death (no lifelong probate); zero forced land seizures (compulsory purchase orders); £0.0 billion in unverified future savings in the core budget (Ledger 1); and zero double-counting of £0.7 billion NHS Learning Support Fund grants or £1.8 billion DHSC clinical placement tariffs.
 
-*Transparency Routing: Briefs 2A, 2B, and 2C share this identical Page 1 spine and reconcile to Policy Paper 2, Research Paper 2, and Model v0.6.0 technical tables (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md; 67 of 67 automated verification checks passing).*
+*Transparency Routing: Briefs 2A, 2B, and 2C share this identical Page 1 spine and reconcile to Policy Paper 2, Research Paper 2, and Model v0.6.0 technical tables (Model v0.6.0 Portfolio A+ Locked Tables; 69 of 69 automated verification checks passing).*
 
 ## December 2026 Watchdog Crisis and Subject-Tiered Net TRAC Solvency
 
@@ -37,7 +37,7 @@ This brief outlines **subject-tiered Net TRAC funding (Choice B in Model v0.6.0)
 
 ![Horizontal stacked bar chart showing how graduate tuition fees and direct university teaching grants combine to cover 100% of audited Net TRAC costs across all 14 subject groups, from £21,300 in Medicine down to £10,100 in Law.](../../outputs/locked_tables/charts/pp2_fig3_choice_b_net_trac.png)
 
-*Figure 1 (PP-2 Figure 3): Subject-tiered Net TRAC funding covers 100% of audited 2026–27 teaching costs across all 14 subject groups while focusing £2.77 billion in Direct University Teaching Grants on Clinical and STEM pipelines (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Table 3B).*
+*Figure 1 (PP-2 Figure 3): Subject-tiered Net TRAC funding covers 100% of audited 2026–27 teaching costs across all 14 subject groups while focusing £2.77 billion in Direct University Teaching Grants on Clinical and STEM pipelines (Model v0.6.0 Portfolio A+ Locked Tables, Table 3B).*
 
 ## Lifetime Course Funding Split per Completer Across Subjects
 
@@ -45,7 +45,7 @@ Comparing annual fees alone obscures how much total public support different deg
 
 ![Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups under Model v0.6.0 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). Each bar splits total per-completer funding into three segments: non-repayable upfront grants (direct university teaching grants plus universal living, 19°C utility, and £350 Starter Pack grants) in teal, expected Exchequer loan write-off subsidy (unrepaid RAB portion) in orange, and expected graduate loan repayment (cohort mean) in dark blue.](../../outputs/locked_tables/charts/pb2_fig_course_funding_split.png)
 
-*Figure 2 (Model v0.6.0 Table 3D): Total lifetime funding per course completer across subjects. Bars show cohort-mean lifetime funding under 9% income-contingent repayment; individual graduate repayments vary around the subject mean based on lifetime earnings, with the lowest-earning decile averaging 92% write-off (and zero-earners protected up to 100%) while higher earners repay their balance in full. Full 14-subject unit-cost, debt, and RAB figures appear in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Tables 3B and 3D). Cross-basis reconciliation: against Plan 5 DfE departmental budgets (£6.57 billion), Layer 3 (£5.17 billion, including optional essentials borrowing) saves £1.41 billion per cohort; against Plan 5 ONS national-accounts write-offs (£6.16 billion), the ONS net investment saving is £0.99 billion per cohort.*
+*Figure 2 (Model v0.6.0 Table 3D): Total lifetime funding per course completer across subjects. Bars show cohort-mean lifetime funding under 9% income-contingent repayment; individual graduate repayments vary around the subject mean based on lifetime earnings, with the lowest-earning decile averaging 92% write-off (and zero-earners protected up to 100%) while higher earners repay their balance in full. Full 14-subject unit-cost, debt, and RAB figures appear in Model v0.6.0 Portfolio A+ Locked Tables (Tables 3B and 3D). Cross-basis reconciliation: against Plan 5 DfE departmental budgets (£6.57 billion), Layer 3 (£5.17 billion, including optional essentials borrowing) saves £1.41 billion per cohort; against Plan 5 ONS national-accounts write-offs (£6.16 billion), the ONS net investment saving is £0.99 billion per cohort.*
 
 ## Five Anti-Inflation Regulatory Guardrails
 

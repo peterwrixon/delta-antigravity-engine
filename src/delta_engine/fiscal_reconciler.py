@@ -26,7 +26,11 @@ from delta_engine.accounting import (
     ledger1_unverified_offset_credit,
     verify_psnb_identity,
 )
-from delta_engine.mortgage_arrears import MortgageArrearsResult, run_mortgage_arrears_engine
+from delta_engine.mortgage_arrears import (
+    MortgageArrearsResult,
+    get_cached_rp3_v050_suite,
+    run_mortgage_arrears_engine,
+)
 from delta_engine.pbsa_capital import PBSACapitalResult, run_pbsa_capital_engine
 from delta_engine.schemas import DeltaConfigBundle, TaxPortfolioId
 from delta_engine.student_finance import StudentFinanceResult, run_student_finance_engine
@@ -399,6 +403,10 @@ def run_full_delta_pipeline(
     high_mult = float(l2_cfg["high_pathway_multiplier"])
 
     l2_rows: List[Dict[str, Any]] = []
+    rp3_suite = get_cached_rp3_v050_suite()
+    rp3_breakeven_pes_pct = round(float(rp3_suite["ob_2b"].breakeven_pct_1yr_wog), 2)
+    rp3_breakeven_stpr_pct = round(float(rp3_suite["ob_2b_stpr"].breakeven_pct_1yr_wog), 2)
+
     for yr in SCORECARD_HORIZONS:
         m_nhs = 1.0 - np.exp(-yr / 8.0)
         m_just = 1.0 - np.exp(-yr / 7.0)
@@ -438,8 +446,8 @@ def run_full_delta_pipeline(
                 "total_conditional_low_bn": total_low,
                 "total_conditional_central_bn": total_cen,
                 "total_conditional_high_bn": total_high,
-                "mortgage_breakeven_prevented_loss_pes_frem_pct": mort_res.breakeven_prevention_share_pes_frem * 100.0,
-                "mortgage_breakeven_prevented_loss_stpr_cba_memo_pct": mort_res.breakeven_prevention_share_stpr_cba_memo * 100.0,
+                "mortgage_breakeven_prevented_loss_pes_frem_pct": rp3_breakeven_pes_pct,
+                "mortgage_breakeven_prevented_loss_stpr_cba_memo_pct": rp3_breakeven_stpr_pct,
                 "central_conditional_share_of_pretax_pscbd_pct": (
                     100.0 * total_cen / pre_tax_pscbd_yr if pre_tax_pscbd_yr > 0 else 0.0
                 ),
@@ -470,7 +478,7 @@ def run_full_delta_pipeline(
         [
             {"pillar": "Standalone RP-1: Universal Credit and ELSF (Yr 10)", "pre_tax_psnb_bn": rp1_standalone_psnb},
             {"pillar": "Standalone RP-2: Student Finance, T1-B, Barnett and S.11001 SPTSA (Yr 10)", "pre_tax_psnb_bn": rp2_standalone_psnb},
-            {"pillar": "Standalone RP-3: Mortgage Arrears ICR (Yr 10)", "pre_tax_psnb_bn": rp3_standalone_psnb},
+            {"pillar": "Standalone RP-3 Reconciler Placeholder (Yr 10; see RP-3 Table 4.2 for Option 2B)", "pre_tax_psnb_bn": rp3_standalone_psnb},
             {"pillar": "Sum of Standalone Pillars (Yr 10)", "pre_tax_psnb_bn": sum_standalones},
             {"pillar": "Cross-Pillar Interaction (PBSA Utility Synergy and Shared ICR Platform)", "pre_tax_psnb_bn": interaction_series[yr10_idx]},
             {"pillar": "Joint DELTA Pre-Tax PSNB (Yr 10)", "pre_tax_psnb_bn": joint_pre_tax_psnb},

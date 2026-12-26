@@ -74,8 +74,8 @@
 <span class="para-num">4.13</span> A decisive empirical audit in `v0.6.0` tested the earlier assumption that 220,000 unencumbered university hall beds could transfer at £0 land cost and undergo 50,000 beds per year of deep EPC Band B retrofit during 10-week summer vacations. Because OfS ended mandatory English HESA Estates Management Record (EMR) reporting after 2018/19, encumbrance totals are triangulated from Unite Group's H1 2026 census and audited partner filings **[B, E]**:
 
 * **Total UK University-Operated Stock:** 325,000 beds UK-wide (roughly 270,000 in England) **[B, E]**.
-* **Less DBFO, PFI and SPV Concessions (~85,000 UK Beds; range 75,000 to 95,000):** Ring-fenced 40-to-125-year concessions operated by UPP Group (34,000+ rooms), Campus Living Villages (13,000+ beds), Balfour Beatty (6,851 beds), HICL/Catalyst (4,191 Sheffield beds), Equitix/Equans (Manchester Fallowfield 3,300 beds), Uliving, and Unite University Partnerships—blocked from voluntary early exit by prohibitive **Spens make-whole penalties** embedded in long-dated project bonds **[A, B, E]**.
-* **Less Directly Debt-Encumbered and Negative-Pledge Stock (~55,000 UK Beds; range 45,000 to 70,000):** Across £13.7 billion to £15.0 billion of external UK university borrowing, transferring halls at £0 without lender waivers triggers negative-pledge and EBITDA covenant breaches requiring OfS notification under Regulatory Advice 16 **[A, B, E]**.
+* **Less DBFO, PFI and SPV Concessions (≈85,000 UK Beds; range 75,000 to 95,000):** Ring-fenced 40-to-125-year concessions operated by UPP Group (34,000+ rooms), Campus Living Villages (13,000+ beds), Balfour Beatty (6,851 beds), HICL/Catalyst (4,191 Sheffield beds), Equitix/Equans (Manchester Fallowfield 3,300 beds), Uliving, and Unite University Partnerships—blocked from voluntary early exit by prohibitive **Spens make-whole penalties** embedded in long-dated project bonds **[A, B, E]**.
+* **Less Directly Debt-Encumbered and Negative-Pledge Stock (≈55,000 UK Beds; range 45,000 to 70,000):** Across £13.7 billion to £15.0 billion of external UK university borrowing, transferring halls at £0 without lender waivers triggers negative-pledge and EBITDA covenant breaches requiring OfS notification under Regulatory Advice 16 **[A, B, E]**.
 * **Net Immediately Unencumbered Pool:** Leaves roughly **185,000 UK beds** (roughly 154,000 in England)—a 35,000-bed UK shortfall against the legacy 220,000 target—augmented over Years 3 to 9 by roughly **12,000 natural 2026 to 2036 PFI handbacks** (range 10,000 to 15,000 from first-wave 25-to-30-year availability PFIs) **[B, E]**. In England specifically, the roughly 26,000-bed increment between the approximately 154,000 immediately unencumbered university halls and the 180,000 Tier 1A retrofit target is bridged over Years 3 to 9 via roughly 12,000 natural 2026 to 2036 PFI handbacks plus approximately 14,000 voluntary lender debt-substitution waivers on distressed halls **[B, C, E]**.
 
 <span class="para-num">4.14</span> Concurrently, executing 50,000 deep retrofits per year inside 10-week summer windows is blocked by 16-to-33-week BSR Gateway 2 determination times on HRBs, 6-to-24-month full-block decanting requirements for ASHP, facade, RAAC, and asbestos remediation, and CITB/HPA heat-pump installer constraints **[A, B, D]**. Version `v0.6.0` resolves both blockers cleanly by reallocating 40,000 beds from Tier 1A retrofits (220,000 down to **180,000**) into **Tier 1B `Option T3` Voluntary Turnkey Commercial PBSA Acquisitions (40,000 beds at £80,000 per bed all-in; 91% already EPC A/B)**—lifting total CapEx by £1.44 billion (1.73%) from £83.28 billion to **£84.72 billion (£83,059 per bed)**—and decoupling immediate Year 1 active public operation (**120,000 transferred beds** plus 15,000 `T3` buys and 15,000 new builds = 150,000 active Year 1 beds) from a realistic Gateway-2-compliant retrofit ramp (**15,000 in Year 1, 25,000 in Year 2, 35,000 in Years 3 and 4**) using the 40,000 `T3` beds as a rolling decant buffer **[B, C]**.
@@ -86,7 +86,7 @@
 |---|---:|---|---:|---:|---:|---:|
 | Tier 2 New Build (EPC Band A, Layout A En-Suite GRP Pod) | 800,000 | A | 42 | 25.5 | 92,000 | 73.60 |
 | Tier 1A University Hall Voluntary Transfers and Retrofits (EPC Band B, Layout B) | 180,000 | B | 68 | 23.0 | 44,000 | 7.92 |
-| Tier 1B Option T3 Voluntary Turnkey Commercial PBSA Acquisitions (Decant Buffer) | 40,000 | A/B (~91%) | 52 | 24.0 | 80,000 | 3.20 |
+| Tier 1B Option T3 Voluntary Turnkey Commercial PBSA Acquisitions (Decant Buffer) | 40,000 | A/B (≈91%) | 52 | 24.0 | 80,000 | 3.20 |
 | **Core SPTSA Total (Zero-CPO, S.11001)** | 1,020,000 | A and B | 47 | 25.0 | 83,059 | 84.72 |
 | Memo: Model C2 Catering Hub (excluded from core) | 255,000 | Campus | — | — | 2,200 | 0.56 |
 
@@ -150,16 +150,16 @@
 
 <span class="para-num">4.18</span> To prevent deferred maintenance backlogs, every bed contributes **£863.78 per year** (£864 rounded; £0.881 billion per year across 1.02 million beds, CPIH-indexed at 2.0%) into a ring-fenced Lifecycle Sinking Fund financing six 7-year minor interior revamps (£4,000 real at Years 7, 14, 21, 28, 35, and 42) and one Year-25 major M&E and facade overhaul (£20,000 real) **[C]**. At the exact Fisher real PWLB rate of 2.451% (4.5% nominal deflated by 2.0% CPIH), the present value of all scheduled revamps (£24,741) multiplied by the 50-year annuity factor (0.034913) equals £863.78 per bed per year exactly **[C]**. Across the 9 staggered construction vintages, the pooled national sinking fund builds a surplus peaking at £13.6 billion nominal (£8.5 billion real) in Year 24, then draws a temporary **Years 30 to 50 Revolving PWLB Liquidity Bridge** (peaking at £10.8 billion nominal / £5.4 billion real in Year 36) to absorb the Year-25 overhaul wave before self-extinguishing to £0.0 billion by Year 58—avoiding a regressive £191 per year Generation-1 surcharge **[C]**.
 
-### 4. Bottom-Up Annual OPEX and ~19,000-FTE Staffing Schedule (Table F0B)
+### 4. Bottom-Up Annual OPEX and about 19,000-FTE Staffing Schedule (Table F0B)
 
-<span class="para-num">4.19</span> Recurring annual OPEX is engineered bottom-up at **£1,900 per bed National**, **£2,400 per bed London**, and **£2,000 per bed blended** (CPIH-indexed), pricing the April 2026 National Living Wage (£12.71 per hour), 15% Employer NICs, and 10% employer pension across roughly **19,000 permanent FTEs** nationwide (~16,800 local site operations FTEs for 24/7 pastoral, security, cleaning, and maintenance roles plus ~2,150 central and regional HQ FTEs for IT, procurement, and NAO audit compliance) alongside reactive repairs, insurance, statutory fire/BSR/lift testing, and a 5.0% void and wage buffer **[A, C]**.
+<span class="para-num">4.19</span> Recurring annual OPEX is engineered bottom-up at **£1,900 per bed National**, **£2,400 per bed London**, and **£2,000 per bed blended** (CPIH-indexed), pricing the April 2026 National Living Wage (£12.71 per hour), 15% Employer NICs, and 10% employer pension across roughly **19,000 permanent FTEs** nationwide (≈16,800 local site operations FTEs for 24/7 pastoral, security, cleaning, and maintenance roles plus ≈2,150 central and regional HQ FTEs for IT, procurement, and NAO audit compliance) alongside reactive repairs, insurance, statutory fire/BSR/lift testing, and a 5.0% void and wage buffer **[A, C]**.
 
 ### Table F0B: Bottom-Up Annual OPEX, Lifecycle Sinking Fund and Initial Turnkey FF&E Build-Up Card
 
 | Operating Cost and Lifecycle Line Item | National (£/bed) | London (£/bed) | Blended 80-20 (£/bed) |
 |---|---:|---:|---:|
-| Local Site Operations Payroll (~16.5 FTEs per 1,000 beds; ~16,800 FTEs) | 720 | 880 | 752 |
-| Central and Regional SPTSA HQ Admin Payroll, IT, Offices and NAO Audit (~2.1 FTEs per 1,000 beds; ~2,150 FTEs) | 150 | 160 | 152 |
+| Local Site Operations Payroll (≈16.5 FTEs per 1,000 beds; ≈16,800 FTEs) | 720 | 880 | 752 |
+| Central and Regional SPTSA HQ Admin Payroll, IT, Offices and NAO Audit (≈2.1 FTEs per 1,000 beds; ≈2,150 FTEs) | 150 | 160 | 152 |
 | Reactive Day-to-Day Repairs and Grounds (ANUK and Unipol 24hr, 5d and 28d SLAs) | 320 | 400 | 336 |
 | Building, Terrorism and Public Liability Insurance | 210 | 280 | 224 |
 | Statutory Fire, BSR, Lift, Legionella and EICR Testing plus £12 Laundry Servicing | 170 | 220 | 180 |
@@ -169,7 +169,7 @@
 | Memo: CPIH-Indexed Lifecycle Sinking Fund (separate reserve) | 864 | 864 | 864 |
 | Memo: Initial Turnkey FF&E Capital Fit-Out (one-off, £19,200 per 6-bed flat) | 3,200 | 3,200 | 3,200 |
 
-*Source: Project DELTA Fiscal Model v0.6.0 (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*
+*Source: Project DELTA Fiscal Model v0.6.0 (`pbsa_capital.py`). Staffing totals about 19,000 permanent FTEs across 1.02m beds (≈16.5 local site FTEs + ≈2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*
 
 ### 5. In-House 1:18 Commercial Heat-Pump Laundry Hubs and Model C2 Summer Catering Hubs
 
@@ -217,13 +217,13 @@
 | Year 25 | 1,020,000 | 0.0 | 3.2 | 1.7 | 1.1 | 50.8 | -1.3 | -2.5 |
 | Year 50 | 1,020,000 | 0.0 | 3.2 | 1.7 | 0.0 | 0.0 | -2.4 | -3.7 |
 
-*Active Pathway:* `v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)` (1,020,000 beds @ £83,059/bed = £84.72bn; Year 50 closing debt = structural 0.0).
+*Active Pathway:* `Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)` (1,020,000 beds @ £83,059/bed = £84.72bn; Year 50 closing debt = structural 0.0).
 
 ### Table 4A: Strictly Non-CPO PBSA Delivery Pathway Sensitivity (1.02m Beds, 50-Year PWLB Engine)
 
 | Non-CPO Delivery Pathway (2026 Prices) | Land (£/bed) | Build Fees and BSA (£/bed) | Blended All-In (£/bed) | Total CapEx (£bn) | Yield-on-Cost (%) | Yr 10 Peak Debt (£bn) | Yr 10 PBSA PSCBD (£bn) | Yr 50 Closing Debt (£bn) | Viability and Policy Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
+| Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
 | 1a. Low-Rise (<18m) Campus MMC Floor | 3,600 | 67,390 | 70,990 | 72.41 | 5.50 | 58.8 | -2.5 | 0.0 | Best-case peppercorn public land + <=6-storey (<18m) MMC avoiding HRB Gateway 2/3. |
 | 1b. Surplus Public/NHS/LA Land — 2026 QS Central (v0.3.2 Reference) | 6,200 | 75,600 | 81,800 | 83.44 | 4.78 | 71.2 | -2.2 | 0.0 | Self-amortising (>3.95% 40-yr PWLB annuity); 80% Reg <18m MMC + 20% Lon HRB. |
 | 4. Voluntary Open-Market Brownfield (80% Reg / 20% Lon — Mandatory Sensitivity) | 20,800 | 82,200 | 103,000 | 105.06 | 3.79 | 95.5 | -1.6 | 0.0 | Clears 2.45% PWLB interest comfortably; modest GLA grant or 45-50yr term closes principal gap. |
@@ -235,5 +235,5 @@
 
 <span class="para-num">4.28</span> Once Generation-1 50-year PWLB superstructure debt extinguishes completely to £0.0 billion at Year 50, Eurocode 0 (`BS EN 1990`) structural longevity enables SPTSA to transition into Generation-2 operation (Years 51 to 100) along two circular pathways **[A, C]**:
 
-* **Pathway 50A — Major M&E, Facade and Pod Re-Core (85% of Portfolio; ~870,000 Beds):** Retains 100% of primary volumetric steel and concrete frames while executing a £28,000 per bed blended Re-Core (£26,000 National; £38,000 London) to extend life by 25 to 50 years, cutting Generation-2 40-week rents by 28% to 35% down to roughly £3,340 to £3,760 per year (£84 to £94 per week) National and £4,350 to £4,970 per year London **[C]**.
-* **Pathway 50B — In-Situ Circular Reconstruction (15% Oldest 1960s Halls; ~150,000 Beds):** Systematically deconstructs century-old legacy halls—capturing inalienable land (£12,000 avoided), existing foundations and grid connections (£16,000 avoided), and SCI P427 96%-recovery structural steel salvage (£6,000 credit)—to rebuild fresh Band A modular stock at £66,000 per bed blended, cutting Generation-2 40-week rents 15% to 17% below Generation-1 (£4,130 National; £5,650 London) **[A, C]**.
+* **Pathway 50A — Major M&E, Facade and Pod Re-Core (85% of Portfolio; ≈870,000 Beds):** Retains 100% of primary volumetric steel and concrete frames while executing a £28,000 per bed blended Re-Core (£26,000 National; £38,000 London) to extend life by 25 to 50 years, cutting Generation-2 40-week rents by 28% to 35% down to roughly £3,340 to £3,760 per year (£84 to £94 per week) National and £4,350 to £4,970 per year London **[C]**.
+* **Pathway 50B — In-Situ Circular Reconstruction (15% Oldest 1960s Halls; ≈150,000 Beds):** Systematically deconstructs century-old legacy halls—capturing inalienable land (£12,000 avoided), existing foundations and grid connections (£16,000 avoided), and SCI P427 96%-recovery structural steel salvage (£6,000 credit)—to rebuild fresh Band A modular stock at £66,000 per bed blended, cutting Generation-2 40-week rents 15% to 17% below Generation-1 (£4,130 National; £5,650 London) **[A, C]**.

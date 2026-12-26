@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 3B: Prudential, Lending and Regulatory Clearance Briefing — Basel 3.1, Statutory Subordination and Credit-File Integrity
 
 **Functional Brief 3B of 4 (PRA, FCA, UK Finance, Building Societies Association, Retail Mortgage Lenders, RMBS and Covered Bond Investors, and UK Conveyancers)**  
-**Document Suite v1.1 | Open-Source Analytical Model v0.5.0 (67 of 67 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
+**Document Suite v1.1 | Model v0.6.0 (Pillar 3 Engine v0.5.0 Unchanged; 69 of 69 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
 
 ## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
 
@@ -48,7 +48,7 @@ To safeguard wholesale funding, this paper proposes a statutory negative-pledge 
 
 ## Transitional Legacy Arrears Interface and Pre-Enactment Engagement
 
-UK Finance Q3 2026 returns record 76,080 homeowner mortgages in arrears of 2.5% or more. Upon Royal Assent, the proposed **Day-1 Urgent Interim Bridge** would activate an immediate statutory possession standstill for active court claims and Suspended Possession Orders across Months 1 to 27 via manual Lender Verification Tokens. At national launch, the **One-Off 12-Month Transitional Legacy Arrears Cure Window** would rescue 36,196 to 47,608 arrears households by curing arrears to £0 and restoring Status 0 reporting, with an express **Transitional Statutory Clock-Reset Clause** resetting the 12-month Mortgage Charter moratorium while preserving six-year credit records under FCA data-integrity rules. Phase 0 pre-enactment engagement would finalise the PRA Supervisory Statement, rating-agency sLTV confirmations, FCA MCOB amendments, and digital land-registry schemas before Second Reading.
+UK Finance Q3 2026 returns record 76,080 homeowner mortgages in arrears of 2.5% or more. Upon Royal Assent, the proposed **Day-1 Urgent Interim Bridge** would activate an immediate statutory possession standstill for active court claims and Suspended Possession Orders across Months 1 to 27 via manual Lender Verification Tokens. At national launch, the **One-Off 12-Month Transitional Legacy Arrears Cure Window** would rescue 36,196 to 47,608 arrears households by curing arrears to £0 and restoring Status 0 reporting, with an express **Transitional Statutory Clock-Reset Clause** resetting the 12-month Mortgage Charter moratorium while preserving six-year credit records under FCA data-integrity rules. Phase 0 engagement would finalise the PRA Supervisory Statement, rating-agency confirmations, FCA amendments, and land-registry schemas before Second Reading.
 
 ![Q3 2026 UK homeowner arrears stock compared against rescued legacy households under Central and Upper Stress cure scenarios](../../outputs/locked_tables/charts/pp3_fig7_transitional_legacy_rescue.png)
 

@@ -58,22 +58,22 @@ PB3_BRIEF_SPECS: List[Tuple[str, str, str]] = [
     (
         "policy_brief_3a_parliamentary_constituency_and_local_government_briefing.md",
         "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
-        "Project DELTA Policy Brief 3A — Parliamentary and Constituency Briefing (Model v0.5.0)",
+        "Project DELTA Policy Brief 3A — Parliamentary and Constituency Briefing (Model v0.6.0; Pillar 3 Engine v0.5.0 Unchanged)",
     ),
     (
         "policy_brief_3b_prudential_lending_and_regulatory_clearance_briefing.md",
         "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf",
-        "Project DELTA Policy Brief 3B — Prudential, Lending and Regulatory Clearance Briefing (Model v0.5.0)",
+        "Project DELTA Policy Brief 3B — Prudential, Lending and Regulatory Clearance Briefing (Model v0.6.0; Pillar 3 Engine v0.5.0 Unchanged)",
     ),
     (
         "policy_brief_3c_hm_treasury_obr_and_ons_fiscal_actuarial_and_budgeting_briefing.md",
         "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf",
-        "Project DELTA Policy Brief 3C — Fiscal Rules, Public Accounting and Green Book Delivery Briefing (Model v0.5.0)",
+        "Project DELTA Policy Brief 3C — Fiscal Rules, Public Accounting and Green Book Delivery Briefing (Model v0.6.0; Pillar 3 Engine v0.5.0 Unchanged)",
     ),
     (
         "policy_brief_3d_a_better_mortgage_safety_net.md",
         "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf",
-        "Project DELTA Policy Brief 3D — A Better Mortgage Safety Net (Homeowner Proposal Brief, Model v0.5.0)",
+        "Project DELTA Policy Brief 3D — A Better Mortgage Safety Net (Homeowner Proposal Brief, Model v0.6.0; Pillar 3 Engine v0.5.0 Unchanged)",
     ),
 ]
 
@@ -553,8 +553,14 @@ def build_all_pdfs(chart_mode: str = "a4", engine: str = "auto", pillar: int = 2
             extra_css=extra_css,
         )
         if use_weasyprint:
+            from pdf_postprocess import assert_clean_rendered_html  # type: ignore
+
+            assert_clean_rendered_html(doc_html, pdf_name)
             render_pdf_with_weasyprint(doc_html, pdf_path)
         else:
+            from pdf_postprocess import assert_clean_rendered_html  # type: ignore
+
+            assert_clean_rendered_html(doc_html, pdf_name)
             render_pdf_with_chrome(doc_html, pdf_path)
         outputs.append(pdf_path)
         print(f"[PDF] {pdf_path.relative_to(ROOT)} ({pdf_path.stat().st_size:,} bytes; mode={chart_mode}; engine={engine_label})")

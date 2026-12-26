@@ -1,5 +1,5 @@
 """
-Dual-Output Visuals Generator for Project DELTA Policy Paper 3 (PP-3, Model v0.5.0-dev).
+Dual-Output Visuals Generator for Project DELTA Policy Paper 3 (PP-3, Model v0.5.0).
 
 Single Source of Truth:
   - Reads exact locked numbers directly from `outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md`

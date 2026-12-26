@@ -1,6 +1,6 @@
 # Project DELTA Policy Paper 2: Ending University Insolvency, Student Poverty and Broken Student Finance
 
-**Document Suite v1.1 | Model v0.6.0 (67 of 67 Automated Verification Checks Passing)**  
+**Document Suite v1.1 | Model v0.6.0 (69 of 69 Automated Verification Checks Passing)**  
 **Companion Technical Paper:** Project DELTA Research Paper 2 (RP-2, Document Suite v1.1)  
 **Cross-References:** Policy Paper 1 (Universal Credit and Household Subsistence Floor), Policy Paper 3 (Mortgage Arrears and Housing Liquidity), Policy Paper 4 (Consolidated UK Fiscal Envelope and Tax Portfolios)  
 **Active Fiscal and Delivery Architecture:** UK Consolidated Tax Lead Portfolio A+ (£33.0 billion mature yield; £0.8 billion Year 5 current-budget surplus after explicit UK RDEL Barnett consequentials and Rail 1 Starter Pack preloaded retail card) with Portfolio B (£32.7 billion mature yield; £0.6 billion surplus) as co-lead; Zero-CPO S.11001 Split-Spec Statutory Public Trust for Student Accommodation (£84.7 billion capital across 800,000 new builds, 180,000 legacy hall retrofits, and 40,000 Option T3 voluntary turnkey commercial acquisitions); Student Living-Essentials Rails 1 and 2 (£350 universal entry Starter Pack preloaded retail card plus optional £1,000 per year capped study and personal essentials ICR loan, with £1,080 per year pure commuter transport deduplicated); Hybrid Option T1-B plus Option T3 Years 1 to 9 transition bridge.
@@ -19,7 +19,7 @@ This paper proposes an interlocking four-part reform package—modelled in Proje
 
 ![Conceptual loop diagram showing how Layer 1 accounting alignment and Pocket 1 affordable student housing lower student loan debt and write-offs, generating the fiscal headroom that funds Pocket 2 university solvency grants inside one self-contained package.](../../outputs/locked_tables/charts/pp2_fig0_two_pockets.png)
 
-*Figure 0: The Two Separate Pockets Architecture shows how Layer 1 accounting unity and Pocket 1 self-paying S.11001 public student housing (plus Living-Essentials Rails 1 and 2) cut loan write-offs by £2.2 billion per cohort to fund Pocket 2 university solvency grants. Rounded Policy Paper display basis (statutory anchors £4,500, £5,500, £127.50, £172.50, and 2.45% exact); exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Tables 3, 3B, 4, and 1A).*
+*Figure 0: The Two Separate Pockets Architecture shows how Layer 1 accounting unity and Pocket 1 self-paying S.11001 public student housing (plus Living-Essentials Rails 1 and 2) cut loan write-offs by £2.2 billion per cohort to fund Pocket 2 university solvency grants. Rounded Policy Paper display basis (statutory anchors £4,500, £5,500, £127.50, £172.50, and 2.45% exact); exact locked values in Model v0.6.0 Portfolio A+ Locked Tables (Tables 3, 3B, 4, and 1A).*
 
 ### At a Glance: What the Package Delivers
 
@@ -110,11 +110,11 @@ By sequencing **Accounting Unity (Layer 1)**, **Pocket 1 (Layer 2: Universal Liv
 | Layer 3 — Choice B Net TRAC Fees and Priority, Clinical and STEM Grants (Final Package) | 38,925 | 29.50 | 29.50 | 0.00 | 55.2 | 5.17 | 2.77 | 7.94 | 81.8 | 3.69 | 101 |
 | Memo — Live Plan 2 (2026–27 Frozen Thresholds to Apr 2030, 6.00% Nom. Cap) | 52,000 | 38.33 | 52.80 | +14.47 | 19.3 | 8.97 | 0.85 | 9.82 | 81.2 | 4.57 | 125 |
 
-*Source: Project DELTA Fiscal Model v0.6.0 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Table 3). Unified 14-subject 75,000-borrower cohort (450,000 entrants); floating 2.45% nominal PES (2025) 09 valuation; statutory £0.00 estate recovery at death; Option A commuter transport (£1,080 per year) deduplicated with Rail 2 (£1,000 per year cap at 60% take-up; £750 per year comparator yields £38,558 mean debt and 29.35% RAB in Table 3C). Surviving full-repayer RAB equals 0.00% in Layers 1 and 3. Constant NHS LSF (£0.68bn) and DHSC placement tariffs (£1.75bn) are held strictly outside Core HE Subsidy. Graduate core tax share equals 53.5% versus 46.5% Non-Graduate across 36.5 million non-graduate adults.*
+*Source: Project DELTA Fiscal Model v0.6.0 (Model v0.6.0 Portfolio A+ Locked Tables, Table 3). Unified 14-subject 75,000-borrower cohort (450,000 entrants); floating 2.45% nominal PES (2025) 09 valuation; statutory £0.00 estate recovery at death; Option A commuter transport (£1,080 per year) deduplicated with Rail 2 (£1,000 per year cap at 60% take-up; £750 per year comparator yields £38,558 mean debt and 29.35% RAB in Table 3C). Surviving full-repayer RAB equals 0.00% in Layers 1 and 3. Constant NHS LSF (£0.68bn) and DHSC placement tariffs (£1.75bn) are held strictly outside Core HE Subsidy. Graduate core tax share equals 53.5% versus 46.5% Non-Graduate across 36.5 million non-graduate adults.*
 
 ![Two-panel bar chart showing mean student debt dropping from £45,200 under Plan 5 to £35,200 with public student housing and living-essentials rails and settling at £38,900 after university solvency grants, alongside DfE and ONS subsidy rates converging identically to 30% in the final package.](../../outputs/locked_tables/charts/pp2_fig1_waterfall_debt_and_rab.png)
 
-*Figure 1: Public student housing cuts mean graduation debt by £10,000, generating the headroom to fund audited Net TRAC university solvency (Choice B in RP-2) while closing the DfE to ONS subsidy gap to 0.00 percentage points across Layers 1 to 3. Rounded Policy Paper display basis; exact locked values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Table 3).*
+*Figure 1: Public student housing cuts mean graduation debt by £10,000, generating the headroom to fund audited Net TRAC university solvency (Choice B in RP-2) while closing the DfE to ONS subsidy gap to 0.00 percentage points across Layers 1 to 3. Rounded Policy Paper display basis; exact locked values in Model v0.6.0 Portfolio A+ Locked Tables (Table 3).*
 
 ### Proposal 1: Floating 2.45% Nominal PES Interest Alignment (Layer 1)
 
@@ -173,7 +173,7 @@ Across a decoupled 9-year ramp, active SPTSA beds scale from 150,000 in Year 1 t
 
 ![Two-panel chart showing annual SPTSA bed additions across voluntary hall transfers, Option T3 turnkey buys, and new builds reaching 1.02 million beds by Year 9, alongside the unplaced living-away student queue falling smoothly from 870,000 in Year 1 to zero in Year 9.](../../outputs/locked_tables/charts/pp2_fig2_spts_ramp_and_queue.png)
 
-*Figure 2: A decoupled 9-year delivery ramp opens 150,000 affordable SPTSA beds in Year 1 and reaches 1.02 million beds in Year 9 while shrinking the Option T1-B unplaced student queue from 870,000 to zero. Display labels show rounded cohort milestones; exact locked annual ramp values in DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md (Table F0A-2).*
+*Figure 2: A decoupled 9-year delivery ramp opens 150,000 affordable SPTSA beds in Year 1 and reaches 1.02 million beds in Year 9 while shrinking the Option T1-B unplaced student queue from 870,000 to zero. Display labels show rounded cohort milestones; exact locked annual ramp values in Model v0.6.0 Portfolio A+ Locked Tables (Table F0A-2).*
 
 #### What Students Actually Get for £127.50 National and £172.50 London
 

@@ -1,7 +1,7 @@
 # Project DELTA — Open-Source UK Public Finance & Multi-Pillar Policy RAP (`delta-antigravity-engine` v0.6.0)
 
 **Website:** [https://deltapolicy.org.uk](https://deltapolicy.org.uk) | **Contact:** `contact@deltapolicy.org.uk` | **Zenodo Archival DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107772.svg)](https://doi.org/10.5281/zenodo.25107772)  
-**Document Suite:** `v1.1` *(Public Release v1.1, December 2026)* | **Engine Tag:** `Model v0.6.0` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `67/67 pytest checks passing` *(49/49 consolidated Model v0.6.0 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
+**Document Suite:** `v1.1` *(Public Release v1.1, December 2026)* | **Engine Tag:** `Model v0.6.0` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `69/69 pytest checks passing` *(51/51 consolidated Model v0.6.0 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 

@@ -375,7 +375,7 @@ def _resolve_pathway_costs(
         land_blended = (TIER2_NEW_BUILD_BEDS * 6_200.0 + TIER1B_T3_TURNKEY_BEDS * 10_000.0) / SPLIT_SPEC_TOTAL_BEDS
         build_blended = SPLIT_SPEC_BLENDED_CAPEX_PER_BED_GBP - land_blended
         return (
-            "v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)",
+            "Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)",
             land_blended,
             build_blended,
             "S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50.",

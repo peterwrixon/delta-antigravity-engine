@@ -29,7 +29,7 @@ from delta_engine.accounting import (
     ledger1_unverified_offset_credit,
 )
 from delta_engine.fiscal_reconciler import FullDeltaPipelineResult, run_full_delta_pipeline
-from delta_engine.mortgage_arrears import run_rp3_v050_suite
+from delta_engine.mortgage_arrears import get_cached_rp3_v050_suite
 from delta_engine.pbsa_capital import (
     CUMULATIVE_ACTIVE_BEDS_Y1_Y9_K,
     TIER1A_ACTIVE_TRANSFER_RAMP_Y1_Y9,
@@ -70,10 +70,9 @@ def locked_tables_filename(portfolio_id: str, version: str = __version__) -> str
     return f"DELTA_v{version}_{PORTFOLIO_FILENAME_SLUGS[portfolio_id]}_Locked_Tables.md"
 
 
-@functools.lru_cache(maxsize=1)
 def _get_rp3_v050_suite() -> Dict[str, Any]:
     """Cached authoritative RP-3 Option 2B (Model v0.5.0) simulation suite."""
-    return run_rp3_v050_suite()
+    return get_cached_rp3_v050_suite()
 
 
 def _sha256_file(path: Path) -> str:
@@ -1161,6 +1160,27 @@ def export_locked_outputs(
     out.mkdir(parents=True, exist_ok=True)
     root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[2]
 
+    rp3_export_suite = _get_rp3_v050_suite()
+    opt2b_exp = rp3_export_suite["option_2b"]
+    ob2b_exp = rp3_export_suite["ob_2b"]
+    ob2b_stpr_exp = rp3_export_suite["ob_2b_stpr"]
+    mortgage_10yr_option2b_df = pd.DataFrame(
+        [
+            {
+                "year": yr,
+                "model_basis": "RP-3 Option 2B Primary Lead (Model v0.5.0)",
+                "gate1_annual_claims": int(round(opt2b_exp.annual_claims)),
+                "gross_advances_bn": round(opt2b_exp.gross_outlay_m / 1000.0, 6),
+                "f4_recoverable_asset_bn": round(opt2b_exp.pv_total_recovery_m / 1000.0, 6),
+                "rame_d99_impairment_bn": round(opt2b_exp.ex_admin_rab_cost_m / 1000.0, 6),
+                "managed_obc_all_in_bn": round(ob2b_exp.all_in_managed_m / 1000.0, 6),
+                "breakeven_pes_frem_pct": round(float(ob2b_exp.breakeven_pct_1yr_wog), 2),
+                "breakeven_stpr_cba_pct": round(float(ob2b_stpr_exp.breakeven_pct_1yr_wog), 2),
+            }
+            for yr in range(1, 11)
+        ]
+    )
+
     csv_files: Dict[str, pd.DataFrame] = {
         "ledger1_multi_horizon.csv": res.ledger1_horizons_df,
         "ledger1_50yr_full.csv": res.ledger1_50yr_df,
@@ -1186,7 +1206,7 @@ def export_locked_outputs(
         "student_finance_course_funding_3d.csv": res.student_finance.course_funding_3d_df,
         "pbsa_50yr_schedule.csv": res.pbsa.schedule_50yr_df,
         "pbsa_no_lura_pathways_4a.csv": res.pbsa.pathway_sensitivity_df,
-        "mortgage_arrears_10yr_stacked.csv": res.mortgage.stacked_10yr_df,
+        "mortgage_arrears_10yr_stacked.csv": mortgage_10yr_option2b_df,
         "tax_10yr_rollout.csv": res.tax_funding.rollout_10yr_df,
         "tax_portfolio_measures.csv": res.tax_funding.measures_table_df,
         "d041_time_streams.csv": res.uc.d041_streams_df,

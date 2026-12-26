@@ -1,6 +1,6 @@
 # Project DELTA Policy Paper 3: Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity
 
-**Document Suite v1.1 | Model v0.5.0 (67 of 67 Automated Verification Checks Passing)**
+**Document Suite v1.1 | Model v0.6.0 (Pillar 3 Engine v0.5.0 Unchanged; 69 of 69 Automated Verification Checks Passing)**
 
 **Companion Technical Paper:** Project DELTA Research Paper 3 (RP-3, Document Suite v1.1)
 

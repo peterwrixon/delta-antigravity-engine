@@ -2,7 +2,7 @@
 
 **Modular, Fully Costed Public Finance Without Broad-Based Tax Hikes**  
 **Audience:** MPs, Peers, Select Committees, Parliamentary Researchers and Political Editors  
-**Document Suite v1.1 | Model v0.6.0 (67 of 67 Automated Checks Passing)**
+**Document Suite v1.1 | Model v0.6.0 (69 of 69 Automated Checks Passing)**
 
 ---
 
@@ -14,7 +14,7 @@ Research Paper 4 (RP-4) synthesises Project DELTA's three pillars—Universal Cr
 
 ### Headline Fiscal and Distributional Benchmarks (Model v0.6.0)
 
-| >98% vs. ~80% to 84% | £0.00 | £0.0 billion | 0% |
+| >98% vs. ≈80% to 84% | £0.00 | £0.0 billion | 0% |
 |---|---|---|---|
 | **UK Households Paying £0 Extra Direct Tax** — over 98% under Standalone Higher Education; roughly 80% to 84% under Full 3-Pillar DELTA (RP-4, para. 1.7, 3.10). | **Unverified Prevention Offsets in Ledger 1** — zero hoped-for NHS, justice, or homelessness savings credited upfront (RP-4, para. 1.3, 2.3). | **Track B Current Borrowing from Year 4** — transitional gilt bridge caps at 4.9% to 5.0% of DMO remit in Year 1 and sunsets legally to zero (RP-4, para. 1.6, 4.5). | **Rise in Everyday Taxes** — zero increase in PAYE Income Tax, Employee NICs, standard VAT, or family-home Inheritance Tax RNRB (RP-4, para. 2.23). |
 
@@ -32,7 +32,7 @@ Credible parliamentary scrutiny starts with refusing to disguise who contributes
 
 ![Two-panel horizontal bar chart comparing zero-extra-direct-tax UK household shares across Standalone Pillar 2 (over 98%) and Full 3-Pillar DELTA portfolios (80% to 84%) alongside mature annual tax yields by measure.](../../outputs/locked_tables/charts/fig_p4_who_pays.png)
 
-*Figure 1: Modular UK household direct-tax reach and mature Year 5+ revenue composition across Standalone Pillar 2 (£6.1bn) and Full 3-Pillar DELTA leads (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md and DELTA_v0.6.0_PortfolioB_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Tables 2.2 and 3.1).*
+*Figure 1: Modular UK household direct-tax reach and mature Year 5+ revenue composition across Standalone Pillar 2 (£6.1bn) and Full 3-Pillar DELTA leads (Model v0.6.0 Portfolio A+ Locked Tables and Model v0.6.0 Portfolio B Locked Tables, Tables F1, 1 and 1A; RP-4 Tables 2.2 and 3.1).*
 
 ### Table 1: Modular Funding Comparison — Standalone Pillar 2 vs. Full 3-Pillar DELTA Portfolios (v0.6.0)
 
@@ -41,11 +41,11 @@ Credible parliamentary scrutiny starts with refusing to disguise who contributes
 | Funding Envelope (Model v0.6.0) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB (£bn) | Yr 10 Post-Tax PSNB (£bn) | Yr 1 Track B Bridge (£bn) | Zero-Extra-Direct-Tax UK Households |
 |---|---:|---:|---:|---:|---:|---|
 | **Standalone Pillar 2 (HE Only; 3 Corporate Levies)** | 6.1 | -0.8 | +11.4 | -3.2 | 1.6 | **>98%** (zero pension cap, CGT, or DST) |
-| **Portfolio A+ (Full DELTA — Active UK Lead, 9 Measures)** | 33.0 | -0.8 | +11.4 | -3.3 | 12.5 | **~80% to 82%** (adds DST, Aviation and IHT Gifting Closure) |
-| **Portfolio B (Full DELTA — Co-Lead, 9 Measures)** | 32.7 | -0.6 | +11.7 | -3.0 | 12.2 | **~80% to 82%** (broad-base wealth mix; zero RNRB abolition) |
-| **Portfolio A (Full DELTA — England-Only Benchmark, 7 Measures)** | 27.5 | +4.9 | +17.2 | +2.5 | 14.1 | **~82% to 84%** (US Sec. 301 insulated) |
+| **Portfolio A+ (Full DELTA — Active UK Lead, 9 Measures)** | 33.0 | -0.8 | +11.4 | -3.3 | 12.5 | **≈80% to 82%** (adds DST, Aviation and IHT Gifting Closure) |
+| **Portfolio B (Full DELTA — Co-Lead, 9 Measures)** | 32.7 | -0.6 | +11.7 | -3.0 | 12.2 | **≈80% to 82%** (broad-base wealth mix; zero RNRB abolition) |
+| **Portfolio A (Full DELTA — England-Only Benchmark, 7 Measures)** | 27.5 | +4.9 | +17.2 | +2.5 | 14.1 | **≈82% to 84%** (US Sec. 301 insulated) |
 
-*Source: Project DELTA Fiscal Model v0.6.0 (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md and DELTA_v0.6.0_PortfolioB_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Table 1.1, Table 1.1A and Table 2.2). Standalone Pillar 2 pairs Year 5 Standalone HE PSCBD (+£5.3bn) and PSNI (+£12.2bn Yr 5; -£1.8bn Yr 10) against three RP-4 levies (£2.80bn Bank Surcharge, £1.90bn LLP NICs, £1.40bn Buyback Levy; Yr 1 cash £2.35bn vs. +£3.9bn Yr 1 HE PSCBD). Exact Yr 5 PSCBD incl. Barnett: Portfolio A+ -£0.83bn; Portfolio B -£0.57bn; Portfolio A +£4.89bn.*
+*Source: Project DELTA Fiscal Model v0.6.0 (Model v0.6.0 Portfolio A+ Locked Tables and Model v0.6.0 Portfolio B Locked Tables, Tables F1, 1 and 1A; RP-4 Table 1.1, Table 1.1A and Table 2.2). Standalone Pillar 2 pairs Year 5 Standalone HE PSCBD (+£5.3bn) and PSNI (+£12.2bn Yr 5; -£1.8bn Yr 10) against three RP-4 levies (£2.80bn Bank Surcharge, £1.90bn LLP NICs, £1.40bn Buyback Levy; Yr 1 cash £2.35bn vs. +£3.9bn Yr 1 HE PSCBD). Exact Yr 5 PSCBD incl. Barnett: Portfolio A+ -£0.83bn; Portfolio B -£0.57bn; Portfolio A +£4.89bn.*
 
 ### Candid Assessment of the 30% Pension Cap and IHT Gifting Closure
 
@@ -63,7 +63,7 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 ![Two-panel chart showing 50-year consolidated borrowing flipping permanently into surplus from Year 10 as Track B stops at Year 4, alongside SPTSA initial construction PWLB debt retiring from £75.2 billion peak to £0.0 billion by Year 50.](../../outputs/locked_tables/charts/fig_p4_50yr_trajectory.png)
 
-*Figure 2: Consolidated 50-year Post-Tax PSCBD, Post-Tax PSNB, and Track B hard sunset alongside self-amortising S.11001 SPTSA PWLB debt stock (DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md, Tables 1 and 4).*
+*Figure 2: Consolidated 50-year Post-Tax PSCBD, Post-Tax PSNB, and Track B hard sunset alongside self-amortising S.11001 SPTSA PWLB debt stock (Model v0.6.0 Portfolio A+ Locked Tables, Tables 1 and 4).*
 
 ### Three Structural Locks Governing the 50-Year Path
 
@@ -96,4 +96,4 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (Document Suite v1.1, Model v0.6.0): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.6.0; 67 of 67 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*
+*Project DELTA Pillar 4 Pack (Document Suite v1.1, Model v0.6.0): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.6.0; 69 of 69 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*
