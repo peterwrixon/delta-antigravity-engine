@@ -128,7 +128,7 @@ def _style_axis(ax: plt.Axes, grid_axis: str = "y") -> None:
 
 
 def load_p1_chart_data() -> Dict[str, Any]:
-    """Load and cross-verify exact Pillar 1 datasets from locked v0.5.2 tables."""
+    """Load and cross-verify exact Pillar 1 datasets from locked v0.6.0 tables."""
     pa_tables = _parse_markdown_tables_by_heading(DEFAULT_PA_PLUS_MD.read_text(encoding="utf-8"))
     pb_tables = _parse_markdown_tables_by_heading(DEFAULT_PB_MD.read_text(encoding="utf-8"))
 
@@ -143,21 +143,21 @@ def load_p1_chart_data() -> Dict[str, Any]:
     # Table 2: RP-1 Components 1-7
     _, t2 = _find_table(pa_tables, "2. RP-1 Universal Credit Components 1 to 7")
     comp_map = {r[0]: _num(r[3]) for r in t2}
-    c1 = comp_map["Comp 1: Food, Care & Cleaning"]
-    c2 = comp_map["Comp 2: 19C EHS Tenure-EPC Utilities & Digital (net PRS penalty)"]
+    c1 = comp_map["Comp 1: Food, Care and Cleaning (Lifecycle Child Consumables Schedule)"]
+    c2 = comp_map["Comp 2: 19°C EHS Tenure-EPC Utilities and Digital (net PRS penalty)"]
     c3 = comp_map["Comp 3: Hybrid Circular Clothing"]
-    c4 = comp_map["Comp 4: Geographically Responsive RUC21 Transport & 5-18 Passes"]
+    c4 = comp_map["Comp 4: Geographically Responsive RUC21 Transport and 5-18 Passes"]
     c_rep = comp_map["Less: Matched Status Quo Ordinary UC Allowances Replaced (SA £29.8bn + Child £13.0bn)"]
-    c5 = comp_map["Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR & Deposit Calls"]
+    c5 = comp_map["Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR and Deposit Calls"]
     c6a = comp_map["Comp 6A: Essential Appliance Grants"]
     c6b = comp_map["Comp 6B: Appliance ICR Micro-Loan (D.99 PSNI / F.4 Asset)"]
-    c7a = comp_map["Comp 7A: Voluntary Employment Hubs + D037 Residual Travel"]
+    c7a = comp_map["Comp 7A: Voluntary Employment Hubs + Residual Hub Travel"]
     c7b = comp_map["Comp 7B: Hub Estate Retrofit Capex (Years 1-4)"]
-    dhsc = comp_map["DHSC Pharmacy First & Maternity Passporting"]
-    ret_sp = comp_map["Retained Specialist & Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn)"]
+    dhsc = comp_map["DHSC Pharmacy First and Maternity Passporting"]
+    ret_sp = comp_map["Retained Specialist and Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn)"]
     admin = comp_map["Delivery Administration Overhead"]
     net_pscbd_total = round(c1 + c2 + c3 + c4 + c5 + c7a + dhsc + admin + c6a + ret_sp + c_rep, 1)
-    assert net_pscbd_total == 23.1 and round(c6b + c7b, 1) == 0.4
+    assert net_pscbd_total == 26.4 and round(c6b + c7b, 1) == 0.4
 
     # Table 2B: Comp 4 Transport Breakdown
     _, t2b = _find_table(pa_tables, "Table 2B:")
@@ -171,9 +171,9 @@ def load_p1_chart_data() -> Dict[str, Any]:
     pa_pscbd = [round(_num(r[4]), 1) for r in t1_pa]
     pa_psnb = [round(_num(r[5]), 1) for r in t1_pa]
     pb_pscbd = [round(_num(r[4]), 1) for r in t1_pb]
-    assert pa_pscbd == [10.4, -2.1, -2.9, -3.1, -3.3, -3.0, -4.1]
-    assert pa_psnb == [14.4, 10.2, -4.7, -4.3, -4.9, -5.1, -6.4]
-    assert pb_pscbd == [10.2, -0.9, -1.7, -2.0, -2.2, -1.9, -3.0]
+    assert pa_pscbd == [12.5, -0.8, -1.6, -1.9, -2.2, -2.0, -3.1]
+    assert pa_psnb == [16.6, 11.4, -3.3, -3.1, -3.9, -4.1, -5.3]
+    assert pb_pscbd == [12.2, -0.6, -1.3, -1.6, -1.9, -1.7, -2.8]
 
     # Table 6: Ledger 2 Conditional Pathways
     _, t6 = _find_table(pa_tables, "6. Ledger 2")
@@ -394,7 +394,7 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
 
     # Column 2 Stacked Components (8 crisp cards)
     comp_items = [
-        ("Comp 1: Food, Care and Cleaning (£60/wk) — £28.6bn", AF_PALETTE["tint_blue"], AF_PALETTE["dark_blue"], AF_PALETTE["dark_blue"]),
+        ("Comp 1: Food, Care and Cleaning (Lifecycle) — £31.9bn", AF_PALETTE["tint_blue"], AF_PALETTE["dark_blue"], AF_PALETTE["dark_blue"]),
         ("Comp 2: 19°C Tenure-EPC Utilities (net PRS) — £15.2bn", AF_PALETTE["tint_blue"], AF_PALETTE["dark_blue"], AF_PALETTE["dark_blue"]),
         ("Comp 3: Hybrid Circular Clothing (£450/£480) — £6.1bn", AF_PALETTE["tint_blue"], AF_PALETTE["dark_blue"], AF_PALETTE["dark_blue"]),
         ("Comp 4: RUC21 Transport and 5–18 Passes — £9.5bn", AF_PALETTE["tint_blue"], AF_PALETTE["dark_blue"], AF_PALETTE["dark_blue"]),
@@ -426,7 +426,7 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
         facecolor=AF_PALETTE["tint_teal"], edgecolor=AF_PALETTE["turquoise"],
         header_bar=AF_PALETTE["turquoise"],
         title="Ledger 1 Tax Funding",
-        body=f"Portfolio A+ (£30.7bn) / B (£29.6bn)\nYr 5 Post-Tax PSCBD: -£{abs(d['yr5_pscbd_pa_plus']):.1f}bn\n0% IT, NIC or VAT rises",
+        body=f"Portfolio A+ (£33.0bn) / B (£32.7bn)\nYr 5 Post-Tax PSCBD: -£{abs(d['yr5_pscbd_pa_plus']):.1f}bn\n0% IT, NIC or VAT rises",
         title_fs=8.6, body_fs=7.9,
     )
     _draw_box(
@@ -450,7 +450,7 @@ def render_fig0(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.03, 0.012,
-        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 2 and 2A) and RP-1 Section 1.4. Constant 2026 prices.",
+        "Source: Project DELTA Fiscal Model v0.6.0 locked tables (Tables 2 and 2A) and RP-1 Section 1.4. Constant 2026 prices.",
         fontsize=8.0, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -517,7 +517,7 @@ def render_fig1(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.03, 0.018,
-        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Table 2A) and RP-1 Table 1.1. OBR Oct 2026 memo: £87.95bn.",
+        "Source: Project DELTA Fiscal Model v0.6.0 locked tables (Table 2A) and RP-1 Table 1.1. OBR Oct 2026 memo: £87.95bn.",
         fontsize=8.0, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -536,7 +536,7 @@ def render_fig2(d: Dict[str, Any], out_path: Path) -> None:
     )
     fig.text(
         0.03, 0.90,
-        "Gross components minus £42.8bn replaced ordinary allowances yield +£23.1bn/yr Net Marginal PSCBD (constant 2026 prices)",
+        "Gross components minus £42.8bn replaced ordinary allowances yield +£26.4bn/yr Net Marginal PSCBD (constant 2026 prices)",
         fontsize=9.6, color=AF_PALETTE["subtitle"], ha="left",
     )
 
@@ -562,7 +562,7 @@ def render_fig2(d: Dict[str, Any], out_path: Path) -> None:
         bbox=dict(boxstyle="round,pad=0.35", facecolor=AF_PALETTE["soft_slate"], edgecolor=AF_PALETTE["light_grey"], lw=0.9),
     )
 
-    ax.set_xlim(-52.0, 35.5)
+    ax.set_xlim(-52.0, 41.5)
     ax.set_xticks([-50, -40, -30, -20, -10, 0, 10, 20, 30])
     ax.set_xticklabels(["-£50bn", "-£40bn", "-£30bn", "-£20bn", "-£10bn", "£0bn", "+£10bn", "+£20bn", "+£30bn"], fontsize=8.8)
     ax.set_yticks(y)
@@ -571,7 +571,7 @@ def render_fig2(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.03, 0.015,
-        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Table 2) and RP-1 Table 1.2. 6.70 million paid UC households.",
+        "Source: Project DELTA Fiscal Model v0.6.0 locked tables (Table 2) and RP-1 Table 1.2. 6.70 million paid UC households.",
         fontsize=8.0, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -652,7 +652,7 @@ def render_fig3(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.012,
-        "Source: MHCLG EHS 2024–25 Ch. 2, Project DELTA Fiscal Model v0.5.2 (Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.",
+        "Source: MHCLG EHS 2024–25 Ch. 2, Project DELTA Fiscal Model v0.6.0 (Table 2B) and RP-1 Tables 2.2A, 2.2B and 2.3.",
         fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -671,7 +671,7 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
     )
     fig.text(
         0.02, 0.905,
-        "Portfolio A+ delivers a -£2.1bn Year 5 current surplus and permanent -£4.7bn to -£6.4bn borrowing surpluses from Year 10 (Panel A);\n"
+        "Portfolio A+ delivers a -£0.8bn Year 5 current surplus and permanent -£3.1bn to -£5.3bn borrowing surpluses from Year 10 (Panel A);\n"
         "annual stress tests remain bounded cleanly around baseline headroom (Panel B).",
         fontsize=8.5, color=AF_PALETTE["subtitle"], ha="left", linespacing=1.25,
     )
@@ -685,14 +685,14 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
     ax1.plot(x_h, d["pb_pscbd"], color=AF_PALETTE["light_purple"], lw=1.9, ls=":", marker="^", ms=5.4, label="Portfolio B Post-Tax PSCBD", zorder=4)
 
     ax1.annotate(
-        "Yr 5 PSCBD: -£2.1bn",
-        xy=(1.0, -2.1), xytext=(0.15, -5.8),
+        "Yr 5 PSCBD: -£0.8bn",
+        xy=(1.0, -0.8), xytext=(0.15, -5.8),
         ha="left", va="center", fontsize=8.2, fontweight="bold", color=AF_PALETTE["dark_blue"],
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["dark_blue"], lw=1.1),
     )
     ax1.annotate(
-        "Yr 10 PSNB: -£4.7bn",
-        xy=(2.0, -4.7), xytext=(2.85, -7.1),
+        "Yr 10 PSNB: -£3.3bn",
+        xy=(2.0, -3.3), xytext=(2.85, -7.1),
         ha="left", va="center", fontsize=8.2, fontweight="bold", color=AF_PALETTE["turquoise"],
         arrowprops=dict(arrowstyle="->", color=AF_PALETTE["turquoise"], lw=1.1),
     )
@@ -734,7 +734,7 @@ def render_fig4(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.012,
-        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 1 and 1A) and RP-1 Table 8.1. Constant 2026 prices.",
+        "Source: Project DELTA Fiscal Model v0.6.0 locked tables (Tables 1 and 1A) and RP-1 Table 8.1. Constant 2026 prices.",
         fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -805,7 +805,7 @@ def render_fig5(d: Dict[str, Any], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.012,
-        "Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1. Strictly excluded from Ledger 1.",
+        "Source: Project DELTA Fiscal Model v0.6.0 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1. Strictly excluded from Ledger 1.",
         fontsize=7.9, style="italic", color=AF_PALETTE["source"],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -833,8 +833,8 @@ def generate_p1_charts(charts_dir: Path = DEFAULT_CHARTS_DIR, spec_path: Path = 
 
     spec_payload = {
         "schema_version": "1.0",
-        "engine_version": "0.5.2",
-        "publication_tag": "v0.5.2",
+        "engine_version": "0.6.0",
+        "publication_tag": "v1.1",
         "palette": AF_PALETTE,
         "charts": {
             key: {"png": str(path.relative_to(ROOT)), "data": data[f"fig{idx}"]}

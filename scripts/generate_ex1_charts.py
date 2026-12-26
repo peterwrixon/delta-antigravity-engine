@@ -112,21 +112,21 @@ def load_locked_data() -> Dict[str, object]:
     # Table 2: Pillar 1 Universal Credit Components 1 to 7
     t2_rows = _extract_markdown_table(locked_txt, "2. RP-1 Universal Credit Components 1 to 7")
     comp_net = {r[0].replace("**", "").strip(): _num(r[3]) for r in t2_rows}
-    c1 = comp_net["Comp 1: Food, Care & Cleaning"]
-    c2 = comp_net["Comp 2: 19C EHS Tenure-EPC Utilities & Digital (net PRS penalty)"]
+    c1 = comp_net["Comp 1: Food, Care and Cleaning (Lifecycle Child Consumables Schedule)"]
+    c2 = comp_net["Comp 2: 19°C EHS Tenure-EPC Utilities and Digital (net PRS penalty)"]
     c3 = comp_net["Comp 3: Hybrid Circular Clothing"]
-    c4 = comp_net["Comp 4: Geographically Responsive RUC21 Transport & 5-18 Passes"]
+    c4 = comp_net["Comp 4: Geographically Responsive RUC21 Transport and 5-18 Passes"]
     c_rep = comp_net["Less: Matched Status Quo Ordinary UC Allowances Replaced (SA £29.8bn + Child £13.0bn)"]
-    c5 = comp_net["Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR & Deposit Calls"]
+    c5 = comp_net["Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR and Deposit Calls"]
     c6a = comp_net["Comp 6A: Essential Appliance Grants"]
-    c7a = comp_net["Comp 7A: Voluntary Employment Hubs + D037 Residual Travel"]
-    dhsc = comp_net["DHSC Pharmacy First & Maternity Passporting"]
+    c7a = comp_net["Comp 7A: Voluntary Employment Hubs + Residual Hub Travel"]
+    dhsc = comp_net["DHSC Pharmacy First and Maternity Passporting"]
     admin = comp_net["Delivery Administration Overhead"]
-    assert (c1, c2, c3, c4, c_rep) == (28.6, 15.2, 6.1, 9.5, -42.8)
+    assert (c1, c2, c3, c4, c_rep) == (31.9, 15.2, 6.1, 9.5, -42.8)
     other_net = round(c5 + c7a + dhsc + admin + c6a, 1)
     assert other_net == 6.5
     total_net = round(c1 + c2 + c3 + c4 + c_rep + other_net, 1)
-    assert total_net == 23.1
+    assert total_net == 26.4
 
     # Table 6: Ledger 2 Conditional Pathways
     t6 = _extract_markdown_table(locked_txt, "6. Ledger 2")
@@ -210,7 +210,7 @@ def render_ex1_1_flow(out_path: Path) -> None:
         ax.text(hx + hw / 2, 52.9, htxt, fontsize=8.6, fontweight="bold", color="#FFFFFF", ha="center", va="center", zorder=4)
 
     rows = [
-        (42.4, "Food, Care and Cleaning", "£60.00/wk lead (£28.6bn)", "2.5%–3.5% grocer margins;\n3%–4% card fees cost more"),
+        (42.4, "Food, Care and Cleaning", "£60/wk + Lifecycle Child (£31.9bn)", "2.5%–3.5% grocer margins;\n3%–4% card fees cost more"),
         (34.8, "Rural Mobility (12%)", "£1,680/yr (804k rural HHs)", "No buses on rural routes;\nlocal motoring cash needed"),
         (27.2, "Clothing and Uniforms", "£450 adult / £480 child (£6.1bn)", "Full vouchers cost ~£7.8bn;\ncircular saves £1.7bn/yr"),
         (19.6, "Urban Transit (88%)", "£1,080/yr + 2.94m child passes", "High fixed city networks;\nITSO saves 20%–40% bulk"),
@@ -250,7 +250,7 @@ def render_ex1_1_flow(out_path: Path) -> None:
     ax.text(11.75, 6.9, "EXPLICIT\nSTOPPING POINT", fontsize=7.9, fontweight="bold", color="#FFFFFF", ha="center", va="center", linespacing=1.18, zorder=4)
     ax.text(
         24.2, 6.9,
-        "Physical adequacy only (Comps 1–5); leisure, alcohol and luxury spending excluded.\nSingle 55% taper >£450/mo Work Allowance; £0.00 future NHS/council gains upfront.",
+        "Physical adequacy only (Comps 1–5); leisure, alcohol and luxury spending excluded.\nSingle 55% taper >£450/£710 Two-Tier WA; £0.00 future NHS/council gains upfront.",
         fontsize=7.3, fontweight="bold", color="#3F1D26", ha="left", va="center", linespacing=1.35, zorder=4,
     )
 
@@ -271,7 +271,7 @@ def render_ex1_1_waterfall(d: Dict[str, object], out_path: Path) -> None:
 
     fig.text(
         0.02, 0.96,
-        "Whole-Floor Budget Reconciliation: From Gross Components to +£23.1bn Net",
+        "Whole-Floor Budget Reconciliation: From Gross Components to +£26.4bn Net",
         fontsize=9.4, fontweight="bold", color=NAVY_ALT, ha="left", va="top",
     )
     fig.text(
@@ -296,9 +296,9 @@ def render_ex1_1_waterfall(d: Dict[str, object], out_path: Path) -> None:
     b2 = c1
     b3 = b2 + c2
     b4 = b3 + c4
-    top_gross = b4 + c3        # 59.4
-    after_rep = top_gross + c_rep  # 16.6
-    final_tot = after_rep + other_net  # 23.1
+    top_gross = b4 + c3        # 62.7
+    after_rep = top_gross + c_rep  # 19.9
+    final_tot = after_rep + other_net  # 26.4
 
     bottoms = [b1, b2, b3, b4, after_rep, after_rep, 0.0]
     heights = [c1, c2, c4, c3, abs(c_rep), other_net, total_net]

@@ -1,7 +1,7 @@
 # Project DELTA Visual Explainer EX-1-5: Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time
 *How Relieving Survival Firefighting Frees Focus for Work and Parenting — And Turns Jobcentres Into Quiet, Library-Standard Career Hubs Without Sanctions*
 
-**Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.1 | Model v0.6.0 (67 of 67 Automated Verification Checks Passing)**
 
 ---
 
@@ -16,7 +16,7 @@ Project DELTA's fresh idea addresses both sides of unemployment together. First,
 Crucially, Project DELTA operates **two separate ledgers**. Relieving survival firefighting reclaims vast household, charity, and parliamentary time every year—yet **£0.00** of accelerated re-employment or reclaimed time is counted upfront in Ledger 1 to balance the budget.
 
 ![Quarantined Ledger 2 conditional prevention pathways with the hard £2.93 billion Temporary Accommodation cap (Panel A) alongside three independent, unaggregated civic-capacity time streams carrying £0.0 billion Ledger 1 credit (Panel B).](../../outputs/locked_tables/charts/ex1_5_ledger2_and_reclaimed_time.png)
-*Figure 1 (Adapted from PP-1 Figure 5): Quarantined Ledger 2 conditional prevention pathways (Panel A) alongside three independent, unaggregated civic-capacity streams (Panel B)—980 million household coping hours/year (420 million to 1,600 million), 3.5 million food-bank and voluntary staff hours/year (1.2 million to 6.8 million), and 1.2 million MP constituency casework hours/year (0.45 million to 2.1 million)—each carrying £0.0 billion counted upfront in Ledger 1. Source: Project DELTA Fiscal Model v0.5.2 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.*
+*Figure 1 (Adapted from PP-1 Figure 5): Quarantined Ledger 2 conditional prevention pathways (Panel A) alongside three independent, unaggregated civic-capacity streams (Panel B)—980 million household coping hours per year (420 million to 1,600 million), 3.5 million food-bank and voluntary staff hours per year (1.2 million to 6.8 million), and 1.2 million MP constituency casework hours per year (0.45 million to 2.1 million)—each carrying £0.0 billion counted upfront in Ledger 1. Source: Project DELTA Fiscal Model v0.6.0 locked tables (Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.*
 
 ---
 
@@ -35,7 +35,7 @@ Turning Jobcentres into quiet, welcoming career hubs requires **£2.3 billion pe
 * **Dynamic Core-and-Flex Estate:** Over Years 1 to 4, the Government Property Agency retrofits up to **180,000 permanent State Core spaces (756,000 m²)** at £0.3 billion per year (£1.1 billion to £1.2 billion base; £1.7 billion ceiling with full 51% Green Book building Optimism Bias). Peak launch demand is absorbed by 3-year break-clause commercial flex-leases that taper to **£0 by Year 7**, while **30,000 spare Core spaces convert into civic SME incubators and adult FE annexes by Year 10** (150,000 active Hub spaces plus 30,000 civic bays—zero stranded buildings).
 
 ![Daily four-hour Hub wave schedule and Two-Tier Booking Engine (Panel A) paired with the 10-year Core-and-Flex estate trajectory showing commercial flex-leases tapering to £0 by Year 7 and 30,000 spare State Core spaces converting into civic SME and FE incubators by Year 10 (Panel B).](../../outputs/locked_tables/charts/ex1_5_hub_waves_and_estate_taper.png)
-*Figure 2: Daily Hub wave schedule and Two-Tier Booking Engine (Panel A), paired with the 10-year Core-and-Flex estate trajectory showing commercial flex-leases tapering to £0 by Year 7 and 30,000 spare State Core spaces converting into civic SME and FE incubators by Year 10 (Panel B). Source: Project DELTA Fiscal Model v0.5.2 locked tables and RP-1 Section 3.3 and Table 3.2.*
+*Figure 2: Daily Hub wave schedule and Two-Tier Booking Engine (Panel A), paired with the 10-year Core-and-Flex estate trajectory showing commercial flex-leases tapering to £0 by Year 7 and 30,000 spare State Core spaces converting into civic SME and FE incubators by Year 10 (Panel B). Source: Project DELTA Fiscal Model v0.6.0 locked tables and RP-1 Section 3.3 and Table 3.2.*
 
 ---
 
@@ -52,7 +52,7 @@ Two core fiscal-discipline challenges arise with sanction-free employment hubs: 
 
 | Dimension | Legacy Jobcentre Plus | Project DELTA Voluntary Hubs |
 |---|---|---|
-| **Conditionality and Staff Role** | 5.3% active sanction rate; ~£0.2bn/yr compliance admin; Work Coaches police 35-hr home search logs | Sanctions abolished on basic floor; ~5,200 Work Coaches redeployed as Career Progression Brokers |
+| **Conditionality and Staff Role** | 5.3% active sanction rate; roughly £0.2bn per year compliance admin; Work Coaches police 35-hr home search logs | Sanctions abolished on basic floor; roughly 5,200 Work Coaches redeployed as Career Progression Brokers |
 | **Access and Daily Structure** | Brief fortnightly compliance appointments during standard weekday office hours | Three daily 4-hour library waves (08:00–22:00, Mon–Sat); up to 10 rewarded sessions/month (£15/shift earned, £150/mo limit) + free overflow |
 | **Skills and Self-Employment** | 16-week full-time training restriction; rigid self-employed assumed-earnings rule | 52-week Skills England entitlement + 24-hour Personal Skills Wallet; 12-month rolling income averaging |
 | **Estate and Fiscal Discipline** | Static office estate; speculative sanction gains unverified by NAO | 4.2 m² library standard; flex-leases £0 by Yr 7; 30k civic SME/FE bays Yr 10; £0.0bn Ledger 1 offset |

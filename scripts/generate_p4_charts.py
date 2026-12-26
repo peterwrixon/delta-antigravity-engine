@@ -143,21 +143,23 @@ def load_p4_chart_data() -> Dict[str, Any]:
 
     pb_cgt = round(measures["TAX-CGT-GRADUATED-PB"], 2)
     pb_pen = round(measures["TAX-PENSION-CAP-30"], 2)
+    pb_iht = round(measures["TAX-IHT-LIFETIME-GIFTING"], 2)
     pb_prop = round(measures["TAX-HV-PROPERTY-PB"], 2)
     pb_dst = round(measures["TAX-DST-AVIATION-PB"], 2)
     pb_bank = round(measures["TAX-BANK-SURCHARGE-PB"], 2)
     pb_minor = round(measures["TAX-LLP-NICS"] + measures["TAX-SHARE-BUYBACK"] + measures["TAX-HMRC-COMPLIANCE"], 2)
-    pb_total = round(pb_cgt + pb_pen + pb_prop + pb_dst + pb_bank + pb_minor, 2)
+    pb_total = round(pb_cgt + pb_pen + pb_iht + pb_prop + pb_dst + pb_bank + pb_minor, 2)
 
     pa_cgt = round(measures["TAX-CGT-EQ-RRA"], 2)
     pa_pen = round(measures["TAX-PENSION-CAP-30"], 2)
+    pa_iht = round(measures["TAX-IHT-LIFETIME-GIFTING"], 2)
     pa_prop = round(measures["TAX-HV-PROPERTY-PA"], 2)
     pa_dst = round(measures["TAX-DST-AVIATION-PA-PLUS"], 2)
     pa_bank = round(measures["TAX-BANK-SURCHARGE-PA"], 2)
     pa_minor = round(measures["TAX-LLP-NICS"] + measures["TAX-SHARE-BUYBACK"] + measures["TAX-HMRC-COMPLIANCE"], 2)
-    pa_plus_total = round(pa_cgt + pa_pen + pa_prop + pa_dst + pa_bank + pa_minor, 2)
+    pa_plus_total = round(pa_cgt + pa_pen + pa_iht + pa_prop + pa_dst + pa_bank + pa_minor, 2)
 
-    assert standalone_total == 6.10 and pb_total == 29.60 and pa_plus_total == 30.70
+    assert standalone_total == 6.10 and pb_total == 32.70 and pa_plus_total == 33.00
 
     # 2. Locked Table 1 (Portfolio A+ & Portfolio B) + Table 4 (SPTSA PWLB debt)
     _, t1_pa = _find_table(pa_tables, "Consolidated Project DELTA Multi-Horizon Scorecard")
@@ -187,9 +189,13 @@ def load_p4_chart_data() -> Dict[str, Any]:
             m["static_yield_bn"] = float(m["static_yield_bn"]) * 0.95
         y5_95 = round(float(run_full_delta_pipeline(cfg_95, portfolio_override=pid).ledger1_horizons_df.set_index("year").loc[5, "post_tax_pscbd_bn"]), 2)
         outs.append(y5_95)
-        # +10pp CGT first-order swing (matching RP-4 Table 5.1 & spec)
-        cgt_delta = 0.85 if pid == "portfolio_b" else 1.40
-        outs.append(round(y5_0 + cgt_delta, 2))
+        # +10pp CGT behavioural haircut live run
+        cfg_cgt = copy.deepcopy(cfg)
+        for m in cfg_cgt.tax_packages["tax_measures"]:
+            if m["tax_base_id"] == "capital_gains_rates_and_death_uplift":
+                m["behavioural_haircut"] = float(m["behavioural_haircut"]) + 0.10
+        y5_cgt = round(float(run_full_delta_pipeline(cfg_cgt, portfolio_override=pid).ledger1_horizons_df.set_index("year").loc[5, "post_tax_pscbd_bn"]), 2)
+        outs.append(y5_cgt)
         # -10% uniform endogenous
         cfg_90 = copy.deepcopy(cfg)
         for m in cfg_90.tax_packages["tax_measures"]:
@@ -206,10 +212,10 @@ def load_p4_chart_data() -> Dict[str, Any]:
         hhi = round(sum((100.0 * measures[mid] / tot) ** 2 for mid in mids))
         hhi_by_pid[pid] = int(hhi)
 
-    assert stress["portfolio_a_plus"] == [-2.05, -0.43, -0.65, 1.17]
-    assert stress["portfolio_b"] == [-0.95, 0.61, -0.10, 2.15]
-    assert stress["portfolio_a"] == [1.34, 2.77, 2.74, 4.20]
-    assert hhi_by_pid == {"portfolio_b": 1586, "portfolio_a_plus": 1961, "portfolio_a": 2309}
+    assert stress["portfolio_a_plus"] == [-0.83, 0.88, 0.61, 2.60]
+    assert stress["portfolio_b"] == [-0.57, 1.13, 0.41, 2.84]
+    assert stress["portfolio_a"] == [4.89, 6.32, 6.34, 7.75]
+    assert hhi_by_pid == {"portfolio_b": 1457, "portfolio_a_plus": 1746, "portfolio_a": 2309}
     assert yr5_base  # confirmed parsed
 
     return {
@@ -225,12 +231,13 @@ def load_p4_chart_data() -> Dict[str, Any]:
             "panel_a_colors": [P4_PALETTE["teal"], P4_PALETTE["burgundy"], P4_PALETTE["steel"], P4_PALETTE["navy"]],
             "panel_b_portfolios": [
                 "Standalone Pillar 2\n(£6.1bn)",
-                "Portfolio B Co-Lead\n(£29.6bn)",
-                "Portfolio A+ UK Lead\n(£30.7bn)",
+                "Portfolio B Co-Lead\n(£32.7bn)",
+                "Portfolio A+ UK Lead\n(£33.0bn)",
             ],
             "panel_b_components": {
                 "CGT Reform (RRA or Graduated)": [0.00, pb_cgt, pa_cgt],
                 "30% Pension Relief Cap": [0.00, pb_pen, pa_pen],
+                "IHT Lifetime Gifting Closure": [0.00, pb_iht, pa_iht],
                 "High-Value Property (>£2m)": [0.00, pb_prop, pa_prop],
                 "DST and Aviation Levy": [0.00, pb_dst, pa_dst],
                 "Permanent 8% Bank Surcharge": [standalone_bank, pb_bank, pa_bank],
@@ -239,6 +246,7 @@ def load_p4_chart_data() -> Dict[str, Any]:
             "panel_b_colors": [
                 P4_PALETTE["navy"],
                 P4_PALETTE["bronze"],
+                "#A285D1",
                 P4_PALETTE["teal"],
                 P4_PALETTE["burgundy"],
                 P4_PALETTE["steel"],
@@ -263,9 +271,9 @@ def load_p4_chart_data() -> Dict[str, Any]:
             "hhi_values": [hhi_by_pid["portfolio_b"], hhi_by_pid["portfolio_a_plus"], hhi_by_pid["portfolio_a"]],
             "hhi_colors": [P4_PALETTE["teal"], P4_PALETTE["navy"], P4_PALETTE["burgundy"]],
             "hhi_annotations": [
-                f"{hhi_by_pid['portfolio_b']:,}\nCGT 23.0% | BE 96.8%",
-                f"{hhi_by_pid['portfolio_a_plus']:,}\nCGT 34.2% | BE 93.3%",
-                f"{hhi_by_pid['portfolio_a']:,}\nCGT 38.2% | BE 104.9%",
+                f"{hhi_by_pid['portfolio_b']:,}\nCGT 23.2% | BE 98.3%",
+                f"{hhi_by_pid['portfolio_a_plus']:,}\nCGT 31.8% | BE 97.5%",
+                f"{hhi_by_pid['portfolio_a']:,}\nCGT 38.2% | BE 117.8%",
             ],
         },
     }
@@ -400,20 +408,20 @@ def render_50yr_trajectory(d: Dict[str, Any], out_path: Path) -> None:
     ax1.set_ylabel("Borrowing (+) or Surplus (-) (£bn, 2026 prices)", fontsize=9.0, fontweight="bold", color=P4_PALETTE["subtitle"])
 
     ax1.annotate(
-        "Track B:\n£10.4bn Yr 1\n(£0.0bn Yr 4+)",
+        "Track B:\n£12.5bn Yr 1\n(£0.0bn Yr 4+)",
         xy=(0.0, 0.5), xytext=(-0.45, -2.6),
         ha="left", va="center", fontsize=7.4, fontweight="bold", color=P4_PALETTE["burgundy"],
         arrowprops=dict(arrowstyle="->", color=P4_PALETTE["burgundy"], lw=1.1),
     )
     ax1.annotate(
-        "Yr 5 Stability Rule met\n(-£2.1bn A+ / -£0.9bn B)",
-        xy=(1.0, -2.1), xytext=(-0.35, -6.7),
+        "Yr 5 Stability Rule met\n(-£0.8bn A+ / -£0.6bn B)",
+        xy=(1.0, -0.8), xytext=(-0.35, -6.7),
         ha="left", va="center", fontsize=7.5, fontweight="bold", color=P4_PALETTE["bronze"],
         arrowprops=dict(arrowstyle="->", color=P4_PALETTE["bronze"], lw=1.2),
     )
     ax1.annotate(
-        "Permanent surplus Yr 10+\n(-£4.7bn to -£6.4bn A+)",
-        xy=(2.0, -4.7), xytext=(2.85, -8.1),
+        "Permanent surplus Yr 10+\n(-£3.1bn to -£5.3bn A+)",
+        xy=(2.0, -3.3), xytext=(2.85, -8.1),
         ha="left", va="center", fontsize=7.5, fontweight="bold", color=P4_PALETTE["navy"],
         arrowprops=dict(arrowstyle="->", color=P4_PALETTE["navy"], lw=1.2),
     )
@@ -654,20 +662,20 @@ def render_a4_50yr_trajectory(d: Dict[str, Any], out_path: Path) -> None:
     ax1.set_ylabel("Borrowing (+) / Surplus (-)", fontsize=8.4, fontweight="bold", color=P4_PALETTE["subtitle"])
 
     ax1.annotate(
-        "Track B: £10.4bn\n(£0.0bn Yr 4+)",
+        "Track B: £12.5bn\n(£0.0bn Yr 4+)",
         xy=(0.0, 0.3), xytext=(-0.44, -2.9),
         ha="left", va="center", fontsize=7.9, fontweight="bold", color=P4_PALETTE["burgundy"],
         arrowprops=dict(arrowstyle="->", color=P4_PALETTE["burgundy"], lw=1.1),
     )
     ax1.annotate(
-        "Yr 5 Stability Rule met\n(-£2.1bn A+ / -£0.9bn B)",
-        xy=(1.0, -2.1), xytext=(-0.05, -8.8),
+        "Yr 5 Stability Rule met\n(-£0.8bn A+ / -£0.6bn B)",
+        xy=(1.0, -0.8), xytext=(-0.05, -8.8),
         ha="left", va="center", fontsize=8.0, fontweight="bold", color=P4_PALETTE["bronze"],
         arrowprops=dict(arrowstyle="->", color=P4_PALETTE["bronze"], lw=1.2),
     )
     ax1.annotate(
-        "Permanent surplus Yr 10+\n(-£4.7bn to -£6.4bn A+)",
-        xy=(2.0, -4.7), xytext=(3.15, -8.8),
+        "Permanent surplus Yr 10+\n(-£3.1bn to -£5.3bn A+)",
+        xy=(2.0, -3.3), xytext=(3.15, -8.8),
         ha="left", va="center", fontsize=8.0, fontweight="bold", color=P4_PALETTE["navy"],
         arrowprops=dict(arrowstyle="->", color=P4_PALETTE["navy"], lw=1.2),
     )
@@ -810,8 +818,8 @@ def generate_p4_charts(
 
     spec_payload = {
         "schema_version": "1.0",
-        "engine_version": "0.5.2",
-        "publication_tag": "v0.5.2",
+        "engine_version": "0.6.0",
+        "publication_tag": "v1.1",
         "palette": P4_PALETTE,
         "charts": {
             "fig_p4_who_pays": {"png": str(out_files["fig_p4_who_pays"].relative_to(ROOT)), "data": data["chart1"]},

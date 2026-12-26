@@ -1,7 +1,7 @@
 # Project DELTA — Master Project State & Active Order of Play
 
 **Last Updated:** 26 December 2026  
-**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.6.0** (`release/v0.6.0`, Document Suite `v1.0` + `v0.5.0` Pillar 3) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **66/66 passing** (48 Pillar 1/2/4 `v0.6.0` + 18 Pillar 3 `v0.5.0`)  
+**Active Engine & Standards:** `delta-antigravity-engine` Model **v0.6.0** (`release/v0.6.0`, Document Suite `v1.1` + `v0.5.0` Pillar 3) | `config/presentation_standards.yaml` **v1.3** | `venv/bin/pytest -q`: **67/67 passing** (49 Pillar 1/2/4 `v0.6.0` + 18 Pillar 3 `v0.5.0`)  
 **Single Source of Numeric Truth:** `outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md` (active UK lead `portfolio_a_plus`) and `outputs/portfolio_b/DELTA_v0.6.0_PortfolioB_Locked_Tables.md` (co-lead `portfolio_b`). Both files auto-prepend the full **v1.3 PROSE AND TABLE DRAFTING CONTRACT**.
 
 ---
