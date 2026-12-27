@@ -413,37 +413,35 @@ All figures below are taken directly from `outputs/locked_tables/DELTA_v0.6.0_Po
 
 *Rounding note:* Layer 2 SPTSA Core HE subsidy is `£5.175bn` at 3 decimal places in `student_loans_macro_matrix_v0.6.0.json` (`£5.17519bn` unrounded in `student_finance_waterfall.csv`) and displays as `5.18` at 2 decimal places in Locked Table 3.
 
-### Empirical earnings fit check (Sub-model 2 vs. external data)
+### Empirical fit, DfE benchmarking, and SLC outturn backtesting
 
-To check how the simulated 75,000-borrower earnings panel compares against published UK outturn data, `scripts/check_he_earnings_vs_external.py` downloads the official DfE Graduate Labour Market Outcomes (LEO) `2023–24` archive, DfE Graduate Labour Market Statistics (GLMS) `2024` archive, and ONS `KAB9` (Whole Economy AWE Total Pay) and `D7BT` (CPI All Items) series into `data/external_benchmarks/raw/` (gitignored), and writes the full 65-row comparison dataset to `data/external_benchmarks/he_earnings_fit_summary_v0.6.0.csv` (downloaded `2026-12-27`; HESA Graduate Outcomes `SB275` returned HTTP `403` to automated `curl` and is omitted rather than estimated).
+External validation of `Model v0.6.0` separates two distinct types of check: **model-to-model benchmarks** against DfE's July and August 2026 forecast releases, and **administrative outturn checks** against HMRC-linked DfE LEO `2023–24` earnings and SLC June 2026 Plan 2 repayment outturns. All raw official files are downloaded on demand into `data/external_benchmarks/raw/` (gitignored) by `scripts/check_he_model_fit_and_backtest.py` (downloaded `2026-12-27`), which writes the 98-row summary dataset to `data/external_benchmarks/he_model_fit_summary_v0.6.0.csv`.
 
-**Price-base bridge and borrower definition:** `Model v0.6.0` is reported in constant 2026 prices, while LEO `2023–24` records nominal tax-year `2023–24` earnings. Between tax year `2023–24` (April 2023–March 2024 average) and `2026` year-to-date, ONS `KAB9` nominal earnings rose by `1.1285` (`+12.8%`, to October 2026) and ONS `D7BT` CPI rose by `1.0823` (`+8.2%`, to November 2026). Despite its variable name, `LEO_2023_TO_2026_SCALAR = 0.860` in `student_finance.py` is a net downward calibration factor (`-14.0%`) that bridges LEO's sustained-employment medians down to the broader SLC borrower pool rather than a `2023–24` to `2026` price uprater. Table 7A shows **positive-earning simulated borrowers** (`earnings > 0`, ~71% of the panel in any year) alongside raw `2023–24` LEO figures (with AWE-uprated `2026` LEO equivalents and all-borrower medians including zero-earning spells recorded in `he_earnings_fit_summary_v0.6.0.csv`).
+**Price-base bridge and borrower definition (Table 7A):** `Model v0.6.0` is reported in constant 2026 prices, while LEO `2023–24` records nominal tax-year `2023–24` earnings. Between tax year `2023–24` (April 2023–March 2024 average) and `2026` year-to-date, ONS `KAB9` nominal earnings rose by `1.1285` (`+12.8%`, to October 2026) and ONS `D7BT` CPI rose by `1.0823` (`+8.2%`, to November 2026). Despite its variable name, `LEO_2023_TO_2026_SCALAR = 0.860` in `student_finance.py` is a net downward calibration factor (`-14.0%`) that bridges LEO's sustained-employment medians down to the broader SLC borrower pool rather than a `2023–24` to `2026` price uprater. Table 7A shows **positive-earning simulated borrowers** (`earnings > 0`, ~71% of the panel in any year) alongside raw `2023–24` LEO figures (with AWE-uprated `2026` LEO equivalents and all-borrower medians including zero-earning spells saved in `he_model_fit_summary_v0.6.0.csv`).
 
-#### Table 7A — By-subject earnings fit check (Years 1, 5, and 10: `Model v0.6.0` vs. DfE LEO 2023–24)
+#### Table 7A — By-subject earnings fit (Years 1, 5, and 10 vs. DfE LEO 2023–24) and GLMS 2024 lifecycle shape
 
 *Basis:* Model figures are positive-earning simulated medians and Year 5 IQRs (`earnings > 0`, constant 2026 GBP, including `+1.2%/yr` longitudinal real AWE growth). LEO figures are raw `2023–24` nominal England First-Degree UK-domiciled sustained-employment medians and Year 5 IQRs (multiply LEO by `1.1285` for ONS AWE `2026`-price equivalents, or `1.0823` for CPI).
 
 | Model Subject (14 groups) | Matched LEO Subject and Mapping Type | Yr 1 Median (Model vs. LEO) | Yr 5 Median and IQR (Model vs. LEO) | Yr 10 Median (Model vs. LEO) | Fit Note |
 |---|---|---:|---:|---:|---|
-| 1. Medicine and Dentistry | Medicine and dentistry — `Direct (1:1)` | £37,226 vs. £42,800 (-13.0%) | £51,256 vs. £56,400 (-9.1%) \| IQR £17.8k vs. £20.0k | £63,640 vs. £64,800 (-1.8%) | Slope matches closely (de-trended `1.53` vs. `1.51`); Yr 10 IQR understates LEO (`£21.6k` vs. `£41.0k`) |
+| 1. Medicine and Dentistry | Medicine and dentistry — `Direct (1:1)` | £37,226 vs. £42,800 (-13.0%) | £51,256 vs. £56,400 (-9.1%) \| IQR £17.8k vs. £20.0k | £63,640 vs. £64,800 (-1.8%) | Slope tracks closely (de-trended `1.53` vs. `1.51`); Yr 10 IQR understates LEO (`£21.6k` vs. `£41.0k`) |
 | 2A. Engineering and Tech — 3-Yr BEng/BSc | Engineering (combined 3-yr and 4-yr) — `Proxy (no course-length split)` | £27,261 vs. £32,200 (-15.3%) | £38,773 vs. £44,300 (-12.5%) \| IQR £18.5k vs. £20.8k | £48,575 vs. £53,100 (-8.5%) | Below combined Engineering LEO by design (lower half of mean-preserving 3-yr/4-yr split) |
-| 2B. Engineering and Tech — 4-Yr MEng | Engineering (combined 3-yr and 4-yr) — `Proxy (no course-length split)` | £29,631 vs. £32,200 (-8.0%) | £43,525 vs. £44,300 (-1.7%) \| IQR £20.1k vs. £20.8k | £55,491 vs. £53,100 (+4.5%) | Above 2A by design; tracks combined Engineering slope closely (de-trended `1.68` vs. `1.65`) |
-| 3. Computing | Computing — `Direct (1:1)` | £25,782 vs. £29,300 (-12.0%) | £37,026 vs. £39,900 (-7.2%) \| IQR £24.7k vs. £27.1k | £46,135 vs. £46,800 (-1.4%) | Tight slope and Yr 5 IQR match (de-trended `1.61` vs. `1.60`) |
+| 2B. Engineering and Tech — 4-Yr MEng | Engineering (combined 3-yr and 4-yr) — `Proxy (no course-length split)` | £29,631 vs. £32,200 (-8.0%) | £43,525 vs. £44,300 (-1.7%) \| IQR £20.1k vs. £20.8k | £55,491 vs. £53,100 (+4.5%) | Above 2A by design; tracks combined Engineering slope (de-trended `1.68` vs. `1.65`) |
+| 3. Computing | Computing — `Direct (1:1)` | £25,782 vs. £29,300 (-12.0%) | £37,026 vs. £39,900 (-7.2%) \| IQR £24.7k vs. £27.1k | £46,135 vs. £46,800 (-1.4%) | Close slope and Yr 5 IQR alignment (de-trended `1.61` vs. `1.60`) |
 | 4A. Sciences and Biosciences — 3-Yr BSc | Biosciences, Chemistry, Geography, Gen. Sci., Sport, Agri., Vet. — `Composite (weighted/range)` | £21,891 vs. £24,505 (-10.7%) | £31,724 vs. £33,160 (-4.3%) \| IQR £15.8k vs. £15.0k | £40,991 vs. £39,558 (+3.6%) | Slightly steeper than weighted LEO composite (de-trended `1.68` vs. `1.61`), which includes lower-earning Sport/Agri. |
 | 4B. Phys., Math and Nat. Sci. — 4-Yr Int. Master's | Physics, Mathematical sciences and Chemistry — `Proxy (no course-length split)` | £27,873 vs. £29,111 (-4.3%) | £42,200 vs. £42,237 (-0.1%) \| IQR £22.6k vs. £24.5k | £56,323 vs. £51,674 (+9.0%) | Close Yr 5 level; Yr 10 sits above combined 3-yr/4-yr proxy because of 4-yr premium assumption |
-| 5. Economics (Standalone) | Economics — `Direct (1:1)` | £26,964 vs. £30,700 (-12.2%) | £47,160 vs. £51,200 (-7.9%) \| IQR £30.3k vs. £32.9k | £70,444 vs. £71,400 (-1.3%) | Steep progression preserved closely (de-trended `2.35` vs. `2.33`); Yr 10 IQR narrower than LEO (`£46.4k` vs. `£62.0k`) |
-| 6. Business and Management | Business and management — `Direct (1:1)` | £22,916 vs. £26,000 (-11.9%) | £32,317 vs. £35,100 (-7.9%) \| IQR £20.2k vs. £21.9k | £41,384 vs. £42,100 (-1.7%) | Exact de-trended slope match (`1.62` vs. `1.62`) |
-| 7. Law | Law — `Direct (1:1)` | £21,224 vs. £23,800 (-10.8%) | £30,904 vs. £33,300 (-7.2%) \| IQR £19.2k vs. £20.1k | £43,072 vs. £43,900 (-1.9%) | Tight slope (`1.82` vs. `1.84`); `+0.10` late dispersion boost captures most Yr 10 widening (`£30.0k` vs. `£37.0k`) |
+| 5. Economics (Standalone) | Economics — `Direct (1:1)` | £26,964 vs. £30,700 (-12.2%) | £47,160 vs. £51,200 (-7.9%) \| IQR £30.3k vs. £32.9k | £70,444 vs. £71,400 (-1.3%) | Steep progression tracked closely (de-trended `2.35` vs. `2.33`); Yr 10 IQR narrower than LEO (`£46.4k` vs. `£62.0k`) |
+| 6. Business and Management | Business and management — `Direct (1:1)` | £22,916 vs. £26,000 (-11.9%) | £32,317 vs. £35,100 (-7.9%) \| IQR £20.2k vs. £21.9k | £41,384 vs. £42,100 (-1.7%) | De-trended slope matches (`1.62` vs. `1.62`) |
+| 7. Law | Law — `Direct (1:1)` | £21,224 vs. £23,800 (-10.8%) | £30,904 vs. £33,300 (-7.2%) \| IQR £19.2k vs. £20.1k | £43,072 vs. £43,900 (-1.9%) | Close slope (`1.82` vs. `1.84`); `+0.10` late dispersion boost captures most Yr 10 widening (`£30.0k` vs. `£37.0k`) |
 | 8. Social Sciences and Psychology | Psychology, Sociology, Politics and Education — `Composite (weighted/range)` | £20,587 vs. £23,799 (-13.5%) | £28,535 vs. £30,464 (-6.3%) \| IQR £12.5k vs. £13.9k | £34,171 vs. £34,092 (+0.2%) | Slightly steeper than composite (de-trended `1.49` vs. `1.43`); Yr 10 IQR narrower (`£15.2k` vs. `£22.7k`) |
 | 9. Humanities, History and Languages | History, English, Languages, Philosophy and Media — `Composite (weighted/range)` | £20,024 vs. £23,099 (-13.3%) | £29,762 vs. £31,373 (-5.1%) \| IQR £14.4k vs. £14.8k | £37,446 vs. £37,292 (+0.4%) | Close Yr 5 IQR and Yr 10 level; de-trended slope slightly steeper (`1.68` vs. `1.61`) than weighted composite incl. Media |
-| 10. Creative Arts, Design and Perf. Arts | Creative arts and design + Performing arts — `Composite (weighted/range)` | £17,919 vs. £20,137 (-11.0%) | £24,208 vs. £26,528 (-8.7%) \| IQR £12.1k vs. £13.3k | £29,145 vs. £29,894 (-2.5%) | Close slope (`1.46` vs. `1.48`) and Yr 5 IQR match |
-| 11. Nursing and Midwifery | Nursing and midwifery — `Direct (1:1)` | £29,473 vs. £34,000 (-13.3%) | £33,777 vs. £37,300 (-9.4%) \| IQR £14.4k vs. £16.2k | £36,938 vs. £38,400 (-3.8%) | Flat NHS Agenda for Change slope preserved (`1.12` vs. `1.13`); `-0.02` boost slightly over-compresses Yr 10 IQR (`£15.4k` vs. `£20.2k`) |
-| 12. Allied Health Professions (ex-Nursing) | Allied health, Medical sci., Pharmacy and Health/soc. care — `Composite (weighted/range)` | £23,684 vs. £27,799 (-14.8%) | £34,149 vs. £34,778 (-1.8%) \| IQR £17.4k vs. £17.9k | £39,214 vs. £37,085 (+5.7%) | Largest slope divergence (`1.49` vs. `1.33`): model anchors weigh higher-earning Pharmacy/Med. Sci. more heavily than raw composite |
+| 10. Creative Arts, Design and Perf. Arts | Creative arts and design + Performing arts — `Composite (weighted/range)` | £17,919 vs. £20,137 (-11.0%) | £24,208 vs. £26,528 (-8.7%) \| IQR £12.1k vs. £13.3k | £29,145 vs. £29,894 (-2.5%) | Close slope (`1.46` vs. `1.48`) and Yr 5 IQR alignment |
+| 11. Nursing and Midwifery | Nursing and midwifery — `Direct (1:1)` | £29,473 vs. £34,000 (-13.3%) | £33,777 vs. £37,300 (-9.4%) \| IQR £14.4k vs. £16.2k | £36,938 vs. £38,400 (-3.8%) | Flat NHS Agenda for Change slope tracked (`1.12` vs. `1.13`); `-0.02` boost slightly over-compresses Yr 10 IQR (`£15.4k` vs. `£20.2k`) |
+| 12. Allied Health Professions (ex-Nursing) | Allied health, Medical sci., Pharmacy and Health/soc. care — `Composite (weighted/range)` | £23,684 vs. £27,799 (-14.8%) | £34,149 vs. £34,778 (-1.8%) \| IQR £17.4k vs. £17.9k | £39,214 vs. £37,085 (+5.7%) | Widest slope divergence (`1.49` vs. `1.33`): model anchors weigh Pharmacy/Med. Sci. more heavily than raw composite |
 | **All-Graduate Aggregate** | **Total (all first-degree subjects) — `Direct (1:1)`** | **£22,780 vs. £26,000 (-12.4%)** | **£31,934 vs. £33,300 (-4.1%) \| IQR £18.3k vs. £19.0k** | **£39,531 vs. £38,800 (+1.9%)** | **Against AWE-uprated 2026 LEO (`£29.3k` / `£37.6k` / `£43.8k`), positive-earning medians sit `-22.4%` / `-15.0%` / `-9.7%` lower; all-borrower medians sit `£18.1k` / `£25.5k` / `£31.4k`** |
 
-#### Table 7B — Lifecycle shape check beyond Year 10 (Aggregate median by age band: `Model v0.6.0` vs. DfE GLMS 2024)
-
-*Note on GLMS 2024 coverage:* DfE GLMS `2024` (`yearly_salaries_by_sex3_200724.csv`) publishes England graduate median salaries for `21–30` (`£34,000`) and all working-age `16–64` (`£42,000`), not 10-year salary bands (`31–40`, `41–50`, `51–60`). Because the model tracks one cohort across 43 calendar years (adding `+1.2%/yr` real AWE growth) while GLMS `2024` is a single-year cross-section, Table 7B shows both longitudinal model ratios and de-trended pure age-experience ratios indexed to `21–30 = 1.00`.
+*GLMS 2024 post-Year-10 age-band shape check (indexed to age `21–30 = 1.00`):* DfE GLMS `2024` (`yearly_salaries_by_sex3_200724.csv`) publishes England graduate medians only for `21–30` (`£34,000`) and all working-age `16–64` (`£42,000`, ratio `1.24`), not 10-year salary bands (`31–40`, `41–50`, `51–60`).
 
 | Age Band | Model v0.6.0 Longitudinal Positive-Earning (Ratio to 21–30) | Model v0.6.0 De-Trended Age-Experience Only (Ratio to 21–30) | Model v0.6.0 All Borrowers incl. Zeros (Ratio to 21–30) | DfE GLMS 2024 England Graduates (Ratio to 21–30) |
 |---|---:|---:|---:|---:|
@@ -453,21 +451,82 @@ To check how the simulated 75,000-borrower earnings panel compares against publi
 | 51–60 | £61,542 (2.02) | £42,121 (1.45) | £48,219 (2.02) | Not published in GLMS 2024 salary CSV |
 | 16–64 (Working-age summary) | £48,408 (1.59) | £37,705 (1.30) | £36,368 (1.53) | £42,000 (1.24) |
 
-#### What fits well and where the model diverges
+#### Table 7B — Plan 5 and Plan 2 forecast benchmark vs. DfE July 2026 (`Tables 4b, 4c, 5, 9`) and August 2026 earnings bands
 
-- **Subject-specific Year 1 to Year 10 slopes fit closely on `1:1` subjects:** Because Sub-model 2 anchors each subject separately to its own LEO Year 1, Year 5, and Year 10 medians rather than imposing one shared age-earnings curve, de-trended `Y10 / Y1` ratios match LEO within `0.02` across all seven direct `1:1` subjects—keeping Nursing flat (`1.12` vs. `1.13`) while preserving steep progression in Economics (`2.35` vs. `2.33`) and Law (`1.82` vs. `1.84`).
-- **Expected downward level gap versus AWE-uprated 2026 LEO:** Applying `LEO_2023_TO_2026_SCALAR = 0.860` pulls Year 1 positive-earning medians `12.4%` below raw `2023–24` LEO (`22.4%` below AWE-uprated `2026` LEO). Over Years 1 to 10, the `+1.2%/yr` longitudinal real AWE trend closes the gap against raw `2023–24` LEO (reaching `+1.9%` by Year 10), while staying `-9.7%` below AWE-uprated `2026` LEO to reflect lower average earnings across the broader SLC borrower pool.
-- **Composite and course-length proxy divergences:** Allied Health (`Code 12`) climbs steeper than the earnings-weighted LEO composite (`1.49` vs. `1.33` de-trended, `+5.7%` above raw LEO at Year 10) because the model's `UNIFIED_14_SUBJECTS` anchors place higher weight on Pharmacy and Medical Sciences than on Health and Social Care. Engineering `2A`/`2B` and `4B` Integrated Master's cannot be validated directly against LEO because LEO does not separate 3-year and 4-year undergraduate degrees.
-- **Under-dispersed Year 10 earnings spread:** In LEO `2023–24`, Year 10 IQR widens sharply relative to Year 5 across almost every subject (All-Graduate `£19.0k` to `£28.2k`; Medicine `£20.0k` to `£41.0k`; Humanities `£14.8k` to `£25.7k`) because empirical P25 stays nearly flat while P75 climbs. Because `student_finance.py` derives `sigma_leo` from Year 5 IQR and sets `late_sigma_boost = 0.00` on 9 of 14 subjects, simulated Year 10 IQR (`£23.3k` aggregate; `£21.6k` Medicine; `£18.4k` Humanities) is systematically narrower than LEO.
-- **Monotonic late-career earnings profile beyond age 50:** Even after stripping `+1.2%/yr` real AWE growth, the model's de-trended `16–64 / 21–30` ratio (`1.30`) is slightly above GLMS `2024` (`1.24`), and median earnings continue climbing through ages `51–60` (`1.45` de-trended; `2.02` longitudinal) with no late-career plateau or age-50+ part-time transition dip.
+*Type of check:* **Model-to-model benchmark** comparing `Model v0.6.0` against DfE's official *Student loan forecasts for England: 2025-26* (published 9 July 2026) and *Student loan forecasts - earnings: 2025-26* (published 27 August 2026).
+
+| Headline Metric (Full-Time Undergraduate) | Model v0.6.0 | DfE Jul 2026 | Difference | Context / Scope Note |
+|---|---:|---:|---:|---|
+| Plan 5 Mean Borrowing on Entry (£) | 45,190 | 45,190 | 0 | Exact anchor (`key_statistics_ay.csv`, 2025–26 FT UG) |
+| Plan 5 DfE FReM RAB Charge (%) | 32.33 | 33 | -0.67 pp | `long_4b.csv` FY 2025–26 FT UG |
+| Plan 5 ONS Transfer Proportion (%) | 30.30 | 34 | -3.70 pp | `long_4c.csv` FY 2025–26 FT UG (higher near-term OBR RPI in DfE vs. `3.00%` PES path) |
+| Plan 5 Forecast Full Repayment Share (%) | 52.5 | 55 | -2.5 pp | `long_5.csv` AY 2025–26 FT UG |
+| Plan 2 Mean Borrowing Anchor (£) | 52,000 | 53,000 (SLC 2025) | -1,000 | Compared against SLC `2025` entering Plan 2 cohort average |
+| Plan 2 DfE FReM RAB Charge (%) | 38.33 | 39 | -0.67 pp | `long_4b.csv` FY 2025–26 FT UG |
+| Plan 2 ONS Transfer Proportion (%) | 52.80 | 56 | -3.20 pp | `long_4c.csv` FY 2025–26 FT UG (both show large positive ONS > DfE wedge: `+14.5pp` vs. `+17pp`) |
+| Plan 2 Full Repayment Share (%) | 19.3 | 32 (AY 2022–23) | -12.7 pp | Not like-for-like: DfE `32%` is AY 2022–23 cohort pre-freeze; Model uses `£52k` + 2026–30 freeze |
+
+*Plan 5 10-decile real lifetime repayment benchmark (`long_9.csv`, DfE Table 9 in FY 2025–26 prices vs. Model v0.6.0 in constant 2026 prices):*
+
+| Lifetime Earnings Decile | Model v0.6.0 Real Repaid (£) | Model % of Starting Debt | DfE Table 9 Total Real Repaid (£) | DfE Table 9 Total % of Outlay | DfE Table 9 FT UG Real Repaid (£ / %) | Gap vs. DfE Total (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Decile 1 (Lowest 10%) | 3,252 | 7.3% | 3,300 | 8% | 3,500 (8%) | -0.7 pp |
+| Decile 2 | 10,247 | 22.9% | 7,100 | 18% | 7,500 (18%) | +4.9 pp |
+| Decile 3 | 19,580 | 43.2% | 13,800 | 34% | 14,400 (34%) | +9.2 pp |
+| Decile 4 | 19,995 | 45.4% | 20,000 | 49% | 20,900 (48%) | -3.6 pp |
+| Decile 5 | 36,655 | 83.2% | 26,600 | 67% | 28,000 (66%) | +16.2 pp |
+| Decile 6 | 44,179 | 99.7% | 33,500 | 83% | 35,000 (83%) | +16.7 pp |
+| Decile 7 | 45,058 | 101.5% | 37,000 | 93% | 38,800 (93%) | +8.5 pp |
+| Decile 8 | 45,844 | 101.6% | 40,600 | 99% | 42,200 (99%) | +2.6 pp |
+| Decile 9 | 47,332 | 101.6% | 41,600 | 101% | 43,100 (101%) | +0.6 pp |
+| Decile 10 (Top 10%) | 49,605 | 101.9% | 42,600 | 102% | 43,900 (102%) | -0.1 pp |
+
+*Conditional full-repayment check by Year-5 earnings band (`20260804_perc_repaying_newbands.csv`, DfE August 2026 vs. Model v0.6.0 SRDD age 22–25 subpopulation):*
+
+| Year-5 Earnings Band | Plan 5: Model (Age 22–25) | Plan 5: DfE Aug 2026 | Plan 5 Gap (pp) | Plan 2: Model (Age 22–25) | Plan 2: DfE Aug 2026 | Plan 2 Gap (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| £0–£10,000 | 13.1% | 39% | -25.9 pp | 2.6% | 16% | -13.4 pp |
+| £10,000–£20,000 | 9.5% | 47% | -37.5 pp | 0.1% | 16% | -15.9 pp |
+| £20,000–£25,000 | 38.6% | 47% | -8.4 pp | 0.8% | 17% | -16.2 pp |
+| £25,000–£30,000 | 70.7% | 56% | +14.7 pp | 5.0% | 21% | -16.0 pp |
+| £30,000–£35,000 | 87.1% | 66% | +21.1 pp | 13.9% | 25% | -11.1 pp |
+| £35,000–£40,000 | 92.6% | 71% | +21.6 pp | 26.9% | 35% | -8.1 pp |
+| £40,000–£45,000 | 94.8% | 79% | +15.8 pp | 45.5% | 42% | +3.5 pp |
+| £45,000–£50,000 | 94.6% | 81% | +13.6 pp | 62.3% | 50% | +12.3 pp |
+| £50,000–£60,000 | 95.2% | 91% | +4.2 pp | 77.0% | 63% | +14.0 pp |
+| £60,000–£80,000 | 96.5% | 92% | +4.5 pp | 91.0% | 76% | +15.0 pp |
+| £80,000+ | 98.7% | 95% | +3.7 pp | 97.0% | 89% | +8.0 pp |
+
+#### Table 7C — Plan 2 early-career administrative outturn backtest vs. SLC June 2026 (`slcsp012026.xlsx`)
+
+*Type of check:* **Administrative outturn backtest** against realised HMRC PAYE repayment cohorts in SLC *Student loans in England: 2025 to 2026* (`Table 4A`, `Table 4C`, `Table 4E`, `Table 5A`, effective 30 April 2026; complete tax years through FY `2024–25`, excluding provisional `2025–26` Self-Assessment data per SLC Footnote `[24]`). Plan 5 has **no full-year cash repayment outturns yet** because its first entering cohort reached SRDD in April 2026 (`2026` cohort: `463.1k` borrowers, `£47,730` average balance).
+
+| Plan 2 SRDD Cohort | SLC Starting Avg Balance (£) | Complete Repayment Years (to 2024–25) | SLC HMRC Payers % (Yr 1 → Final Yr) | Model v0.6.0 Same-Horizon Payers % | SLC Cum. HMRC Repaid (% Start Bal) | SLC Cum. Total Cash incl. Direct/Vol. (%) | Model v0.6.0 Same-Horizon Cum. Repaid (%) | Gap vs. SLC HMRC (pp) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2017 | 32,330 | 8 yrs | 45.8% → 70.8% | 19.2% → 54.4% | 14.3% | 17.1% | 10.0% | -4.3 pp |
+| 2018 | 34,450 | 7 yrs | 36.1% → 71.3% | 19.2% → 52.5% | 10.7% | 12.8% | 7.8% | -2.9 pp |
+| 2019 | 35,670 | 6 yrs | 37.7% → 69.9% | 19.2% → 50.2% | 8.1% | 10.1% | 5.9% | -2.2 pp |
+| 2020 | 39,990 | 5 yrs | 34.8% → 69.3% | 19.2% → 47.3% | 5.5% | 6.8% | 4.2% | -1.3 pp |
+| 2021 | 44,720 | 4 yrs | 38.8% → 67.8% | 19.2% → 42.0% | 3.6% | 4.5% | 2.8% | -0.8 pp |
+| 2022 | 44,640 | 3 yrs | 45.7% → 63.9% | 19.2% → 35.0% | 2.3% | 3.1% | 1.7% | -0.6 pp |
+| 2023 | 44,380 | 2 yrs | 47.5% → 58.1% | 19.2% → 27.6% | 1.3% | 1.9% | 0.9% | -0.4 pp |
+| 2024 | 48,250 | 1 yr | 50.0% → 50.0% | 19.2% → 19.2% | 0.5% | 0.8% | 0.3% | -0.2 pp |
+
+#### Fit assessment: what aligns closely and where the model diverges
+
+- **Headline Plan 5 and Plan 2 valuations align within 0.7pp on DfE RAB:** `Model v0.6.0` reproduces DfE's July 2026 Plan 5 RAB (`32.33%` vs. `33%`), Plan 2 RAB (`38.33%` vs. `39%`), Plan 5 mean borrowing (`£45,190`), Plan 5 full repayment (`52.5%` vs. `55%`), and the bottom and top Plan 5 lifetime deciles (`Decile 1`: `7.3%` vs. `8%`; `Decile 9`: `101.6%` vs. `101%`; `Decile 10`: `101.9%` vs. `102%`). ONS transfer proportions sit `3.2–3.7pp` below DfE Table 4c (`30.30%` vs. `34%` on Plan 5; `52.80%` vs. `56%` on Plan 2) because DfE uses OBR's full near-term spot-to-long-run RPI path rather than `PES (2025) 09`'s simplified `3.00% → 2.10%` schedule.
+- **Middle-decile jump and steeper Year-5 S-curve (structural persistence finding):** Across Plan 5 Deciles 1–10 (Table 7B), the largest gaps appear in **Decile 5 (`+16.2pp`) and Decile 6 (`+16.7pp`, max decile gap)**, accompanied by a much steeper S-curve in the Year-5 earnings-band check (`9.5%–13.1%` vs. DfE's `39%–47%` below `£20k`, and `70.7%–94.8%` vs. `56%–79%` between `£25k` and `£45k`). Both stem from the same design choice in Sub-model 2: `82%` of individual earnings variance is permanent (`u_i`) and the `28.5%` low-attachment group remains permanently in the low-attachment regime, producing less cross-decile lifetime earnings mobility than DfE's longitudinal HMRC microsimulation.
+- **Subject-specific LEO slopes track closely on direct `1:1` subjects, but Year 10 IQR is narrower:** De-trended `Y10 / Y1` ratios match LEO within `0.02` across all seven direct `1:1` subjects (Business `1.62` vs. `1.62`, Computing `1.61` vs. `1.60`, Nursing `1.12` vs. `1.13`, Economics `2.35` vs. `2.33`, Law `1.82` vs. `1.84`). Divergences arise on composite/proxy groups (Allied Health `1.49` vs. `1.33` de-trended slope; Engineering `2A`/`2B` and `4B` Int. Master's lacking course-length splits in LEO), on the systematic downward level gap against AWE-uprated `2026` LEO (`-22.4%` to `-9.7%`, caused by `LEO_2023_TO_2026_SCALAR = 0.860`), and on Year 10 dispersion (`£23.3k` vs. `£28.2k` aggregate; `£21.6k` vs. `£41.0k` Medicine) because `late_sigma_boost = 0.00` for 9 of 14 subjects.
+- **Plan 2 early-career SLC outturns show expected annual-vs-monthly PAYE and balance-scale differences:** On recent `2021–2024` Plan 2 cohorts whose starting balances (`£44k–£48k`) are closest to the model's `£52k` anchor, cumulative HMRC cash repaid tracks SLC outturns within `0.2–0.8pp`. On earlier `2017–2019` cohorts (`£32k–£36k` starting balances, lower `£21k–£25k` early thresholds), SLC cumulative HMRC repayments reach `14.3%` by Year 8 (`17.1%` including direct/voluntary cash) vs. `10.0%` in `Model v0.6.0`. SLC also records a higher share making at least one HMRC payment (`45.8% → 70.8%` vs. `19.2% → 54.4%`) at a smaller average payment (`£410 → £1,560` vs. `£870 → £2,068`) because monthly PAYE captures short-term earnings spikes above `1/12th` of the threshold that an annual PAYE step smooths away.
+- **Monotonic late-career profile beyond age 50:** Even after removing `+1.2%/yr` real AWE growth, the model's de-trended `16–64 / 21–30` median ratio (`1.30`) sits above GLMS `2024` (`1.24`) and rises monotonically through ages `51–60` (`1.45` de-trended; `2.02` longitudinal) with no late-career plateau or post-50 part-time dip.
 
 #### Like-for-like caveats
 
-- **Population definition:** LEO covers UK-domiciled graduates from English providers in sustained UK employment (including part-time work, excluding zero-earners, overseas workers, and those in further study only). The simulated cohort represents the full SLC borrower pool, including ~29% zero-earning borrower-years in any single year from the two-regime employment attachment draw.
-- **Price base:** LEO `2023–24` reports nominal `2023–24` tax-year pay, whereas `Model v0.6.0` outputs constant `2026` prices. Official ONS uprating from `2023–24` to `2026` YTD is `+12.8%` on AWE (`KAB9`, `×1.1285`) or `+8.2%` on CPI (`D7BT`, `×1.0823`), whereas `LEO_2023_TO_2026_SCALAR = 0.860` acts as a downward borrower-pool calibration scalar rather than an inflation adjustment.
-- **Cross-section vs. longitudinal cohort:** LEO Years 1, 3, 5, and 10 (and GLMS `2024` `21–30` vs. `16–64`) observe different graduation cohorts in one calendar/tax year, whereas the model tracks one fixed cohort forward in time with `+1.2%/yr` economy-wide real earnings growth (`+11.4%` cumulative over 9 years).
-- **Subject mapping granularity:** `Model v0.6.0` groups entrants into 14 buckets while LEO publishes 35 CAH2 subjects (and zero 3-year vs. 4-year course-length splits). Seven model groups map `1:1` to LEO, five require earnings-weighted composites, and three (`2A`, `2B`, `4B`) use combined course-length proxies.
-- **Horizon limit:** Open subject-level HMRC administrative data in LEO ends at 10 years after graduation (~age 31–32). Earnings trajectories across Years 11–43 rely on concave saturation, aggregate GLMS age-band checks, and aggregate calibration against DfE's 40-year Plan 5 forecasts rather than subject-level administrative outturn tables.
+- **Model-to-model benchmarks vs. administrative outturns:** Table 7B compares `Model v0.6.0` against DfE's own 40-year microsimulation forecast (which relies on confidential HMRC/SLC microdata and OBR macro paths), not realised 40-year cash outturns. Only Table 7A (LEO `2023–24` earnings) and Table 7C (SLC `2017–2024` Plan 2 early-career cash) compare against realised administrative records.
+- **Population definition:** LEO covers UK-domiciled English-provider graduates in sustained UK employment (excluding zero-earners, overseas workers, and further-study-only spells); DfE's August 2026 earnings-band release filters to a simplified single-course age 22–25 subpopulation; and `Model v0.6.0` simulates the full SLC borrower pool (~29% zero-earning borrower-years in any single year).
+- **Price base:** LEO `2023–24` is nominal `2023–24` tax-year pay, DfE Table 9 is in FY `2025–26` constant prices, SLC outturns are historical nominal cash, and `Model v0.6.0` is in constant `2026` prices (`+12.8%` ONS `KAB9` AWE or `+8.2%` `D7BT` CPI from `2023–24` to `2026` YTD).
+- **Cross-section vs. longitudinal cohort and historical regime shifts:** LEO Years 1–10 and GLMS `2024` compare different birth cohorts in one year, whereas `Model v0.6.0` follows one cohort with `+1.2%/yr` real AWE growth. Historical Plan 2 SLC cohorts (`2017–2024`) also experienced shifting thresholds (`£21,000` in `2017–18`, jumped to `£25,000` in `2018–19`, frozen at `£27,295` during `2021–24`), temporary `2022–25` Prevailing Market Rate interest caps, and the `2020–21` COVID-19 earnings dip—none of which appear in `Model v0.6.0`'s steady-state 2026 baseline.
+- **Subject granularity and horizon limit:** Open subject-level admin data in LEO covers 35 CAH2 subjects (with no 3-year vs. 4-year course-length split) and stops at Year 10 (~age 31–32). Years 11–43 rely on concave saturation, aggregate GLMS age-band checks, and DfE forecast benchmarking rather than subject-level administrative outturns.
 
 ---
 
@@ -492,3 +551,5 @@ Work stopped at `Model v0.6.0` (December 2026) once the locked tables, 521-scena
   - Calibrate `late_sigma_boost` (or add a Year 10 IQR anchor directly alongside Year 5 IQR) across all 14 subjects—particularly Medicine (`£21.6k` vs. `£41.0k` LEO Yr 10 IQR), Economics (`£46.4k` vs. `£62.0k`), Humanities (`£18.4k` vs. `£25.7k`), and Nursing (`£15.4k` vs. `£20.2k`)—to match empirical Year 5-to-Year 10 dispersion widening.
   - Re-weight the composite LEO anchors for Allied Health (`Code 12`, currently `1.49` vs. `1.33` de-trended `Y10/Y1` slope), Sciences `4A`, and Humanities `9` directly from `data/external_benchmarks/raw/leo_2023_24.zip` inside the config build.
   - Add an explicit age-50+ earnings plateau or part-time transition dip so de-trended ages `51–60` do not rise monotonically (`1.45×` age `21–30`) above cross-sectional GLMS benchmarks (`1.24×` for `16–64` vs. `21–30`).
+  - **Increase cross-decile lifetime earnings mobility (`Deciles 5–6` and Year-5 S-curve):** Replacing the permanent binary low-attachment state with a Markov transition process (allowing low-attachment and high-attachment spells to switch over the 40-year career) and lowering the `82%` permanent variance share would smooth the Decile 4-to-5 jump (`+16.7pp` max gap in Decile 6 vs. DfE Table 9) and flatten the Year-5 earnings-band full-repayment curve toward DfE's August 2026 benchmarks.
+  - **Optional monthly PAYE sub-step and historical Plan 2 regime backtest:** Adding a monthly earnings-volatility adjustment would close the early-career PAYE participation gap against SLC `Table 4A` outturns, and adding a historical threshold/interest mode (`£21k–£27,295` Plan 2 thresholds and `2022–25` PMR caps) would allow strict like-for-like backtesting against the `2017–2024` SLC cohorts.
