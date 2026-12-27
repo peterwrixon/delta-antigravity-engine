@@ -29,7 +29,7 @@ Instead of flat cash or slow council enforcement, Project DELTA builds a **prote
 
 ### What the Physics-Anchored Utility Package Covers
 
-Component 2 guarantees the physical utilities needed for a safe, connected home across Great Britain's 6.70 million paid Universal Credit households at a steady-state cost of **£15.2 billion per year** (net of the landlord energy-efficiency charge), averaging roughly **£2,270 per household per year**:
+Component 2 targets the physical utilities needed for a safe, connected home across Great Britain's 6.70 million paid Universal Credit households at a steady-state cost of **£15.2 billion per year** (net of the landlord energy-efficiency charge), averaging roughly **£2,270 per household per year**:
 
 * **UPRN-Calibrated 19°C Heating:** Calculated from each home's actual floor area (caseload mean **67 m²**), EPC fabric heat-loss rating, local Met Office 18-region weather, and a daytime home-occupancy factor of **0.68 to 0.92** reflecting unemployed, caring, disabled, and preschool-parent households who spend more waking hours indoors.
 * **Daytime Baseload Electricity:** Covers **2,400 to 3,600 kWh per year** for refrigeration, cooking, laundry, and lighting, plus an automatic **650 kWh per year Priority Services medical-equipment uplift** for households running CPAP ventilators, stairlifts, nebulisers, or home dialysis.

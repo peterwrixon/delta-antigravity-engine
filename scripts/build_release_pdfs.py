@@ -954,8 +954,7 @@ def build_paper_pdf(
     assert_clean_rendered_html(doc_html, pdf_path.name)
     engine = render_pdf(doc_html, pdf_path)
     if engine != "weasyprint":
-        add_pg_nums = pdf_path.name.startswith(("RP-", "PP-"))
-        stamp_footer_links(pdf_path, add_page_numbers=add_pg_nums)
+        stamp_footer_links(pdf_path)
     print(f"[PDF] {pdf_path.relative_to(ROOT)} ({pdf_path.stat().st_size:,} bytes; engine={engine})")
 
 

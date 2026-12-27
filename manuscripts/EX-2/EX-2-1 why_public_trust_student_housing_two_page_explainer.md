@@ -68,7 +68,7 @@ Endorsing the economic principle does **not** require committing to an £84.72 b
 
 1. **Step 1 — Immediate Zero-CapEx Foundations:** Align student-loan accounting transparently to HM Treasury's PES (2025) 09 framework (2.45% nominal), avoid taxing declining international fees, and stabilise domestic teaching deficits.
 2. **Step 2 — Acquisition-First Pilot (£5bn to £10bn Tranche):** With autumn 2026 PBSA occupancy softening to **about 85.6%** and distressed blocks trading below half of new-build replacement cost, acquire existing operational stock first (scaling Research Paper 2's Option T3 turnkey pathway at £80,000 per bed)—stress-testing non-profit rents at real-world occupancy before building new towers.
-3. **Step 3 — Phased Scale-Up:** Expand purpose-built construction strictly in supply-constrained cities once the pilot proves occupancy, cost discipline, and student-loan write-off savings.
+3. **Step 3 — Phased Scale-Up:** Expand purpose-built construction strictly in supply-constrained cities once the pilot demonstrates occupancy, cost discipline, and student-loan write-off savings.
 
 ### Four Real-World Hurdles That Still Must Be Solved
 

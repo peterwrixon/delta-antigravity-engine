@@ -61,7 +61,7 @@ Linking statutory tuition ceilings to audited Net TRAC costs must never reward a
 
 To close the provider-failure exposure identified by the NAO on 9 December 2026 across 73 at-risk and 15 acute-risk institutions, this settlement embeds a **Three-Point Statutory Student Credit-Portability and Disorderly-Exit Guarantee**:
 
-* **Central academic-credit escrow and automatic LLE transfer:** Mandatory HESA and Student Loans Company credit escrow guarantees automatic LLE credit portability, paying receiving universities 100% pro-rata Choice B funding for transferred learners.
+* **Central academic-credit escrow and automatic LLE transfer:** Mandatory HESA and Student Loans Company credit escrow supports automatic LLE credit portability, paying receiving universities 100% pro-rata Choice B funding for transferred learners.
 * **Statutory loan remission for stranded study years:** Any academic year rendered non-transferable by disorderly institutional collapse triggers automatic Student Loans Company loan remission, financed by a modest risk-weighted OfS provider protection levy.
 * **Rule-based Day-1 Stabilisation Bridge:** A transparent, statutory stabilisation facility linked to the 73-provider watch list replaces confidential ad-hoc HM Treasury bailouts while restructuring plans execute.
 
