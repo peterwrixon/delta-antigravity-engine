@@ -102,6 +102,23 @@ def _rfloat(val: float, ndigits: int = 2) -> float:
     return 0.0 if rounded == 0.0 else rounded
 
 
+def _rfloat_or_nan(val: float, ndigits: int = 2) -> float:
+    """Round finite floats to `ndigits`; preserve `np.nan` for empty clearance slices."""
+    if not math.isfinite(val):
+        return float("nan")
+    return _rfloat(val, ndigits)
+
+
+def _df_records_json_safe(df: pd.DataFrame) -> List[Dict[str, Any]]:
+    """Convert DataFrame rows to JSON-safe dicts (`NaN` -> `None` / JSON `null`)."""
+    records = df.to_dict(orient="records")
+    for row in records:
+        for k, v in row.items():
+            if isinstance(v, float) and math.isnan(v):
+                row[k] = None
+    return records
+
+
 def _weighted_mean(values: np.ndarray, weights: np.ndarray) -> float:
     w_sum = float(np.sum(weights))
     if w_sum <= 0.0:
@@ -255,8 +272,8 @@ def _simulate_plan2_panel(
             bal = np.where(dying, 0.0, bal)
             alive = alive & (~dying)
 
-        # 4. Record full clearance year (paid off without write-off or death cancellation)
-        just_cleared = np.isnan(cleared_year) & (bal <= 1e-6) & (writeoff_cf[:, t] <= 1e-6)
+        # 4. Record full clearance year strictly for surviving borrowers who paid off their balance in year t
+        just_cleared = active & alive & np.isnan(cleared_year) & (bal <= 1e-6) & (writeoff_cf[:, t] <= 1e-6)
         cleared_year = np.where(just_cleared, float(year_num), cleared_year)
 
         # 5. Term-end statutory write-off
@@ -516,17 +533,18 @@ def _run_cohort_arms(
 
 def _clearance_stats(
     years_to_clear: np.ndarray,
+    writeoff_flag: np.ndarray,
     weights: np.ndarray,
-    term_years: int,
 ) -> Tuple[float, float]:
-    """Return (median_years_to_clear, mean_years_to_clear) over full repayers.
+    """Return (median_years_to_clear, mean_years_to_clear) strictly over surviving full repayers.
 
-    If zero borrowers in a slice clear before write-off, returns `(float(term_years),
-    float(term_years))` matching `icr_core.py`'s non-NaN convention.
+    Filters explicitly on `(writeoff_flag < 0.5) & (~np.isnan(years_to_clear)) & (weights > 0.0)`
+    so mortality-cancelled and term-written-off borrowers are never counted as clearances.
+    Returns `(np.nan, np.nan)` when zero borrowers in the slice repay in full.
     """
-    paid_mask = (~np.isnan(years_to_clear)) & (weights > 0.0)
+    paid_mask = (writeoff_flag < 0.5) & (~np.isnan(years_to_clear)) & (weights > 0.0)
     if not np.any(paid_mask):
-        return float(term_years), float(term_years)
+        return float("nan"), float("nan")
     v = years_to_clear[paid_mask]
     w = weights[paid_mask]
     return _weighted_median(v, w), _weighted_mean(v, w)
@@ -751,9 +769,15 @@ def run_plan2_freeze_analysis(cfg: DeltaConfigBundle) -> Plan2FreezeAnalysisResu
             fr_s2 = 100.0 * (1.0 - _weighted_mean(s2.borrower_writeoff_flag[idx_d], w_d))
             fr_s3 = 100.0 * (1.0 - _weighted_mean(s3.borrower_writeoff_flag[idx_d], w_d))
 
-            med_s1, mean_s1 = _clearance_stats(s1.borrower_years_to_clear[idx_d], w_d, c_term)
-            med_s2, mean_s2 = _clearance_stats(s2.borrower_years_to_clear[idx_d], w_d, c_term)
-            med_s3, mean_s3 = _clearance_stats(s3.borrower_years_to_clear[idx_d], w_d, c_term)
+            med_s1, mean_s1 = _clearance_stats(
+                s1.borrower_years_to_clear[idx_d], s1.borrower_writeoff_flag[idx_d], w_d
+            )
+            med_s2, mean_s2 = _clearance_stats(
+                s2.borrower_years_to_clear[idx_d], s2.borrower_writeoff_flag[idx_d], w_d
+            )
+            med_s3, mean_s3 = _clearance_stats(
+                s3.borrower_years_to_clear[idx_d], s3.borrower_writeoff_flag[idx_d], w_d
+            )
 
             decile_rows.append(
                 {
@@ -793,12 +817,12 @@ def run_plan2_freeze_analysis(cfg: DeltaConfigBundle) -> Plan2FreezeAnalysisResu
                     "full_repay_s3_pct": _rfloat(fr_s3, 2),
                     "delta_full_repay_s1_minus_s2_pp": _rfloat(fr_s1 - fr_s2, 2),
                     "delta_full_repay_s1_minus_s3_pp": _rfloat(fr_s1 - fr_s3, 2),
-                    "median_clear_yrs_s1": _rfloat(med_s1, 2),
-                    "median_clear_yrs_s2": _rfloat(med_s2, 2),
-                    "median_clear_yrs_s3": _rfloat(med_s3, 2),
-                    "mean_clear_yrs_s1": _rfloat(mean_s1, 2),
-                    "mean_clear_yrs_s2": _rfloat(mean_s2, 2),
-                    "mean_clear_yrs_s3": _rfloat(mean_s3, 2),
+                    "median_clear_yrs_s1": _rfloat_or_nan(med_s1, 2),
+                    "median_clear_yrs_s2": _rfloat_or_nan(med_s2, 2),
+                    "median_clear_yrs_s3": _rfloat_or_nan(med_s3, 2),
+                    "mean_clear_yrs_s1": _rfloat_or_nan(mean_s1, 2),
+                    "mean_clear_yrs_s2": _rfloat_or_nan(mean_s2, 2),
+                    "mean_clear_yrs_s3": _rfloat_or_nan(mean_s3, 2),
                 }
             )
     deciles_df = pd.DataFrame(decile_rows)
@@ -1063,7 +1087,7 @@ def run_plan2_freeze_analysis(cfg: DeltaConfigBundle) -> Plan2FreezeAnalysisResu
         },
         "headline": headline_df.to_dict(orient="records"),
         "deciles": {
-            c_key: deciles_df[deciles_df["cohort"] == c_key].to_dict(orient="records")
+            c_key: _df_records_json_safe(deciles_df[deciles_df["cohort"] == c_key])
             for c_key, _, _, _, _, _, _ in cohort_specs
         },
         "subjects_14": subjects_14_df.to_dict(orient="records"),
