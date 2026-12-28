@@ -16,7 +16,7 @@
 
 British homeowners face their sharpest mortgage squeeze in a generation without a functioning safety net. Following the Bank of England's November 2026 rise in Bank Rate to 4.00%, quoted two-year fixed mortgage rates sit between 5.3% and 6.0%. Between 2026 and 2029, 6.5 million UK households must refinance onto higher monthly repayments, while 76,080 homeowner mortgages are already in serious arrears. Yet both existing lines of defence have failed. Support for Mortgage Interest (SMI) stalled at just 14,234 Great Britain households in May 2026, commercial mortgage payment insurance collapsed after the payment protection mis-selling scandal, and English councils now spend £2.9 billion gross each year on emergency Temporary Accommodation.
 
-This paper proposes a practical, repayable alternative: **RP-3 Option 2B**, a preventative two-tier mortgage bridge with earnings-linked repayment for working homeowners hit by sudden redundancy, acute sickness, or bereavement. Rather than waiting for arrears to wreck a family's credit file, Option 2B steps in after a one-month wait and pays uninterrupted contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files and stops forced home sales before county court proceedings ever begin.
+This paper examines a practical, repayable alternative: **RP-3 Option 2B**, a preventative two-tier mortgage bridge with earnings-linked repayment for working homeowners hit by sudden redundancy, acute sickness, or bereavement. Rather than waiting for arrears to wreck a family's credit file, Option 2B steps in after a one-month wait and pays uninterrupted contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files and stops forced home sales before county court proceedings ever begin.
 
 Because the bridge is secured by a subordinated statutory charge and repaid through earnings-linked payroll deductions and voluntary property sales, modelling indicates 94% of gross advances are recovered in present value and 99.9% in nominal terms. Including full HM Treasury Green Book Outline Business Case (OBC) contingency—the central estimate incorporating formal public-sector cost buffers—the steady-state net cost to taxpayers is £91 million per year, or £776 per assisted family. To ensure households already in distress do not wait years for digital rollout, the proposed Act also activates a Day-1 Urgent Interim Bridge upon Royal Assent and a one-off transitional rescue window costing £53 million net.
 
@@ -257,7 +257,7 @@ FIGURE 2 (pp3_fig2_savings_gate_cliff.png):
 FIGURE 3 (pp3_fig3_emtr_stacking_cap.png):
 - Type: Grouped horizontal bar chart (single X-axis)
 - X-axis: "Effective Marginal Tax Rate (%, 2026 to 2027 Tax and Student Loan Rules, Excl. Pension)" | Range: 0 to 90
-- Categories (7 flagship profiles from RP-3.md Table 2.3):
+- Categories (7 worked profiles from RP-3.md Table 2.3):
   - labels: [
       "rUK £32k FTB (Plan 5, 9%)",
       "rUK £41k Median FT (Plan 2, 9%)",

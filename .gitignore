@@ -25,3 +25,6 @@ outputs/red_team_packets/
 
 # Internal QA audits & working specs (never stage or publish)
 docs/internal/
+
+# Large raw external benchmark archives (downloaded on demand via scripts/check_he_earnings_vs_external.py)
+data/external_benchmarks/raw/

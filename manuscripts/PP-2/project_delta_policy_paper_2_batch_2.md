@@ -6,7 +6,7 @@ Layer 1 and Pocket 1 combined cut average graduation debt by £10,000 and reduce
 
 England's flat £9,790 tuition cap fails because teaching costs vary by more than double across disciplines. Under KPMG's September 2026 unit-cost audit (RR1641), uprated to 2026–27 prices, the weighted full economic cost of teaching an English undergraduate stands at £13,100 per year—ranging from £21,300 in Medicine and Dentistry down to £10,100 in Law.
 
-This paper proposes **audited 14-subject Net TRAC funding** (modelled as Choice B in Research Paper 2), which pays universities 100% of audited 2026–27 full economic teaching costs (£13,100 per student weighted) through a transparent combination of subject-tiered fees (£11,200 weighted) and **£2.8 billion in Direct University Teaching Grants** (£1,900 weighted). That eliminates 100% of the £1.7 billion England and Northern Ireland domestic teaching deficit (OfS 2026.40; £0.00 domestic deficit) while halting insolvency across the 136 deficit providers flagged in OfS 2026.64. England's separate £5.49 billion TRAC publicly funded research deficit (66.6% full economic cost recovery in OfS 2026.40) sits outside student finance and requires parallel UKRI and Quality-Related research reform. Simultaneously, transferring up to 180,000 unencumbered legacy university halls into the S.11001 SPTSA relieves deferred estates backlogs and repairs university banking covenants.
+This paper examines **audited 14-subject Net TRAC funding** (modelled as Choice B in Research Paper 2), which pays universities 100% of audited 2026–27 full economic teaching costs (£13,100 per student weighted) through a transparent combination of subject-tiered fees (£11,200 weighted) and **£2.8 billion in Direct University Teaching Grants** (£1,900 weighted). That closes 100% of the £1.7 billion England and Northern Ireland domestic teaching deficit (OfS 2026.40; £0.00 domestic deficit) while halting insolvency across the 136 deficit providers flagged in OfS 2026.64. England's separate £5.49 billion TRAC publicly funded research deficit (66.6% full economic cost recovery in OfS 2026.40) sits outside student finance and requires parallel UKRI and Quality-Related research reform. Simultaneously, transferring up to 180,000 unencumbered legacy university halls into the S.11001 SPTSA relieves deferred estates backlogs and repairs university banking covenants.
 
 The settlement targets taxpayer teaching grants strictly where public-service pipelines and laboratory infrastructure require them:
 
@@ -65,7 +65,7 @@ Linking statutory fee caps to audited teaching costs must never become a blank c
 
 To close the operational failure gap highlighted by the NAO on 9 December 2026 across 73 at-risk and 15 acute-risk providers, Proposal 4 adds a **Three-Point Statutory Student Credit-Portability and Disorderly-Exit Guarantee** (RP-2 ¶2.14): mandatory central academic-credit escrow backed by automatic LLE credit portability paying receiving universities 100% pro-rata audited Net TRAC funding; automatic statutory loan remission for any study year rendered non-transferable by disorderly collapse (funded by a risk-weighted provider protection levy); and a rule-based Day-1 Stabilization Bridge replacing ad-hoc Treasury bailouts.
 
-## Section 5: What the Whole Package Delivers — Four-Group Impact Walkthrough and Flagship Personas
+## Section 5: What the Whole Package Delivers — Four-Group Impact Walkthrough and Worked Personas
 
 Evaluating the four interlocking proposals together shows how accounting unity, affordable public student housing, and Net TRAC university funding land on real households and public services.
 
@@ -95,13 +95,13 @@ For taxpayers generally, transparent incidence data refutes the common **67% Hea
 
 > **Standalone Modular Funding Option:** Parliament does not need to enact all three Project DELTA pillars at once to stabilise Higher Education. Three fast-ramping Research Paper 4 measures—permanent 8% bank surcharge (£2.8 billion), LLP Employer NICs (£1.9 billion), and a 4% share-buyback levy (£1.4 billion), totalling **£6.1 billion**—cover standalone Higher Education current spending (£4.9 billion in Year 2, peaking at £5.6 billion in Year 3, and £5.3 billion in Year 5) from Year 2 onward while leaving pensions, Capital Gains Tax, Digital Services Tax, and over 98% of UK households completely untouched.
 
-### 5.5 Four Flagship Household Personas
+### 5.5 Four Worked Household Personas
 
 Table 3 summarises how the combined Model v0.6.0 package lands across four representative households, reconciled directly to Research Paper 2.
 
-### Table 3: Four Flagship Household Personas Under Model v0.6.0 (Constant 2026 Prices)
+### Table 3: Four Worked Household Personas Under Model v0.6.0 (Constant 2026 Prices)
 
-| Flagship Household Persona | December 2026 Baseline Position | Model v0.6.0 Combined Reform Position | Key Net Household Outcome |
+| Worked Household Persona | December 2026 Baseline Position | Model v0.6.0 Combined Reform Position | Key Net Household Outcome |
 |---|---|---|---|
 | **1. Squeezed-Middle Parents (£55,000 combined)** | Frozen 2008 £25,000 threshold imposes £4,500 per year unlegislated post-tax parental top-up | Parental means-test abolished at age 18; universal living and 19°C utility grants active | Saves £4,500 per year in parental cashflow (£13,500 over 3-yr degree) |
 | **2. Clinical Nursing Trainee (3-Yr Degree)** | Flat £9,790 fee; OfS 2026.36 zeroed Nursing grant; Plan 5 cohort mean debt £45,190 | Audited £4,500 fee (£8,970 Uni grant); £350 Starter Pack card; NHS LSF and DHSC tariffs untouched; 52-wk SPTSA | Blended debt cut to £21,507; saves £500 to £590 per year on clinical laundry |
@@ -171,7 +171,7 @@ Because PSNFL counts PWLB debt (£75.2 billion peak in Year 10) while excluding 
 Progressive tax incidence shows graduates pay 53.5% of core household taxes and self-fund 82% of core higher education costs. The static non-graduate cost is £101 per adult per year—just £6 above broken Plan 5—and this paper recommends ending HM Treasury's £700 million to £840 million Growth and Skills Levy top-slice to reinvest unspent receipts into adult Further Education.
 
 **5. Why were Certified Passivhaus Band A+ and LURA 2023 Compulsory Purchase Orders rejected?**
-Upgrading compact 19 square metre student rooms from Standard EPC Band A to Certified Passivhaus costs £8,000 per bed to save £40 per year in electricity—a 0.15 to 1 marginal Benefit-Cost Ratio. Excluding hope-value Compulsory Purchase Orders eliminates years of Upper Tribunal litigation while a 4.4x voluntary public land buffer secures all 1.02 million beds.
+Upgrading compact 19 square metre student rooms from Standard EPC Band A to Certified Passivhaus costs £8,000 per bed to save £40 per year in electricity—a 0.15 to 1 marginal Benefit-Cost Ratio. Excluding hope-value Compulsory Purchase Orders avoids years of Upper Tribunal litigation while a 4.4x voluntary public land buffer secures all 1.02 million beds.
 
 **6. Can SPTSA still earn summer income after the 19% collapse in overseas postgraduate recruitment?**
 Yes. Locking 90% of annuity revenue with domestic students (65% on 40-week leases and 35% on 52-week leases) insulates core solvency, while the Four-Limb Summer Planning Clause overrides restrictive local deeds and London's Section 25A Council Tax trap to unlock £210 million per year in managed summer tourist and conference surplus.
@@ -196,7 +196,7 @@ On 7 December 2026, the Office for Students launched its consultation on Strateg
 | Acronym | Full Term | Plain-English Explanation |
 |---|---|---|
 | **B3** | Office for Students Condition B3 | Statutory regulatory condition setting student continuation, completion, and progression baselines—applied under OfS's contextual assessment framework so widening-participation providers are not penalised for disadvantaged intakes. |
-| **BRMA** | Broad Rental Market Area | Geographic rental zones set by the Valuation Office Agency (VOA); Project DELTA proposes a dedicated bills-inclusive student benchmark (£170 per week National, £265 per week London) for Years 1–9 transition support. |
+| **BRMA** | Broad Rental Market Area | Geographic rental zones set by the Valuation Office Agency (VOA); the modelled design uses a dedicated bills-inclusive student benchmark (£170 per week National, £265 per week London) for Years 1–9 transition support. |
 | **CBG** | Consolidated Budgeting Guidance | HM Treasury's rulebook governing how UK government departments score grants, loans, and capital spending inside RDEL, CDEL, and RAME budgets. |
 | **CDEL** | Capital Departmental Expenditure Limit | HM Treasury's departmental budget cap covering physical capital investment such as buildings, equipment, and infrastructure. |
 | **CPO** | Compulsory Purchase Order | Statutory power allowing public authorities to buy private land without owner consent; Project DELTA's lead housing pathway uses Zero-CPO voluntary acquisition and public land. |

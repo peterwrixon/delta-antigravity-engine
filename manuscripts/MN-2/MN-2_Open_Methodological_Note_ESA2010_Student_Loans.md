@@ -50,7 +50,7 @@
 
 ## 6. Invitation to Peer Review and Document Revision Log
 
-<span class="para-num">6.1</span> This methodological note is published openly to invite technical critique, counter-arguments, and methodological citations from national-accounts specialists, academic economists, and relevant statistical bodies. To avoid any ambiguity, this note seeks purely to test and understand existing national-accounts classification principles and makes zero request for any statistical authority to pre-score, validate, or endorse hypothetical policy proposals.
+<span class="para-num">6.1</span> This methodological note is published openly to invite technical critique, counter-arguments, and methodological citations from national-accounts specialists, academic economists, and relevant statistical bodies. To avoid any ambiguity, this note seeks purely to test and understand existing national-accounts classification principles and makes zero request for any statistical authority to pre-score, validate, or endorse hypothetical policy options.
 
 <span class="para-num">6.2</span> Substantive technical clarifications, citations, or corrections received during peer review will be incorporated transparently into updated editions of this note—with attribution strictly where explicitly permitted, or summarised on an unattributed methodological basis otherwise—so that any errors in the author's reasoning are openly corrected.
 

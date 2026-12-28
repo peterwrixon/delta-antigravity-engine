@@ -69,7 +69,7 @@ Strictly outside Ledger 1 fiscal scoring, preventing avoidable possession cascad
 
 * **Parental Cognitive Bandwidth and Re-Employment Speed:** Removing the acute psychological threat of eviction letters preserves cognitive capacity for job search and medical recovery, mitigating long-term unemployment scarring `[B]`.
 
-### 5.3 Four Flagship Worked Homeowner Counterfactuals (Option 2B v0.5.0)
+### 5.3 Four Worked Homeowner Counterfactuals (Option 2B v0.5.0)
 
 To illustrate how RP-3 Option 2B's cash-flow mechanics operate across distinct household structures, tenure positions, and economic shocks under late-2026 market conditions, four illustrative modelled UK homeowner scenarios are audited below and summarised in Table 5.1 `[D]`.
 
@@ -103,7 +103,7 @@ An employed dual-earner household in the South East rolls off a 2021 five-year f
 
 * **Gate 2 Entry Without Job-Loss Exclusion:** Because both partners remain employed, a pure Gate 1 unemployment test would exclude them. Instead, verified severe contractual arrears paired with Architecture C liquid-savings screening grants entry via **RP-3 Gate 2** (the 6,600-claim annual refinancing-shock backstop costing £4.7 million Managed OBC) `[D]`. Lodging the verified application triggers the immediate **60-day statutory repossession standstill**, bridges contractual servicing during Months 1 to 6, and creates structured breathing room at Month 6 to execute permanent FCA MCOB 13 term restructuring or orderly downsizing without forced eviction `[A]/[D]`.
 
-#### Table 5.1: Summary Matrix of Flagship RP-3 Option 2B Worked Homeowner Counterfactuals
+#### Table 5.1: Summary Matrix of Worked RP-3 Option 2B Homeowner Counterfactuals
 
 | Household Persona | Trigger Gate and Shock Profile | Savings Gate and Monthly Cover | Tier 2 and Legal Mechanics Triggered | Recovery Rail and Outcome |
 |---|---|---|---|---|
@@ -262,7 +262,7 @@ Rescuing **36,196** pre-enactment arrears households in the Central scenario (**
 
 #### Reproducible Analytical Pipeline (RAP) Provenance and Verification Standards
 
-In full compliance with the UK Government Analysis Function *Quality Assurance of Code for Analysis and Research* ("Duck Book") and HM Treasury Aqua Book standards, all quantitative outputs in RP-3 v3.0 are generated deterministically from open-source Python code with zero manual spreadsheet manipulation `[A]`:
+Drawing on the principles of the UK Government Analysis Function *Quality Assurance of Code for Analysis and Research* ("Duck Book") and HM Treasury Aqua Book standards, all quantitative outputs in RP-3 v3.0 are generated deterministically from open-source Python code with zero manual spreadsheet manipulation `[A]`:
 
 * **Engine Files and Standards:** Implemented via core simulation engine `src/delta_engine/mortgage_arrears.py`, locked parameter file `config/rp3_mortgage_v050.yaml`, and automated table generator `src/delta_engine/table_formatter.py` enforcing `config/presentation_standards.yaml` v1.3 `[A]`.
 
@@ -290,7 +290,7 @@ Six primary empirical and regulatory boundaries remain unverified in free public
 | Term or Acronym | Full Name | Plain-English Explanation (What It Means in Practice) |
 |---|---|---|
 | AISP (Open Banking) | Account Information Service Provider | An FCA-regulated digital service that lets a homeowner share read-only bank balances securely inside their banking app. RP-3 uses it to check savings and mortgage payments in minutes instead of using paper forms. |
-| Architecture C Savings Gate | Cliff-Free Dynamic Liquid Savings Gate | RP-3's savings check, which protects a cash buffer of at least £6,000 or two months of mortgage payments and reduces monthly support smoothly by 10% of any extra savings. It eliminates the harsh £16,001 Universal Credit cliff-edge where saving one extra pound wipes out support overnight. |
+| Architecture C Savings Gate | Cliff-Free Dynamic Liquid Savings Gate | RP-3's savings check, which protects a cash buffer of at least £6,000 or two months of mortgage payments and reduces monthly support smoothly by 10% of any extra savings. It removes the harsh £16,001 Universal Credit cliff-edge where saving one extra pound wipes out support overnight. |
 | Automatic Statutory Postponement | Statutory Floating Second-Charge Subordination | A legal rule written directly into UK statute that moves the government's second charge automatically behind a new bank whenever a borrower switches to a cheaper like-for-like remortgage. It costs £0, requires no manual government paperwork, and prevents borrowers from being trapped on expensive Standard Variable Rates. |
 | Basel 3.1 (PS1/26) | PRA Basel 3.1 Final Banking Capital Rules | New UK bank safety rules taking effect on 1 January 2027 that set how much financial cushion banks must hold against mortgages. RP-3 is designed to sit strictly behind the bank's first mortgage so banks face zero extra capital penalty when a customer enrols. |
 | Breathing Space | Debt Respite Scheme Moratorium | A 60-day legal pause in England and Wales that stops creditors from chasing debts or adding interest while someone gets debt advice. RP-3 includes a legal exemption so receiving mortgage help does not break Breathing Space's £500 limit on taking out new credit. |

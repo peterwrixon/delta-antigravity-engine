@@ -69,16 +69,16 @@
 
 | Analytical Scrutiny Lens | Core Policy Alignment and Evidence Strengths | Primary Trade-Offs and Scrutiny Questions | Key Quantitative Verification Anchors (`v0.6.0`) |
 |---|---|---|---|
-| **1. Fiscal Rules and Balance-Sheet Discipline** | Eliminates the DfE to ONS accounting split (0.00pp gap); routes annual PES resets to zero-PSNB revaluations (ONS Sec. 5.4); scores all grants transparently in PSCBD with £0.0bn unverified Ledger 1 prevention credits; achieves Year 5 current-budget surplus under both `portfolio_a_plus` and `portfolio_b`; extinguishes 100% of SPTSA PWLB debt by Year 50. | Peak Years 5 to 10 on-balance-sheet `S.11001` PWLB borrowing (£75.2bn peak) lifts consolidated `PSNFL/GDP` (+2.05% Yr 5 to +2.64% Yr 10) because `PSNFL` excludes physical residential assets; ONS PIM `P.51c` exceeds the cash sinking fund in steady state. | Year 5 Post-Tax PSCBD surplus £0.83bn (`portfolio_a_plus`) or £0.57bn (`portfolio_b`); Year 10 Post-Tax PSNB surplus £3.3bn; 40 bps NLF margin (£0.339bn) plus summer surplus (£0.209bn) cover early `P.51c` (£1.271bn). |
+| **1. Fiscal Rules and Balance-Sheet Discipline** | Closes the DfE to ONS accounting split (0.00pp gap); routes annual PES resets to zero-PSNB revaluations (ONS Sec. 5.4); scores all grants transparently in PSCBD with £0.0bn unverified Ledger 1 prevention credits; achieves Year 5 current-budget surplus under both `portfolio_a_plus` and `portfolio_b`; extinguishes 100% of SPTSA PWLB debt by Year 50. | Peak Years 5 to 10 on-balance-sheet `S.11001` PWLB borrowing (£75.2bn peak) lifts consolidated `PSNFL/GDP` (+2.05% Yr 5 to +2.64% Yr 10) because `PSNFL` excludes physical residential assets; ONS PIM `P.51c` exceeds the cash sinking fund in steady state. | Year 5 Post-Tax PSCBD surplus £0.83bn (`portfolio_a_plus`) or £0.57bn (`portfolio_b`); Year 10 Post-Tax PSNB surplus £3.3bn; 40 bps NLF margin (£0.339bn) plus summer surplus (£0.209bn) cover early `P.51c` (£1.271bn). |
 | **2. Taxpayer Fairness and Distributional Equity** | Refutes the 67.1% non-graduate headcount fallacy using progressive HMRC/LFS tax incidence (53.5% GraT / 46.5% Non-GraT); graduates self-fund 81.8% of core HE financing; charges full Net TRAC fees on high-earning Economics, Law, and Business degrees (£0 upfront grant); pairs HE rescue with recycling £700m to £840m Growth and Skills Levy surplus into FE. | Static Non-GraT bill sits £6 per adult per year above Plan 5 (£101 vs £95/adult) to end university insolvency; Creative Arts carries a 52.2% RAB (£1,215.1m cohort subsidy) as asymmetric ICR downside insurance. | Static Non-GraT bill £3.69bn (£101/adult; sensitivity £93 to £111); £24/adult below Plan 2 (£125); IFS RR1642 dynamic lifetime return £75,000 mean (59% net positive); Decile 1 RAB 92.2% preserved. |
 | **3. Property Rights and Market Competition** | Permanently excludes LURA 2023 s.190 hope-value Compulsory Purchase Orders and Lifelong Probate estate recovery; assembles 100% of SPTSA sites via voluntary transfers and market acquisitions; replaces inflationary cash rent grants (`Option T2`) with zero-cash `Option T1-B` (0% to 5% landlord capture); enforces yardstick fee ceilings that allow lean providers to price lower. | Commercial PBSA REITs face non-profit public competition at £127.50/wk National and £172.50/wk London; Four-Limb Summer Clause overrides local Section 106 deeds and s.25 GLC Act 1973 for 84 summer nights. | Zero CPOs across 1.02m beds (4.4x public land buffer); 40,000 voluntary T3 turnkey commercial acquisitions at £80k/bed; commercial PBSA starts had already fallen to 2,004 beds in Q1 2026 under status quo. |
-| **4. Public-Service Workforce and Sector Solvency** | Eliminates 100% of England's £1,670m domestic teaching TRAC deficit (£13,110/FTE weighted); reverses OfS 2026.36's abolition of C1.1 (Nursing, Computing) and C1.2 (Creative Arts); slashes Nursing (£4,500) and Allied Health (£5,500) fees without raiding NHS LSF (£0.68bn) or DHSC Trust tariffs (£1.75bn); installs 5 anti-inflation guardrails and a 3-point Credit-Portability Guarantee. | Universities cede unilateral cost-plus fee discretion to national yardstick CPI-X caps, Condition B3 outcomes enforcement, TEF quality gating, and the OfS High-RAB Circuit-Breaker. | £2.77bn Direct University Teaching Grants (£0.00 domestic deficit); Nursing debt cut to £21,507 (21.9% RAB) and AHP to £23,729 (22.5% RAB); protects 394,000 students at 73 at-risk providers (15 acute-risk). |
+| **4. Public-Service Workforce and Sector Solvency** | Closes 100% of England's £1,670m domestic teaching TRAC deficit (£13,110/FTE weighted); reverses OfS 2026.36's abolition of C1.1 (Nursing, Computing) and C1.2 (Creative Arts); slashes Nursing (£4,500) and Allied Health (£5,500) fees without raiding NHS LSF (£0.68bn) or DHSC Trust tariffs (£1.75bn); installs 5 anti-inflation guardrails and a 3-point Credit-Portability Guarantee. | Universities cede unilateral cost-plus fee discretion to national yardstick CPI-X caps, Condition B3 outcomes enforcement, TEF quality gating, and the OfS High-RAB Circuit-Breaker. | £2.77bn Direct University Teaching Grants (£0.00 domestic deficit); Nursing debt cut to £21,507 (21.9% RAB) and AHP to £23,729 (22.5% RAB); protects 394,000 students at 73 at-risk providers (15 acute-risk). |
 | **5. Intergenerational Autonomy and Transition Fairness** | Restores adult legal independence at age 18 (abolishing the frozen £25,000 parental means-test and saving squeezed-middle parents £4,500/yr); cuts mean graduation debt by £6,265 (13.9% vs Plan 5) and nominal interest to 2.45%; delivers Years 1 to 9 debt parity via Hybrid `Option T1-B` plus universal Rail 1 (£350 Starter Pack) and optional Rail 2 (£1,000/yr Essentials ICR); preserves horizontal fairness across 50 years via CPIH-indexed sinking fund and Generation-2 rent cuts. | Retains Plan 5's 40-year term and RPI-linked £25,000 threshold as default rather than AWE indexation (+£1.81bn/cohort); core modelled tables apply prospectively, paired with a parallel uncosted recommendation to cap legacy Plan 2 interest at floating PES across £29,385–£52,885 (narrowing its 14.47pp accounting gap). | Mean debt £38,925; Decile 5 RAB cut 7.3pp to 15.7%; 3.792m unplaced student-years covered by £5.19bn 9-yr T1-B D.99 credit; Generation-2 Pathway 50A cuts rents 28% to 35% post-Year 50. |
-| **6. Devolved Fiscal Autonomy** | Explicitly scores 19.86% positive `RDEL` Barnett consequentials (£1.01bn in Year 5; £4.7bn over 5 years) inside UK consolidated budgets; guarantees £0.00 negative Barnett clawback from England's `RAME` loan savings; extends opt-in Schedule 4 PWLB access for non-CPO SPTSA delivery in Scotland, Wales, and Northern Ireland. | Requires Legislative Consent Motions (LCMs) or parallel devolved statutes to align the Four-Limb Summer Planning Clause with Scottish short-term let licensing and the Welsh Visitor Accommodation Act 2025. | £1.01bn Year 5 RDEL Barnett (£0.382bn Choice B Uni Grants + £0.630bn student grants incl. £0.032bn Rail 1 + £0.003bn T1-B admin); £0.00 clawback on £0.99bn ONS / £1.41bn DfE loan savings. |
+| **6. Devolved Fiscal Autonomy** | Explicitly scores 19.86% positive `RDEL` Barnett consequentials (£1.01bn in Year 5; £4.7bn over 5 years) inside UK consolidated budgets; assumes £0.00 negative Barnett clawback from England's `RAME` loan savings; extends opt-in Schedule 4 PWLB access for non-CPO SPTSA delivery in Scotland, Wales, and Northern Ireland. | Requires Legislative Consent Motions (LCMs) or parallel devolved statutes to align the Four-Limb Summer Planning Clause with Scottish short-term let licensing and the Welsh Visitor Accommodation Act 2025. | £1.01bn Year 5 RDEL Barnett (£0.382bn Choice B Uni Grants + £0.630bn student grants incl. £0.032bn Rail 1 + £0.003bn T1-B admin); £0.00 clawback on £0.99bn ONS / £1.41bn DfE loan savings. |
 
 *Source: Author's independent analytical synthesis reconciled to Project DELTA Fiscal Model v0.6.0 (`DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md`). Zero named UK political parties are attributed in compliance with `config/presentation_standards.yaml` v1.3.*
 
-# Section 8: Technical Appendix — Duck Book and AQuA Book Compliance, `69/69` Automated Pytest Verification Matrix, Locked v0.6.0 Parameter Registry and Complete Unabridged Master Harvard Bibliography
+# Section 8: Technical Appendix — Duck Book and AQuA Book Alignment, `69/69` Automated Pytest Verification Matrix, Locked v0.6.0 Parameter Registry, Complete Unabridged Master Harvard Bibliography and External Benchmarking (`Model v0.6.0`)
 
 Every headline percentage, currency aggregate, decile RAB, 14-subject Net TRAC line, GraT and Non-GraT tax bill, Hybrid `Option T1-B` transition flow, `S.11001` PIM `P.51c` depreciation line, and 50-year SPTSA debt milestone reported across RP-2 is generated programmatically—with zero manual spreadsheet overrides—from `delta-antigravity-engine` tag `v0.6.0` and reconciled directly to `DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md`.
 
@@ -87,7 +87,7 @@ Every headline percentage, currency aggregate, decile RAB, 14-subject Net TRAC l
 | Acronym | Full Term | Plain-English Explanation |
 |---|---|---|
 | **B3** | Office for Students Condition B3 | Statutory regulatory condition setting student continuation, completion, and progression baselines—applied under OfS's contextual assessment framework so widening-participation providers are not penalised for disadvantaged intakes. |
-| **BRMA** | Broad Rental Market Area | Geographic rental zones set by the Valuation Office Agency (VOA); Project DELTA proposes a dedicated bills-inclusive student benchmark (£170 per week National, £265 per week London) for Years 1–9 transition support. |
+| **BRMA** | Broad Rental Market Area | Geographic rental zones set by the Valuation Office Agency (VOA); the modelled design uses a dedicated bills-inclusive student benchmark (£170 per week National, £265 per week London) for Years 1–9 transition support. |
 | **CBG** | Consolidated Budgeting Guidance | HM Treasury's rulebook governing how UK government departments score grants, loans, and capital spending inside RDEL, CDEL, and RAME budgets. |
 | **CDEL** | Capital Departmental Expenditure Limit | HM Treasury's departmental budget cap covering physical capital investment such as buildings, equipment, and infrastructure. |
 | **CPO** | Compulsory Purchase Order | Statutory power allowing public authorities to buy private land without owner consent; Project DELTA's lead housing pathway uses Zero-CPO voluntary acquisition and public land. |
@@ -126,7 +126,7 @@ Every headline percentage, currency aggregate, decile RAB, 14-subject Net TRAC l
 
 ## 8.1 Compliance with UK Government Analysis Function "Duck Book", HM Treasury AQuA Book and `69/69` Pytest Verification Matrix
 
-The Project DELTA Fiscal Model `v0.6.0` repository complies strictly with the UK Government Analysis Function *Quality Assurance of Code for Analysis and Research ("The Duck Book")* (Version 2026.1), the Reproducible Analytical Pipelines (RAP) gold standard, and the HM Treasury *AQuA Book*. In `v0.6.0`, the verification suite expands to **67 automated pytest invariants** (`69/69` passing), adding explicit programmatic governance via `config/presentation_standards.yaml` (v1.3) and `table_formatter.py` to enforce the `borrowing_impact` sign convention, `CBG 2026-27` controls (`RDEL`, `CDEL`, `RAME`, `CAME`, `S.11001`), structural `0.0` versus `neg` formatting, Dual-Ledger firewall enforcement, and the ban on political-party attribution tables.
+The Project DELTA Fiscal Model `v0.6.0` repository aims to align with the UK Government Analysis Function *Quality Assurance of Code for Analysis and Research ("The Duck Book")* (Version 2026.1), the Reproducible Analytical Pipelines (RAP) framework, and the HM Treasury *AQuA Book*. In `v0.6.0`, the verification suite expands to **69 automated pytest invariants** (`69/69` passing), adding explicit programmatic governance via `config/presentation_standards.yaml` (v1.3) and `table_formatter.py` to enforce the `borrowing_impact` sign convention, `CBG 2026-27` controls (`RDEL`, `CDEL`, `RAME`, `CAME`, `S.11001`), structural `0.0` versus `neg` formatting, Dual-Ledger firewall enforcement, and the ban on political-party attribution tables.
 
 ### Table 8.1: Automated Verification and Analytical Assurance Matrix — Project DELTA Fiscal Model v0.6.0 (`69/69` Pytest Checks Passing)
 
@@ -145,14 +145,14 @@ The Project DELTA Fiscal Model `v0.6.0` repository complies strictly with the UK
 
 ## 8.2 Locked v0.6.0 Parameter Registry
 
-### Table 8.2: Locked v0.6.0 Analytical Parameter Schedule (Single Source of Truth in Project DELTA Fiscal Model v0.6.0)
+### Table 8.2: Locked v0.6.0 Analytical Parameter Schedule (Central Reference Dataset in Project DELTA Fiscal Model v0.6.0)
 
 | Parameter Group | Parameter Name | Locked v0.6.0 Value | Functional Role and Statutory Anchor | Badge |
 |---|---|---|---|---|
 | **Unified Cohort and Valuation** | Entering UG Cohort / Simulated Borrowers / HMT PES (2025) 09 Rate | 450,000 / 75,000 (14 LEO buckets) / 2.45% nominal | Floating PES lock merges DfE RAB and ONS D.99 (0.00pp gap; 0.00% surviving full-repayer RAB); ONS Sec. 5.4 zero-PSNB resets. | [A, B] |
 | **Layer 3 Choice B Lead (Tables 3 and 3B)** | Mean Debt / Unified RAB / Direct Uni Grants / Core HE Subsidy / Non-GraT Bill | £38,925 / 29.50% (£5.17bn) / £2.77bn / £7.94bn / £3.69bn (£101/adult) | £13,110/FTE Net TRAC (£11,240 fee + £1,870 grant; £0.00 deficit); Nursing £4,500, AHP £5,500; 81.8% Grad-Funded; £0.68bn LSF and £1.75bn DHSC isolated. | [B, C] |
 | **Split-Spec `S.11001` SPTSA (Tables F0A, F0A-2, F0B, 4)** | Portfolio Split / Total CapEx / Blended CapEx / OPEX / Sinking Fund / FF&E | 800k NB (£92k) + 180k Retro (£44k) + 40k T3 (£80k) = £84.72bn (£83,059/bed) | OPEX £1,900 Nat / £2,400 Lon (≈19k FTEs); Sinking Fund £863.78/bed (£0.881bn/yr); FF&E £3,200/bed; Yr 10 peak debt £75.2bn amortises to £0.0bn Yr 50. | [B, C] |
-| **Transition and Consolidation (Table F0C)** | Hybrid Option T1-B 9-Yr D.99 / Admin / PIM P.51c / NLF Margin / Summer Surplus | £5.19bn D.99 (£3.94bn 76% memo) / £0.130bn RDEL / £1.271bn–£1.694bn P.51c / £0.339bn NLF / £0.209bn Summer | VOA Student-BRMA 30th-pct cap (£170 Nat / £265 Lon); 0.60 marginal PV; Four-Limb Summer Clause unlocks 93.8k tourist beds (27.6% occupancy). | [A, B, C] |
+| **Transition and Consolidation (Table F0C)** | Hybrid Option T1-B 9-Yr D.99 / Admin / PIM P.51c / NLF Margin / Summer Surplus | £5.19bn D.99 (£3.94bn 76% memo) / £0.130bn RDEL / £1.271bn–£1.694bn P.51c / £0.339bn NLF / £0.209bn Summer | VOA Student-BRMA 30th-pct cap (£170 Nat / £265 Lon); 0.60 marginal PV; Four-Limb Summer Clause releases 93.8k tourist beds (27.6% occupancy). | [A, B, C] |
 | **Consolidated Envelope (Tables F1, F2, 1, 1A, 6, 7)** | Active Tax Lead / Co-Lead / Yr 5 Post-Tax PSCBD / Yr 5 Barnett / L1 Credit / L2 RO4 Cap | `portfolio_a_plus` (£33.0bn; -£0.83bn) / `portfolio_b` (£32.7bn; -£0.57bn) / £1.01bn Barnett / £0.0bn L1 / <=£2.93bn L2 | OBR Oct 2026 headroom (£15.0bn Stability; £24.0bn Investment); CBG 2026-27 controls; Track B sunset Yr 4; zero Probate and zero CPOs. | [A, B, C, D] |
 
 *Source: Project DELTA Fiscal Model v0.6.0 (`DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md`).*
@@ -389,3 +389,77 @@ The Project DELTA Fiscal Model `v0.6.0` repository complies strictly with the UK
 * WRAP (Waste and Resources Action Programme) (2025) *UK Food Surplus and Waste Key Facts and Education Sector Food Waste Estimates*. Banbury: WRAP.
 * York Vision (2025) *Student Laundry Costs Comparison Across UK Universities (Circuit Laundry 2025/26 Tariffs)*. York: York Vision.
 * YouGov (2024) *GB Adults Survey on Cooking with an Air Fryer (n = 4,599, March 2024)*. London: YouGov.
+
+## 8.4 External Benchmarking and Early-Career Backtesting (`Model v0.6.0`)
+
+*Provenance: Summary validation digest drawn from `docs/models/he_student_loans.md` (Section 7), `scripts/check_he_model_fit_and_backtest.py`, and `data/external_benchmarks/he_model_fit_summary_v0.6.0.csv` (downloaded 27 December 2026). Full 98-row CSV tables and reproducible scripts are published in the repository.*
+
+### 8.4.1 Scope: Model-to-Model Benchmarks vs. Administrative Outturns
+
+Before evaluating worked design alternatives (such as 2.45% floating HM Treasury PES alignment, non-profit public student housing, or audited Net TRAC fees), `Model v0.6.0` is checked against four official 2026 UK statistical releases. Two of these are **model-to-model benchmarks** against the Department for Education's (DfE) own 40-year microsimulation forecasts (published 9 July 2026 and 27 August 2026), and two are **administrative outturn checks** against HMRC-linked graduate earnings (DfE LEO `2023–24`, published 25 June 2026) and realised Plan 2 cash repayments (Student Loans Company, published 18 June 2026). Plan 5 cannot yet be backtested against realised full-year cash outturns because its first entering cohort reached Statutory Repayment Due Date (SRDD) in April 2026.
+
+### 8.4.2 Plan 5 and Plan 2 Headline and Decile Benchmark (vs. DfE July 2026)
+
+On headline current-law Plan 5 and Plan 2 valuations, `Model v0.6.0` broadly tracks DfE's July 2026 forecast (`long_4b.csv`, `long_4c.csv`, `long_5.csv`, and `key_statistics_ay.csv`):
+
+| Headline Metric (Full-Time Undergraduate) | Model v0.6.0 | DfE Jul 2026 | Difference | Basis |
+|---|---:|---:|---:|---|
+| Plan 5 Mean Borrowing (£) | 45,190 | 45,190 | 0 | Exact anchor (2025–26 FT UG) |
+| Plan 5 DfE FReM RAB (%) | 32.33 | 33 | -0.67 pp | Financial budgeting basis |
+| Plan 5 ONS Transfer Proportion (%) | 30.30 | 34 | -3.70 pp | National Accounts `D.99` basis |
+| Plan 5 Forecast Full Repayment (%) | 52.5 | 55 | -2.5 pp | 40-year write-off term |
+| Plan 2 DfE FReM RAB (%) | 38.33 | 39 | -0.67 pp | Financial budgeting basis |
+| Plan 2 ONS Transfer Proportion (%) | 52.80 | 56 | -3.20 pp | Both show large ONS > DfE wedge |
+
+Across DfE Table 9's 10 lifetime earnings deciles (`long_9.csv`, real terms), the model aligns closely at the bottom and top of the distribution but repays a higher share in middle deciles:
+
+| Lifetime Earnings Decile | Model v0.6.0 Real Repaid (£ and % Starting Debt) | DfE Table 9 Total (£ and % Outlay) | Gap (pp) |
+|---|---:|---:|---:|
+| Decile 1 (Lowest 10%) | £3,252 (7.3%) | £3,300 (8%) | -0.7 pp |
+| Decile 2 | £10,247 (22.9%) | £7,100 (18%) | +4.9 pp |
+| Decile 3 | £19,580 (43.2%) | £13,800 (34%) | +9.2 pp |
+| Decile 4 | £19,995 (45.4%) | £20,000 (49%) | -3.6 pp |
+| Decile 5 | £36,655 (83.2%) | £26,600 (67%) | +16.2 pp |
+| Decile 6 | £44,179 (99.7%) | £33,500 (83%) | +16.7 pp |
+| Decile 7 | £45,058 (101.5%) | £37,000 (93%) | +8.5 pp |
+| Decile 8 | £45,844 (101.6%) | £40,600 (99%) | +2.6 pp |
+| Decile 9 | £47,332 (101.6%) | £41,600 (101%) | +0.6 pp |
+| Decile 10 (Top 10%) | £49,605 (101.9%) | £42,600 (102%) | -0.1 pp |
+
+A parallel check against DfE's August 2026 release (*Proportion forecast to fully repay by Year-5 earnings band*) diagnoses why Deciles 5 and 6 diverge by up to 16.7pp. In `Model v0.6.0`, 82% of individual earnings variance is permanent and the 28.5% low-attachment group remains permanently in the low-attachment regime. As a result, the model's Year-5 full-repayment curve is steeper than DfE's: lower below £20,000 (9.5% to 13.1% vs. 39% to 47%, where DfE allows temporary low earners to move up later in life) and higher between £25,000 and £45,000 (70.7% to 94.8% vs. 56% to 79%, where DfE allows more mid-career part-time spells). While aggregate cohort RAB aligns within 0.7pp, `v0.7.0` plans to introduce Markov regime switching to smooth middle-decile mobility.
+
+### 8.4.3 By-Subject Earnings Fit (vs. DfE LEO 2023–24) and Lifecycle Shape
+
+Comparing the 75,000-borrower panel's positive-earning medians (`earnings > 0`, constant 2026 prices) against DfE LEO `2023–24` England First-Degree HMRC outturns indicates that relative subject slopes track empirical progression closely across direct 1:1 subjects once longitudinal +1.2% per year real AWE growth is stripped out:
+
+| Selected Subject (Mapping Type) | Yr 1 Median (Model vs. LEO) | Yr 5 Median (Model vs. LEO) | Yr 10 Median (Model vs. LEO) | De-Trended Y10 to Y1 Ratio |
+|---|---:|---:|---:|---:|
+| 5. Economics (`Direct 1:1`) | £26,964 vs. £30,700 | £47,160 vs. £51,200 | £70,444 vs. £71,400 | 2.35 vs. 2.33 |
+| 6. Business and Management (`Direct 1:1`) | £22,916 vs. £26,000 | £32,317 vs. £35,100 | £41,384 vs. £42,100 | 1.62 vs. 1.62 |
+| 9. Humanities, History and Languages (`Composite`) | £20,024 vs. £23,099 | £29,762 vs. £31,373 | £37,446 vs. £37,292 | 1.68 vs. 1.61 |
+| 11. Nursing and Midwifery (`Direct 1:1`) | £29,473 vs. £34,000 | £33,777 vs. £37,300 | £36,938 vs. £38,400 | 1.12 vs. 1.13 |
+| 12. Allied Health ex-Nursing (`Composite`) | £23,684 vs. £27,799 | £34,149 vs. £34,778 | £39,214 vs. £37,085 | 1.49 vs. 1.33 |
+| **All-Graduate Aggregate (`Direct 1:1`)** | **£22,780 vs. £26,000** | **£31,934 vs. £33,300** | **£39,531 vs. £38,800** | **1.56 vs. 1.49** |
+
+Three limitations stand out from the subject and lifecycle checks:
+1. **Level gap against AWE-uprated 2026 LEO:** Official ONS `KAB9` nominal wages rose 12.8% (factor 1.1285) from tax year `2023–24` to `2026` YTD (+8.2% CPI). Because `LEO_2023_TO_2026_SCALAR = 0.860` acts as a downward SLC-pool calibration scalar rather than an inflation uprater, positive-earning simulated medians sit 22.4% below AWE-uprated LEO at Year 1, narrowing to 9.7% below by Year 10.
+2. **Narrower Year-10 dispersion:** LEO Year 10 interquartile ranges widen sharply from Year 5 (£19.0k to £28.2k overall; £20.0k to £41.0k in Medicine), whereas `Model v0.6.0` fixes `late_sigma_boost = 0.00` on 9 of 14 subjects and understates Year 10 IQR (£23.3k overall; £21.6k in Medicine).
+3. **Post-50 lifecycle shape:** Against DfE GLMS `2024` (£42,000 for ages 16 to 64 vs. £34,000 for ages 21 to 30, ratio 1.24), `Model v0.6.0`'s de-trended ratio is 1.30 (1.59 longitudinal) and continues rising through ages 51 to 60 (1.45 de-trended) without a late-career earnings plateau or part-time dip.
+
+### 8.4.4 Plan 2 Early-Career Administrative Outturn Backtest (vs. SLC June 2026)
+
+Comparing `Model v0.6.0`'s simulated Plan 2 cohort (£52,000 starting balance, £29,385 threshold) against realised SLC HMRC repayments across complete tax years through FY `2024–25` (`slcsp012026.xlsx`, Tables `4A`, `4C`, `4E`, `5A`) shows close cumulative cash alignment on recent cohorts and expected structural divergence on older cohorts:
+
+| Plan 2 SRDD Cohort | SLC Starting Avg Balance (£) | Complete Yrs (to 2024–25) | SLC HMRC Payers % (Final Yr) | Model Same-Horizon Payers % | SLC Cum. HMRC Repaid (% Start Bal) | Model Cum. Repaid (% Start Bal) |
+|---|---:|---:|---:|---:|---:|---:|
+| 2017 (8 yrs) | 32,330 | 8 | 70.8% | 54.4% | 14.3% (17.1% incl. direct and vol.) | 10.0% |
+| 2019 (6 yrs) | 35,670 | 6 | 69.9% | 50.2% | 8.1% (10.1% incl. direct and vol.) | 5.9% |
+| 2021 (4 yrs) | 44,720 | 4 | 67.8% | 42.0% | 3.6% (4.5% incl. direct and vol.) | 2.8% |
+| 2023 (2 yrs) | 44,380 | 2 | 58.1% | 27.6% | 1.3% (1.9% incl. direct and vol.) | 0.9% |
+| 2024 (1 yr) | 48,250 | 1 | 50.0% | 19.2% | 0.5% (0.8% incl. direct and vol.) | 0.3% |
+
+On recent `2021–2024` cohorts (£44k to £48k starting balances), simulated cumulative cash repayments track realised HMRC cash within 0.2 to 0.8pp. On older `2017–2019` cohorts (£32k to £36k starting balances), cumulative SLC percentages are 2.2 to 4.3pp higher because earlier cohorts entered on smaller nominal debts and lower early thresholds (£21,000 in `2017–18`, £25,000 in `2018–19`), while real-world monthly PAYE collects small amounts from short-term earnings spikes (45.8% paying an average £410 in Year 1 vs. 19.2% paying £870 in an annual PAYE model). Voluntary and direct overseas repayments (about 2.8pp over 8 years on the `2017` cohort) are also out of scope in `Model v0.6.0`.
+
+### 8.4.5 Summary of Interpretation Caveats
+
+Results from `Model v0.6.0` are best read as **comparative policy estimates across worked design alternatives** holding one 75,000-borrower population constant (Common Random Numbers), rather than exact predictions of individual borrower repayment dates or single-year cash collections. In particular: (1) Table 8.4.2 compares two models rather than 40-year outturns; (2) open subject-level HMRC data stops at Year 10; (3) the current build uses annual PAYE steps and omits voluntary early repayments and overseas enforcement; and (4) historical Plan 2 cohorts faced changing thresholds, `2022–25` Prevailing Market Rate interest caps, and the `2020–21` pandemic earnings shock not present in a steady-state 2026 baseline.
