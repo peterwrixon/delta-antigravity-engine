@@ -330,12 +330,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 19.0,
-        "median_clear_yrs_s2": 19.0,
-        "median_clear_yrs_s3": 19.0,
-        "mean_clear_yrs_s1": 18.38,
-        "mean_clear_yrs_s2": 18.38,
-        "mean_clear_yrs_s3": 18.38
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "fresh_30yr",
@@ -374,12 +374,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 19.0,
-        "median_clear_yrs_s2": 19.0,
-        "median_clear_yrs_s3": 19.0,
-        "mean_clear_yrs_s1": 17.66,
-        "mean_clear_yrs_s2": 17.66,
-        "mean_clear_yrs_s3": 17.66
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "fresh_30yr",
@@ -418,12 +418,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.01,
-        "median_clear_yrs_s1": 19.0,
-        "median_clear_yrs_s2": 19.0,
-        "median_clear_yrs_s3": 19.0,
-        "mean_clear_yrs_s1": 17.53,
-        "mean_clear_yrs_s2": 17.53,
-        "mean_clear_yrs_s3": 17.43
+        "median_clear_yrs_s1": 29.0,
+        "median_clear_yrs_s2": 29.0,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": 29.0,
+        "mean_clear_yrs_s2": 29.0,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "fresh_30yr",
@@ -462,12 +462,12 @@
         "full_repay_s3_pct": 0.21,
         "delta_full_repay_s1_minus_s2_pp": 0.05,
         "delta_full_repay_s1_minus_s3_pp": 0.12,
-        "median_clear_yrs_s1": 21.0,
-        "median_clear_yrs_s2": 20.0,
-        "median_clear_yrs_s3": 19.0,
-        "mean_clear_yrs_s1": 18.91,
-        "mean_clear_yrs_s2": 18.64,
-        "mean_clear_yrs_s3": 18.28
+        "median_clear_yrs_s1": 28.0,
+        "median_clear_yrs_s2": 27.0,
+        "median_clear_yrs_s3": 26.0,
+        "mean_clear_yrs_s1": 26.48,
+        "mean_clear_yrs_s2": 26.29,
+        "mean_clear_yrs_s3": 25.87
       },
       {
         "cohort": "fresh_30yr",
@@ -506,12 +506,12 @@
         "full_repay_s3_pct": 0.43,
         "delta_full_repay_s1_minus_s2_pp": 0.08,
         "delta_full_repay_s1_minus_s3_pp": 0.2,
-        "median_clear_yrs_s1": 23.0,
-        "median_clear_yrs_s2": 23.0,
-        "median_clear_yrs_s3": 23.0,
-        "mean_clear_yrs_s1": 20.78,
-        "mean_clear_yrs_s2": 20.62,
-        "mean_clear_yrs_s3": 20.29
+        "median_clear_yrs_s1": 27.0,
+        "median_clear_yrs_s2": 27.0,
+        "median_clear_yrs_s3": 27.0,
+        "mean_clear_yrs_s1": 26.19,
+        "mean_clear_yrs_s2": 26.44,
+        "mean_clear_yrs_s3": 26.75
       },
       {
         "cohort": "fresh_30yr",
@@ -550,12 +550,12 @@
         "full_repay_s3_pct": 0.35,
         "delta_full_repay_s1_minus_s2_pp": 0.07,
         "delta_full_repay_s1_minus_s3_pp": 0.11,
-        "median_clear_yrs_s1": 22.0,
-        "median_clear_yrs_s2": 22.0,
-        "median_clear_yrs_s3": 22.0,
-        "mean_clear_yrs_s1": 19.35,
-        "mean_clear_yrs_s2": 19.04,
-        "mean_clear_yrs_s3": 18.95
+        "median_clear_yrs_s1": 26.0,
+        "median_clear_yrs_s2": 26.0,
+        "median_clear_yrs_s3": 26.0,
+        "mean_clear_yrs_s1": 26.03,
+        "mean_clear_yrs_s2": 25.76,
+        "mean_clear_yrs_s3": 26.08
       },
       {
         "cohort": "fresh_30yr",
@@ -594,12 +594,12 @@
         "full_repay_s3_pct": 0.27,
         "delta_full_repay_s1_minus_s2_pp": 1.23,
         "delta_full_repay_s1_minus_s3_pp": 2.25,
-        "median_clear_yrs_s1": 28.0,
-        "median_clear_yrs_s2": 26.0,
-        "median_clear_yrs_s3": 20.0,
-        "mean_clear_yrs_s1": 24.55,
-        "mean_clear_yrs_s2": 22.74,
-        "mean_clear_yrs_s3": 18.89
+        "median_clear_yrs_s1": 29.0,
+        "median_clear_yrs_s2": 29.0,
+        "median_clear_yrs_s3": 24.0,
+        "mean_clear_yrs_s1": 28.07,
+        "mean_clear_yrs_s2": 27.77,
+        "mean_clear_yrs_s3": 24.2
       },
       {
         "cohort": "fresh_30yr",
@@ -640,10 +640,10 @@
         "delta_full_repay_s1_minus_s3_pp": 18.65,
         "median_clear_yrs_s1": 28.0,
         "median_clear_yrs_s2": 28.0,
-        "median_clear_yrs_s3": 28.0,
-        "mean_clear_yrs_s1": 27.1,
-        "mean_clear_yrs_s2": 27.15,
-        "mean_clear_yrs_s3": 25.46
+        "median_clear_yrs_s3": 29.0,
+        "mean_clear_yrs_s1": 27.59,
+        "mean_clear_yrs_s2": 27.89,
+        "mean_clear_yrs_s3": 28.06
       },
       {
         "cohort": "fresh_30yr",
@@ -685,9 +685,9 @@
         "median_clear_yrs_s1": 26.0,
         "median_clear_yrs_s2": 26.0,
         "median_clear_yrs_s3": 27.0,
-        "mean_clear_yrs_s1": 25.02,
-        "mean_clear_yrs_s2": 25.53,
-        "mean_clear_yrs_s3": 26.09
+        "mean_clear_yrs_s1": 25.19,
+        "mean_clear_yrs_s2": 25.74,
+        "mean_clear_yrs_s3": 26.44
       },
       {
         "cohort": "fresh_30yr",
@@ -727,11 +727,11 @@
         "delta_full_repay_s1_minus_s2_pp": 0.99,
         "delta_full_repay_s1_minus_s3_pp": 5.29,
         "median_clear_yrs_s1": 19.0,
-        "median_clear_yrs_s2": 19.0,
+        "median_clear_yrs_s2": 20.0,
         "median_clear_yrs_s3": 20.0,
-        "mean_clear_yrs_s1": 18.82,
-        "mean_clear_yrs_s2": 19.34,
-        "mean_clear_yrs_s3": 20.03
+        "mean_clear_yrs_s1": 18.88,
+        "mean_clear_yrs_s2": 19.4,
+        "mean_clear_yrs_s3": 20.1
       }
     ],
     "midcareer_22yr_45k": [
@@ -772,12 +772,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 13.0,
-        "median_clear_yrs_s2": 13.0,
-        "median_clear_yrs_s3": 13.0,
-        "mean_clear_yrs_s1": 12.62,
-        "mean_clear_yrs_s2": 12.62,
-        "mean_clear_yrs_s3": 12.62
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -816,12 +816,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 13.0,
-        "median_clear_yrs_s2": 13.0,
-        "median_clear_yrs_s3": 13.0,
-        "mean_clear_yrs_s1": 12.46,
-        "mean_clear_yrs_s2": 12.46,
-        "mean_clear_yrs_s3": 12.46
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -860,12 +860,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 15.0,
-        "median_clear_yrs_s2": 15.0,
-        "median_clear_yrs_s3": 15.0,
-        "mean_clear_yrs_s1": 13.83,
-        "mean_clear_yrs_s2": 13.83,
-        "mean_clear_yrs_s3": 13.83
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -904,12 +904,12 @@
         "full_repay_s3_pct": 0.04,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.03,
-        "median_clear_yrs_s1": 14.0,
-        "median_clear_yrs_s2": 14.0,
-        "median_clear_yrs_s3": 14.0,
-        "mean_clear_yrs_s1": 13.65,
-        "mean_clear_yrs_s2": 13.65,
-        "mean_clear_yrs_s3": 13.48
+        "median_clear_yrs_s1": 20.0,
+        "median_clear_yrs_s2": 20.0,
+        "median_clear_yrs_s3": 20.0,
+        "mean_clear_yrs_s1": 19.6,
+        "mean_clear_yrs_s2": 19.6,
+        "mean_clear_yrs_s3": 18.67
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -948,12 +948,12 @@
         "full_repay_s3_pct": 0.19,
         "delta_full_repay_s1_minus_s2_pp": 0.03,
         "delta_full_repay_s1_minus_s3_pp": 0.12,
-        "median_clear_yrs_s1": 16.0,
-        "median_clear_yrs_s2": 16.0,
-        "median_clear_yrs_s3": 15.0,
-        "mean_clear_yrs_s1": 15.12,
-        "mean_clear_yrs_s2": 15.02,
-        "mean_clear_yrs_s3": 14.71
+        "median_clear_yrs_s1": 20.0,
+        "median_clear_yrs_s2": 20.0,
+        "median_clear_yrs_s3": 21.0,
+        "mean_clear_yrs_s1": 19.61,
+        "mean_clear_yrs_s2": 19.57,
+        "mean_clear_yrs_s3": 19.86
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -992,12 +992,12 @@
         "full_repay_s3_pct": 0.33,
         "delta_full_repay_s1_minus_s2_pp": 0.04,
         "delta_full_repay_s1_minus_s3_pp": 0.07,
-        "median_clear_yrs_s1": 16.0,
-        "median_clear_yrs_s2": 17.0,
-        "median_clear_yrs_s3": 17.0,
-        "mean_clear_yrs_s1": 14.91,
-        "mean_clear_yrs_s2": 14.85,
-        "mean_clear_yrs_s3": 14.81
+        "median_clear_yrs_s1": 19.0,
+        "median_clear_yrs_s2": 19.0,
+        "median_clear_yrs_s3": 20.0,
+        "mean_clear_yrs_s1": 18.43,
+        "mean_clear_yrs_s2": 18.59,
+        "mean_clear_yrs_s3": 18.76
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -1036,12 +1036,12 @@
         "full_repay_s3_pct": 0.19,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 15.0,
-        "median_clear_yrs_s2": 15.0,
-        "median_clear_yrs_s3": 15.0,
-        "mean_clear_yrs_s1": 13.74,
-        "mean_clear_yrs_s2": 13.77,
-        "mean_clear_yrs_s3": 13.87
+        "median_clear_yrs_s1": 18.0,
+        "median_clear_yrs_s2": 18.0,
+        "median_clear_yrs_s3": 18.0,
+        "mean_clear_yrs_s1": 16.57,
+        "mean_clear_yrs_s2": 16.79,
+        "mean_clear_yrs_s3": 17.43
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -1080,12 +1080,12 @@
         "full_repay_s3_pct": 0.12,
         "delta_full_repay_s1_minus_s2_pp": 1.08,
         "delta_full_repay_s1_minus_s3_pp": 1.35,
-        "median_clear_yrs_s1": 21.0,
-        "median_clear_yrs_s2": 17.0,
-        "median_clear_yrs_s3": 16.0,
-        "mean_clear_yrs_s1": 18.18,
-        "mean_clear_yrs_s2": 15.71,
-        "mean_clear_yrs_s3": 14.51
+        "median_clear_yrs_s1": 22.0,
+        "median_clear_yrs_s2": 22.0,
+        "median_clear_yrs_s3": 17.0,
+        "mean_clear_yrs_s1": 21.33,
+        "mean_clear_yrs_s2": 20.1,
+        "mean_clear_yrs_s3": 17.11
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -1127,9 +1127,9 @@
         "median_clear_yrs_s1": 20.0,
         "median_clear_yrs_s2": 20.0,
         "median_clear_yrs_s3": 21.0,
-        "mean_clear_yrs_s1": 19.47,
-        "mean_clear_yrs_s2": 19.84,
-        "mean_clear_yrs_s3": 20.21
+        "mean_clear_yrs_s1": 19.57,
+        "mean_clear_yrs_s2": 19.97,
+        "mean_clear_yrs_s3": 20.45
       },
       {
         "cohort": "midcareer_22yr_45k",
@@ -1171,9 +1171,9 @@
         "median_clear_yrs_s1": 13.0,
         "median_clear_yrs_s2": 14.0,
         "median_clear_yrs_s3": 14.0,
-        "mean_clear_yrs_s1": 12.73,
-        "mean_clear_yrs_s2": 13.21,
-        "mean_clear_yrs_s3": 13.8
+        "mean_clear_yrs_s1": 12.75,
+        "mean_clear_yrs_s2": 13.24,
+        "mean_clear_yrs_s3": 13.83
       }
     ],
     "midcareer_22yr_52k": [
@@ -1214,12 +1214,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 13.0,
-        "median_clear_yrs_s2": 13.0,
-        "median_clear_yrs_s3": 13.0,
-        "mean_clear_yrs_s1": 12.62,
-        "mean_clear_yrs_s2": 12.62,
-        "mean_clear_yrs_s3": 12.62
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1258,12 +1258,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 13.0,
-        "median_clear_yrs_s2": 13.0,
-        "median_clear_yrs_s3": 13.0,
-        "mean_clear_yrs_s1": 12.46,
-        "mean_clear_yrs_s2": 12.46,
-        "mean_clear_yrs_s3": 12.46
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1302,12 +1302,12 @@
         "full_repay_s3_pct": 0.0,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 15.0,
-        "median_clear_yrs_s2": 15.0,
-        "median_clear_yrs_s3": 15.0,
-        "mean_clear_yrs_s1": 13.83,
-        "mean_clear_yrs_s2": 13.83,
-        "mean_clear_yrs_s3": 13.83
+        "median_clear_yrs_s1": null,
+        "median_clear_yrs_s2": null,
+        "median_clear_yrs_s3": null,
+        "mean_clear_yrs_s1": null,
+        "mean_clear_yrs_s2": null,
+        "mean_clear_yrs_s3": null
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1346,12 +1346,12 @@
         "full_repay_s3_pct": 0.01,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 14.0,
-        "median_clear_yrs_s2": 14.0,
-        "median_clear_yrs_s3": 14.0,
-        "mean_clear_yrs_s1": 13.36,
-        "mean_clear_yrs_s2": 13.36,
-        "mean_clear_yrs_s3": 13.36
+        "median_clear_yrs_s1": 20.0,
+        "median_clear_yrs_s2": 20.0,
+        "median_clear_yrs_s3": 20.0,
+        "mean_clear_yrs_s1": 20.0,
+        "mean_clear_yrs_s2": 20.0,
+        "mean_clear_yrs_s3": 20.0
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1390,12 +1390,12 @@
         "full_repay_s3_pct": 0.03,
         "delta_full_repay_s1_minus_s2_pp": 0.04,
         "delta_full_repay_s1_minus_s3_pp": 0.07,
-        "median_clear_yrs_s1": 15.0,
-        "median_clear_yrs_s2": 15.0,
-        "median_clear_yrs_s3": 14.0,
-        "mean_clear_yrs_s1": 14.3,
-        "mean_clear_yrs_s2": 14.06,
-        "mean_clear_yrs_s3": 13.86
+        "median_clear_yrs_s1": 21.0,
+        "median_clear_yrs_s2": 19.0,
+        "median_clear_yrs_s3": 17.0,
+        "mean_clear_yrs_s1": 20.29,
+        "mean_clear_yrs_s2": 20.0,
+        "mean_clear_yrs_s3": 18.0
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1434,12 +1434,12 @@
         "full_repay_s3_pct": 0.16,
         "delta_full_repay_s1_minus_s2_pp": 0.05,
         "delta_full_repay_s1_minus_s3_pp": 0.12,
-        "median_clear_yrs_s1": 17.0,
-        "median_clear_yrs_s2": 17.0,
-        "median_clear_yrs_s3": 15.0,
-        "mean_clear_yrs_s1": 14.89,
-        "mean_clear_yrs_s2": 14.73,
-        "mean_clear_yrs_s3": 14.43
+        "median_clear_yrs_s1": 21.0,
+        "median_clear_yrs_s2": 21.0,
+        "median_clear_yrs_s3": 21.0,
+        "mean_clear_yrs_s1": 19.86,
+        "mean_clear_yrs_s2": 20.18,
+        "mean_clear_yrs_s3": 20.17
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1478,12 +1478,12 @@
         "full_repay_s3_pct": 0.16,
         "delta_full_repay_s1_minus_s2_pp": 0.01,
         "delta_full_repay_s1_minus_s3_pp": 0.03,
-        "median_clear_yrs_s1": 15.0,
-        "median_clear_yrs_s2": 15.0,
-        "median_clear_yrs_s3": 15.0,
-        "mean_clear_yrs_s1": 14.01,
-        "mean_clear_yrs_s2": 13.92,
-        "mean_clear_yrs_s3": 13.83
+        "median_clear_yrs_s1": 19.0,
+        "median_clear_yrs_s2": 19.0,
+        "median_clear_yrs_s3": 19.0,
+        "mean_clear_yrs_s1": 18.36,
+        "mean_clear_yrs_s2": 18.08,
+        "mean_clear_yrs_s3": 17.75
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1522,12 +1522,12 @@
         "full_repay_s3_pct": 0.12,
         "delta_full_repay_s1_minus_s2_pp": 0.0,
         "delta_full_repay_s1_minus_s3_pp": 0.0,
-        "median_clear_yrs_s1": 16.0,
-        "median_clear_yrs_s2": 16.0,
-        "median_clear_yrs_s3": 16.0,
-        "mean_clear_yrs_s1": 14.6,
-        "mean_clear_yrs_s2": 14.64,
-        "mean_clear_yrs_s3": 14.64
+        "median_clear_yrs_s1": 19.0,
+        "median_clear_yrs_s2": 19.0,
+        "median_clear_yrs_s3": 19.0,
+        "mean_clear_yrs_s1": 18.11,
+        "mean_clear_yrs_s2": 18.44,
+        "mean_clear_yrs_s3": 18.44
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1568,10 +1568,10 @@
         "delta_full_repay_s1_minus_s3_pp": 27.31,
         "median_clear_yrs_s1": 21.0,
         "median_clear_yrs_s2": 21.0,
-        "median_clear_yrs_s3": 21.0,
-        "mean_clear_yrs_s1": 20.46,
-        "mean_clear_yrs_s2": 20.58,
-        "mean_clear_yrs_s3": 20.01
+        "median_clear_yrs_s3": 22.0,
+        "mean_clear_yrs_s1": 20.69,
+        "mean_clear_yrs_s2": 20.96,
+        "mean_clear_yrs_s3": 21.18
       },
       {
         "cohort": "midcareer_22yr_52k",
@@ -1613,9 +1613,9 @@
         "median_clear_yrs_s1": 15.0,
         "median_clear_yrs_s2": 16.0,
         "median_clear_yrs_s3": 16.0,
-        "mean_clear_yrs_s1": 14.46,
-        "mean_clear_yrs_s2": 14.98,
-        "mean_clear_yrs_s3": 15.45
+        "mean_clear_yrs_s1": 14.49,
+        "mean_clear_yrs_s2": 15.01,
+        "mean_clear_yrs_s3": 15.48
       }
     ]
   },

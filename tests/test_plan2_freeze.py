@@ -128,16 +128,32 @@ def test_exact_live_plan2_parity_with_locked_v060(cfg) -> None:
     assert np.array_equal(panel_res.borrower_writeoff_flag, icr_res.borrower_writeoff_flag)
 
 
+CLEARANCE_YEAR_COLS = {
+    "median_clear_yrs_s1",
+    "median_clear_yrs_s2",
+    "median_clear_yrs_s3",
+    "mean_clear_yrs_s1",
+    "mean_clear_yrs_s2",
+    "mean_clear_yrs_s3",
+}
+
+
 def test_zero_nans_or_infs_in_dataframes_and_exports(freeze_result: Plan2FreezeAnalysisResult) -> None:
-    """Assert zero NaN or infinite floats in memory and across all exported CSVs and JSON."""
+    """Assert zero NaN/inf in all monetary/share outputs and valid NaN/null-only empty clearance slices."""
     for name, df in [
         ("headline_df", freeze_result.headline_df),
         ("deciles_df", freeze_result.deciles_df),
         ("subjects_14_df", freeze_result.subjects_14_df),
         ("yearly_cash_squeeze_df", freeze_result.yearly_cash_squeeze_df),
     ]:
-        num = df.select_dtypes(include=[np.number]).to_numpy(dtype=np.float64)
-        assert np.all(np.isfinite(num)), f"Non-finite value found in {name}"
+        num_cols = [c for c in df.select_dtypes(include=[np.number]).columns if c not in CLEARANCE_YEAR_COLS]
+        num = df[num_cols].to_numpy(dtype=np.float64)
+        assert np.all(np.isfinite(num)), f"Non-finite value found in {name} non-clearance columns"
+        # Clearance-year columns may contain NaN only when zero borrowers clear, never +/-inf
+        clr_cols = [c for c in df.columns if c in CLEARANCE_YEAR_COLS]
+        if clr_cols:
+            clr_vals = df[clr_cols].to_numpy(dtype=np.float64)
+            assert not np.any(np.isinf(clr_vals)), f"Infinite value found in {name} clearance columns"
 
     _assert_no_nan_or_inf_in_json(freeze_result.summary_json)
 
@@ -151,13 +167,101 @@ def test_zero_nans_or_infs_in_dataframes_and_exports(freeze_result: Plan2FreezeA
         path = OUT_DIR / csv_name
         assert path.exists(), f"Expected exported CSV missing: {path}"
         df_disk = pd.read_csv(path)
-        num_disk = df_disk.select_dtypes(include=[np.number]).to_numpy(dtype=np.float64)
+        num_cols = [c for c in df_disk.select_dtypes(include=[np.number]).columns if c not in CLEARANCE_YEAR_COLS]
+        num_disk = df_disk[num_cols].to_numpy(dtype=np.float64)
         assert np.all(np.isfinite(num_disk)), f"Non-finite value in exported CSV {csv_name}"
+        clr_cols = [c for c in df_disk.columns if c in CLEARANCE_YEAR_COLS]
+        if clr_cols:
+            clr_disk = df_disk[clr_cols].to_numpy(dtype=np.float64)
+            assert not np.any(np.isinf(clr_disk)), f"Infinite value in exported CSV {csv_name} clearance columns"
 
     json_path = OUT_DIR / "plan2_freeze_summary_v0.6.0.json"
     assert json_path.exists(), f"Expected exported JSON missing: {json_path}"
     loaded = json.loads(json_path.read_text(encoding="utf-8"))
     _assert_no_nan_or_inf_in_json(loaded)
+
+
+def test_clearance_years_exclude_mortality_and_null_when_zero_full_repayers(
+    cfg,
+    freeze_result: Plan2FreezeAnalysisResult,
+) -> None:
+    """Regression test: mortality write-offs never count as clearances, and 0% full-repay slices emit NaN / null."""
+    # 1. Borrower-level direct check: synthetic borrowers dying with unpaid balance must have NaN cleared_year
+    n = 4
+    h = 10
+    principals = np.array([50_000.0, 50_000.0, 5_000.0, 50_000.0])
+    # Borrower 0: zero earnings, dies at year 3 -> mortality write-off
+    # Borrower 1: low earnings, survives to term write-off at year 10 -> term write-off
+    # Borrower 2: high earnings, clears in year 2 while alive -> surviving full repayer
+    # Borrower 3: zero earnings, dies at year 1 -> mortality write-off
+    earnings = np.zeros((n, h), dtype=np.float64)
+    earnings[1, :] = 35_000.0
+    earnings[2, :] = 100_000.0
+    deaths = np.array([3, 50, 50, 1], dtype=np.int32)
+    weights = np.full(n, 0.25, dtype=np.float64)
+    rpi = np.full(h, 0.02, dtype=np.float64)
+    pidx = np.ones(h, dtype=np.float64)
+    disc = (1.0245) ** (-np.arange(1, h + 1, dtype=np.float64))
+    low_t = np.full(h, 29_385.0, dtype=np.float64)
+    up_t = np.full(h, 52_885.0, dtype=np.float64)
+
+    syn = _simulate_plan2_panel(
+        cohort_key="synthetic_mortality_test",
+        scenario_key="S1_test",
+        scenario_label="Synthetic mortality regression",
+        principals_gbp=principals,
+        earnings_nom_gbp=earnings,
+        weights=weights,
+        death_years=deaths,
+        price_idx=pidx,
+        rpi_nom=rpi,
+        disc_pes_nom=disc,
+        repay_lower_nom=low_t,
+        int_lower_nom=low_t,
+        int_upper_nom=up_t,
+        icr_rate=0.09,
+        spread_min=0.0,
+        spread_max=0.03,
+        nominal_cap=0.06,
+        term_years=h,
+    )
+    assert syn.borrower_writeoff_flag[0] == 1.0 and np.isnan(syn.borrower_years_to_clear[0])
+    assert syn.borrower_writeoff_flag[1] == 1.0 and np.isnan(syn.borrower_years_to_clear[1])
+    assert syn.borrower_writeoff_flag[2] == 0.0 and syn.borrower_years_to_clear[2] == 1.0
+    assert syn.borrower_writeoff_flag[3] == 1.0 and np.isnan(syn.borrower_years_to_clear[3])
+
+    # 2. Full production panel check: zero mortality-cancelled or written-off borrowers get a clearance year
+    dec_df = freeze_result.deciles_df
+    dec_json = freeze_result.summary_json["deciles"]
+    for _, row in dec_df.iterrows():
+        c_key = str(row["cohort"])
+        d_num = int(row["decile"])
+        term_yrs = float(row["term_years"])
+        j_row = next(r for r in dec_json[c_key] if int(r["decile"]) == d_num)
+
+        for arm in ("s1", "s2", "s3"):
+            fr_pct = float(row[f"full_repay_{arm}_pct"])
+            med_val = row[f"median_clear_yrs_{arm}"]
+            mean_val = row[f"mean_clear_yrs_{arm}"]
+            j_med = j_row[f"median_clear_yrs_{arm}"]
+            j_mean = j_row[f"mean_clear_yrs_{arm}"]
+
+            if fr_pct == 0.0:
+                assert pd.isna(med_val), f"{c_key} D{d_num} {arm}: expected NaN median_clear_yrs, got {med_val}"
+                assert pd.isna(mean_val), f"{c_key} D{d_num} {arm}: expected NaN mean_clear_yrs, got {mean_val}"
+                assert j_med is None, f"{c_key} D{d_num} {arm}: expected null JSON median_clear_yrs, got {j_med}"
+                assert j_mean is None, f"{c_key} D{d_num} {arm}: expected null JSON mean_clear_yrs, got {j_mean}"
+            else:
+                assert 1.0 <= float(med_val) <= term_yrs
+                assert 1.0 <= float(mean_val) <= term_yrs
+                assert j_med is not None and 1.0 <= float(j_med) <= term_yrs
+                assert j_mean is not None and 1.0 <= float(j_mean) <= term_yrs
+
+    # Specifically assert Deciles 1 and 2 in fresh_30yr have 0.0% full repayment and NaN/null clearance years
+    d12_fresh = dec_df[(dec_df["cohort"] == "fresh_30yr") & (dec_df["decile"].isin([1, 2]))]
+    assert (d12_fresh["full_repay_s1_pct"] == 0.0).all()
+    assert d12_fresh["median_clear_yrs_s1"].isna().all()
+    assert d12_fresh["mean_clear_yrs_s1"].isna().all()
 
 
 def test_exact_decomposition_additivity_across_every_decile_and_subject(
