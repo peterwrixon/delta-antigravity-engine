@@ -5,21 +5,31 @@ age, and ONS Gompertz-Makeham mortality panel produced by `student_finance.py`
 without modifying locked Model v0.6.0 defaults, YAML configurations, or tables.
 
 Evaluates the statutory FY 2027-28 to FY 2029-30 nominal freeze of the Plan 2
-repayment threshold (£29,385) and upper interest-taper threshold (£52,885) across:
-  - S1_enacted_freeze   : Enacted law (thresholds frozen FY 2027-28 to FY 2029-30,
-                          then uprated by nominal RPI from FY 2030-31 onward).
-  - S2_unfrozen_rpi     : Counterfactual where thresholds rise by nominal RPI from
-                          FY 2027-28 onward (S1 - S2 = pure 2027-30 freeze penalty).
-  - S3_awe_2010         : Counterfactual restoring the original 2010 nominal AWE
-                          uprating commitment from FY 2027-28 onward
-                          (S1 - S3 = combined freeze + AWE abandonment penalty).
-  - D1_repay_freeze_only: Diagnostic decomposition freezing only the £29,385
+repayment threshold (£29,385) and upper interest-taper threshold (£52,885) across
+three policy scenarios plus one diagnostic decomposition (preserving internal v0.6.0
+machine keys for downstream JSON/CSV compatibility):
+  - Baseline Scenario (AWE indexed increases) [`S3_awe_2010`]:
+                          Restores original 2012 policy intent (enacted in SI 2018/284
+                          via ONS EARN01 Whole Economy Regular Pay, seasonally
+                          adjusted, Jan-Mar 3-month average year-on-year growth,
+                          series KAI9) from FY 2027-28 onward.
+  - RPI indexed increases [`S2_unfrozen_rpi`]:
+                          Thresholds rise by nominal ONS RPI (CZBH) from FY 2027-28
+                          onward, reflecting the 2022 permanent index downgrade
+                          (SI 2022/1335) without the 2027-30 freeze.
+  - Announced 2027-30 Freeze and RPI thereafter [`S1_enacted_freeze`]:
+                          Enacted law (SI 2026/1175): thresholds frozen across
+                          FY 2027-28 to FY 2029-30, then uprated by nominal RPI
+                          (aligned with CPIH from Feb 2030) from FY 2030-31 onward.
+  - Repayment-Threshold Freeze Only (Diagnostic) [`D1_repay_freeze_only`]:
+                          Diagnostic decomposition freezing only the £29,385
                           repayment threshold while uprating the £29,385-£52,885
-                          interest thresholds by nominal RPI from FY 2027-28 onward
-                          (D1 - S2 = repayment-threshold effect;
-                           S1 - D1 = interest-taper freeze effect).
-  - M1_midcareer_22yr   : Existing mid-career Plan 2 borrower sensitivity slicing
-                          Career Years 9-30 (22 years remaining; 2018 SRDD cohort
+                          interest thresholds by nominal RPI from FY 2027-28 onward,
+                          separating the repayment-threshold effect from the
+                          interest-taper freeze effect.
+  - Mid-Career 22-Year Sensitivity [`M1_midcareer_22yr`]:
+                          Existing mid-career Plan 2 borrower sensitivity slicing
+                          Career Years 9-30 (22 years remaining; ~2018 SRDD cohort
                           entering FY 2026-27) from two representative balances
                           (£45,000 typical and £52,000 higher balance).
 
@@ -31,12 +41,13 @@ Threshold Indexing Note (Consistent Indexing vs. `student_finance.py` Year-5 Qui
   In `student_finance.py` (L1220-1221), the legacy Plan 2 memo used `rpi_nom[k]` rather
   than `rpi_nom[k - 1]` at `k = 4`, creating a small extra -0.87% real drop at Year 5
   (1.021 / 1.030). This module applies `rpi_nom[k - 1]` consistently across all arms so
-  that S2 holds the real threshold strictly flat at £29,385 in every year, S1 imposes
-  exact 3-year real erosion (-8.49% to £26,891) and holds flat in real terms from
-  FY 2030-31 onward, and S3 grows by exactly +1.20%/yr in real terms. The helper
-  `verify_live_plan2_parity()` explicitly reproduces `student_finance.py`'s legacy
-  indexing and confirms exact alignment with locked `live_plan2` (38.33% DfE FReM RAB,
-  52.80% ONS D.99).
+  that RPI indexed increases holds the real threshold strictly flat at £29,385 in every
+  year, Announced 2027-30 Freeze and RPI thereafter imposes exact 3-year real erosion
+  (-8.49% to £26,891) and holds flat in real terms from FY 2030-31 onward, and the
+  Baseline Scenario (AWE indexed increases) grows by exactly +1.20%/yr in real terms.
+  The helper `verify_live_plan2_parity()` explicitly reproduces `student_finance.py`'s
+  legacy indexing and confirms exact alignment with locked `live_plan2` (38.33% DfE
+  FReM RAB, 52.80% ONS D.99).
 """
 
 from __future__ import annotations
@@ -75,10 +86,10 @@ SCENARIO_ORDER: Tuple[str, ...] = (
 )
 
 SCENARIO_LABELS: Dict[str, str] = {
-    "S1_enacted_freeze": "S1: Enacted Policy (2027-30 Nominal Freeze, then RPI)",
-    "S2_unfrozen_rpi": "S2: Unfrozen RPI Counterfactual (RPI from 2027-28)",
-    "S3_awe_2010": "S3: Original 2010 AWE Uprating (AWE from 2027-28)",
-    "D1_repay_freeze_only": "D1: Diagnostic (Repayment Threshold Frozen Only; Interest Taper RPI)",
+    "S1_enacted_freeze": "Announced 2027-30 Freeze and RPI thereafter",
+    "S2_unfrozen_rpi": "RPI indexed increases",
+    "S3_awe_2010": "Baseline Scenario (AWE indexed increases)",
+    "D1_repay_freeze_only": "Repayment-Threshold Freeze Only (Diagnostic)",
 }
 
 # IFS February 2026 external calibration reference points (context only; distinct model assumptions)

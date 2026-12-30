@@ -25,18 +25,18 @@
       "branch": "feat/plan2-threshold-freeze",
       "area": "Pillar 2 (HE)",
       "priority": "P0",
-      "status": "queued",
+      "status": "done",
       "verify_paths": [
         "src/delta_engine/plan2_freeze.py",
         "docs/models/plan2_threshold_freeze.md"
       ],
       "done_criteria": [
         "src/delta_engine/plan2_freeze.py and docs/models/plan2_threshold_freeze.md are integrated from feat/plan2-threshold-freeze and verified on the active release branch",
-        "Documents S1 (Enacted Freeze 2027-30), S2 (Unfrozen RPI), S3 (2010 AWE), and D1 (Repayment-Only Freeze) across 10 deciles and 14 degree subjects in constant 2026 prices",
-        "Reconciles statutory record (SI 2012/1309 through SI 2026/1175), IFS Feb 2026 comparison, and D10 lifetime sign-flip mechanism",
+        "Documents Baseline Scenario (AWE indexed increases, ONS EARN01 Regular Pay KAI9), RPI indexed increases, Announced 2027-30 Freeze and RPI thereafter, and Repayment-Threshold Freeze Only (Diagnostic) across 10 deciles and 14 degree subjects in constant 2026 prices",
+        "Reconciles statutory record (SI 2012/1309 through SI 2026/1175), ONS EARN01 Regular Pay (KAI9) / RPI CZBH / Feb 2030 CPIH alignment, IFS Feb 2026 comparison, and D10 lifetime sign-flip mechanism",
         "venv/bin/pytest -q passes 100% with zero regressions to locked Model v0.6.0 tables"
       ],
-      "prompt_text": "Task ENG-02: Finalise and integrate the Plan 2 Threshold Freeze module (src/delta_engine/plan2_freeze.py) and specification (docs/models/plan2_threshold_freeze.md) from branch feat/plan2-threshold-freeze in delta-antigravity-engine.\n\nRequirements:\n1. Verify deterministic parity of S1 (Enacted 2027-30 Freeze), S2 (Unfrozen RPI), S3 (2010 AWE), and D1 (Repayment-Only Freeze) against outputs exported to project-delta.\n2. Confirm docs/models/plan2_threshold_freeze.md documents the cross-party statutory record (SI 2012/1309, SI 2018/284, SI 2022/301, SI 2022/1335, SI 2026/1175), ONS EARN01 / RPI CZBH / Feb 2030 CPIH alignment, D10 sign-flip, and IFS Feb 2026 benchmark.\n3. Run venv/bin/pytest -q and confirm 100% pass without altering locked v0.6.0 tables."
+      "prompt_text": "Task ENG-02: Finalise and integrate the Plan 2 Threshold Freeze module (src/delta_engine/plan2_freeze.py) and specification (docs/models/plan2_threshold_freeze.md) from branch feat/plan2-threshold-freeze in delta-antigravity-engine.\n\nRequirements:\n1. Verify deterministic parity of Baseline Scenario (AWE indexed increases), RPI indexed increases, Announced 2027-30 Freeze and RPI thereafter, and Repayment-Threshold Freeze Only (Diagnostic) against outputs exported to project-delta.\n2. Confirm docs/models/plan2_threshold_freeze.md documents the cross-party statutory record (SI 2012/1309, SI 2018/284, SI 2022/301, SI 2022/1335, SI 2026/1175), ONS EARN01 Regular Pay (KAI9) / RPI CZBH / Feb 2030 CPIH alignment, D10 sign-flip, and IFS Feb 2026 benchmark.\n3. Run venv/bin/pytest -q and confirm 100% pass without altering locked v0.6.0 tables."
     },
     {
       "id": "ENG-03",

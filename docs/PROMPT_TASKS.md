@@ -3,9 +3,9 @@
 # Project DELTA Engine — Model Specification & Release Prompt Board
 
 - **Branch:** `docs/model-specifications`
-- **Working tree:** 2 uncommitted changes
-- **Progress:** 6/8 done (75%)
-- **Last rendered:** 2026-12-29 22:00 UTC
+- **Working tree:** 8 uncommitted changes
+- **Progress:** 7/8 done (88%)
+- **Last rendered:** 2026-12-30 02:20 UTC
 - **Refresh:** `python scripts/render_prompt_board.py` (also renders local gitignored Kanban board at `docs/internal/PROMPT_BOARD.html`)
 
 ## Summary
@@ -13,7 +13,7 @@
 | ID | Priority | Status | Area | Branch | Title | Verify Paths |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ENG-01` | **P0** | Done | Pillar 2 (HE) | `docs/model-specifications` | HE Student Finance specification & LEO/DfE/SLC benchmarks | ✓ 1/1 |
-| `ENG-02` | **P0** | Queued | Pillar 2 (HE) | `feat/plan2-threshold-freeze` | Plan 2 Threshold Freeze module & specification | ✗ 0/2 |
+| `ENG-02` | **P0** | Done | Pillar 2 (HE) | `feat/plan2-threshold-freeze` | Plan 2 Threshold Freeze module & specification | ✓ 2/2 |
 | `ENG-03` | **P0** | Done | Pillar 3 (Housing) | `docs/model-specifications` | Pass 2A — Mortgage Protection ICR spec & UK Finance/DWP SMI benchmarks | ✓ 1/1 |
 | `ENG-04` | **P0** | Done | Pillar 1 (UC) | `docs/model-specifications` | Pass 2B — Working-Age UC + Appliances ICR spec & DWP/Ofgem Q1 2027 benchmarks | ✓ 1/1 |
 | `ENG-05` | **P0** | Done | Pillar 2 (SPTSA) | `docs/model-specifications` | Pass 3A — Student Accommodation SPTSA spec & PBSA benchmarks | ✓ 1/1 |
@@ -44,14 +44,14 @@ Task ENG-01: Produce and verify docs/models/he_student_loans.md in delta-antigra
 
 ### ENG-02 — Plan 2 Threshold Freeze module & specification
 
-- **Status:** Queued · **Priority:** P0 · **Area:** Pillar 2 (HE) · **Branch:** `feat/plan2-threshold-freeze`
-- **Verify paths:** ✗ `src/delta_engine/plan2_freeze.py`, ✗ `docs/models/plan2_threshold_freeze.md`
+- **Status:** Done · **Priority:** P0 · **Area:** Pillar 2 (HE) · **Branch:** `feat/plan2-threshold-freeze`
+- **Verify paths:** ✓ `src/delta_engine/plan2_freeze.py`, ✓ `docs/models/plan2_threshold_freeze.md`
 
 **Done criteria:**
-- [ ] src/delta_engine/plan2_freeze.py and docs/models/plan2_threshold_freeze.md are integrated from feat/plan2-threshold-freeze and verified on the active release branch
-- [ ] Documents S1 (Enacted Freeze 2027-30), S2 (Unfrozen RPI), S3 (2010 AWE), and D1 (Repayment-Only Freeze) across 10 deciles and 14 degree subjects in constant 2026 prices
-- [ ] Reconciles statutory record (SI 2012/1309 through SI 2026/1175), IFS Feb 2026 comparison, and D10 lifetime sign-flip mechanism
-- [ ] venv/bin/pytest -q passes 100% with zero regressions to locked Model v0.6.0 tables
+- [x] src/delta_engine/plan2_freeze.py and docs/models/plan2_threshold_freeze.md are integrated from feat/plan2-threshold-freeze and verified on the active release branch
+- [x] Documents Baseline Scenario (AWE indexed increases, ONS EARN01 Regular Pay KAI9), RPI indexed increases, Announced 2027-30 Freeze and RPI thereafter, and Repayment-Threshold Freeze Only (Diagnostic) across 10 deciles and 14 degree subjects in constant 2026 prices
+- [x] Reconciles statutory record (SI 2012/1309 through SI 2026/1175), ONS EARN01 Regular Pay (KAI9) / RPI CZBH / Feb 2030 CPIH alignment, IFS Feb 2026 comparison, and D10 lifetime sign-flip mechanism
+- [x] venv/bin/pytest -q passes 100% with zero regressions to locked Model v0.6.0 tables
 
 <details>
 <summary>Copy-paste prompt</summary>
@@ -60,8 +60,8 @@ Task ENG-01: Produce and verify docs/models/he_student_loans.md in delta-antigra
 Task ENG-02: Finalise and integrate the Plan 2 Threshold Freeze module (src/delta_engine/plan2_freeze.py) and specification (docs/models/plan2_threshold_freeze.md) from branch feat/plan2-threshold-freeze in delta-antigravity-engine.
 
 Requirements:
-1. Verify deterministic parity of S1 (Enacted 2027-30 Freeze), S2 (Unfrozen RPI), S3 (2010 AWE), and D1 (Repayment-Only Freeze) against outputs exported to project-delta.
-2. Confirm docs/models/plan2_threshold_freeze.md documents the cross-party statutory record (SI 2012/1309, SI 2018/284, SI 2022/301, SI 2022/1335, SI 2026/1175), ONS EARN01 / RPI CZBH / Feb 2030 CPIH alignment, D10 sign-flip, and IFS Feb 2026 benchmark.
+1. Verify deterministic parity of Baseline Scenario (AWE indexed increases), RPI indexed increases, Announced 2027-30 Freeze and RPI thereafter, and Repayment-Threshold Freeze Only (Diagnostic) against outputs exported to project-delta.
+2. Confirm docs/models/plan2_threshold_freeze.md documents the cross-party statutory record (SI 2012/1309, SI 2018/284, SI 2022/301, SI 2022/1335, SI 2026/1175), ONS EARN01 Regular Pay (KAI9) / RPI CZBH / Feb 2030 CPIH alignment, D10 sign-flip, and IFS Feb 2026 benchmark.
 3. Run venv/bin/pytest -q and confirm 100% pass without altering locked v0.6.0 tables.
 ```
 

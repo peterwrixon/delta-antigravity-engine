@@ -13,8 +13,8 @@ This directory holds the plain-English technical specifications for **Project DE
 | [consolidated_fiscal.md](consolidated_fiscal.md) | Pillar 4: Consolidated UK public finances, tax funding (`RP-4`), Dual-Ledger Firewall and HMT fiscal rules | `fiscal_reconciler.py`, `tax_funding.py`, `accounting.py`, `schemas.py` | Constant 2026 GBP; 50-yr horizon, Portfolio A+ (£33.0bn), Portfolio B (£32.7bn), Portfolio A (£27.5bn) | [check_fiscal_model_fit.py](../../scripts/check_fiscal_model_fit.py) | Spring 2027 OBR EFO, annual HMT CBG/PES circulars, ONS Mar 2027 Plan 2 balance-sheet booking |
 
 **Companion documents:**
+- [plan2_threshold_freeze.md](plan2_threshold_freeze.md) — standalone Plan 2 threshold-freeze specification (`2027–2030`, `SI 2026/1175`) extending `he_student_loans.md`, backed by [plan2_freeze.py](../../src/delta_engine/plan2_freeze.py) and [run_plan2_freeze_analysis.py](../../scripts/run_plan2_freeze_analysis.py).
 - [rp2_appendix_benchmarking_draft.md](rp2_appendix_benchmarking_draft.md) — supporting RP-2 benchmarking appendix draft on this branch.
-- The standalone Plan 2 threshold-freeze specification (`docs/models/plan2_threshold_freeze.md`) and simulation module (`src/delta_engine/plan2_freeze.py`) live on companion branch `feat/plan2-threshold-freeze` as an extension of `he_student_loans.md`.
 
 ## 2. How the models connect
 
@@ -29,7 +29,7 @@ flowchart LR
 
     subgraph Pillars["Domain Pillar Models"]
         P1["Pillar 1: UC and Essentials\n(uc_living_standards.md)"]
-        P2HE["Pillar 2: Higher Education\n(he_student_loans.md;\ncompanion plan2_freeze.py on\nfeat/plan2-threshold-freeze)"]
+        P2HE["Pillar 2: Higher Education\n(he_student_loans.md and\nplan2_threshold_freeze.md)"]
         P2SA["Pillar 2: SPTSA S.11001\n(student_accommodation.md)"]
         P3["Pillar 3: Mortgage Protection\n(mortgage_protection_icr.md)"]
     end
@@ -70,11 +70,11 @@ File: [src/delta_engine/icr_core.py](../../src/delta_engine/icr_core.py)
   4. Shared pre-drawn mortality cancellation (`death_year_by_borrower`, statutory £0 estate recovery).
   5. Statutory term write-off or per-borrower State Pension Age (SPA) write-off.
   6. Separate multi-basis discounting of the resulting annual cash-flow vectors.
-- **Clearance-year edge case (L325):** The line `just_cleared = np.isnan(cleared_year) & (bal <= 1e-6) & (writeoff_cf[:, t] <= 1e-6)` lacks an `active & alive` guard. Borrowers who die with a zero balance, or in years after a mortality write-off where `writeoff_cf` is zero, can be wrongly recorded as having cleared their loan. This issue was identified and patched in `plan2_freeze.py` on branch `feat/plan2-threshold-freeze` (using an `active & alive & (bal <= 1e-6)` guard) and is queued for `icr_core.py` in `v0.7.0`.
+- **Clearance-year edge case (L325):** The line `just_cleared = np.isnan(cleared_year) & (bal <= 1e-6) & (writeoff_cf[:, t] <= 1e-6)` lacks an `active & alive` guard. Borrowers who die with a zero balance, or in years after a mortality write-off where `writeoff_cf` is zero, can be wrongly recorded as having cleared their loan. This issue was identified and patched in [plan2_freeze.py](../../src/delta_engine/plan2_freeze.py) (using an `active & alive & (bal <= 1e-6)` guard) and is queued for `icr_core.py` in `v0.7.0`.
 - **Current caller divergences:**
   - `student_finance.py`, `uc_living_standards.py` (Component 6B), and legacy `mortgage_arrears.py` Option 2A / stress helpers call `simulate_icr_cohort` directly.
   - `ready_reckoner.py` uses a bespoke annual loop because it needs precomputed progressive `6%/12%` PAYE deduction matrices not supported by `icr_core.py`'s single scalar `icr_marginal_rate`.
-  - `plan2_freeze.py` (on `feat/plan2-threshold-freeze`) uses a bespoke loop to retain the full `(N, T)` borrower-by-year cash-flow matrix for year-by-year cash-squeeze and newly-dragged shares, and applies the fixed `active & alive` clearance guard.
+  - [plan2_freeze.py](../../src/delta_engine/plan2_freeze.py) uses a bespoke loop to retain the full `(N, T)` borrower-by-year cash-flow matrix for year-by-year cash-squeeze and newly-dragged shares, and applies the fixed `active & alive` clearance guard.
   - `mortgage_arrears.py`'s headline `Option 2B` (`v0.5.0`) runs a specialised 30-year simulation with `3%/6%` progressive RTI deductions, an `11%` combined undergraduate-ICR stacking cap, and a 36-month senior-bank principal clawback.
 
 ### `src/delta_engine/accounting.py` — Valuation rates, ONS partitioning and fiscal rules

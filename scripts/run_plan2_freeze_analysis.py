@@ -90,7 +90,7 @@ def print_summary(result: Plan2FreezeAnalysisResult) -> None:
     d_mid45 = result.deciles_df[result.deciles_df["cohort"] == "midcareer_22yr_45k"]
     print(d_mid45[d_cols].to_string(index=False))
 
-    print("\n--- 14 SUBJECT GROUPS (SORTED BY S1 - S3 LIFETIME PENALTY) ---")
+    print("\n--- 14 SUBJECT GROUPS (SORTED BY EXTRA LIFETIME REPAID VS BASELINE AWE) ---")
     s_sorted = result.subjects_14_df.sort_values("extra_lifetime_s1_minus_s3_gbp", ascending=False)
     s_cols = [
         "code",
@@ -109,21 +109,21 @@ def print_summary(result: Plan2FreezeAnalysisResult) -> None:
     d10 = result.decile10_awe_sign_flip
     print("\n--- IFS FEB 2026 BENCHMARK & DECILE 10 CHECK ---")
     print(
-        f"Cohort mean S1-S3 lifetime extra: DELTA £{ifs['delta_fresh_30yr_mean_s1_minus_s3_gbp']:,.0f} "
+        f"Cohort mean extra lifetime repaid vs Baseline (AWE): DELTA £{ifs['delta_fresh_30yr_mean_s1_minus_s3_gbp']:,.0f} "
         f"vs IFS ~£{ifs['ifs_benchmarks']['cohort_mean_lifetime_extra_s1_vs_s3_gbp']:,.0f}"
     )
     print(
-        f"Deciles 3-4 mean S1-S3 lifetime extra: DELTA £{ifs['delta_fresh_30yr_d3_d4_mean_s1_minus_s3_gbp']:,.0f} "
+        f"Deciles 3-4 mean extra lifetime repaid vs Baseline (AWE): DELTA £{ifs['delta_fresh_30yr_d3_d4_mean_s1_minus_s3_gbp']:,.0f} "
         f"(peak D{ifs['delta_fresh_30yr_peak_decile_s1_minus_s3']}: £{ifs['delta_fresh_30yr_peak_value_s1_minus_s3_gbp']:,.0f}) "
         f"vs IFS peak D3-D4 ~£{ifs['ifs_benchmarks']['peak_deciles_3_4_lifetime_extra_s1_vs_s3_gbp']:,.0f}"
     )
     print(
-        f"FY 2029-30 above-threshold annual cash hit: DELTA £{ifs['delta_statutory_2029_30_hit_above_thresh_vs_s2_gbp']:,.0f}/yr (vs S2 RPI) "
-        f"/ £{ifs['delta_statutory_2029_30_hit_above_thresh_vs_s3_gbp']:,.0f}/yr (vs S3 AWE) "
+        f"FY 2029-30 above-threshold annual cash hit: DELTA £{ifs['delta_statutory_2029_30_hit_above_thresh_vs_s2_gbp']:,.0f}/yr (vs RPI indexed) "
+        f"/ £{ifs['delta_statutory_2029_30_hit_above_thresh_vs_s3_gbp']:,.0f}/yr (vs Baseline AWE) "
         f"vs IFS ~£{ifs['ifs_benchmarks']['annual_cash_hit_2029_30_above_threshold_gbp']:,.0f}/yr"
     )
     print(
-        f"Decile 10 S1-S3 sign flip: Fresh 30-yr D10 = £{d10['fresh_30yr_d10_s1_minus_s3_gbp']:+,.2f} "
+        f"Decile 10 sign flip vs Baseline (AWE): Fresh 30-yr D10 = £{d10['fresh_30yr_d10_s1_minus_s3_gbp']:+,.2f} "
         f"(negative={d10['fresh_30yr_d10_negative_under_s3']}); "
         f"Mid-career 22-yr (£45k) D10 = £{d10['midcareer_22yr_45k_d10_s1_minus_s3_gbp']:+,.2f} "
         f"(negative={d10['midcareer_22yr_45k_d10_negative_under_s3']})"
