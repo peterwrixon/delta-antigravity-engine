@@ -1,7 +1,7 @@
 # Project DELTA — Antigravity Matplotlib Chart Specification (`EX-1-3`)
 
 **Target Explainer:** `EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.md`  
-**Provenance:** Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)  
+**Provenance:** Document Suite v1.1 | Model v0.6.0 (79 of 79 Automated Verification Checks Passing)  
 **Output Format:** 300 DPI static PNGs on plain `#FFFFFF` background, single-axis panels, strict anti-overlap text placement, UK Government Analysis Function accessible palette alignment.
 
 ---
@@ -25,7 +25,7 @@
 ## Chart 1: `ex1_3_48hr_onboarding_and_fallback.png`
 
 ### 1. Purpose and Layout
-A clean, publication-grade **4-stage horizontal process-and-fallback architecture diagram** rendered in Matplotlib (`FancyBboxPatch` + `FancyArrowPatch`) illustrating how Project DELTA achieves T+48h onboarding without IT-fiasco risk.
+A clean, publication-grade **4-stage horizontal process-and-fallback architecture diagram** rendered in Matplotlib (`FancyBboxPatch` + `FancyArrowPatch`) illustrating how Project DELTA achieves T+48h onboarding while mitigating large-scale IT delivery risk.
 
 * **Figure Dimensions:** `11.5 in × 4.8 in` at `300 DPI` (`3450 × 1440 px`)
 * **Coordinate System:** Single hidden axis (`ax.set_xlim(0, 100)`, `ax.set_ylim(0, 44)`, `ax.axis('off')`)

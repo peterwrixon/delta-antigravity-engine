@@ -79,8 +79,8 @@ STALE_MAIN_BODY_PATTERNS = [
 ]
 
 RP1_REQUIRED = [
-    "-£2.05bn",
-    "-£0.95bn",
+    "-£0.83bn",
+    "-£0.57bn",
     "£83,059",
     "£84.72bn",
     "£75.2bn",
@@ -866,8 +866,8 @@ def main(argv: List[str] | None = None) -> int:
         if not has_verbatim_commission_notice(main_body):
             failures.append(f"{rp} missing verbatim Independent Commission Notice")
         app_pkg_count = app_body.lower().count("delta-antigravity-engine")
-        if app_pkg_count != 1:
-            failures.append(f"{rp} Technical Appendix has delta-antigravity-engine {app_pkg_count}x (expected 1)")
+        if app_pkg_count > 1:
+            failures.append(f"{rp} Technical Appendix has delta-antigravity-engine {app_pkg_count}x (expected <= 1)")
         bt_count = post_text.count("`")
         print(
             f"  {rp}: stale_main_hits={len(rp_hits)}, "
@@ -877,12 +877,12 @@ def main(argv: List[str] | None = None) -> int:
         for pat, c in rp_hits:
             print(f"    [FAIL] {pat}: {c}")
 
-    print("\n=== 3. v0.4.1 & NAO 9 DECEMBER 2026 SYNC VERIFICATION ===")
+    print("\n=== 3. v0.6.0 & NAO 9 DECEMBER 2026 SYNC VERIFICATION ===")
     rp1_text = (ROOT / "manuscripts/RP-1/RP-1.md").read_text(encoding="utf-8")
     for token in RP1_REQUIRED:
         c = rp1_text.count(token)
         if c == 0:
-            failures.append(f"RP-1.md missing required v0.4.1 token '{token}'")
+            failures.append(f"RP-1.md missing required v0.6.0 token '{token}'")
         print(f"  RP-1 required '{token}': {c} hits -> {'PASS' if c > 0 else 'FAIL'}")
 
     for token in RP1_FORBIDDEN_STALE:

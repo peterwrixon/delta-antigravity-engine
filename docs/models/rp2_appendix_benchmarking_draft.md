@@ -1,6 +1,6 @@
 # Appendix Draft (RP-2): External Benchmarking and Early-Career Backtesting (`Model v0.6.0`)
 
-*Status: Standalone draft prepared for optional inclusion as a technical appendix to Research Paper 2 (`RP-2`). Full CSV-backed tables, data download scripts, and sub-model equations are maintained in `docs/models/he_student_loans.md`, `scripts/check_he_model_fit_and_backtest.py`, and `data/external_benchmarks/he_model_fit_summary_v0.6.0.csv`.*
+*Status: Integrated into Research Paper 2 (`RP-2`) as Section 8.4 (`manuscripts/RP-2/RP-2.md`) ahead of the `v1.1` release tag. Retained here as the standalone benchmarking digest; full CSV-backed tables, data download scripts, and sub-model equations are maintained in `docs/models/he_student_loans.md`, `scripts/check_he_model_fit_and_backtest.py`, and `data/external_benchmarks/he_model_fit_summary_v0.6.0.csv`.*
 
 ---
 

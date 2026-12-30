@@ -1,6 +1,6 @@
 # Project DELTA Visual Explainer EX-1-3: 48-Hour Entry, Smooth Pay and Ending the 47% Debt Trap
 
-*How Existing Digital Gateways Replace the Five-Week Wait, Smooth Volatile Paydays and End State-Engineered Debt Deductions — Without an IT Fiasco*
+*How Existing Digital Gateways Replace the Five-Week Wait, Smooth Volatile Paydays and End State-Engineered Debt Deductions — Without Large-Scale IT Delivery Failure*
 
 **Document Suite v1.1 | Model v0.6.0 (69 of 69 Automated Verification Checks Passing)**
 
@@ -29,7 +29,7 @@ Crucially, the entire pipeline is engineered around a hard **30-second API timeo
 
 ---
 
-## Show Your Working: Live UK Rails and Anti-IT-Fiasco Engineering
+## Show Your Working: Live UK Rails and Resilient Delivery Engineering
 
 A central delivery challenge is how a six-department digital pipeline can pay households within 48 hours without repeating historic IT overruns. The answer is that Project DELTA does not invent a speculative megaproject—it connects live UK statutory and commercial rails already operating today, backed by hard fallback engineering.
 
@@ -43,7 +43,7 @@ Today's monthly assessment engine reads raw cash pay dates rather than the days 
 
 In the same handshake, the engine queries DWP CIS and the **NHS Spine** to auto-enrol free **NHS Pharmacy First**, prescriptions, dental care, and optical vouchers across 100% of the active earnings taper, while running a **60-second read-only Open Banking check** under the *Payment Services Regulations 2017* to verify liquid savings (with an offline statement fallback for unbanked applicants) and resolving the home address to its 12-digit Ordnance Survey **Unique Property Reference Number (UPRN)**.
 
-### 3. Why It Will Not Turn Into a Whitehall IT Fiasco (Three Hard Safeguards)
+### 3. Three Safeguards Against Large-Scale IT Delivery Failure
 
 * **Live Statutory Gateways Already in Force:** Cross-departmental data sharing runs on **Part 5 (Sections 35 and 36) of the Digital Economy Act 2017**—the exact legal gateway already powering automated Warm Home Discount energy-supplier matching—avoiding multi-year bespoke primary legislation.
 * **Zero-Clawback 30-Second Timeout Fallback:** If any upstream API (EPC Register, energy meter database, or Open Banking) lags past **30 seconds**, or a pre-2008 home lacks a lodged EPC, payment never pauses. The engine disburses a **T+48h Provisional Median Cash Proxy** automatically while a 14-working-day background queue reconciles the record. By statutory rule, claimants face **zero clawback** if the provisional proxy slightly exceeded the reconciled tariff, backed by an automated **7-day Mandatory Review** (paid at the higher provisional rate) and free appeal to an independent **HMCTS Adjudicator**.

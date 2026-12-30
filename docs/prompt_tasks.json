@@ -129,7 +129,7 @@
       "branch": "docs/model-specifications",
       "area": "Release QA",
       "priority": "P1",
-      "status": "queued",
+      "status": "done",
       "verify_paths": [
         "docs/models/rp2_appendix_benchmarking_draft.md",
         "scripts/verify_manuscript_polish.py"

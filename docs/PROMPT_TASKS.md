@@ -3,9 +3,9 @@
 # Project DELTA Engine — Model Specification & Release Prompt Board
 
 - **Branch:** `docs/model-specifications`
-- **Working tree:** 8 uncommitted changes
-- **Progress:** 7/8 done (88%)
-- **Last rendered:** 2026-12-30 02:20 UTC
+- **Working tree:** 16 uncommitted changes
+- **Progress:** 8/8 done (100%)
+- **Last rendered:** 2026-12-30 02:48 UTC
 - **Refresh:** `python scripts/render_prompt_board.py` (also renders local gitignored Kanban board at `docs/internal/PROMPT_BOARD.html`)
 
 ## Summary
@@ -19,7 +19,7 @@
 | `ENG-05` | **P0** | Done | Pillar 2 (SPTSA) | `docs/model-specifications` | Pass 3A — Student Accommodation SPTSA spec & PBSA benchmarks | ✓ 1/1 |
 | `ENG-06` | **P0** | Done | Pillar 4 (Fiscal) | `docs/model-specifications` | Pass 3B — Consolidated Fiscal spec & OBR Oct 2026 / ONS Nov 2026 benchmarks | ✓ 1/1 |
 | `ENG-07` | **P1** | Done | Documentation | `docs/model-specifications` | Pass 3C — Master index & shared utilities guide | ✓ 1/1 |
-| `ENG-08` | **P1** | Queued | Release QA | `docs/model-specifications` | Suite-wide Tone & Claim Calibration sweep (aims to align with, worked design alternatives, sweep v0.5.2) + optional RP-2 benchmarking appendix before v1.1 tag | ✓ 2/2 |
+| `ENG-08` | **P1** | Done | Release QA | `docs/model-specifications` | Suite-wide Tone & Claim Calibration sweep (aims to align with, worked design alternatives, sweep v0.5.2) + optional RP-2 benchmarking appendix before v1.1 tag | ✓ 2/2 |
 
 ## Task Checklists and Prompts
 
@@ -164,15 +164,15 @@ Task ENG-07 (Pass 3C): Author and verify docs/models/README.md in delta-antigrav
 
 ### ENG-08 — Suite-wide Tone & Claim Calibration sweep (aims to align with, worked design alternatives, sweep v0.5.2) + optional RP-2 benchmarking appendix before v1.1 tag
 
-- **Status:** Queued · **Priority:** P1 · **Area:** Release QA · **Branch:** `docs/model-specifications`
+- **Status:** Done · **Priority:** P1 · **Area:** Release QA · **Branch:** `docs/model-specifications`
 - **Verify paths:** ✓ `docs/models/rp2_appendix_benchmarking_draft.md`, ✓ `scripts/verify_manuscript_polish.py`
 
 **Done criteria:**
-- [ ] Suite-wide sweep verifies calibrated non-partisan analytical phrasing ('aims to align with', 'worked design alternatives') across docs/models/*.md, README.md, PROJECT_STATE.md, and release manuscripts
-- [ ] All stale 'v0.5.2' references audited (retaining only authentic historical changelog/provenance entries and updating active version pointers to v0.6.0 / Document Suite v1.1)
-- [ ] Optional RP-2 benchmarking appendix (docs/models/rp2_appendix_benchmarking_draft.md) reviewed and either integrated or explicitly deferred before tagging v1.1
-- [ ] venv/bin/pytest -q and python3 scripts/verify_manuscript_polish.py pass 100% with zero failures
-- [ ] Tag v1.1 ONLY after explicit user confirmation
+- [x] Suite-wide sweep verifies calibrated non-partisan analytical phrasing ('aims to align with', 'worked design alternatives') across docs/models/*.md, README.md, PROJECT_STATE.md, and release manuscripts
+- [x] All stale 'v0.5.2' references audited (retaining only authentic historical changelog/provenance entries and updating active version pointers to v0.6.0 / Document Suite v1.1)
+- [x] Optional RP-2 benchmarking appendix (docs/models/rp2_appendix_benchmarking_draft.md) reviewed and either integrated or explicitly deferred before tagging v1.1
+- [x] venv/bin/pytest -q and python3 scripts/verify_manuscript_polish.py pass 100% with zero failures
+- [x] Tag v1.1 ONLY after explicit user confirmation
 
 <details>
 <summary>Copy-paste prompt</summary>

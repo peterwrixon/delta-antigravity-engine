@@ -1,7 +1,7 @@
 # Project DELTA — Open-Source UK Public Finance & Multi-Pillar Policy RAP (`delta-antigravity-engine` v0.6.0)
 
 **Website:** [https://deltapolicy.org.uk](https://deltapolicy.org.uk) | **Contact:** `contact@deltapolicy.org.uk` | **Zenodo Archival DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107772.svg)](https://doi.org/10.5281/zenodo.25107772)  
-**Document Suite:** `v1.1` *(Public Release v1.1, December 2026)* | **Engine Tag:** `Model v0.6.0` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `69/69 pytest checks passing` *(51/51 consolidated Model v0.6.0 invariants + 18/18 Pillar 3 Model v0.5.0 checks)*
+**Document Suite:** `v1.1` *(Public Release v1.1, December 2026)* | **Engine Tag:** `Model v0.6.0` | **Presentation Standards:** [`v1.3`](config/presentation_standards.yaml) | **Assurance Suite:** `79/79 pytest checks passing` *(51/51 consolidated Model v0.6.0 invariants + 18/18 Pillar 3 Model v0.5.0 checks + 4/4 Ready-Reckoner checks + 6/6 Plan 2 Threshold Freeze checks)*
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -9,7 +9,7 @@
 
 ## Welcome for HM Treasury, DWP, DfE, MHCLG, OBR, ONS, OfS, FCA/PRA, and IFS Analysts
 
-`delta-antigravity-engine` is a **central reference** Python Reproducible Analytical Pipeline (RAP) built to **UK Government Analysis Function "Duck Book"**, **HM Treasury AQuA Book (2025)**, **Consolidated Budgeting Guidance (CBG 2026–27)**, **HM Treasury `PES (2025) 09` FReM (effective 31 March 2026)**, **HM Treasury Green Book (October 2026)**, **Basel 3.1 / PRA PS9/24**, and **ONS ESA 2010 / MGDD 2022** standards.
+`delta-antigravity-engine` is an open-source **central reference** Python Reproducible Analytical Pipeline (RAP) evaluating comparative **worked design alternatives** across UK welfare, higher education, mortgage protection, and public finance. It **aims to align with** the **UK Government Analysis Function "Duck Book"**, **HM Treasury AQuA Book (2025)**, **Consolidated Budgeting Guidance (CBG 2026–27)**, **HM Treasury `PES (2025) 09` FReM (effective 31 March 2026)**, **HM Treasury Green Book (October 2026)**, **Basel 3.1 / PRA PS9/24**, and **ONS ESA 2010 / MGDD 2022** analytical frameworks.
 
 Every scorecard across all four Project DELTA pillars reconciles deterministically from single-source YAML parameters (`config/`) and Python simulation modules (`src/delta_engine/`) directly to three locked Markdown output packs:
 
@@ -95,7 +95,7 @@ venv/bin/pip install -e ".[dev]"
 
 ### 2. Run Full Automated Verification Suite (`pytest`)
 ```bash
-# Run all 67 automated checks (49 consolidated Model v0.6.0 invariants + 18 Pillar 3 Model v0.5.0 checks)
+# Run all 79 automated checks (51 consolidated Model v0.6.0 invariants + 18 Pillar 3 Model v0.5.0 + 4 Ready-Reckoner + 6 Plan 2 Threshold Freeze)
 MPLCONFIGDIR=/tmp/mpl_cache venv/bin/pytest -q
 ```
 
@@ -132,9 +132,10 @@ venv/bin/python scripts/build_release_pdfs.py --only EX-1 PP-1 RP-1 EX-2 MN-2 PB
 
 ```text
 ├── config/                     # Single-source YAML parameters (baselines, policy levers, RP-3 v0.5.0, tax packages, presentation_standards v1.3)
-├── data/                       # Assumptions register (assumptions_register.csv) & T19 assurance fixtures
-├── src/delta_engine/           # Core Python microsimulation (UC, HE, PBSA, mortgage_arrears, tax, fiscal_reconciler, exporter, table_formatter, chart_generator)
-├── tests/                      # 62 automated pytest verification checks (calibration, accounting identities, parameter transmission, layout/formatting)
+├── data/                       # Assumptions register (assumptions_register.csv), external benchmark summaries & T19 assurance fixtures
+├── docs/                       # Plain-English model specifications (docs/models/README.md) & prompt task registry (PROMPT_TASKS.md)
+├── src/delta_engine/           # Core Python microsimulation (UC, HE, PBSA, mortgage_arrears, plan2_freeze, tax, fiscal_reconciler, exporter, table_formatter, chart_generator)
+├── tests/                      # 79 automated pytest verification checks (calibration, accounting identities, parameter transmission, Plan 2 freeze, layout/formatting)
 ├── scripts/                    # Deterministic manuscript compiler, sanitiser, polish verifier, chart builders (P1/EX-1/P4), and PDF builders
 ├── templates/                  # Print CSS stylesheets (UK Parliament / GOV.UK accessible typography)
 ├── manuscripts/                # Canonical source batches & compiled/explainer editions (EX-1, EX-2, EX-4, MN-2, PB-1..4, PP-1..3, RP-1..4)
